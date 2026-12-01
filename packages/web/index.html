@@ -3,7 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KubeCut — Kubernetes & Cloud IAM Attack-Path Graph on Relate</title>
+    <title>KubeCut · Kubernetes and Cloud IAM attack paths, cut to zero</title>
+    <meta
+      name="description"
+      content="Zero-server Kubernetes and AWS IAM attack-path graph. Finds the minimal set of changes that closes every path to Tier Zero, verified in Relate by Neo4j running as WebAssembly in your browser."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search).get('theme');
+          var t = q === 'light' || q === 'dark' ? q : localStorage.getItem('kubecut-theme');
+          document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

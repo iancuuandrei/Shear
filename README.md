@@ -132,6 +132,12 @@ node packages/cli/dist/index.js diff examples/pr-diff/base.yaml examples/pr-diff
 npm run dev:web
 ```
 
+### Live demo
+
+**[iancuuandrei.github.io/kubecut](https://iancuuandrei.github.io/kubecut/)** runs the whole workbench in your browser: Relate compiled to WebAssembly, no server, no upload. Press **Guided demo** (or open [`?demo=1`](https://iancuuandrei.github.io/kubecut/?demo=1)) for a one-minute walk: a 7-step takeover path, the obvious fix that changes nothing because the attacker takes a detour, the 4-change plan that takes exposure from 71.4% to 0%, the PR check and the Cypher behind it. Add `?theme=light` for the light theme.
+
+The site is built and published by [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) on every push to `main` that touches `packages/core` or `packages/web`. To enable it once: *Settings > Pages > Build and deployment > Source: GitHub Actions*. To build the same static site locally: `npm run build:core && npm run build:web`, then serve `packages/web/dist/` from any static file server.
+
 Or query the committed `.rl` store directly with Neo4j's standalone `relate` CLI:
 
 ```bash
@@ -147,7 +153,7 @@ RETURN tz.name AS target, length(p) AS hops, [n IN reverse(nodes(p)) | n.name] A
 | Surface | Entry command | Built for |
 |---|---|---|
 | **CLI & CI Gate** | `kubecut scan \| summary \| audit \| explain \| fix \| diff` | Piping `helm template` via stdin (`-`), SARIF 2.1.0 `codeFlows`, exit code `2` policy gates (`--fail-on-toxic`), bash-safe `DRY_RUN=1` remediation scripts |
-| **Browser WASM** | `npm run dev:web` | Drag-and-drop multi-file analysis, Undo/Redo Click-to-Cut with live fallback-detour banner, synchronized filters, Cypher console, 1-click export |
+| **Browser WASM** | `npm run dev:web` or the [live demo](https://iancuuandrei.github.io/kubecut/) | Guided demo, drag-and-drop multi-file analysis, click-to-cut with undo and live detour detection, fix plan with script export, PR check, Cypher console, dark and light themes |
 | **11-Tool MCP Server** | `kubecut mcp [store.rl]` / `kubecut init-mcp` | Claude Code, Cursor, Codex, Antigravity — works over a `.rl` store *or* statelessly on inline YAML (`audit_inline_yaml`, `check_manifest_diff`). See [AGENTS.md](AGENTS.md) |
 | **TypeScript SDK** | `import { auditManifests } from '@kubecut/core'` | 3-line programmatic embedding in internal security platforms and admission webhooks |
 

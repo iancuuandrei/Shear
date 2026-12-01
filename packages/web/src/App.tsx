@@ -2,21 +2,29 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   AlertTriangle,
   Check,
-  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Download,
   HelpCircle,
+  Moon,
+  Pause,
+  Play,
   Plus,
   Redo2,
   RotateCcw,
   Scissors,
   Search,
+  Sun,
   Undo2,
   Upload,
+  X,
 } from 'lucide-react';
 import type {
   AttackLayer,
+  AttackPath,
   AuditReport,
   BlastRadiusReport,
+  ChokePoint,
   GraphEdge,
   GraphNode,
   SourceInput,
@@ -31,16 +39,18 @@ import {
 import { RelateWorkerClient } from './worker/client.js';
 import {
   AttackGraphCanvas,
-  type CutImpactDelta,
+  DEFAULT_GRAPH_FILTERS,
   type GraphFilters,
 } from './components/AttackGraphCanvas.js';
-import { InspectorPanel } from './components/InspectorPanel.js';
+import { InspectorPanel, splitFixTitle, type FixRow } from './components/InspectorPanel.js';
 import {
   BenchmarkView,
   CypherConsoleView,
   MinimalCutView,
   PrDiffView,
 } from './components/SecondaryViews.js';
+import { BrandLockup, BrandMonogram } from './components/Brand.js';
+import { useAnimatedNumber, useTheme, wait } from './hooks.js';
 import {
   buildActiveCypherExport,
   copyToClipboard,
@@ -50,12 +60,17 @@ import {
 
 type TabMode = 'graph' | 'minimal-cut' | 'pr-diff' | 'cypher' | 'benchmarks';
 
-const DEFAULT_FILTERS: GraphFilters = {
-  namespace: 'all',
-  layer: 'all',
-  severity: 'all',
-  toxicOnly: false,
-};
+const TABS: ReadonlyArray<readonly [TabMode, string]> = [
+  ['graph', 'Graph'],
+  ['minimal-cut', 'Fix plan'],
+  ['pr-diff', 'PR check'],
+  ['cypher', 'Query'],
+  ['benchmarks', 'Benchmarks'],
+];
+
+const DEMO_DATASET = 'acme-prod-eks';
+/** The fix most people try first on acme-prod-eks: it closes nothing on its own. */
+const DEMO_DECOY_CUT = 'automount:edge/deployment/edge-gateway';
 
 const VALID_UPLOAD_EXT = /\.(ya?ml|json|tf)$/i;
 const IGNORED_UPLOAD_FILES = new Set([
@@ -132,16 +147,50 @@ async function extractDroppedInputs(dt: DataTransfer): Promise<SourceInput[]> {
   return out;
 }
 
+function listJoin(items: string[]): string {
+  if (items.length <= 1) return items.join('');
+  return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
+}
+
+function plural(n: number, one: string, many = `${one}s`): string {
+  return `${n} ${n === 1 ? one : many}`;
+}
+
+
+/** The path a judge should see first: internet to cluster-admin if it exists, else the longest. */
+function pickStoryPath(paths: AttackPath[]): AttackPath | null {
+  if (paths.length === 0) return null;
+  const internet = paths.filter((p) => p.entryId === 'entry:internet');
+  const pool = internet.length > 0 ? internet : paths;
+  const admin = pool.filter((p) => p.targetName === 'cluster-admin');
+  const pick = (admin.length > 0 ? admin : pool).slice().sort((a, b) => b.hops - a.hops);
+  return pick[0] ?? null;
+}
+
+interface DetourInfo {
+  cutId: string;
+  companionCutId: string | null;
+}
+
+interface DemoCaption {
+  title: string;
+  text: string;
+}
+
+const DEMO_STEP_COUNT = 6;
+const DEMO_DWELL_MS = [6500, 7500, 1800, 6000, 6500, 6500];
+
 export const App: React.FC = () => {
   const clientRef = useRef<RelateWorkerClient | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const dragDepthRef = useRef(0);
   const appendNextUploadRef = useRef(false);
+  const [theme, toggleTheme] = useTheme();
 
   const [tab, setTab] = useState<TabMode>('graph');
-  const [selectedDataset, setSelectedDataset] = useState<string>('acme-prod-eks');
-  const [loadingMsg, setLoadingMsg] = useState<string>('Initializing Relate WebAssembly engine...');
+  const [selectedDataset, setSelectedDataset] = useState<string>(DEMO_DATASET);
+  const [loadingMsg, setLoadingMsg] = useState<string>('Starting Relate in your browser');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const [nodes, setNodes] = useState<GraphNode[]>([]);
@@ -152,7 +201,7 @@ export const App: React.FC = () => {
   const [loadWarnings, setLoadWarnings] = useState<string[]>([]);
   const [uploadedInputs, setUploadedInputs] = useState<SourceInput[]>([]);
 
-  // Undo/Redo cut history stack
+  // Undo/redo cut history (functional updates keep it StrictMode-safe)
   const [cutHistory, setCutHistory] = useState<{
     past: string[][];
     present: string[];
@@ -164,7 +213,7 @@ export const App: React.FC = () => {
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [blastReport, setBlastReport] = useState<BlastRadiusReport | null>(null);
   const [showFullGraph, setShowFullGraph] = useState<boolean>(false);
-  const [filters, setFilters] = useState<GraphFilters>(DEFAULT_FILTERS);
+  const [filters, setFilters] = useState<GraphFilters>(DEFAULT_GRAPH_FILTERS);
 
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [searchResults, setSearchResults] = useState<
@@ -176,6 +225,19 @@ export const App: React.FC = () => {
   const [showExportMenu, setShowExportMenu] = useState<boolean>(false);
   const [showShortcuts, setShowShortcuts] = useState<boolean>(false);
   const [copiedCypherToast, setCopiedCypherToast] = useState<boolean>(false);
+  const [detourInfo, setDetourInfo] = useState<DetourInfo | null>(null);
+  const [detailPathId, setDetailPathId] = useState<string | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  // Guided demo
+  const [demoStep, setDemoStep] = useState<number | null>(null);
+  const [demoPlaying, setDemoPlaying] = useState(false);
+  const [demoCaption, setDemoCaption] = useState<DemoCaption | null>(null);
+  const [demoStepDone, setDemoStepDone] = useState(false);
+  const demoRunRef = useRef(0);
+  const [prAutoRun, setPrAutoRun] = useState(0);
+  const [cypherAutoRun, setCypherAutoRun] = useState(0);
+  const [scriptScrollKey, setScriptScrollKey] = useState(0);
 
   const resetLoadedState = (loaded: {
     nodes: GraphNode[];
@@ -191,21 +253,23 @@ export const App: React.FC = () => {
     setIngestMs(loaded.ingestMs);
     setLoadWarnings(loaded.warnings ?? []);
     setCutHistory({ past: [], present: [], future: [] });
-    setFilters(DEFAULT_FILTERS);
+    setFilters(DEFAULT_GRAPH_FILTERS);
     setSelectedNodeId(null);
     setBlastReport(null);
-    setSelectedPathId(loaded.audit.paths[0]?.id ?? null);
+    setDetourInfo(null);
+    setDetailPathId(null);
+    setSelectedPathId(pickStoryPath(loaded.audit.paths)?.id ?? null);
     setShowFullGraph(false);
   };
 
-  // Boot dedicated Relate WASM Web Worker
+  // Boot the dedicated Relate WASM Web Worker
   useEffect(() => {
     const client = new RelateWorkerClient();
     clientRef.current = client;
 
     void (async () => {
       try {
-        const loaded = await client.loadPreset('acme-prod-eks');
+        const loaded = await client.loadPreset(DEMO_DATASET);
         resetLoadedState(loaded);
         setLoadingMsg('');
       } catch (err) {
@@ -228,7 +292,7 @@ export const App: React.FC = () => {
     }
     setSelectedDataset(value);
     setUploadedInputs([]);
-    setLoadingMsg('Compiling manifests and loading Relate WASM graph...');
+    setLoadingMsg('Compiling manifests into Relate');
     setErrorMsg(null);
     setSearchTerm('');
     setSearchResults([]);
@@ -248,7 +312,7 @@ export const App: React.FC = () => {
 
   const loadCustomInputs = async (nextInputs: SourceInput[]) => {
     if (!clientRef.current || nextInputs.length === 0) return;
-    setLoadingMsg('Parsing uploaded YAML/JSON into Relate WASM...');
+    setLoadingMsg('Reading your files into Relate');
     setErrorMsg(null);
     try {
       const name =
@@ -288,20 +352,23 @@ export const App: React.FC = () => {
   };
 
   const runAuditForCuts = useCallback(
-    async (nextCuts: string[]) => {
-      if (!clientRef.current) return;
+    async (nextCuts: string[]): Promise<AuditReport | null> => {
+      if (!clientRef.current) return null;
       try {
         const res = await clientRef.current.audit(nextCuts, true);
         setAudit(res.audit);
         setSelectedPathId((prev) =>
-          res.audit.paths.some((p) => p.id === prev) ? prev : (res.audit.paths[0]?.id ?? null)
+          res.audit.paths.some((p) => p.id === prev) ? prev : (pickStoryPath(res.audit.paths)?.id ?? null)
         );
+        setDetailPathId((prev) => (prev && res.audit.paths.some((p) => p.id === prev) ? prev : null));
         if (selectedNodeId) {
           const br = await clientRef.current.blastRadius(selectedNodeId, nextCuts);
           setBlastReport(br.report);
         }
+        return res.audit;
       } catch (err) {
         setErrorMsg(err instanceof Error ? err.message : String(err));
+        return null;
       }
     },
     [selectedNodeId]
@@ -315,7 +382,7 @@ export const App: React.FC = () => {
         present: nextCuts,
         future: [],
       }));
-      void runAuditForCuts(nextCuts);
+      return runAuditForCuts(nextCuts);
     },
     [runAuditForCuts]
   );
@@ -353,103 +420,10 @@ export const App: React.FC = () => {
       const next = activeCutIds.includes(cutId)
         ? activeCutIds.filter((c) => c !== cutId)
         : [...activeCutIds, cutId];
-      commitCuts(next);
+      void commitCuts(next);
     },
     [activeCutIds, commitCuts]
   );
-
-  // Global keyboard shortcuts
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      const isEditing =
-        target &&
-        (target.tagName === 'INPUT' ||
-          target.tagName === 'TEXTAREA' ||
-          target.tagName === 'SELECT' ||
-          target.isContentEditable);
-
-      if (e.key === 'Escape') {
-        if (showExportMenu) {
-          setShowExportMenu(false);
-          return;
-        }
-        if (showShortcuts) {
-          setShowShortcuts(false);
-          return;
-        }
-        if (searchTerm) {
-          setSearchTerm('');
-          setSearchResults([]);
-          searchInputRef.current?.blur();
-          return;
-        }
-        if (blastReport || selectedNodeId) {
-          setBlastReport(null);
-          setSelectedNodeId(null);
-          return;
-        }
-        if (selectedPathId) {
-          setSelectedPathId(null);
-          return;
-        }
-        setFilters(DEFAULT_FILTERS);
-        return;
-      }
-
-      if (isEditing) return;
-
-      if (e.key === '/') {
-        e.preventDefault();
-        setTab('graph');
-        setTimeout(() => {
-          searchInputRef.current?.focus();
-          searchInputRef.current?.select();
-        }, 0);
-        return;
-      }
-      if (e.key === '?') {
-        e.preventDefault();
-        setShowShortcuts((s) => !s);
-        return;
-      }
-      if (!e.ctrlKey && !e.metaKey && !e.altKey) {
-        if (e.key === '1') setTab('graph');
-        else if (e.key === '2') setTab('minimal-cut');
-        else if (e.key === '3') setTab('pr-diff');
-        else if (e.key === '4') setTab('cypher');
-        else if (e.key === '5') setTab('benchmarks');
-        else if (e.key === 'u') undoCut();
-        else if (e.key === 'U') redoCut();
-        else if (e.key === 'r' && activeCutIds.length > 0) commitCuts([]);
-        else if (e.key === 'f' && tab === 'graph') setShowFullGraph((v) => !v);
-        return;
-      }
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
-        e.preventDefault();
-        if (e.shiftKey) redoCut();
-        else undoCut();
-      } else if (e.ctrlKey && e.key.toLowerCase() === 'y') {
-        e.preventDefault();
-        redoCut();
-      }
-    };
-
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [
-    showExportMenu,
-    showShortcuts,
-    searchTerm,
-    blastReport,
-    selectedNodeId,
-    selectedPathId,
-    activeCutIds.length,
-    tab,
-    undoCut,
-    redoCut,
-    commitCuts,
-  ]);
 
   const handleSelectNode = async (nodeId: string) => {
     if (!clientRef.current) return;
@@ -478,33 +452,60 @@ export const App: React.FC = () => {
     }
   };
 
-  // Live Before/After Cut Impact Delta (zero extra WASM queries!)
-  const cutImpactDelta: CutImpactDelta | null = useMemo(() => {
-    if (activeCutIds.length === 0 || !baselineAudit || !audit) return null;
+  // ---- Derived state ------------------------------------------------------
+
+  const baselineNodeIds = useMemo(() => {
+    const s = new Set<string>();
+    for (const p of baselineAudit?.paths ?? []) for (const id of p.nodeIds) s.add(id);
+    return s;
+  }, [baselineAudit]);
+
+  const fallbackDetourSet = useMemo(() => {
+    const out = new Set<string>();
+    if (activeCutIds.length === 0 || !baselineAudit || !audit) return out;
     const baseById = new Map(baselineAudit.paths.map((p) => [p.id, p]));
-    const fallbackDetourPathIds: string[] = [];
     for (const p of audit.paths) {
       const bp = baseById.get(p.id);
-      if (bp && bp.nodeIds.join('>') !== p.nodeIds.join('>')) {
-        fallbackDetourPathIds.push(p.id);
-      }
+      if (bp && bp.nodeIds.join('>') !== p.nodeIds.join('>')) out.add(p.id);
     }
-    return {
-      pathsDelta: audit.summary.totalAttackPaths - baselineAudit.summary.totalAttackPaths,
-      toxicDelta: audit.summary.toxicCombinations - baselineAudit.summary.toxicCombinations,
-      exposureBeforePct: baselineAudit.summary.tierZeroExposurePct,
-      exposureAfterPct: audit.summary.tierZeroExposurePct,
-      fallbackDetourPathIds,
-      cutsCount: activeCutIds.length,
-    };
+    return out;
   }, [activeCutIds, baselineAudit, audit]);
 
-  const fallbackDetourSet = useMemo(
-    () => new Set(cutImpactDelta?.fallbackDetourPathIds ?? []),
-    [cutImpactDelta]
-  );
+  const detourVia = useMemo(() => {
+    if (!audit || fallbackDetourSet.size === 0) return null;
+    for (const p of audit.paths) {
+      if (!fallbackDetourSet.has(p.id)) continue;
+      const n = p.nodes.find((x) => !baselineNodeIds.has(x.id));
+      if (n) return n;
+    }
+    return null;
+  }, [audit, fallbackDetourSet, baselineNodeIds]);
 
-  // Synchronized graph filter options & filtered paths
+  // Ask Relate for the companion cut whenever a new cut reveals a detour.
+  const lastCutId = activeCutIds[activeCutIds.length - 1] ?? null;
+  useEffect(() => {
+    if (!lastCutId || fallbackDetourSet.size === 0 || !clientRef.current) {
+      setDetourInfo(null);
+      return;
+    }
+    let cancelled = false;
+    const prior = activeCutIds.slice(0, -1);
+    void clientRef.current
+      .explainCut(lastCutId, prior)
+      .then((res) => {
+        if (!cancelled) {
+          setDetourInfo({ cutId: lastCutId, companionCutId: res.explanation.recommendedCompanionCutId });
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setDetourInfo({ cutId: lastCutId, companionCutId: null });
+      });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lastCutId, fallbackDetourSet.size]);
+
   const { availableNamespaces, availableLayers, filteredPaths } = useMemo(() => {
     const allPaths = audit?.paths ?? [];
     const nsSet = new Set<string>();
@@ -549,39 +550,39 @@ export const App: React.FC = () => {
     return set;
   }, [blastReport]);
 
-  const displayedChokePoints = useMemo(() => {
-    if (!audit) return [];
-    const list = [...audit.chokePoints];
-    const seen = new Set(list.map((c) => c.cutId));
-    for (const cid of activeCutIds) {
-      if (!seen.has(cid)) {
-        const edge = edges.find((e) => e.cutId === cid);
-        if (edge) {
-          list.unshift({
-            cutId: cid,
-            remediationKind:
-              edge.remediationKind === 'none' ? 'narrow-role-rule' : edge.remediationKind,
-            title: edge.remediationTitle,
-            summary: edge.remediationSummary,
-            patch: edge.remediationPatch,
-            sourceFile: edge.sourceFile,
-            sourceLine: edge.sourceLine,
-            resourceRef: edge.resourceRef,
-            severity: edge.severity,
-            edgeCount: 1,
-            pathsBroken: 0,
-            totalPathsBefore: audit.summary.totalAttackPaths,
-            pathsRemaining: audit.summary.totalAttackPaths,
-            toxicBroken: 0,
-            entriesProtected: 0,
-            riskReductionPct: 0,
-            affectedTechniques: [edge.technique],
-          });
-        }
-      }
-    }
-    return list;
-  }, [audit, activeCutIds, edges]);
+  const planCutIds = useMemo(
+    () => (baselineAudit?.minimalCutPlan ?? []).map((s) => s.cutId),
+    [baselineAudit]
+  );
+  const planCutSet = useMemo(() => new Set(planCutIds), [planCutIds]);
+
+  /** Fix list: stable order from the pre-cut audit, live numbers from the current one. */
+  const fixRows = useMemo(() => {
+    if (!baselineAudit || !audit) return [] as FixRow[];
+    const liveById = new Map(audit.chokePoints.map((c) => [c.cutId, c]));
+    const baseIds = new Set(baselineAudit.chokePoints.map((c) => c.cutId));
+    const planIndex = new Map(planCutIds.map((id, i) => [id, i + 1]));
+    const rows = baselineAudit.chokePoints.map((cp) => ({
+      cp,
+      live: liveById.get(cp.cutId) ?? null,
+      planStep: planIndex.get(cp.cutId) ?? null,
+      isNew: false,
+    }));
+    const fresh = audit.chokePoints
+      .filter((c) => !baseIds.has(c.cutId))
+      .map((cp) => ({ cp, live: cp as ChokePoint | null, planStep: null as number | null, isNew: true }));
+    const inPlan = rows.filter((r) => r.planStep !== null).sort((a, b) => a.planStep! - b.planStep!);
+    const rest = rows.filter((r) => r.planStep === null);
+    return [...fresh, ...inPlan, ...rest];
+  }, [baselineAudit, audit, planCutIds]);
+
+  const cutTitles = useMemo(() => {
+    const m = new Map<string, string>();
+    for (const c of baselineAudit?.chokePoints ?? []) m.set(c.cutId, c.title);
+    for (const c of audit?.chokePoints ?? []) m.set(c.cutId, c.title);
+    for (const e of edges) if (!m.has(e.cutId)) m.set(e.cutId, e.remediationTitle);
+    return m;
+  }, [baselineAudit, audit, edges]);
 
   const exportFixScript = () => {
     const targetReport = baselineAudit ?? audit;
@@ -595,6 +596,544 @@ export const App: React.FC = () => {
   };
 
   const riskGrade = audit ? computeRiskGrade(audit) : null;
+
+  /** Applies the plan one change at a time so the exposure visibly falls. */
+  const playPlan = useCallback(async () => {
+    const plan = baselineAudit?.minimalCutPlan ?? [];
+    setDetailPathId(null);
+    setBlastReport(null);
+    setSelectedNodeId(null);
+    const applied: string[] = [];
+    await commitCuts([]);
+    for (const step of plan) {
+      await wait(750);
+      applied.push(step.cutId);
+      await commitCuts([...applied]);
+    }
+  }, [baselineAudit, commitCuts]);
+
+  // ---- Guided demo --------------------------------------------------------
+
+  const latest = useRef({
+    commitCuts,
+    switchDataset,
+    audit,
+    baselineAudit,
+    selectedDataset,
+    activeCutIds,
+    planCutIds,
+    edges,
+  });
+  latest.current = {
+    commitCuts,
+    switchDataset,
+    audit,
+    baselineAudit,
+    selectedDataset,
+    activeCutIds,
+    planCutIds,
+    edges,
+  };
+
+  const runDemoStep = useCallback(async (step: number) => {
+    const runId = ++demoRunRef.current;
+    const alive = () => runId === demoRunRef.current;
+    const L = () => latest.current;
+    setDemoStepDone(false);
+    setSearchOpen(false);
+    setBlastReport(null);
+    setSelectedNodeId(null);
+    setFilters(DEFAULT_GRAPH_FILTERS);
+    setShowFullGraph(false);
+
+    if (step <= 2 && L().selectedDataset !== DEMO_DATASET) {
+      await L().switchDataset(DEMO_DATASET);
+      await wait(400);
+      if (!alive()) return;
+    }
+
+    if (step === 0) {
+      setTab('graph');
+      let report = L().audit;
+      if (L().activeCutIds.length > 0) report = await L().commitCuts([]);
+      if (!alive() || !report) return;
+      const story = pickStoryPath(report.paths);
+      setSelectedPathId(story?.id ?? null);
+      setDetailPathId(story?.id ?? null);
+      const s = report.summary;
+      setDemoCaption({
+        title: story
+          ? `${story.entryId === 'entry:internet' ? 'From the internet' : `From ${story.entryName}`} to ${story.targetName} in ${story.hops} steps`
+          : `${plural(s.totalAttackPaths, 'path')} to Tier Zero`,
+        text: `${report.clusterName} is ${s.totalNodes} assets from Kubernetes YAML and AWS IAM, compiled into a graph by Relate inside this tab. ${plural(s.totalAttackPaths, 'path')} reach Tier Zero. The red line is the one an outsider would take.`,
+      });
+    }
+
+    if (step === 1) {
+      setTab('graph');
+      const base = L().baselineAudit;
+      if (!base) return;
+      let decoy = DEMO_DECOY_CUT;
+      if (!L().edges.some((e) => e.cutId === decoy)) {
+        decoy = base.chokePoints.find((c) => c.pathsBroken === 0)?.cutId ?? base.chokePoints[0]?.cutId ?? '';
+      }
+      if (L().activeCutIds.length > 0) {
+        await L().commitCuts([]);
+        await wait(500);
+        if (!alive()) return;
+      }
+      const title = splitFixTitle(base.chokePoints.find((c) => c.cutId === decoy)?.title ?? decoy).head;
+      setDemoCaption({
+        title: 'Try the obvious fix first',
+        text: `${title}. It looks like it should break the chain. Relate re-runs every shortest path with that change applied…`,
+      });
+      await wait(1600);
+      if (!alive()) return;
+      const after = await L().commitCuts([decoy]);
+      if (!alive() || !after) return;
+      const baseById = new Map(base.paths.map((p) => [p.id, p]));
+      const detours = after.paths.filter((p) => {
+        const bp = baseById.get(p.id);
+        return bp && bp.nodeIds.join('>') !== p.nodeIds.join('>');
+      });
+      const baseNodes = new Set(base.paths.flatMap((p) => p.nodeIds));
+      const via = detours.flatMap((p) => p.nodes).find((n) => !baseNodes.has(n.id));
+      const shown = detours.find((p) => p.entryId === 'entry:internet') ?? detours[0];
+      if (shown) {
+        setSelectedPathId(shown.id);
+        setDetailPathId(shown.id);
+      }
+      const closed = base.summary.totalAttackPaths - after.summary.totalAttackPaths;
+      setDemoCaption({
+        title: closed === 0 ? `Still ${after.summary.totalAttackPaths} paths. The attacker took a detour.` : `${closed} closed, ${plural(detours.length, 'detour')} found`,
+        text: via
+          ? `${plural(detours.length, 'path')} now go through ${via.kind}/${via.name}, a route no single-file scanner would connect. A flat alert list would have marked this fixed.`
+          : `Relate found ${plural(detours.length, 'fallback route')} around that change.`,
+      });
+    }
+
+    if (step === 2) {
+      setTab('graph');
+      const base = L().baselineAudit;
+      if (!base) return;
+      const plan = base.minimalCutPlan;
+      setDetailPathId(null);
+      await L().commitCuts([]);
+      if (!alive()) return;
+      setDemoCaption({
+        title: `KubeCut's plan: ${plural(plan.length, 'change')}`,
+        text: `Chosen greedily, each one verified against every path in Relate before the next is picked. Watch exposure fall.`,
+      });
+      await wait(1400);
+      const applied: string[] = [];
+      let last: AuditReport | null = null;
+      for (let i = 0; i < plan.length; i++) {
+        if (!alive()) return;
+        applied.push(plan[i].cutId);
+        last = await L().commitCuts([...applied]);
+        if (!alive() || !last) return;
+        setDemoCaption({
+          title: `Fix ${i + 1} of ${plan.length}: exposure ${last.summary.tierZeroExposurePct}%`,
+          text: `${splitFixTitle(plan[i].title).head}. ${plural(last.summary.totalAttackPaths, 'path')} left, checked in ${last.totalRelateMs.toFixed(1)} ms of Relate time.`,
+        });
+        await wait(1900);
+      }
+      if (!alive() || !last) return;
+      const grade = computeRiskGrade(last).grade;
+      setDemoCaption({
+        title: `${plural(plan.length, 'change')}. ${last.summary.tierZeroExposurePct}% exposure. Grade ${grade}.`,
+        text: `From ${base.summary.tierZeroExposurePct}% and ${plural(base.summary.totalAttackPaths, 'path')} to nothing reaching Tier Zero, verified in WebAssembly in this tab.`,
+      });
+    }
+
+    if (step === 3) {
+      setTab('minimal-cut');
+      await wait(350);
+      setScriptScrollKey((k) => k + 1);
+      setDemoCaption({
+        title: 'Every fix points at a file and a line',
+        text: 'The plan becomes a remediation script you can review. It is a dry run unless you pass --apply, and the same plan comes out of the CLI and the MCP server.',
+      });
+    }
+
+    if (step === 4) {
+      setTab('pr-diff');
+      setDemoCaption({
+        title: 'Then stop the next one at review time',
+        text: 'This PR grants pods/exec "for quick production debugging". Each manifest looks harmless. Base and head go into two Relate graphs and the gate compares them.',
+      });
+      await wait(900);
+      if (!alive()) return;
+      setPrAutoRun((k) => k + 1);
+    }
+
+    if (step === 5) {
+      setTab('cypher');
+      setDemoCaption({
+        title: 'It is all Cypher, and it all runs here',
+        text: 'The paths, the plan and the gate are Cypher 25 queries against Relate compiled to WebAssembly. No database server, no API key, no upload.',
+      });
+      await wait(700);
+      if (!alive()) return;
+      setCypherAutoRun((k) => k + 1);
+    }
+
+    if (alive()) setDemoStepDone(true);
+  }, []);
+
+  const startDemo = useCallback(() => {
+    setShowShortcuts(false);
+    setShowExportMenu(false);
+    setDemoStep(0);
+    setDemoPlaying(true);
+  }, []);
+
+  const exitDemo = useCallback(() => {
+    demoRunRef.current++;
+    setDemoStep(null);
+    setDemoPlaying(false);
+    setDemoCaption(null);
+    setTab('graph');
+  }, []);
+
+  const goDemo = useCallback(
+    (step: number) => {
+      if (step >= DEMO_STEP_COUNT) {
+        exitDemo();
+        return;
+      }
+      setDemoStep(Math.max(0, step));
+    },
+    [exitDemo]
+  );
+
+  useEffect(() => {
+    if (demoStep === null) return;
+    void runDemoStep(demoStep);
+  }, [demoStep, runDemoStep]);
+
+  useEffect(() => {
+    if (demoStep === null || !demoPlaying || !demoStepDone) return;
+    if (demoStep >= DEMO_STEP_COUNT - 1) {
+      setDemoPlaying(false);
+      return;
+    }
+    const t = setTimeout(() => goDemo(demoStep + 1), DEMO_DWELL_MS[demoStep] ?? 6000);
+    return () => clearTimeout(t);
+  }, [demoStep, demoPlaying, demoStepDone, goDemo]);
+
+  // ?demo=1 starts the walkthrough once the graph is loaded (useful for recording).
+  const autoDemoDone = useRef(false);
+  useEffect(() => {
+    if (autoDemoDone.current || !audit) return;
+    if (new URLSearchParams(window.location.search).get('demo') === '1') {
+      autoDemoDone.current = true;
+      setTimeout(startDemo, 900);
+    }
+  }, [audit, startDemo]);
+
+  // ---- Keyboard -----------------------------------------------------------
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const isEditing =
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable);
+
+      if (e.key === 'Escape') {
+        if (showExportMenu) return setShowExportMenu(false);
+        if (showShortcuts) return setShowShortcuts(false);
+        if (searchOpen) return setSearchOpen(false);
+        if (demoStep !== null) return exitDemo();
+        if (searchTerm) {
+          setSearchTerm('');
+          setSearchResults([]);
+          searchInputRef.current?.blur();
+          return;
+        }
+        if (blastReport || selectedNodeId) {
+          setBlastReport(null);
+          setSelectedNodeId(null);
+          return;
+        }
+        if (detailPathId) return setDetailPathId(null);
+        setFilters(DEFAULT_GRAPH_FILTERS);
+        return;
+      }
+
+      if (isEditing) return;
+
+      if (demoStep !== null && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+        e.preventDefault();
+        setDemoPlaying(false);
+        goDemo(demoStep + (e.key === 'ArrowRight' ? 1 : -1));
+        return;
+      }
+      if (e.key === '/') {
+        e.preventDefault();
+        setTab('graph');
+        setSearchOpen(true);
+        setTimeout(() => {
+          searchInputRef.current?.focus();
+          searchInputRef.current?.select();
+        }, 0);
+        return;
+      }
+      if (e.key === '?') {
+        e.preventDefault();
+        setShowShortcuts((s) => !s);
+        return;
+      }
+      if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (e.key >= '1' && e.key <= '5') setTab(TABS[Number(e.key) - 1][0]);
+        else if (e.key === 'u') undoCut();
+        else if (e.key === 'U') redoCut();
+        else if (e.key === 'r' && activeCutIds.length > 0) void commitCuts([]);
+        else if (e.key === 'f' && tab === 'graph') setShowFullGraph((v) => !v);
+        else if (e.key === 't') toggleTheme();
+        else if (e.key === 'd') (demoStep === null ? startDemo() : exitDemo());
+        return;
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        if (e.shiftKey) redoCut();
+        else undoCut();
+      } else if (e.ctrlKey && e.key.toLowerCase() === 'y') {
+        e.preventDefault();
+        redoCut();
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [
+    showExportMenu,
+    showShortcuts,
+    searchTerm,
+    blastReport,
+    selectedNodeId,
+    selectedPathId,
+    detailPathId,
+    searchOpen,
+    activeCutIds.length,
+    tab,
+    undoCut,
+    redoCut,
+    commitCuts,
+    toggleTheme,
+    demoStep,
+    startDemo,
+    exitDemo,
+    goDemo,
+  ]);
+
+  // ---- Render -------------------------------------------------------------
+
+  const canUndo = cutHistory.past.length > 0;
+  const canRedo = cutHistory.future.length > 0;
+  const detourCount = fallbackDetourSet.size;
+
+  const canvasOverlay = (() => {
+    if (!audit || !baselineAudit || activeCutIds.length === 0 || demoStep === 2) return null;
+    if (detourCount > 0 && audit.summary.totalAttackPaths > 0) {
+      const lastTitle = lastCutId ? splitFixTitle(cutTitles.get(lastCutId) ?? lastCutId).head : 'That change';
+      const companion = detourInfo?.cutId === lastCutId ? detourInfo?.companionCutId : null;
+      const firstDetour =
+        audit.paths.find((p) => fallbackDetourSet.has(p.id) && p.entryId === 'entry:internet') ??
+        audit.paths.find((p) => fallbackDetourSet.has(p.id));
+      return (
+        <div className="callout" role="status">
+          <div className="callout-title">
+            <AlertTriangle size={16} color="var(--signal-warn)" />
+            The attacker found a detour
+          </div>
+          <div className="callout-body">
+            After “{lastTitle}”, {detourCount === 1 ? 'one path reroutes' : `${detourCount} paths reroute`}
+            {detourVia ? (
+              <>
+                {' '}through <strong>{detourVia.name}</strong>
+              </>
+            ) : null}
+            .
+          </div>
+          <div className="callout-actions">
+            {firstDetour && (
+              <button
+                type="button"
+                className="btn btn-sm"
+                onClick={() => {
+                  setSelectedPathId(firstDetour.id);
+                  setDetailPathId(firstDetour.id);
+                }}
+              >
+                Show the detour
+              </button>
+            )}
+            {companion && !activeCutIds.includes(companion) && (
+              <button
+                type="button"
+                className="btn btn-sm"
+                onClick={() => void commitCuts([...activeCutIds, companion])}
+                title={cutTitles.get(companion) ?? companion}
+              >
+                <Scissors size={12} />
+                Close it too
+              </button>
+            )}
+            <button type="button" className="btn btn-sm btn-ghost" onClick={undoCut} disabled={!canUndo}>
+              Undo
+            </button>
+          </div>
+        </div>
+      );
+    }
+    return null;
+  })();
+
+  const headline = (() => {
+    if (!audit || !baselineAudit) return null;
+    const s = audit.summary;
+    const b = baselineAudit.summary;
+    const cuts = activeCutIds.length;
+    if (s.totalAttackPaths === 0) {
+      return {
+        title:
+          cuts > 0 ? (
+            <>
+              {plural(cuts, 'change')}, and <span className="ok">nothing reaches Tier Zero.</span>
+            </>
+          ) : (
+            <span className="ok">Nothing in {audit.clusterName} reaches Tier Zero.</span>
+          ),
+        sub: cuts > 0 ? `Every one of the ${b.totalAttackPaths} paths is closed. Relate re-ran them all to check.` : `${plural(s.totalNodes, 'asset')} checked.`,
+      };
+    }
+    if (cuts > 0 && detourCount > 0) {
+      const closed = b.totalAttackPaths - s.totalAttackPaths;
+      return {
+        title: closed <= 0 ? <>That fix closed nothing. The attacker took a detour.</> : <>{plural(closed, 'path')} closed, but {plural(detourCount, 'detour')} opened.</>,
+        sub: `${plural(s.totalAttackPaths, 'path')} still reach Tier Zero.`,
+      };
+    }
+    if (cuts > 0) {
+      const remaining = planCutIds.filter((id) => !activeCutIds.includes(id)).length;
+      return {
+        title: (
+          <>
+            {plural(cuts, 'change')} in, {plural(s.totalAttackPaths, 'path')} still open.
+          </>
+        ),
+        sub: remaining > 0 ? `${plural(remaining, 'more fix', 'more fixes')} from the plan close the rest.` : 'These paths need a fix outside the plan.',
+      };
+    }
+    const story = pickStoryPath(audit.paths);
+    return {
+      title: story ? (
+        <>
+          {story.entryId === 'entry:internet' ? 'Someone on the internet' : story.entryName} can become {story.targetName} in {story.hops} steps.
+        </>
+      ) : (
+        <>{plural(s.totalAttackPaths, 'path')} reach Tier Zero.</>
+      ),
+      sub: `${plural(s.totalAttackPaths, 'path')} to Tier Zero in ${audit.clusterName}. ${plural(baselineAudit.minimalCutPlan.length, 'fix', 'fixes')} close all of them.`,
+    };
+  })();
+
+  const demoOnGraph = demoStep !== null && tab === 'graph' && demoCaption !== null;
+  const exposurePct = audit?.summary.tierZeroExposurePct ?? 0;
+  const animatedExposure = useAnimatedNumber(exposurePct, 900);
+  const storyPathId = useMemo(() => (audit ? pickStoryPath(audit.paths)?.id ?? null : null), [audit]);
+
+  const toolbarExtra = (
+    <>
+      <div className="pop-anchor">
+        <div className="toolgroup">
+          <button
+            type="button"
+            className="btn btn-sm"
+            aria-expanded={searchOpen}
+            onClick={() => {
+              setSearchOpen((o) => !o);
+              setTimeout(() => searchInputRef.current?.focus(), 0);
+            }}
+            title="Find an asset (/)"
+          >
+            <Search size={13} />
+            Find
+          </button>
+        </div>
+        {searchOpen && (
+          <div className="pop left" style={{ width: 300 }}>
+            <input
+              ref={searchInputRef}
+              className="search-input"
+              type="search"
+              placeholder="Workload, account, role, secret…"
+              aria-label="Find an asset"
+              value={searchTerm}
+              onChange={(e) => void handleSearchChange(e.target.value)}
+            />
+            {searchTerm && (
+              <div style={{ marginTop: 6, maxHeight: 260, overflowY: 'auto' }}>
+                {searchResults.length === 0 ? (
+                  <div className="menu-item" style={{ cursor: 'default', color: 'var(--muted)' }}>
+                    No asset matches
+                  </div>
+                ) : (
+                  searchResults.slice(0, 8).map((r) => (
+                    <button
+                      key={r.id}
+                      type="button"
+                      className="menu-item"
+                      onClick={() => {
+                        void handleSelectNode(r.id);
+                        setSearchTerm('');
+                        setSearchResults([]);
+                        setSearchOpen(false);
+                      }}
+                    >
+                      <span>{r.name}</span>
+                      <span className="hint" style={{ fontFamily: 'var(--font-sans)' }}>
+                        {r.kind}
+                      </span>
+                    </button>
+                  ))
+                )}
+                {searchMs !== null && searchResults.length > 0 && (
+                  <div className="timing" style={{ padding: '4px 9px' }}>
+                    {searchMs.toFixed(2)} ms
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+      {(canUndo || activeCutIds.length > 0) && (
+        <div className="toolgroup">
+          <button type="button" className="btn btn-sm btn-icon" disabled={!canUndo} onClick={undoCut} title="Undo (u)" aria-label="Undo">
+            <Undo2 size={13} />
+          </button>
+          <button type="button" className="btn btn-sm btn-icon" disabled={!canRedo} onClick={redoCut} title="Redo (Shift U)" aria-label="Redo">
+            <Redo2 size={13} />
+          </button>
+          {activeCutIds.length > 0 && (
+            <>
+              <span className="sep" />
+              <button type="button" className="btn btn-sm" onClick={() => void commitCuts([])} title="Remove every cut (r)">
+                <RotateCcw size={12} />
+                Reset
+              </button>
+            </>
+          )}
+        </div>
+      )}
+    </>
+  );
 
   return (
     <div
@@ -634,7 +1173,7 @@ export const App: React.FC = () => {
         ref={fileInputRef}
         type="file"
         multiple
-        accept=".yaml,.yml,.json"
+        accept=".yaml,.yml,.json,.tf"
         style={{ display: 'none' }}
         onChange={(e) => {
           const append = appendNextUploadRef.current;
@@ -644,543 +1183,344 @@ export const App: React.FC = () => {
         }}
       />
 
-      {/* Single-line compact top navigation */}
       <header className="topbar">
-        <div className="topbar-left">
-          <div className="brand-mark">
-            <Scissors size={18} strokeWidth={2.2} />
-            <span>KubeCut</span>
-          </div>
+        <BrandLockup />
+        <span className="slash" aria-hidden="true">/</span>
+        <select
+          className="cluster-picker"
+          aria-label="Cluster"
+          value={selectedDataset}
+          onChange={(e) => void switchDataset(e.target.value)}
+        >
+          {PRESET_CLUSTERS.map((p) => (
+            <option key={p.id} value={p.id}>
+              {p.name}
+            </option>
+          ))}
+          <option value="enterprise-scale">Enterprise stress cluster</option>
+          {selectedDataset === 'custom' && <option value="custom">Your files</option>}
+          <option value="__upload__">Open your own files…</option>
+        </select>
 
-          <select
-            className="cluster-select"
-            aria-label="Select Kubernetes cluster dataset"
-            value={selectedDataset}
-            onChange={(e) => void switchDataset(e.target.value)}
-          >
-            {PRESET_CLUSTERS.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.name}
-              </option>
-            ))}
-            <option value="enterprise-scale">Enterprise Stress Cluster (587 nodes)</option>
-            {selectedDataset === 'custom' && (
-              <option value="custom">Uploaded: {audit?.clusterName ?? 'Custom'}</option>
-            )}
-            <option value="__upload__">Upload YAML / kubectl JSON / AWS IAM...</option>
-          </select>
-
-          <nav className="segmented-nav" role="tablist" aria-label="Workspace views">
-            {(
-              [
-                ['graph', 'Attack graph'],
-                ['minimal-cut', 'Minimal cut'],
-                ['pr-diff', 'PR diff gate'],
-                ['cypher', 'Cypher console'],
-                ['benchmarks', 'Benchmarks'],
-              ] as const
-            ).map(([id, label]) => (
-              <button
-                key={id}
-                type="button"
-                role="tab"
-                className="segmented-item"
-                aria-selected={tab === id}
-                onClick={() => setTab(id)}
-              >
-                {label}
-              </button>
-            ))}
-          </nav>
-        </div>
-
-        <div className="topbar-right">
-          {audit && riskGrade && (
-            <div className="status-summary tabular">
-              <span>
-                Grade{' '}
-                <strong
-                  className={
-                    riskGrade.grade === 'A'
-                      ? 'status-value-safe'
-                      : riskGrade.grade === 'F' || riskGrade.grade === 'D'
-                        ? 'status-value-danger'
-                        : ''
-                  }
-                >
-                  {riskGrade.grade}
-                </strong>
-              </span>
-              <span>
-                Exposure:{' '}
-                <span
-                  className={
-                    audit.summary.totalAttackPaths > 0
-                      ? 'status-value-danger'
-                      : 'status-value-safe'
-                  }
-                >
-                  {audit.summary.tierZeroExposurePct}%
-                </span>
-              </span>
-              <span>{audit.summary.totalAttackPaths} paths</span>
-            </div>
-          )}
-
-          {(cutHistory.past.length > 0 || cutHistory.future.length > 0) && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-              <button
-                type="button"
-                className="action-btn"
-                style={{ padding: '0 8px' }}
-                disabled={cutHistory.past.length === 0}
-                onClick={undoCut}
-                title="Undo cut (u)"
-              >
-                <Undo2 size={13} />
-              </button>
-              <button
-                type="button"
-                className="action-btn"
-                style={{ padding: '0 8px' }}
-                disabled={cutHistory.future.length === 0}
-                onClick={redoCut}
-                title="Redo cut (Shift+U)"
-              >
-                <Redo2 size={13} />
-              </button>
-            </div>
-          )}
-
-          {activeCutIds.length > 0 && (
+        <nav className="tabs" role="tablist" aria-label="Views">
+          {TABS.map(([id, label], i) => (
             <button
+              key={id}
               type="button"
-              className="action-btn"
-              onClick={() => commitCuts([])}
-              title="Reset all simulated cuts (r)"
+              role="tab"
+              className="tab"
+              aria-selected={tab === id}
+              onClick={() => setTab(id)}
+              title={`${label} (${i + 1})`}
             >
-              <RotateCcw size={13} />
-              Reset {activeCutIds.length}
+              {label}
             </button>
-          )}
+          ))}
+        </nav>
 
-          {audit && (
-            <div className="popover-wrap">
-              <button
-                type="button"
-                className="action-btn"
-                onClick={() => setShowExportMenu((v) => !v)}
-              >
-                <Download size={13} />
-                Export
-                <ChevronDown size={12} />
-              </button>
-              {showExportMenu && (
-                <div className="popover-menu">
-                  <button type="button" className="popover-item" onClick={exportFixScript}>
-                    <span>Remediation Script</span>
-                    <span className="mono" style={{ color: 'var(--text-muted)' }}>.sh</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="popover-item"
-                    onClick={() => {
-                      downloadTextFile(
-                        `kubecut-${slugifyClusterName(audit.clusterName)}.sarif.json`,
-                        JSON.stringify(formatAuditAsSarif(audit), null, 2),
-                        'application/sarif+json'
-                      );
-                      setShowExportMenu(false);
-                    }}
-                  >
-                    <span>SARIF 2.1.0 Code Scanning</span>
-                    <span className="mono" style={{ color: 'var(--text-muted)' }}>.sarif</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="popover-item"
-                    onClick={() => {
-                      downloadTextFile(
-                        `kubecut-${slugifyClusterName(audit.clusterName)}.md`,
-                        formatAuditAsMarkdown(audit),
-                        'text/markdown;charset=utf-8'
-                      );
-                      setShowExportMenu(false);
-                    }}
-                  >
-                    <span>Markdown Audit Report</span>
-                    <span className="mono" style={{ color: 'var(--text-muted)' }}>.md</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="popover-item"
-                    onClick={async () => {
-                      await copyToClipboard(buildActiveCypherExport(activeCutIds));
-                      setCopiedCypherToast(true);
-                      setTimeout(() => setCopiedCypherToast(false), 1400);
-                      setShowExportMenu(false);
-                    }}
-                  >
-                    <span>{copiedCypherToast ? 'Copied Cypher!' : 'Copy Shortest-Path Cypher'}</span>
-                    {copiedCypherToast ? <Check size={13} color="#22c55e" /> : <span className="mono" style={{ color: 'var(--text-muted)' }}>.cql</span>}
-                  </button>
-                </div>
-              )}
-            </div>
-          )}
+        <span className="topbar-spacer" />
 
-          <button
-            type="button"
-            className="action-btn"
-            onClick={() => {
-              appendNextUploadRef.current = false;
-              fileInputRef.current?.click();
-            }}
-            title="Drop or upload Kubernetes YAML, kubectl JSON, or AWS IAM authorization JSON"
-          >
-            <Upload size={13} />
-            Load YAML
-          </button>
-
-          <button
-            type="button"
-            className="action-btn"
-            style={{ padding: '0 8px' }}
-            onClick={() => setShowShortcuts((v) => !v)}
-            title="Keyboard shortcuts (?)"
-            aria-label="Keyboard shortcuts"
-          >
-            <HelpCircle size={14} />
-          </button>
-        </div>
+        {audit && (
+          <div className="pop-anchor">
+            <button type="button" className="btn btn-ghost" onClick={() => setShowExportMenu((v) => !v)} aria-expanded={showExportMenu}>
+              <Download size={14} />
+              Export
+            </button>
+            {showExportMenu && (
+              <div className="pop right" role="menu">
+                <button type="button" role="menuitem" className="menu-item" onClick={exportFixScript}>
+                  Fix script <span className="hint">.sh</span>
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="menu-item"
+                  onClick={() => {
+                    downloadTextFile(
+                      `kubecut-${slugifyClusterName(audit.clusterName)}.md`,
+                      formatAuditAsMarkdown(audit),
+                      'text/markdown;charset=utf-8'
+                    );
+                    setShowExportMenu(false);
+                  }}
+                >
+                  Report <span className="hint">.md</span>
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="menu-item"
+                  onClick={() => {
+                    downloadTextFile(
+                      `kubecut-${slugifyClusterName(audit.clusterName)}.sarif.json`,
+                      JSON.stringify(formatAuditAsSarif(audit), null, 2),
+                      'application/sarif+json'
+                    );
+                    setShowExportMenu(false);
+                  }}
+                >
+                  Code scanning <span className="hint">.sarif</span>
+                </button>
+                <div className="menu-sep" />
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="menu-item"
+                  onClick={async () => {
+                    await copyToClipboard(buildActiveCypherExport(activeCutIds));
+                    setCopiedCypherToast(true);
+                    setTimeout(() => setCopiedCypherToast(false), 1400);
+                    setShowExportMenu(false);
+                  }}
+                >
+                  {copiedCypherToast ? 'Copied' : 'Copy Cypher'}
+                  {copiedCypherToast ? <Check size={13} /> : <span className="hint">.cql</span>}
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+        <button
+          type="button"
+          className="btn btn-ghost btn-icon"
+          onClick={toggleTheme}
+          title={`${theme === 'dark' ? 'Light' : 'Dark'} theme (t)`}
+          aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+        >
+          {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+        </button>
+        <button
+          type="button"
+          className="btn btn-ghost btn-icon"
+          onClick={() => setShowShortcuts((v) => !v)}
+          title="Keyboard shortcuts (?)"
+          aria-label="Keyboard shortcuts"
+        >
+          <HelpCircle size={15} />
+        </button>
+        <button type="button" className="btn" onClick={() => (demoStep === null ? startDemo() : exitDemo())} disabled={!audit} title="A one-minute walk through (d)">
+          {demoStep === null ? <Play size={12} fill="currentColor" /> : <X size={13} />}
+          {demoStep === null ? 'Guided demo' : 'End demo'}
+        </button>
       </header>
 
-      {errorMsg && (
-        <div
-          style={{
-            padding: '10px 18px',
-            background: 'var(--danger-surface)',
-            borderBottom: '1px solid var(--danger)',
-            fontSize: 'var(--text-compact)',
-          }}
-        >
-          {errorMsg}
-        </div>
+      {demoStep !== null && (
+        <section className="demo" aria-live="polite" aria-label="Guided demo">
+          <div className="demo-copy" key={`${demoStep}-${demoOnGraph ? '' : (demoCaption?.title ?? '')}`}>
+            <h2 className="demo-title demo-fade">
+              <span>
+                Guided demo · {demoStep + 1} of {DEMO_STEP_COUNT}
+              </span>
+              {demoOnGraph ? '' : (demoCaption?.title ?? '')}
+            </h2>
+            {!demoOnGraph && <p className="demo-text demo-fade">{demoCaption?.text ?? ''}</p>}
+          </div>
+          <div className="demo-steps" aria-hidden="true">
+            {Array.from({ length: DEMO_STEP_COUNT }, (_, i) => {
+              const p = i < demoStep ? 1 : i === demoStep ? (demoStepDone ? 1 : 0.2) : 0;
+              const dur = i === demoStep && demoPlaying && demoStepDone ? `${DEMO_DWELL_MS[i]}ms` : '300ms';
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  tabIndex={-1}
+                  onClick={() => {
+                    setDemoPlaying(false);
+                    goDemo(i);
+                  }}
+                >
+                  <span style={{ ['--p' as string]: p, ['--dur' as string]: dur } as React.CSSProperties} />
+                </button>
+              );
+            })}
+          </div>
+          <div className="demo-controls">
+            <button
+              type="button"
+              className="btn btn-sm btn-icon btn-ghost"
+              onClick={() => {
+                setDemoPlaying(false);
+                goDemo(demoStep - 1);
+              }}
+              disabled={demoStep === 0}
+              aria-label="Previous step"
+            >
+              <ChevronLeft size={15} />
+            </button>
+            <button type="button" className="btn btn-sm btn-icon btn-ghost" onClick={() => setDemoPlaying((p) => !p)} aria-label={demoPlaying ? 'Pause' : 'Play'}>
+              {demoPlaying ? <Pause size={13} /> : <Play size={13} />}
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => {
+                setDemoPlaying(false);
+                goDemo(demoStep + 1);
+              }}
+            >
+              {demoStep >= DEMO_STEP_COUNT - 1 ? 'Finish' : 'Next'}
+              <ChevronRight size={13} />
+            </button>
+          </div>
+        </section>
       )}
 
+      {errorMsg && <div className="error-strip">{errorMsg}</div>}
+
       {loadingMsg ? (
-        <div
-          style={{
-            flex: 1,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: 'var(--text-secondary)',
-            fontSize: 'var(--text-body)',
-          }}
-        >
-          {loadingMsg}
+        <div className="boot">
+          <BrandMonogram size={40} />
+          <div className="boot-bar" />
+          <span>{loadingMsg}…</span>
         </div>
-      ) : tab === 'graph' && audit ? (
-        <main className="workspace-body">
-          {/* Left Rail: Exposure Telemetry + Loaded Files + Relate Full-Text Search + Choke Points */}
-          <aside className="rail">
-            {selectedDataset === 'custom' && uploadedInputs.length > 0 && (
-              <div className="rail-section">
-                <div className="section-heading" style={{ marginBottom: 4 }}>
-                  <span style={{ fontSize: 'var(--text-compact)' }}>
-                    Loaded files ({uploadedInputs.length})
-                  </span>
-                  <button
-                    type="button"
-                    className="action-btn"
-                    style={{ height: 24, padding: '0 7px', fontSize: '0.72rem' }}
-                    onClick={() => {
-                      appendNextUploadRef.current = true;
-                      fileInputRef.current?.click();
-                    }}
-                    title="Append another K8s YAML or AWS IAM JSON file"
-                  >
-                    <Plus size={11} />
-                    Add file
-                  </button>
-                </div>
-                <div className="file-pill-strip">
-                  {uploadedInputs.map((inp) => (
-                    <span key={inp.filename} className="file-pill">
-                      {inp.filename}
-                      {uploadedInputs.length > 1 && (
-                        <button
-                          type="button"
-                          aria-label={`Remove ${inp.filename}`}
-                          onClick={() =>
-                            void loadCustomInputs(
-                              uploadedInputs.filter((u) => u.filename !== inp.filename)
-                            )
-                          }
-                        >
-                          ×
-                        </button>
-                      )}
-                    </span>
-                  ))}
-                </div>
-                {loadWarnings.length > 0 && (
-                  <div
-                    style={{
-                      marginTop: 8,
-                      fontSize: '0.74rem',
-                      color: 'var(--warning)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 5,
-                    }}
-                    title={loadWarnings.join('\n')}
-                  >
-                    <AlertTriangle size={12} />
-                    {loadWarnings.length} parser warning{loadWarnings.length === 1 ? '' : 's'}
+      ) : tab === 'graph' && audit && baselineAudit ? (
+        <>
+          {headline && riskGrade && (
+            <section className="status" aria-label="Current state">
+              <div className="status-copy">
+                <h1 className="status-title" key={demoOnGraph ? `demo-${demoCaption?.title}` : activeCutIds.join('|')}>
+                  {demoOnGraph ? demoCaption?.title : headline.title}
+                </h1>
+                <p className="status-sub">{demoOnGraph ? demoCaption?.text : headline.sub}</p>
+                {selectedDataset === 'custom' && uploadedInputs.length > 0 && (
+                  <div className="file-list">
+                    {uploadedInputs.map((inp) => (
+                      <span key={inp.filename} className="file-pill">
+                        {inp.filename}
+                        {uploadedInputs.length > 1 && (
+                          <button
+                            type="button"
+                            aria-label={`Remove ${inp.filename}`}
+                            onClick={() => void loadCustomInputs(uploadedInputs.filter((u) => u.filename !== inp.filename))}
+                          >
+                            <X size={10} />
+                          </button>
+                        )}
+                      </span>
+                    ))}
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-ghost"
+                      onClick={() => {
+                        appendNextUploadRef.current = true;
+                        fileInputRef.current?.click();
+                      }}
+                    >
+                      <Plus size={11} />
+                      Add a file
+                    </button>
+                    {loadWarnings.length > 0 && (
+                      <span className="warn-text" style={{ fontSize: 12 }} title={loadWarnings.join('\n')}>
+                        {plural(loadWarnings.length, 'line')} skipped
+                      </span>
+                    )}
                   </div>
                 )}
               </div>
-            )}
-
-            <div className="rail-section">
-              <div className="metrics-grid">
-                <div className="metric-cell">
-                  <span className="metric-label">Tier Zero exposure</span>
-                  <span
-                    className={`metric-number tabular ${
-                      audit.summary.totalAttackPaths > 0
-                        ? 'status-value-danger'
-                        : 'status-value-safe'
-                    }`}
-                  >
-                    {audit.summary.tierZeroExposurePct}%
+              <div className="status-figures">
+                <div className="figure" aria-label={`Tier Zero exposure ${exposurePct}%`}>
+                  <span className={`figure-value${exposurePct === 0 ? ' ok' : ''}`}>
+                    {animatedExposure.toFixed(1)}
+                    <small>%</small>
                   </span>
-                  <span className="metric-sub tabular">
-                    {audit.summary.compromisedEntries}/{audit.summary.totalEntries} footholds
-                  </span>
-                </div>
-                <div className="metric-cell">
-                  <span className="metric-label">Toxic combos</span>
-                  <span
-                    className="metric-number tabular"
-                    style={{
-                      color:
-                        audit.summary.toxicCombinations > 0
-                          ? 'var(--warning)'
-                          : 'var(--safe)',
-                    }}
-                  >
-                    {audit.summary.toxicCombinations}
-                  </span>
-                  <span className="metric-sub">Internet to Tier Zero</span>
-                </div>
-                <div className="metric-cell">
-                  <span className="metric-label">Graph size</span>
-                  <span className="metric-number tabular" style={{ fontSize: '1.1rem' }}>
-                    {audit.summary.totalNodes} / {audit.summary.totalEdges}
-                  </span>
-                  <span className="metric-sub">Nodes / attack edges</span>
-                </div>
-                <div className="metric-cell">
-                  <span className="metric-label">Relate WASM</span>
-                  <span
-                    className="metric-number tabular mono"
-                    style={{ fontSize: '1.1rem', color: 'var(--accent)' }}
-                  >
-                    {(audit.telemetry[0]?.elapsedMs ?? 0).toFixed(2)} ms
-                  </span>
-                  <span className="metric-sub tabular">Ingest {ingestMs.toFixed(0)} ms</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="rail-section">
-              <div className="search-box">
-                <Search size={14} />
-                <input
-                  ref={searchInputRef}
-                  type="search"
-                  placeholder="Full-text search assets in Relate... (/)"
-                  value={searchTerm}
-                  onChange={(e) => void handleSearchChange(e.target.value)}
-                />
-              </div>
-              {searchResults.length > 0 && (
-                <div style={{ marginTop: 8, maxHeight: 140, overflowY: 'auto' }}>
-                  <div style={{ fontSize: 'var(--text-compact)', color: 'var(--text-muted)', marginBottom: 4 }}>
-                    {searchResults.length} matches ({searchMs?.toFixed(2)} ms via FULLTEXT INDEX)
+                  <span className="figure-label">Tier Zero exposure</span>
+                  <div className="meter">
+                    <span className={exposurePct === 0 ? 'ok' : undefined} style={{ width: `${exposurePct}%` }} />
                   </div>
-                  {searchResults.slice(0, 8).map((r) => (
-                    <div
-                      key={r.id}
-                      style={{
-                        padding: '5px 6px',
-                        cursor: 'pointer',
-                        borderRadius: 4,
-                        fontSize: 'var(--text-compact)',
-                      }}
-                      onClick={() => {
-                        void handleSelectNode(r.id);
-                        setSearchTerm('');
-                        setSearchResults([]);
-                      }}
-                    >
-                      <strong>{r.kind}/{r.name}</strong>{' '}
-                      <span style={{ color: 'var(--text-muted)' }}>({r.namespace})</span>
-                    </div>
-                  ))}
                 </div>
-              )}
-            </div>
-
-            <div className="rail-section" style={{ paddingBottom: 10 }}>
-              <h2 className="section-heading" style={{ marginBottom: 4 }}>
-                Choke points (What-If)
-                <span style={{ fontSize: 'var(--text-compact)', color: 'var(--text-secondary)' }}>
-                  Toggle to cut
-                </span>
-              </h2>
-              <p className="section-subtitle" style={{ marginBottom: 0 }}>
-                Verified counterfactually in Relate, including fallback detour routes.
-              </p>
-            </div>
-
-            <div className="rail-scroll">
-              {displayedChokePoints.length === 0 ? (
-                <div style={{ padding: 16, fontSize: 'var(--text-compact)', color: 'var(--safe)' }}>
-                  No active choke points remain.
+                <span className="figure-sep" />
+                <div className="figure" title={riskGrade.label}>
+                  <span className={`figure-value${riskGrade.grade === 'A' ? ' ok' : ''}`} key={riskGrade.grade} style={{ animation: 'rise 380ms var(--ease-out)' }}>
+                    {riskGrade.grade}
+                  </span>
+                  <span className="figure-label">Grade</span>
+                  <div className="meter" style={{ visibility: 'hidden', width: 1 }} />
                 </div>
-              ) : (
-                displayedChokePoints.map((cp) => {
-                  const isCut = activeCutIds.includes(cp.cutId);
-                  return (
-                    <div
-                      key={cp.cutId}
-                      className={`choke-row ${isCut ? 'active' : ''}`}
-                      onClick={() => toggleCut(cp.cutId)}
-                    >
-                      <div className="choke-row-top">
-                        <div className="choke-title">{cp.title}</div>
-                        <button
-                          type="button"
-                          role="switch"
-                          aria-checked={isCut}
-                          aria-label={`Simulate cutting ${cp.title}`}
-                          className="cut-switch"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            toggleCut(cp.cutId);
-                          }}
-                        >
-                          <span className="cut-switch-thumb" />
-                        </button>
-                      </div>
-                      <div className="choke-meta">
-                        <span
-                          className="tabular"
-                          style={{
-                            color: isCut
-                              ? 'var(--safe)'
-                              : cp.pathsBroken > 0
-                                ? 'var(--warning)'
-                                : 'var(--text-muted)',
-                            fontWeight: 600,
-                          }}
-                        >
-                          {isCut
-                            ? 'Severed in What-If simulation'
-                            : cp.pathsBroken > 0
-                              ? `Breaks ${cp.pathsBroken}/${cp.totalPathsBefore} paths (-${cp.riskReductionPct}%)`
-                              : 'Has fallback bypass (multi-cut needed)'}
-                        </span>
-                        <span className="mono" style={{ color: 'var(--text-muted)' }}>
-                          {cp.sourceFile}:{cp.sourceLine}
-                        </span>
-                      </div>
-                    </div>
-                  );
-                })
-              )}
-            </div>
-          </aside>
+              </div>
+            </section>
+          )}
 
-          {/* Center Interactive Attack Graph */}
-          <AttackGraphCanvas
-            nodes={nodes}
-            edges={edges}
-            paths={filteredPaths}
-            totalUnfilteredPaths={audit.paths.length}
-            activeCutIds={activeCutIds}
-            selectedPathId={selectedPathId}
-            selectedNodeId={selectedNodeId}
-            blastHighlightNodeIds={blastHighlightNodeIds}
-            showFullGraph={showFullGraph}
-            onToggleFullGraph={setShowFullGraph}
-            onSelectNode={(id) => void handleSelectNode(id)}
-            onToggleCut={toggleCut}
-            relateMs={audit.totalRelateMs}
-            filters={filters}
-            onChangeFilters={setFilters}
-            availableNamespaces={availableNamespaces}
-            availableLayers={availableLayers}
-            toxicTotalCount={audit.summary.toxicCombinations}
-            cutImpactDelta={cutImpactDelta}
-            canUndo={cutHistory.past.length > 0}
-            canRedo={cutHistory.future.length > 0}
-            onUndoCut={undoCut}
-            onRedoCut={redoCut}
-            onResetCuts={() => commitCuts([])}
-            onFocusPath={(id) => {
-              setBlastReport(null);
-              setSelectedNodeId(null);
-              setSelectedPathId(id);
-            }}
-            onDownloadFixScript={exportFixScript}
-          />
+          <main className="workspace">
+            <AttackGraphCanvas
+              nodes={nodes}
+              edges={edges}
+              paths={filteredPaths}
+              baselinePaths={baselineAudit.paths}
+              totalUnfilteredPaths={audit.paths.length}
+              activeCutIds={activeCutIds}
+              planCutIds={planCutIds}
+              cutTitles={cutTitles}
+              detourPathIds={fallbackDetourSet}
+              selectedPathId={selectedPathId}
+              selectedNodeId={selectedNodeId}
+              blastHighlightNodeIds={blastHighlightNodeIds}
+              showFullGraph={showFullGraph}
+              onToggleFullGraph={setShowFullGraph}
+              onSelectNode={(id) => void handleSelectNode(id)}
+              onToggleCut={toggleCut}
+              filters={filters}
+              onChangeFilters={setFilters}
+              availableNamespaces={availableNamespaces}
+              availableLayers={availableLayers}
+              toxicTotalCount={audit.summary.toxicCombinations}
+              fitKey={`${selectedDataset}:${baselineAudit.clusterName}:${uploadedInputs.length}`}
+              toolbarExtra={toolbarExtra}
+              overlay={canvasOverlay}
+            />
 
-          {/* Right Inspector: Attack Chain Proof / Live Blast Radius */}
-          <InspectorPanel
-            paths={filteredPaths}
-            edges={edges}
-            selectedPathId={selectedPathId}
-            onSelectPath={(id) => {
-              setBlastReport(null);
-              setSelectedNodeId(null);
-              setSelectedPathId(id);
-            }}
-            blastReport={blastReport}
-            onClearBlast={() => {
-              setBlastReport(null);
-              setSelectedNodeId(null);
-            }}
-            activeCutIds={activeCutIds}
-            onToggleCut={toggleCut}
-            fallbackDetourPathIds={fallbackDetourSet}
-          />
-        </main>
-      ) : tab === 'minimal-cut' && audit ? (
+            <InspectorPanel
+              audit={audit}
+              baselineAudit={baselineAudit}
+              paths={filteredPaths}
+              fixRows={fixRows}
+              activeCutIds={activeCutIds}
+              onToggleCut={toggleCut}
+              onApplyPlan={() => void playPlan()}
+              onDownloadScript={exportFixScript}
+              detailPathId={detailPathId}
+              onOpenPath={(id) => {
+                setBlastReport(null);
+                setSelectedNodeId(null);
+                setDetailPathId(id);
+                setSelectedPathId(id ?? storyPathId);
+              }}
+              storyPathId={storyPathId}
+              blastReport={blastReport}
+              onCloseBlast={() => {
+                setBlastReport(null);
+                setSelectedNodeId(null);
+              }}
+              detourPathIds={fallbackDetourSet}
+              baselineNodeIds={baselineNodeIds}
+              engineMs={audit.totalRelateMs}
+            />
+          </main>
+        </>
+      ) : tab === 'minimal-cut' && baselineAudit ? (
         <MinimalCutView
-          audit={audit}
+          audit={baselineAudit}
+          liveAudit={audit}
           activeCutIds={activeCutIds}
-          onApplyCutSequence={(cuts) => {
-            commitCuts(cuts);
+          scrollToScriptKey={scriptScrollKey}
+          onPlayPlan={() => {
             setTab('graph');
+            void playPlan();
           }}
         />
       ) : tab === 'pr-diff' ? (
         <PrDiffView
+          autoRunKey={prAutoRun}
           onRunDiff={async (baseYaml, headYaml) => {
-            if (!clientRef.current) throw new Error('Worker not ready');
+            if (!clientRef.current) throw new Error('The engine is still starting. Try again in a second.');
             const res = await clientRef.current.diff(baseYaml, headYaml);
             return res.diff;
           }}
         />
       ) : tab === 'cypher' ? (
         <CypherConsoleView
+          autoRunKey={cypherAutoRun}
           onRunCypher={async (q) => {
-            if (!clientRef.current) throw new Error('Worker not ready');
+            if (!clientRef.current) throw new Error('The engine is still starting. Try again in a second.');
             const res = await clientRef.current.cypher(q);
             return res.result;
           }}
@@ -1188,7 +1528,7 @@ export const App: React.FC = () => {
       ) : tab === 'benchmarks' ? (
         <BenchmarkView
           onRunBenchmark={async () => {
-            if (!clientRef.current) throw new Error('Worker not ready');
+            if (!clientRef.current) throw new Error('The engine is still starting. Try again in a second.');
             const res = await clientRef.current.benchmark();
             return { accuracy: res.accuracy, scale: res.scale };
           }}
@@ -1196,32 +1536,26 @@ export const App: React.FC = () => {
       ) : null}
 
       {showShortcuts && (
-        <div className="shortcut-popover" role="dialog" aria-label="Keyboard shortcuts">
-          <div style={{ fontWeight: 700, marginBottom: 8, display: 'flex', justifyContent: 'space-between' }}>
-            <span>Keyboard shortcuts</span>
-            <kbd>?</kbd>
-          </div>
-          <div className="shortcut-row"><span>Search Relate FULLTEXT</span><kbd>/</kbd></div>
-          <div className="shortcut-row"><span>Switch workspace tabs</span><span><kbd>1</kbd>–<kbd>5</kbd></span></div>
-          <div className="shortcut-row"><span>Undo / Redo cut</span><span><kbd>u</kbd> / <kbd>Shift+U</kbd></span></div>
-          <div className="shortcut-row"><span>Reset all cuts</span><kbd>r</kbd></div>
-          <div className="shortcut-row"><span>Toggle full cluster graph</span><kbd>f</kbd></div>
-          <div className="shortcut-row"><span>Run Cypher query</span><kbd>Ctrl+Enter</kbd></div>
-          <div className="shortcut-row"><span>Clear selection / popovers</span><kbd>Esc</kbd></div>
+        <div className="shortcuts" role="dialog" aria-label="Keyboard shortcuts">
+          <div style={{ fontWeight: 600, color: 'var(--ink)', marginBottom: 4 }}>Keyboard shortcuts</div>
+          <div><span>Guided demo</span><kbd>d</kbd></div>
+          <div><span>Find an asset</span><kbd>/</kbd></div>
+          <div><span>Switch view</span><span><kbd>1</kbd> to <kbd>5</kbd></span></div>
+          <div><span>Undo, redo</span><span><kbd>u</kbd> <kbd>Shift U</kbd></span></div>
+          <div><span>Remove every cut</span><kbd>r</kbd></div>
+          <div><span>Whole cluster</span><kbd>f</kbd></div>
+          <div><span>Light or dark</span><kbd>t</kbd></div>
+          <div><span>Close, go back</span><kbd>Esc</kbd></div>
         </div>
       )}
 
       {isDraggingFile && (
         <div className="drop-overlay">
-          <div style={{ textAlign: 'center' }}>
-            <Upload size={36} color="#38bdf8" />
-            <div style={{ fontSize: '1.25rem', fontWeight: 600, marginTop: 12 }}>
-              Drop Kubernetes YAML, folders, kubectl JSON, or AWS IAM JSON
-            </div>
-            <div style={{ color: 'var(--text-secondary)', marginTop: 6 }}>
-              Parsed and queried 100% locally in Relate WebAssembly · Hold Shift while dropping to append files
-            </div>
+          <Upload size={28} style={{ margin: '0 auto', color: 'var(--ink-2)' }} />
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: 20, fontWeight: 700, letterSpacing: '-0.02em', marginTop: 12 }}>
+            Drop YAML, a folder, kubectl JSON or AWS IAM JSON
           </div>
+          <div style={{ color: 'var(--muted)', marginTop: 4 }}>Read in this tab. Hold Shift to add to the files already open.</div>
         </div>
       )}
     </div>

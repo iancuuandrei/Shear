@@ -1,21 +1,19 @@
-import React, { useState } from 'react';
-import { Check, Copy, Download, Play, Scissors } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Check, ChevronRight, Copy, Download, Play, ShieldAlert, ShieldCheck } from 'lucide-react';
 import type {
   AccuracyBenchmarkSummary,
   AuditReport,
   ManifestDiffReport,
   RelateQueryResult,
 } from '@kubecut/core';
-import {
-  CYPHER_QUERIES,
-  formatDiffAsMarkdown,
-  formatRemediationScript,
-} from '@kubecut/core';
+import { CYPHER_QUERIES, formatDiffAsMarkdown, formatRemediationScript } from '@kubecut/core';
 import { copyToClipboard, downloadTextFile, slugifyClusterName } from '../utils/exports.js';
+import { splitFixTitle } from './InspectorPanel.js';
+import { displayName } from './AttackGraphCanvas.js';
 
-const PRESET_CYPHER_QUERIES = [
+export const PRESET_CYPHER_QUERIES = [
   {
-    label: 'Shortest paths to Tier Zero (Reverse-Anchored O(V+E) BFS)',
+    label: 'Paths to Tier Zero',
     query: `MATCH (tz:TierZero)
 WHERE EXISTS { ()-[:ATTACK]->(tz) }
 MATCH p = shortestPath((tz)<-[:ATTACK*1..12]-(entry:Asset {isEntryPoint: true}))
@@ -24,26 +22,13 @@ RETURN entry.name AS foothold, tz.name AS target, length(p) AS hops, reverse([n 
 ORDER BY hops ASC`,
   },
   {
-    label: 'MITRE ATT&CK technique inventory',
-    query: `MATCH ()-[r:ATTACK]->()
-RETURN r.mitreId AS mitre, r.technique AS technique, r.severity AS severity, count(r) AS edges
-ORDER BY edges DESC`,
-  },
-  {
-    label: 'Full-text search (Relate FULLTEXT INDEX)',
-    query: `MATCH (n:Asset)
-SEARCH n IN (FULLTEXT INDEX asset_search_idx FOR 'exec' LIMIT 15)
-SCORE AS relevance
-RETURN n.kind AS kind, n.namespace AS namespace, n.name AS name, n.summary AS summary, relevance`,
-  },
-  {
-    label: 'Internet-exposed toxic combinations',
+    label: 'From the internet',
     query: `MATCH (net:Asset {id: 'entry:internet'}), (tz:TierZero)
 MATCH p = shortestPath((net)-[:ATTACK*1..12]->(tz))
 RETURN tz.name AS crownJewel, length(p) AS hops, [r IN relationships(p) | r.kind] AS techniques`,
   },
   {
-    label: 'Top remediable choke candidates',
+    label: 'Fix candidates',
     query: `MATCH ()-[r:ATTACK]->()
 WHERE r.remediable = true
 RETURN r.cutId AS cutId, r.remediationTitle AS fix, r.sourceFile AS file, r.sourceLine AS line, count(r) AS edges
@@ -51,7 +36,20 @@ ORDER BY edges DESC
 LIMIT 15`,
   },
   {
-    label: 'Cluster asset breakdown',
+    label: 'Techniques used',
+    query: `MATCH ()-[r:ATTACK]->()
+RETURN r.mitreId AS mitre, r.technique AS technique, r.severity AS severity, count(r) AS edges
+ORDER BY edges DESC`,
+  },
+  {
+    label: 'Search assets',
+    query: `MATCH (n:Asset)
+SEARCH n IN (FULLTEXT INDEX asset_search_idx FOR 'exec' LIMIT 15)
+SCORE AS relevance
+RETURN n.kind AS kind, n.namespace AS namespace, n.name AS name, n.summary AS summary, relevance`,
+  },
+  {
+    label: 'What is in the cluster',
     query: `MATCH (n:Asset)
 RETURN n.label AS category, n.kind AS kind, count(n) AS count
 ORDER BY count DESC`,
@@ -129,152 +127,226 @@ metadata: { name: api-debug-binding, namespace: prod }
 subjects: [{ kind: ServiceAccount, name: api-sa, namespace: prod }]
 roleRef: { apiGroup: rbac.authorization.k8s.io, kind: Role, name: api-debug-helper }`;
 
-export const MinimalCutView: React.FC<{
-  audit: AuditReport;
-  activeCutIds: string[];
-  onApplyCutSequence: (cutIds: string[]) => void;
-}> = ({ audit, activeCutIds, onApplyCutSequence }) => {
+function useCopied(): [string | null, (id: string, text: string) => Promise<void>] {
   const [copiedId, setCopiedId] = useState<string | null>(null);
-
-  const copyText = (id: string, text: string) => {
-    navigator.clipboard?.writeText(text);
+  const copy = async (id: string, text: string) => {
+    await copyToClipboard(text);
     setCopiedId(id);
     setTimeout(() => setCopiedId((prev) => (prev === id ? null : prev)), 1500);
   };
+  return [copiedId, copy];
+}
 
-  const allStepCuts = audit.minimalCutPlan.map((s) => s.cutId);
+const Code: React.FC<{ text: string; maxHeight?: number }> = ({ text, maxHeight }) => (
+  <pre className="code" style={maxHeight ? { maxHeight } : undefined}>
+    {text.split('\n').map((line, i) => (
+      <span key={i} className={line.trimStart().startsWith('#') ? 'c-comment' : undefined} style={{ display: 'block' }}>
+        {line || ' '}
+      </span>
+    ))}
+  </pre>
+);
+
+function plural(n: number, one: string, many = `${one}s`): string {
+  return `${n} ${n === 1 ? one : many}`;
+}
+
+// ---------------------------------------------------------------------------
+// Fix plan
+// ---------------------------------------------------------------------------
+
+export const MinimalCutView: React.FC<{
+  /** The pre-cut audit: its plan is the full route to zero. */
+  audit: AuditReport;
+  liveAudit: AuditReport | null;
+  activeCutIds: string[];
+  onPlayPlan: () => void;
+  scrollToScriptKey?: number;
+}> = ({ audit, liveAudit, activeCutIds, onPlayPlan, scrollToScriptKey }) => {
+  const [copiedId, copy] = useCopied();
+  const scriptRef = useRef<HTMLDetailsElement | null>(null);
+  const plan = audit.minimalCutPlan;
+  const script = useMemo(() => formatRemediationScript(audit), [audit]);
+  const applied = new Set(activeCutIds);
+  const before = audit.summary.tierZeroExposurePct;
+  const download = () =>
+    downloadTextFile(`kubecut-fix-${slugifyClusterName(audit.clusterName)}.sh`, script, 'text/x-shellscript;charset=utf-8');
+
+  useEffect(() => {
+    if (scrollToScriptKey && scriptRef.current) {
+      scriptRef.current.open = true;
+      scriptRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [scrollToScriptKey]);
+
+  const telemetry = liveAudit ?? audit;
 
   return (
-    <div className="workspace-full" style={{ maxWidth: 1080 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16, marginBottom: 20 }}>
-        <div>
-          <h1 style={{ margin: 0, fontSize: '1.35rem', letterSpacing: '-0.025em' }}>
-            Minimal-cut remediation plan for {audit.clusterName}
-          </h1>
-          <p style={{ margin: '6px 0 0 0', color: 'var(--text-secondary)', fontSize: 'var(--text-body)', maxWidth: '65ch' }}>
-            Computed inside Relate via counterfactual O(V+E) <code>shortestPath</code> simulation (MVCC rollback in Native CLI; reversible edge-type isolation in Browser WASM). Applying these {audit.minimalCutPlan.length} targeted changes drops Tier Zero exposure from{' '}
-            <strong className="tabular">{audit.summary.tierZeroExposurePct}%</strong> to{' '}
-            <strong className="tabular" style={{ color: 'var(--safe)' }}>0%</strong>.
-          </p>
-        </div>
+    <div className="page">
+      <div className="page-inner">
+        <h1 className="page-title">
+          {plan.length === 0 ? 'Nothing to fix' : `${plural(plan.length, 'change')} close every path to Tier Zero`}
+        </h1>
+        {plan.length > 0 && (
+          <>
+            <p className="page-lede">
+              Exposure goes from {before}% to 0%. Each change was checked by re-running every path with it applied, so a fix that
+              only pushes the attacker onto a detour never counts.
+            </p>
+            <div className="page-actions">
+              <button type="button" className="btn btn-primary" onClick={download}>
+                <Download size={14} />
+                Download the script
+              </button>
+              <button type="button" className="btn" onClick={onPlayPlan}>
+                <Play size={13} />
+                Watch it in the graph
+              </button>
+            </div>
+          </>
+        )}
 
-        {allStepCuts.length > 0 && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
-            <button
-              type="button"
-              className="action-btn"
-              onClick={() =>
-                downloadTextFile(
-                  `kubecut-fix-${slugifyClusterName(audit.clusterName)}.sh`,
-                  formatRemediationScript(audit),
-                  'text/x-shellscript;charset=utf-8'
-                )
-              }
-            >
-              <Download size={14} />
-              Download .sh script
-            </button>
-            <button
-              type="button"
-              className="action-btn action-btn-primary"
-              onClick={() => onApplyCutSequence([...new Set([...activeCutIds, ...allStepCuts])])}
-            >
-              <Scissors size={14} />
-              Simulate all {allStepCuts.length} fixes in graph
-            </button>
+        {plan.length > 0 && (
+          <div className="block list">
+            {plan.map((step, i) => {
+              const done = applied.has(step.cutId);
+              const prev = i === 0 ? before : plan[i - 1].exposurePctAfter;
+              return (
+                <details key={step.cutId} className="list-item">
+                  <summary>
+                    <span className={`step-num${done ? ' done' : ''}`} style={{ width: 24, height: 24, fontSize: 12 }}>
+                      {done ? <Check size={12} strokeWidth={3} /> : step.step}
+                    </span>
+                    <div>
+                      <div className="li-title">{splitFixTitle(step.title).head}</div>
+                      <div className="li-fact">
+                        Closes {plural(step.pathsBrokenThisStep, 'path')}, {step.pathsRemainingAfter} left
+                      </div>
+                    </div>
+                    <div className="li-side">
+                      <strong className={step.exposurePctAfter === 0 ? 'ok' : undefined}>{step.exposurePctAfter}%</strong>
+                      from {prev}%
+                    </div>
+                    <ChevronRight size={15} />
+                  </summary>
+                  <div className="li-body">
+                    <div className="code-head">
+                      <span className="mono">
+                        {step.sourceFile}:{step.sourceLine}
+                      </span>
+                      <button type="button" className="btn btn-sm btn-ghost" onClick={() => void copy(step.cutId, step.patch)}>
+                        {copiedId === step.cutId ? <Check size={12} /> : <Copy size={12} />}
+                        {copiedId === step.cutId ? 'Copied' : 'Copy'}
+                      </button>
+                    </div>
+                    <Code text={step.patch} />
+                  </div>
+                </details>
+              );
+            })}
           </div>
         )}
-      </div>
 
-      {audit.minimalCutPlan.length === 0 ? (
-        <div style={{ padding: 20, background: 'var(--safe-surface)', border: '1px solid var(--safe)', borderRadius: 8 }}>
-          Cluster is already at 0% Tier Zero exposure under current simulation cuts.
-        </div>
-      ) : (
-        <div>
-          {audit.minimalCutPlan.map((step) => (
-            <div
-              key={step.cutId}
-              style={{
-                padding: '16px 0',
-                borderTop: '1px solid var(--border-hairline)',
-              }}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
-                <div style={{ fontSize: 'var(--text-heading)', fontWeight: 600 }}>
-                  Step {step.step}. {step.title}
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: 'var(--text-compact)' }}>
-                  <span className="tabular" style={{ color: 'var(--safe)', fontWeight: 600 }}>
-                    -{step.pathsBrokenThisStep} paths ({step.pathsRemainingAfter} remaining)
-                  </span>
-                  <span className="tabular" style={{ color: 'var(--text-secondary)' }}>
-                    Exposure after: {step.exposurePctAfter}%
-                  </span>
-                  <button
-                    type="button"
-                    className="action-btn"
-                    style={{ height: 28 }}
-                    onClick={() => copyText(step.cutId, step.patch)}
-                  >
-                    {copiedId === step.cutId ? <Check size={13} /> : <Copy size={13} />}
-                    {copiedId === step.cutId ? 'Copied' : 'Copy fix'}
-                  </button>
-                </div>
+        {plan.length > 0 && (
+          <details className="disclosure" ref={scriptRef} style={{ scrollMarginTop: 20 }}>
+            <summary>
+              <ChevronRight size={15} />
+              The script <span className="muted">runs as a dry run unless you pass --apply</span>
+            </summary>
+            <div className="code-head">
+              <span />
+              <div style={{ display: 'flex', gap: 4 }}>
+                <button type="button" className="btn btn-sm btn-ghost" onClick={() => void copy('script', script)}>
+                  {copiedId === 'script' ? <Check size={12} /> : <Copy size={12} />}
+                  {copiedId === 'script' ? 'Copied' : 'Copy'}
+                </button>
+                <button type="button" className="btn btn-sm btn-ghost" onClick={download}>
+                  <Download size={12} />
+                  .sh
+                </button>
               </div>
-              <div className="mono" style={{ fontSize: 'var(--text-compact)', color: 'var(--text-muted)', marginTop: 4 }}>
-                {step.sourceFile}:{step.sourceLine} · cutId={step.cutId}
-              </div>
-              <pre className="code-block">{step.patch}</pre>
             </div>
-          ))}
-        </div>
-      )}
+            <Code text={script} maxHeight={420} />
+          </details>
+        )}
 
-      {audit.telemetry.length > 0 && (
-        <div style={{ marginTop: 28, paddingTop: 18, borderTop: '1px solid var(--border-strong)' }}>
-          <h2 className="section-heading">Relate Cypher query telemetry ({audit.totalRelateMs.toFixed(2)} ms total)</h2>
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>Stage</th>
-                <th>Rows</th>
-                <th>Engine time</th>
-              </tr>
-            </thead>
-            <tbody>
-              {audit.telemetry.map((t, i) => (
-                <tr key={i}>
-                  <td>{t.name}</td>
-                  <td className="tabular">{t.rowCount}</td>
-                  <td className="tabular mono" style={{ color: 'var(--accent)' }}>{t.elapsedMs.toFixed(3)} ms</td>
+        {telemetry.telemetry.length > 0 && (
+          <details className="disclosure">
+            <summary>
+              <ChevronRight size={15} />
+              How long the engine took <span className="muted tabular">{telemetry.totalRelateMs.toFixed(1)} ms in total</span>
+            </summary>
+            <table className="table">
+              <thead>
+                <tr>
+                  <th>Cypher stage</th>
+                  <th className="num">Rows</th>
+                  <th className="num">Time</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-          <pre className="code-block" style={{ marginTop: 12 }}>{CYPHER_QUERIES.countRemainingActive}</pre>
-        </div>
-      )}
+              </thead>
+              <tbody>
+                {telemetry.telemetry.map((t, i) => (
+                  <tr key={i}>
+                    <td>{t.name}</td>
+                    <td className="num">{t.rowCount}</td>
+                    <td className="num mono">{t.elapsedMs.toFixed(2)} ms</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <div style={{ marginTop: 12 }}>
+              <Code text={CYPHER_QUERIES.countRemainingActive} />
+            </div>
+          </details>
+        )}
+      </div>
     </div>
   );
 };
 
+// ---------------------------------------------------------------------------
+// PR check
+// ---------------------------------------------------------------------------
+
+function addedLines(base: string, head: string): Set<number> {
+  const counts = new Map<string, number>();
+  for (const l of base.split('\n')) counts.set(l, (counts.get(l) ?? 0) + 1);
+  const out = new Set<number>();
+  head.split('\n').forEach((l, i) => {
+    const c = counts.get(l) ?? 0;
+    if (c > 0) counts.set(l, c - 1);
+    else out.add(i);
+  });
+  return out;
+}
+
+const RISKY_RE = /pods\/exec|cluster-admin|escalate|impersonate|privileged|hostPath/;
+
 export const PrDiffView: React.FC<{
   onRunDiff: (baseYaml: string, headYaml: string) => Promise<ManifestDiffReport>;
-}> = ({ onRunDiff }) => {
+  autoRunKey?: number;
+}> = ({ onRunDiff, autoRunKey }) => {
   const [baseYaml, setBaseYaml] = useState(DEFAULT_PR_BASE_YAML);
   const [headYaml, setHeadYaml] = useState(DEFAULT_PR_HEAD_YAML);
   const [diff, setDiff] = useState<ManifestDiffReport | null>(null);
+  const [elapsedMs, setElapsedMs] = useState<number | null>(null);
   const [running, setRunning] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  const [copiedMd, setCopiedMd] = useState(false);
+  const [copiedId, copy] = useCopied();
+
+  const added = useMemo(() => addedLines(baseYaml, headYaml), [baseYaml, headYaml]);
+  const addedList = headYaml
+    .split('\n')
+    .map((l, i) => ({ l, i }))
+    .filter(({ i }) => added.has(i));
 
   const handleRun = async () => {
     setRunning(true);
     setErr(null);
+    const t0 = performance.now();
     try {
-      const res = await onRunDiff(baseYaml, headYaml);
-      setDiff(res);
+      setDiff(await onRunDiff(baseYaml, headYaml));
+      setElapsedMs(performance.now() - t0);
     } catch (e) {
       setErr(e instanceof Error ? e.message : String(e));
     } finally {
@@ -282,124 +354,140 @@ export const PrDiffView: React.FC<{
     }
   };
 
+  useEffect(() => {
+    if (autoRunKey) void handleRun();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoRunKey]);
+
+  const blocked = diff?.verdict === 'FAIL';
+
   return (
-    <div className="workspace-full" style={{ maxWidth: 1240 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-        <div>
-          <h1 style={{ margin: 0, fontSize: '1.35rem', letterSpacing: '-0.025em' }}>
-            Pull-request RBAC security gate
-          </h1>
-          <p style={{ margin: '4px 0 0 0', color: 'var(--text-secondary)', fontSize: 'var(--text-body)' }}>
-            Compares base vs. proposed manifests in two isolated Relate WASM graphs and blocks PRs that open new multi-hop paths to Tier Zero.
-          </p>
+    <div className="page">
+      <div className="page-inner">
+        <h1 className="page-title">Check a pull request before it merges</h1>
+        <p className="page-lede">
+          Each manifest in a PR can look harmless on its own. KubeCut builds a graph for main and one for the PR, and fails the
+          check if the PR opens a new path to Tier Zero.
+        </p>
+        <div className="page-actions">
+          <button type="button" className="btn btn-primary" onClick={handleRun} disabled={running}>
+            <Play size={13} />
+            {running ? 'Checking…' : diff ? 'Check again' : 'Check this PR'}
+          </button>
         </div>
-        <button type="button" className="action-btn action-btn-primary" onClick={handleRun} disabled={running}>
-          <Play size={14} />
-          {running ? 'Evaluating in Relate...' : 'Run PR gate'}
-        </button>
-      </div>
 
-      <div className="two-col-grid">
-        <div>
-          <label style={{ display: 'block', marginBottom: 6, fontSize: 'var(--text-compact)', fontWeight: 600, color: 'var(--text-secondary)' }}>
-            Base branch manifest (main)
-          </label>
-          <textarea className="yaml-editor" value={baseYaml} onChange={(e) => setBaseYaml(e.target.value)} spellCheck={false} />
-        </div>
-        <div>
-          <label style={{ display: 'block', marginBottom: 6, fontSize: 'var(--text-compact)', fontWeight: 600, color: 'var(--text-secondary)' }}>
-            Proposed PR manifest (head)
-          </label>
-          <textarea className="yaml-editor" value={headYaml} onChange={(e) => setHeadYaml(e.target.value)} spellCheck={false} />
-        </div>
-      </div>
+        {err && <p className="bad-text" style={{ marginTop: 16 }}>{err}</p>}
 
-      {err && (
-        <div style={{ marginTop: 16, padding: 12, background: 'var(--danger-surface)', border: '1px solid var(--danger)', borderRadius: 6 }}>
-          {err}
-        </div>
-      )}
+        {diff && (
+          <div className="block">
+            <div className="verdict">
+              <span className="verdict-icon">
+                {blocked ? <ShieldAlert size={18} color="var(--signal-danger)" /> : <ShieldCheck size={18} color="var(--signal-safe)" />}
+              </span>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div className="verdict-title">
+                  {blocked ? `Blocked: ${plural(diff.introducedPaths.length, 'new path')} to Tier Zero` : 'Passes: no new path to Tier Zero'}
+                </div>
+                <div className="verdict-sub tabular">
+                  Exposure {diff.baseSummary.tierZeroExposurePct}% on main, {diff.headSummary.tierZeroExposurePct}% with this PR
+                  {elapsedMs !== null ? ` · checked in ${elapsedMs.toFixed(0)} ms` : ''}
+                </div>
+              </div>
+              <button type="button" className="btn btn-sm" onClick={() => void copy('md', formatDiffAsMarkdown(diff))}>
+                {copiedId === 'md' ? <Check size={12} /> : <Copy size={12} />}
+                {copiedId === 'md' ? 'Copied' : 'Copy PR comment'}
+              </button>
+            </div>
 
-      {diff && (
-        <div style={{ marginTop: 22, paddingTop: 18, borderTop: '1px solid var(--border-strong)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 18, marginBottom: 14 }}>
-            <span
-              style={{
-                fontSize: '1.15rem',
-                fontWeight: 700,
-                color: diff.verdict === 'FAIL' ? 'var(--danger)' : 'var(--safe)',
-              }}
-            >
-              Gate verdict: {diff.verdict}
-            </span>
-            <span className="tabular" style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-body)' }}>
-              Exposure: {diff.baseSummary.tierZeroExposurePct}% -&gt; {diff.headSummary.tierZeroExposurePct}% ({diff.riskDeltaPct >= 0 ? '+' : ''}
-              {diff.riskDeltaPct}%)
-            </span>
-            <span className="tabular" style={{ color: 'var(--danger)', fontSize: 'var(--text-body)', fontWeight: 600 }}>
-              +{diff.introducedPaths.length} introduced path(s)
-            </span>
-            <span className="tabular" style={{ color: 'var(--safe)', fontSize: 'var(--text-body)' }}>
-              -{diff.resolvedPaths.length} resolved
-            </span>
-            <button
-              type="button"
-              className="action-btn"
-              style={{ marginLeft: 'auto', height: 28 }}
-              onClick={async () => {
-                await copyToClipboard(formatDiffAsMarkdown(diff));
-                setCopiedMd(true);
-                setTimeout(() => setCopiedMd(false), 1500);
-              }}
-            >
-              {copiedMd ? <Check size={13} /> : <Copy size={13} />}
-              {copiedMd ? 'Copied Markdown' : 'Copy PR Markdown'}
-            </button>
-          </div>
-
-          {diff.introducedPaths.length > 0 && (
-            <table className="data-table">
-              <thead>
-                <tr>
-                  <th>Severity</th>
-                  <th>Hops</th>
-                  <th>Newly introduced attack chain</th>
-                </tr>
-              </thead>
-              <tbody>
+            {diff.introducedPaths.length > 0 && (
+              <div className="list" style={{ marginTop: 18 }}>
                 {diff.introducedPaths.map((p) => (
-                  <tr key={p.id}>
-                    <td className={p.isToxicCombination ? 'status-cell-warn' : 'status-cell-fail'}>
-                      {p.isToxicCombination ? 'Toxic' : p.severity}
-                    </td>
-                    <td className="tabular">{p.hops}</td>
-                    <td className="mono">{p.nodes.map((n) => `${n.kind}/${n.name}`).join(' -> ')}</td>
-                  </tr>
+                  <div key={p.id} className="list-item" style={{ padding: '12px 4px' }}>
+                    <div className="li-title">
+                      {displayName(p.nodes[0] ?? { id: p.entryId, name: p.entryName })} → {p.targetName}
+                      <span className="muted" style={{ fontWeight: 400 }}>
+                        {' '}
+                        · {p.hops} steps{p.isToxicCombination ? ', from the internet' : ''}
+                      </span>
+                    </div>
+                    <div className="chain" style={{ marginTop: 4 }}>
+                      {p.nodes.map((n) => displayName(n)).join(' › ')}
+                    </div>
+                  </div>
                 ))}
-              </tbody>
-            </table>
-          )}
-        </div>
-      )}
+              </div>
+            )}
+          </div>
+        )}
+
+        {addedList.length > 0 && (
+          <div className="block">
+            <div className="code-head">
+              <span style={{ color: 'var(--ink)', fontWeight: 600, fontSize: 14 }}>What the PR adds</span>
+              <span className="tabular">{plural(addedList.length, 'line')}</span>
+            </div>
+            <pre className="diff">
+              {addedList.map(({ l, i }) => (
+                <span key={i} className={`add${RISKY_RE.test(l) && !l.trim().startsWith('#') ? ' risky' : ''}`}>
+                  {l || ' '}
+                </span>
+              ))}
+            </pre>
+          </div>
+        )}
+
+        <details className="disclosure">
+          <summary>
+            <ChevronRight size={15} />
+            Edit the manifests <span className="muted">main and the PR, as YAML</span>
+          </summary>
+          <div className="two-col">
+            <div>
+              <label className="label" htmlFor="pr-base">
+                main
+              </label>
+              <textarea id="pr-base" className="editor" value={baseYaml} onChange={(e) => setBaseYaml(e.target.value)} spellCheck={false} />
+            </div>
+            <div>
+              <label className="label" htmlFor="pr-head">
+                Pull request
+              </label>
+              <textarea id="pr-head" className="editor" value={headYaml} onChange={(e) => setHeadYaml(e.target.value)} spellCheck={false} />
+            </div>
+          </div>
+        </details>
+      </div>
     </div>
   );
 };
 
+// ---------------------------------------------------------------------------
+// Query
+// ---------------------------------------------------------------------------
+
+function renderCell(v: unknown): string {
+  if (v === null || v === undefined) return '';
+  if (Array.isArray(v)) return v.map((x) => (typeof x === 'object' ? JSON.stringify(x) : String(x))).join(' › ');
+  if (typeof v === 'number') return Number.isInteger(v) ? String(v) : v.toFixed(3);
+  if (typeof v === 'object') return JSON.stringify(v);
+  return String(v);
+}
+
 export const CypherConsoleView: React.FC<{
   onRunCypher: (query: string) => Promise<RelateQueryResult>;
-}> = ({ onRunCypher }) => {
+  autoRunKey?: number;
+}> = ({ onRunCypher, autoRunKey }) => {
   const [query, setQuery] = useState(PRESET_CYPHER_QUERIES[0].query);
+  const [presetIdx, setPresetIdx] = useState<number | null>(0);
   const [result, setResult] = useState<RelateQueryResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [running, setRunning] = useState(false);
-  const [copiedQuery, setCopiedQuery] = useState(false);
 
   const execute = async (q = query) => {
     setRunning(true);
     setError(null);
     try {
-      const res = await onRunCypher(q);
-      setResult(res);
+      setResult(await onRunCypher(q));
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
@@ -407,264 +495,269 @@ export const CypherConsoleView: React.FC<{
     }
   };
 
+  useEffect(() => {
+    if (autoRunKey) {
+      setPresetIdx(0);
+      setQuery(PRESET_CYPHER_QUERIES[0].query);
+      void execute(PRESET_CYPHER_QUERIES[0].query);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoRunKey]);
+
   return (
-    <div className="workspace-full" style={{ maxWidth: 1200 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, marginBottom: 14 }}>
-        <div>
-          <h1 style={{ margin: 0, fontSize: '1.35rem', letterSpacing: '-0.025em' }}>
-            Live Relate Cypher 25 console
-          </h1>
-          <p style={{ margin: '4px 0 0 0', color: 'var(--text-secondary)', fontSize: 'var(--text-body)' }}>
-            Execute Cypher directly against the in-browser Relate WebAssembly engine.
-          </p>
+    <div className="page">
+      <div className="page-inner wide">
+        <h1 className="page-title">Ask the graph anything</h1>
+        <p className="page-lede">
+          Everything KubeCut shows is a Cypher query against Relate, running as WebAssembly in this tab. Pick a question or write
+          your own.
+        </p>
+
+        <div className="chips" role="group" aria-label="Example questions">
+          {PRESET_CYPHER_QUERIES.map((pq, idx) => (
+            <button
+              key={pq.label}
+              type="button"
+              className="chip"
+              aria-pressed={presetIdx === idx}
+              onClick={() => {
+                setPresetIdx(idx);
+                setQuery(pq.query);
+                void execute(pq.query);
+              }}
+            >
+              {pq.label}
+            </button>
+          ))}
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <select
-            className="cluster-select"
-            aria-label="Preset Cypher query"
+        <div className="console">
+          <textarea
+            aria-label="Cypher query"
+            value={query}
             onChange={(e) => {
-              const found = PRESET_CYPHER_QUERIES[Number(e.target.value)];
-              if (found) {
-                setQuery(found.query);
-                void execute(found.query);
+              setQuery(e.target.value);
+              setPresetIdx(null);
+            }}
+            onKeyDown={(e) => {
+              if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                e.preventDefault();
+                void execute();
               }
             }}
-          >
-            {PRESET_CYPHER_QUERIES.map((pq, idx) => (
-              <option key={pq.label} value={idx}>
-                Preset: {pq.label}
-              </option>
-            ))}
-          </select>
-          <button type="button" className="action-btn action-btn-primary" onClick={() => execute()} disabled={running} title="Run query (Ctrl+Enter)">
-            <Play size={14} />
-            {running ? 'Running...' : 'Run Cypher'}
-          </button>
-        </div>
-      </div>
-
-      <textarea
-        className="yaml-editor"
-        style={{ minHeight: 150 }}
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        onKeyDown={(e) => {
-          if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-            e.preventDefault();
-            void execute();
-          }
-        }}
-        spellCheck={false}
-      />
-
-      {error && (
-        <div style={{ marginTop: 14, padding: 12, background: 'var(--danger-surface)', border: '1px solid var(--danger)', borderRadius: 6 }} className="mono">
-          {error}
-        </div>
-      )}
-
-      {result && (
-        <div style={{ marginTop: 18 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8, fontSize: 'var(--text-compact)', color: 'var(--text-secondary)', gap: 10 }}>
-            <span className="tabular">{result.rows.length} row(s) returned</span>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <span className="mono tabular" style={{ color: 'var(--accent)' }}>
-                Relate WASM execution: {result.elapsedMs.toFixed(3)} ms
-              </span>
-              <button
-                type="button"
-                className="action-btn"
-                style={{ height: 26, padding: '0 8px' }}
-                onClick={async () => {
-                  await copyToClipboard(query);
-                  setCopiedQuery(true);
-                  setTimeout(() => setCopiedQuery(false), 1500);
-                }}
-              >
-                {copiedQuery ? <Check size={12} /> : <Copy size={12} />}
-                {copiedQuery ? 'Copied' : 'Copy Cypher'}
-              </button>
-              <button
-                type="button"
-                className="action-btn"
-                style={{ height: 26, padding: '0 8px' }}
-                onClick={() =>
-                  downloadTextFile(
-                    'kubecut-cypher-result.json',
-                    JSON.stringify(result.rows, null, 2),
-                    'application/json'
-                  )
-                }
-              >
-                <Download size={12} />
-                Export JSON
-              </button>
-            </div>
+            spellCheck={false}
+          />
+          <div className="console-foot">
+            <span>
+              <kbd>Ctrl</kbd> <kbd>Enter</kbd> to run
+            </span>
+            <button type="button" className="btn btn-sm btn-primary" onClick={() => execute()} disabled={running}>
+              <Play size={12} />
+              {running ? 'Running…' : 'Run'}
+            </button>
           </div>
-          <div style={{ overflowX: 'auto', border: '1px solid var(--border-hairline)', borderRadius: 6 }}>
-            <table className="data-table">
-              <thead>
-                <tr>
-                  {result.columns.map((c) => (
-                    <th key={c} className="mono">{c}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {result.rows.slice(0, 100).map((row, ri) => (
-                  <tr key={ri}>
+        </div>
+
+        {error && <p className="bad-text mono" style={{ marginTop: 14, fontSize: 12.5 }}>{error}</p>}
+
+        {result && (
+          <>
+            <div className="result-head">
+              <span className="tabular">{plural(result.rows.length, 'row')}</span>
+              <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <span className="timing" key={result.elapsedMs} style={{ animation: 'rise 320ms var(--ease-out)' }}>
+                  {result.elapsedMs.toFixed(2)} ms in Relate
+                </span>
+                <button
+                  type="button"
+                  className="btn btn-sm btn-ghost"
+                  onClick={() => downloadTextFile('kubecut-query.json', JSON.stringify(result.rows, null, 2), 'application/json')}
+                >
+                  <Download size={12} />
+                  JSON
+                </button>
+              </span>
+            </div>
+            <div className="table-wrap">
+              <table className="table">
+                <thead>
+                  <tr>
                     {result.columns.map((c) => (
-                      <td key={c} className="mono">
-                        {typeof row[c] === 'object' && row[c] !== null
-                          ? JSON.stringify(row[c])
-                          : String(row[c] ?? '')}
-                      </td>
+                      <th key={c}>{c}</th>
                     ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
+                </thead>
+                <tbody>
+                  {result.rows.slice(0, 200).map((row, ri) => (
+                    <tr key={ri}>
+                      {result.columns.map((c) => (
+                        <td
+                          key={c}
+                          className={typeof row[c] === 'number' ? 'num' : undefined}
+                          style={{ fontSize: 12.5, whiteSpace: renderCell(row[c]).length < 40 ? 'nowrap' : undefined }}
+                        >
+                          {renderCell(row[c])}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+      </div>
     </div>
   );
 };
 
+// ---------------------------------------------------------------------------
+// Benchmarks
+// ---------------------------------------------------------------------------
+
+type BenchmarkData = {
+  accuracy: AccuracyBenchmarkSummary;
+  scale: {
+    resourcesParsed: number;
+    nodes: number;
+    edges: number;
+    parseMs: number;
+    compileMs: number;
+    ingestMs: number;
+    shortestPathMs: number;
+    totalAuditMs: number;
+    pathsFound: number;
+    minimalCutSteps: number;
+    exposureBefore: number;
+    exposureAfter: number;
+  };
+};
+
 export const BenchmarkView: React.FC<{
-  onRunBenchmark: () => Promise<{
-    accuracy: AccuracyBenchmarkSummary;
-    scale: {
-      resourcesParsed: number;
-      nodes: number;
-      edges: number;
-      parseMs: number;
-      compileMs: number;
-      ingestMs: number;
-      shortestPathMs: number;
-      totalAuditMs: number;
-      pathsFound: number;
-      minimalCutSteps: number;
-      exposureBefore: number;
-      exposureAfter: number;
-    };
-  }>;
+  onRunBenchmark: () => Promise<BenchmarkData>;
 }> = ({ onRunBenchmark }) => {
-  const [data, setData] = useState<Awaited<ReturnType<typeof onRunBenchmark>> | null>(null);
+  const [data, setData] = useState<BenchmarkData | null>(null);
   const [running, setRunning] = useState(false);
+  const [wallMs, setWallMs] = useState<number | null>(null);
 
   const run = async () => {
     setRunning(true);
+    const t0 = performance.now();
     try {
       setData(await onRunBenchmark());
+      setWallMs(performance.now() - t0);
     } finally {
       setRunning(false);
     }
   };
 
   return (
-    <div className="workspace-full" style={{ maxWidth: 1180 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, marginBottom: 20 }}>
-        <div>
-          <h1 style={{ margin: 0, fontSize: '1.35rem', letterSpacing: '-0.025em' }}>
-            Reproducible accuracy &amp; enterprise-scale benchmark
-          </h1>
-          <p style={{ margin: '4px 0 0 0', color: 'var(--text-secondary)', fontSize: 'var(--text-body)', maxWidth: '68ch' }}>
-            Runs all 30 Kubernetes &amp; Cloud IAM scenarios (22 attack chains + 8 hardened negative controls) plus a 587-node multi-tenant stress cluster live inside Relate WebAssembly with zero API keys.
-          </p>
+    <div className="page">
+      <div className="page-inner">
+        <h1 className="page-title">Does a graph actually find more?</h1>
+        <p className="page-lede">
+          30 cluster scenarios: 22 real attack chains and 8 hardened setups that must stay clean. KubeCut and a single-file linter
+          read the same YAML, here in your browser.
+        </p>
+        <div className="page-actions">
+          <button type="button" className="btn btn-primary" onClick={run} disabled={running}>
+            <Play size={13} />
+            {running ? 'Running 30 scenarios…' : data ? 'Run again' : 'Run the benchmark'}
+          </button>
         </div>
-        <button type="button" className="action-btn action-btn-primary" onClick={run} disabled={running}>
-          <Play size={14} />
-          {running ? 'Running 30 scenarios in WASM...' : 'Run live benchmark'}
-        </button>
-      </div>
 
-      {data && (
-        <>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(4, 1fr)',
-              gap: 16,
-              padding: '16px 0',
-              borderTop: '1px solid var(--border-hairline)',
-              borderBottom: '1px solid var(--border-hairline)',
-              marginBottom: 20,
-            }}
-          >
-            <div className="metric-cell">
-              <span className="metric-label">KubeCut (Relate Graph)</span>
-              <span className="metric-number tabular status-value-safe">
-                {data.accuracy.relate.correct}/{data.accuracy.totalScenarios} ({data.accuracy.relate.accuracyPct}%)
-              </span>
-              <span className="metric-sub">
-                Precision {data.accuracy.relate.precisionPct}% · Recall {data.accuracy.relate.recallPct}% · {data.accuracy.relate.medianQueryMs} ms median
-              </span>
-            </div>
-            <div className="metric-cell">
-              <span className="metric-label">Flat Single-Hop Linter</span>
-              <span className="metric-number tabular status-value-danger">
-                {data.accuracy.flatBaseline.correct}/{data.accuracy.totalScenarios} ({data.accuracy.flatBaseline.accuracyPct}%)
-              </span>
-              <span className="metric-sub">
-                {data.accuracy.flatBaseline.fp} false positives · {data.accuracy.flatBaseline.fn} missed multi-hop chains
-              </span>
-            </div>
-            <div className="metric-cell">
-              <span className="metric-label">Enterprise Stress Graph</span>
-              <span className="metric-number tabular">
-                {data.scale.nodes} nodes
-              </span>
-              <span className="metric-sub">
-                {data.scale.resourcesParsed} manifests · {data.scale.edges} attack edges
-              </span>
-            </div>
-            <div className="metric-cell">
-              <span className="metric-label">WASM Shortest-Path Time</span>
-              <span className="metric-number tabular mono" style={{ color: 'var(--accent)' }}>
-                {data.scale.shortestPathMs.toFixed(1)} ms
-              </span>
-              <span className="metric-sub">
-                {data.scale.pathsFound} paths -&gt; 0% in {data.scale.minimalCutSteps} cuts
-              </span>
-            </div>
+        {running && !data && (
+          <div className="block" style={{ display: 'grid', gap: 10 }}>
+            <div className="boot-bar" />
+            <span className="muted">Compiling 30 clusters into Relate…</span>
           </div>
+        )}
 
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>Category</th>
-                <th>Scenario</th>
-                <th>Expected</th>
-                <th>Relate Graph</th>
-                <th>Flat Linter</th>
-                <th>Hops</th>
-                <th>Query ms</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.accuracy.results.map((r) => (
-                <tr key={r.id}>
-                  <td className="mono">{r.id}</td>
-                  <td>{r.category}</td>
-                  <td>{r.name}</td>
-                  <td>{r.expected ? 'Reachable' : 'Safe'}</td>
-                  <td className={r.relateCorrect ? 'status-cell-pass' : 'status-cell-fail'}>
-                    {r.relateCorrect ? 'PASS' : 'FAIL'}
-                  </td>
-                  <td className={r.flatCorrect ? 'status-cell-pass' : 'status-cell-fail'}>
-                    {r.flatCorrect ? 'PASS' : 'MISS'}
-                  </td>
-                  <td className="tabular">{r.shortestHops ?? '-'}</td>
-                  <td className="tabular mono">{r.relateQueryMs.toFixed(2)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </>
-      )}
+        {data && (
+          <>
+            <div className="bars">
+              <div className="bar-row">
+                <span className="name">KubeCut</span>
+                <div className="bar-track">
+                  <span style={{ width: `${data.accuracy.relate.accuracyPct}%` }} />
+                </div>
+                <span className="value">{data.accuracy.relate.accuracyPct}%</span>
+                <span className="sub">
+                  {data.accuracy.relate.correct} of {data.accuracy.totalScenarios} right · {data.accuracy.relate.medianQueryMs} ms per query
+                </span>
+              </div>
+              <div className="bar-row">
+                <span className="name">Single-file linter</span>
+                <div className="bar-track">
+                  <span className="dim" style={{ width: `${data.accuracy.flatBaseline.accuracyPct}%` }} />
+                </div>
+                <span className="value" style={{ color: 'var(--muted)' }}>
+                  {data.accuracy.flatBaseline.accuracyPct}%
+                </span>
+                <span className="sub">
+                  {data.accuracy.flatBaseline.correct} of {data.accuracy.totalScenarios} right · {plural(data.accuracy.flatBaseline.fn, 'multi-step chain')} missed,{' '}
+                  {plural(data.accuracy.flatBaseline.fp, 'false alarm')}
+                </span>
+              </div>
+            </div>
+
+            <ul className="facts">
+              <li>
+                Stress cluster: <strong>{data.scale.nodes}</strong> assets, <strong>{data.scale.pathsFound}</strong> paths found in{' '}
+                <strong>{data.scale.shortestPathMs.toFixed(1)} ms</strong>
+              </li>
+              <li>
+                Closed with <strong>{plural(data.scale.minimalCutSteps, 'change')}</strong>
+              </li>
+              {wallMs !== null && (
+                <li>
+                  Whole run <strong>{(wallMs / 1000).toFixed(1)} s</strong> in this tab
+                </li>
+              )}
+            </ul>
+
+            <details className="disclosure">
+              <summary>
+                <ChevronRight size={15} />
+                All {data.accuracy.totalScenarios} scenarios
+              </summary>
+              <div className="table-wrap">
+                <table className="table">
+                  <thead>
+                    <tr>
+                      <th>Scenario</th>
+                      <th>Expected</th>
+                      <th>KubeCut</th>
+                      <th>Linter</th>
+                      <th className="num">Steps</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {data.accuracy.results.map((r) => (
+                      <tr key={r.id}>
+                        <td>
+                          {r.name}
+                          <div className="muted" style={{ fontSize: 12 }}>
+                            {r.category}
+                          </div>
+                        </td>
+                        <td>{r.expected ? 'Reachable' : 'Safe'}</td>
+                        <td className={r.relateCorrect ? 'ok-text' : 'bad-text'}>{r.relateCorrect ? 'Right' : 'Wrong'}</td>
+                        <td className={r.flatCorrect ? 'muted' : 'bad-text'}>{r.flatCorrect ? 'Right' : 'Missed'}</td>
+                        <td className="num">{r.shortestHops ?? ''}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </>
+        )}
+
+        <p className="muted" style={{ marginTop: 40, fontSize: 12.5 }}>
+          The full 12-suite benchmark (206 files, 5,479 manifests) runs from the CLI with <span className="mono">npm run benchmark:full</span>.
+        </p>
+      </div>
     </div>
   );
 };

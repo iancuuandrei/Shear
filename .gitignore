@@ -6,3 +6,7 @@ dist/
 *.tmp.rl
 coverage/
 .bench-tools/
+
+# Demo video renders and raw captures
+video/out/
+.demo-capture/
