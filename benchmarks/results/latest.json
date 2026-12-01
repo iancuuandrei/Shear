@@ -1,0 +1,2305 @@
+{
+  "generatedAt": "2026-12-01T19:08:58.905Z",
+  "totalWallSeconds": 7.48,
+  "totalEvaluatedArtifacts": 425,
+  "pinnedUpstreamSources": 45,
+  "environment": {
+    "node": "v25.9.0",
+    "platform": "win32-x64",
+    "relateNative": "1.5.0",
+    "relateWasm": "1.5.0"
+  },
+  "suites": {
+    "badPods": {
+      "corpus": "BishopFox/badPods",
+      "license": "MIT",
+      "totalManifests": 128,
+      "relate": {
+        "correct": 128,
+        "accuracyPct": 100,
+        "precisionPct": 100,
+        "recallPct": 100,
+        "tp": 112,
+        "tn": 16,
+        "fp": 0,
+        "fn": 0,
+        "p50QueryMs": 0.142
+      },
+      "flatBaseline": {
+        "correct": 46,
+        "accuracyPct": 35.9,
+        "tp": 30,
+        "tn": 16,
+        "fp": 0,
+        "fn": 82
+      },
+      "perCategory": [
+        {
+          "category": "everything-allowed",
+          "expectedAttack": true,
+          "total": 16,
+          "relateCorrect": 16,
+          "flatCorrect": 10
+        },
+        {
+          "category": "hostipc",
+          "expectedAttack": true,
+          "total": 16,
+          "relateCorrect": 16,
+          "flatCorrect": 0
+        },
+        {
+          "category": "hostnetwork",
+          "expectedAttack": true,
+          "total": 16,
+          "relateCorrect": 16,
+          "flatCorrect": 0
+        },
+        {
+          "category": "hostpath",
+          "expectedAttack": true,
+          "total": 16,
+          "relateCorrect": 16,
+          "flatCorrect": 0
+        },
+        {
+          "category": "hostpid",
+          "expectedAttack": true,
+          "total": 16,
+          "relateCorrect": 16,
+          "flatCorrect": 0
+        },
+        {
+          "category": "nothing-allowed",
+          "expectedAttack": false,
+          "total": 16,
+          "relateCorrect": 16,
+          "flatCorrect": 16
+        },
+        {
+          "category": "priv",
+          "expectedAttack": true,
+          "total": 16,
+          "relateCorrect": 16,
+          "flatCorrect": 10
+        },
+        {
+          "category": "priv-and-hostpid",
+          "expectedAttack": true,
+          "total": 16,
+          "relateCorrect": 16,
+          "flatCorrect": 10
+        }
+      ]
+    },
+    "kubeHound": {
+      "corpus": "DataDog/KubeHound",
+      "license": "Apache-2.0",
+      "totalFiles": 24,
+      "resourcesParsed": 92,
+      "graphNodes": 81,
+      "graphEdges": 440,
+      "tierZeroAttackPaths": 51,
+      "tierZeroExposurePct": 67.6,
+      "coreStaticVectorsDetected": "17/17",
+      "coreStaticVectorsPct": 100,
+      "negativeControlsClean": "2/2",
+      "ingestMs": 17.57,
+      "shortestPathMs": 1.729,
+      "totalAuditWithMinCutMs": 15.252,
+      "minimalCutSteps": 20,
+      "exposureAfterMinimalCut": 8.1,
+      "perFile": [
+        {
+          "file": "CE_MODULE_LOAD.yaml",
+          "role": "attack-vector",
+          "attackKindsDetected": [
+            "CE_DANGEROUS_CAPABILITY"
+          ],
+          "tierZeroPathsInvolved": 2,
+          "note": null
+        },
+        {
+          "file": "CE_NET_MITM.yaml",
+          "role": "attack-vector",
+          "attackKindsDetected": [
+            "CE_NET_MITM"
+          ],
+          "tierZeroPathsInvolved": 2,
+          "note": null
+        },
+        {
+          "file": "CE_NSENTER.yaml",
+          "role": "attack-vector",
+          "attackKindsDetected": [
+            "CE_PRIVILEGED",
+            "CE_NSENTER_HOSTPID"
+          ],
+          "tierZeroPathsInvolved": 2,
+          "note": null
+        },
+        {
+          "file": "CE_PRIV_MOUNT.yaml",
+          "role": "attack-vector",
+          "attackKindsDetected": [
+            "CE_PRIVILEGED"
+          ],
+          "tierZeroPathsInvolved": 2,
+          "note": null
+        },
+        {
+          "file": "CE_SYS_PTRACE.yaml",
+          "role": "attack-vector",
+          "attackKindsDetected": [
+            "CE_NSENTER_HOSTPID",
+            "CE_DANGEROUS_CAPABILITY"
+          ],
+          "tierZeroPathsInvolved": 2,
+          "note": null
+        },
+        {
+          "file": "CE_UMH_CORE_PATTERN.yaml",
+          "role": "attack-vector",
+          "attackKindsDetected": [
+            "CE_HOST_PATH_ROOT"
+          ],
+          "tierZeroPathsInvolved": 2,
+          "note": null
+        },
+        {
+          "file": "CE_VAR_LOG_SYMLINK.yaml",
+          "role": "attack-vector",
+          "attackKindsDetected": [
+            "CE_HOST_PATH_ROOT"
+          ],
+          "tierZeroPathsInvolved": 2,
+          "note": null
+        },
+        {
+          "file": "CONTROL_POD.yaml",
+          "role": "negative-control",
+          "attackKindsDetected": [],
+          "tierZeroPathsInvolved": 0,
+          "note": null
+        },
+        {
+          "file": "ENDPOINT_EXPLOIT.yaml",
+          "role": "attack-vector",
+          "attackKindsDetected": [
+            "CE_PRIVILEGED",
+            "CE_NSENTER_HOSTPID",
+            "EXPOSES_WORKLOAD"
+          ],
+          "tierZeroPathsInvolved": 4,
+          "note": null
+        },
+        {
+          "file": "EXPLOIT_HOST_READ_TRAVERSE.yaml",
+          "role": "attack-vector",
+          "attackKindsDetected": [
+            "CE_HOST_PATH_ROOT"
+          ],
+          "tierZeroPathsInvolved": 2,
+          "note": null
+        },
+        {
+          "file": "EXPLOIT_HOST_WRITE.yaml",
+          "role": "attack-vector",
+          "attackKindsDetected": [
+            "CE_HOST_PATH_ROOT"
+          ],
+          "tierZeroPathsInvolved": 4,
+          "note": null
+        },
+        {
+          "file": "IDENTITY_ASSUME.yaml",
+          "role": "attack-vector",
+          "attackKindsDetected": [
+            "NODE_IDENTITY_ASSUME"
+          ],
+          "tierZeroPathsInvolved": 0,
+          "note": null
+        },
+        {
+          "file": "IDENTITY_IMPERSONATE.yaml",
+          "role": "helper-or-runtime",
+          "attackKindsDetected": [],
+          "tierZeroPathsInvolved": 0,
+          "note": "Uses namespace-scoped Role for cluster-scoped users/groups"
+        },
+        {
+          "file": "POD_CREATE.yaml",
+          "role": "attack-vector",
+          "attackKindsDetected": [
+            "POD_CREATE_SA_PIVOT",
+            "POD_CREATE_PRIVILEGED_ESCAPE"
+          ],
+          "tierZeroPathsInvolved": 2,
+          "note": null
+        },
+        {
+          "file": "POD_EXEC.yaml",
+          "role": "attack-vector",
+          "attackKindsDetected": [
+            "POD_EXEC"
+          ],
+          "tierZeroPathsInvolved": 2,
+          "note": null
+        },
+        {
+          "file": "POD_PATCH.yaml",
+          "role": "attack-vector",
+          "attackKindsDetected": [
+            "POD_PATCH"
+          ],
+          "tierZeroPathsInvolved": 2,
+          "note": null
+        },
+        {
+          "file": "ROLE_BIND_ALL.yaml",
+          "role": "helper-or-runtime",
+          "attackKindsDetected": [
+            "RBAC_BIND_NAMESPACE_ROLE",
+            "RBAC_ESCALATE_ROLE",
+            "IMPERSONATE_PRINCIPAL",
+            "TOKEN_REQUEST_CREATE",
+            "POD_EXEC",
+            "POD_PATCH",
+            "POD_EPHEMERAL_CONTAINERS",
+            "POD_CREATE_SA_PIVOT",
+            "POD_CREATE_PRIVILEGED_ESCAPE",
+            "WORKLOAD_CONTROLLER_PATCH"
+          ],
+          "tierZeroPathsInvolved": 20,
+          "note": "Defines target wildcard Role/admin bound by ROLE_BIND_RB_R-SA/UG"
+        },
+        {
+          "file": "ROLE_BIND_CRB_CR.yaml",
+          "role": "attack-vector",
+          "attackKindsDetected": [
+            "RBAC_MUTATE_BINDING",
+            "RBAC_BIND_ROLE",
+            "RBAC_BIND_NAMESPACE_ROLE"
+          ],
+          "tierZeroPathsInvolved": 29,
+          "note": null
+        },
+        {
+          "file": "ROLE_BIND_RB_CR-SA.yaml",
+          "role": "attack-vector",
+          "attackKindsDetected": [
+            "RBAC_BIND_NAMESPACE_ROLE"
+          ],
+          "tierZeroPathsInvolved": 4,
+          "note": null
+        },
+        {
+          "file": "ROLE_BIND_RB_R-SA.yaml",
+          "role": "attack-vector",
+          "attackKindsDetected": [
+            "RBAC_BIND_NAMESPACE_ROLE"
+          ],
+          "tierZeroPathsInvolved": 12,
+          "note": null
+        },
+        {
+          "file": "ROLE_BIND_RB_R-UG.yaml",
+          "role": "helper-or-runtime",
+          "attackKindsDetected": [],
+          "tierZeroPathsInvolved": 8,
+          "note": "User/Group bindings targeting Role/rolebind-rb-r-rb-r"
+        },
+        {
+          "file": "SHARE_PS_NAMESPACE.yaml",
+          "role": "helper-or-runtime",
+          "attackKindsDetected": [],
+          "tierZeroPathsInvolved": 0,
+          "note": "Intra-pod sibling container sharing (requires target sidecar secret)"
+        },
+        {
+          "file": "TOKEN_BRUTEFORCE.yaml",
+          "role": "helper-or-runtime",
+          "attackKindsDetected": [],
+          "tierZeroPathsInvolved": 0,
+          "note": "Role(secrets:get) — repo has no static Secret objects in manifests"
+        },
+        {
+          "file": "TOKEN_LIST.yaml",
+          "role": "helper-or-runtime",
+          "attackKindsDetected": [],
+          "tierZeroPathsInvolved": 0,
+          "note": "Role(secrets:list) — repo has no static Secret objects in manifests"
+        }
+      ]
+    },
+    "k8sGoat": {
+      "corpus": "madhuakula/kubernetes-goat",
+      "license": "MIT",
+      "totalFiles": 16,
+      "resourcesParsed": 34,
+      "graphNodes": 28,
+      "graphEdges": 70,
+      "tierZeroExposurePct": 42.9,
+      "totalAttackPaths": 6,
+      "toxicCombinations": 0,
+      "tierZeroTargetsReached": [
+        "node-root"
+      ],
+      "minimalCutStepsToZero": 20,
+      "exposureAfterMinimalCut": 14.3,
+      "ingestMs": 3.89,
+      "shortestPathMs": 0.341,
+      "totalAuditMs": 7.125,
+      "topChokePoints": [
+        {
+          "title": "Remove hostPath mount \"/run/docker.sock\" from default/health-check-deployment-simple",
+          "pathsBroken": 0,
+          "riskReductionPct": 0,
+          "source": "health-check/deployment-simple-alternative.yaml:5"
+        },
+        {
+          "title": "Remove hostPath mount \"/\" from default/health-check-deployment",
+          "pathsBroken": 0,
+          "riskReductionPct": 0,
+          "source": "health-check/deployment.yaml:1"
+        },
+        {
+          "title": "Disable hostPID: true on default/kube-bench-master",
+          "pathsBroken": 0,
+          "riskReductionPct": 0,
+          "source": "kube-bench-security/master-job.yaml:2"
+        },
+        {
+          "title": "Disable hostPID: true on default/kube-bench-node",
+          "pathsBroken": 0,
+          "riskReductionPct": 0,
+          "source": "kube-bench-security/node-job.yaml:2"
+        },
+        {
+          "title": "Disable hostNetwork: true on default/docker-bench-security",
+          "pathsBroken": 0,
+          "riskReductionPct": 0,
+          "source": "docker-bench-security/deployment.yaml:12"
+        }
+      ]
+    },
+    "checkov": {
+      "corpus": "bridgecrewio/checkov (K8s checks)",
+      "license": "Apache-2.0",
+      "totalFixtures": 34,
+      "relate": {
+        "correct": 29,
+        "accuracyPct": 85.3,
+        "precisionPct": 93.3,
+        "recallPct": 77.8,
+        "tp": 14,
+        "tn": 15,
+        "fp": 1,
+        "fn": 4,
+        "p50QueryMs": 0.148
+      },
+      "flatBaseline": {
+        "correct": 19,
+        "accuracyPct": 55.9,
+        "tp": 4,
+        "tn": 15,
+        "fp": 1,
+        "fn": 14
+      },
+      "perCheck": [
+        {
+          "check": "AllowedCapabilitiesSysAdmin",
+          "total": 2,
+          "relateCorrect": 2,
+          "flatCorrect": 1
+        },
+        {
+          "check": "DockerSocketVolume",
+          "total": 1,
+          "relateCorrect": 1,
+          "flatCorrect": 1
+        },
+        {
+          "check": "PrivilegedContainers",
+          "total": 3,
+          "relateCorrect": 3,
+          "flatCorrect": 3
+        },
+        {
+          "check": "RbacApproveCertificateSigningRequests",
+          "total": 5,
+          "relateCorrect": 5,
+          "flatCorrect": 2
+        },
+        {
+          "check": "RbacBindRoleBindings",
+          "total": 4,
+          "relateCorrect": 2,
+          "flatCorrect": 2
+        },
+        {
+          "check": "RbacControlWebhooks",
+          "total": 4,
+          "relateCorrect": 4,
+          "flatCorrect": 2
+        },
+        {
+          "check": "RbacEscalateRoles",
+          "total": 4,
+          "relateCorrect": 4,
+          "flatCorrect": 2
+        },
+        {
+          "check": "ShareHost",
+          "total": 6,
+          "relateCorrect": 6,
+          "flatCorrect": 4
+        },
+        {
+          "check": "WildcardRoles",
+          "total": 5,
+          "relateCorrect": 2,
+          "flatCorrect": 2
+        }
+      ]
+    },
+    "trivy": {
+      "corpus": "aquasecurity/trivy-checks (K8s)",
+      "license": "Apache-2.0",
+      "totalFixtures": 16,
+      "relate": {
+        "correct": 15,
+        "accuracyPct": 93.8,
+        "precisionPct": 100,
+        "recallPct": 87.5,
+        "tp": 7,
+        "tn": 8,
+        "fp": 0,
+        "fn": 1,
+        "p50QueryMs": 0.149
+      },
+      "flatBaseline": {
+        "correct": 9,
+        "accuracyPct": 56.3,
+        "tp": 1,
+        "tn": 8,
+        "fp": 0,
+        "fn": 7
+      },
+      "perCheck": [
+        {
+          "check": "SYS_ADMIN_capability",
+          "total": 2,
+          "relateCorrect": 2,
+          "flatCorrect": 1
+        },
+        {
+          "check": "host_ipc",
+          "total": 2,
+          "relateCorrect": 2,
+          "flatCorrect": 1
+        },
+        {
+          "check": "host_network",
+          "total": 2,
+          "relateCorrect": 2,
+          "flatCorrect": 1
+        },
+        {
+          "check": "host_pid",
+          "total": 2,
+          "relateCorrect": 2,
+          "flatCorrect": 1
+        },
+        {
+          "check": "hostpath_volumes_mounted",
+          "total": 2,
+          "relateCorrect": 2,
+          "flatCorrect": 1
+        },
+        {
+          "check": "mounts_docker_socket",
+          "total": 2,
+          "relateCorrect": 2,
+          "flatCorrect": 1
+        },
+        {
+          "check": "privileged",
+          "total": 2,
+          "relateCorrect": 2,
+          "flatCorrect": 2
+        },
+        {
+          "check": "specific_capabilities_added",
+          "total": 2,
+          "relateCorrect": 1,
+          "flatCorrect": 1
+        }
+      ],
+      "semanticBoundaryNotes": [
+        "specific_capabilities_added.yaml#bad-0: syntax-only check without mounted container-escape path"
+      ]
+    },
+    "kubescape": {
+      "corpus": "kubescape/regolibrary (14 NSA-CISA & MITRE rules)",
+      "license": "Apache-2.0",
+      "totalRules": 14,
+      "totalCases": 79,
+      "relate": {
+        "correct": 73,
+        "accuracyPct": 92.4,
+        "precisionPct": 98.3,
+        "recallPct": 91.9,
+        "tp": 57,
+        "tn": 16,
+        "fp": 1,
+        "fn": 5,
+        "p50QueryMs": 0.144
+      },
+      "flatBaseline": {
+        "correct": 20,
+        "accuracyPct": 25.3,
+        "tp": 6,
+        "tn": 14,
+        "fp": 3,
+        "fn": 56
+      },
+      "perRule": [
+        {
+          "rule": "cluster-admin-role",
+          "total": 3,
+          "relateCorrect": 3,
+          "flatCorrect": 2
+        },
+        {
+          "rule": "containers-mounting-docker-socket",
+          "total": 12,
+          "relateCorrect": 9,
+          "flatCorrect": 3
+        },
+        {
+          "rule": "exec-into-container-v1",
+          "total": 7,
+          "relateCorrect": 7,
+          "flatCorrect": 2
+        },
+        {
+          "rule": "host-ipc-privileges",
+          "total": 3,
+          "relateCorrect": 3,
+          "flatCorrect": 0
+        },
+        {
+          "rule": "host-network-access",
+          "total": 3,
+          "relateCorrect": 3,
+          "flatCorrect": 0
+        },
+        {
+          "rule": "host-pid-privileges",
+          "total": 3,
+          "relateCorrect": 3,
+          "flatCorrect": 0
+        },
+        {
+          "rule": "insecure-capabilities",
+          "total": 8,
+          "relateCorrect": 8,
+          "flatCorrect": 0
+        },
+        {
+          "rule": "rule-can-bind-escalate",
+          "total": 2,
+          "relateCorrect": 1,
+          "flatCorrect": 0
+        },
+        {
+          "rule": "rule-can-create-service-account-token",
+          "total": 5,
+          "relateCorrect": 4,
+          "flatCorrect": 2
+        },
+        {
+          "rule": "rule-can-impersonate-users-groups-v1",
+          "total": 3,
+          "relateCorrect": 3,
+          "flatCorrect": 0
+        },
+        {
+          "rule": "rule-can-modify-admission-webhooks",
+          "total": 6,
+          "relateCorrect": 6,
+          "flatCorrect": 4
+        },
+        {
+          "rule": "rule-privileged-container",
+          "total": 10,
+          "relateCorrect": 10,
+          "flatCorrect": 1
+        },
+        {
+          "rule": "system-authenticated-allowed-to-take-over-cluster",
+          "total": 4,
+          "relateCorrect": 3,
+          "flatCorrect": 2
+        },
+        {
+          "rule": "workload-with-cluster-takeover-roles",
+          "total": 10,
+          "relateCorrect": 10,
+          "flatCorrect": 4
+        }
+      ],
+      "mismatches": [
+        "containers-mounting-docker-socket/workloads: expected=FAIL, got=PASS",
+        "containers-mounting-docker-socket/workloads-containerd: expected=FAIL, got=PASS",
+        "containers-mounting-docker-socket/workloads-crio: expected=FAIL, got=PASS",
+        "rule-can-bind-escalate/role-rolebinding: expected=FAIL, got=PASS",
+        "rule-can-create-service-account-token/clusterrole-clusterrolebinding: expected=PASS, got=FAIL",
+        "system-authenticated-allowed-to-take-over-cluster/fail: expected=FAIL, got=PASS"
+      ]
+    },
+    "iamVuln": {
+      "corpus": "BishopFox/iam-vulnerable + 10 safe controls",
+      "license": "MIT",
+      "positivePolicies": 33,
+      "negativeControls": 10,
+      "totalScenarios": 43,
+      "relate": {
+        "correct": 43,
+        "accuracyPct": 100,
+        "precisionPct": 100,
+        "recallPct": 100,
+        "tp": 33,
+        "tn": 10,
+        "fp": 0,
+        "fn": 0,
+        "p50QueryMs": 0.158
+      },
+      "flatBaseline": {
+        "correct": 10,
+        "accuracyPct": 23.3,
+        "tp": 0,
+        "tn": 10,
+        "fp": 0,
+        "fn": 33
+      },
+      "missedVectors": []
+    },
+    "cloudIamProd": {
+      "cloudGoat": {
+        "corpus": "RhinoSecurityLabs/cloudgoat (AWS IAM privesc)",
+        "license": "BSD-3-Clause",
+        "totalScenarios": 9,
+        "detected": 8,
+        "detectionPct": 88.9,
+        "scenarios": [
+          {
+            "scenario": "ecs_privesc_evade_protection",
+            "extractedActions": 27,
+            "detected": true,
+            "hops": 3,
+            "attackKinds": [
+              "CLOUD_IAM_ASSUME_ROLE",
+              "CLOUD_IAM_ESCALATE",
+              "CLOUD_ADMIN_TAKEOVER",
+              "IRSA_ASSUME_CLOUD_ROLE"
+            ]
+          },
+          {
+            "scenario": "ecs_takeover",
+            "extractedActions": 13,
+            "detected": false,
+            "hops": null,
+            "attackKinds": [
+              "CLOUD_ADMIN_TAKEOVER",
+              "IRSA_ASSUME_CLOUD_ROLE"
+            ]
+          },
+          {
+            "scenario": "federated_console_takeover",
+            "extractedActions": 12,
+            "detected": true,
+            "hops": 3,
+            "attackKinds": [
+              "CLOUD_IAM_ESCALATE",
+              "CLOUD_IAM_ASSUME_ROLE",
+              "CLOUD_ADMIN_TAKEOVER",
+              "IRSA_ASSUME_CLOUD_ROLE"
+            ]
+          },
+          {
+            "scenario": "glue_privesc",
+            "extractedActions": 11,
+            "detected": true,
+            "hops": 3,
+            "attackKinds": [
+              "CLOUD_IAM_ASSUME_ROLE",
+              "CLOUD_IAM_ESCALATE",
+              "CLOUD_ADMIN_TAKEOVER",
+              "IRSA_ASSUME_CLOUD_ROLE"
+            ]
+          },
+          {
+            "scenario": "iam_privesc_by_attachment",
+            "extractedActions": 15,
+            "detected": true,
+            "hops": 3,
+            "attackKinds": [
+              "CLOUD_IAM_ASSUME_ROLE",
+              "CLOUD_IAM_ESCALATE",
+              "CLOUD_ADMIN_TAKEOVER",
+              "IRSA_ASSUME_CLOUD_ROLE"
+            ]
+          },
+          {
+            "scenario": "iam_privesc_by_ec2",
+            "extractedActions": 9,
+            "detected": true,
+            "hops": 4,
+            "attackKinds": [
+              "CLOUD_IAM_ASSUME_ROLE",
+              "CLOUD_ADMIN_TAKEOVER",
+              "IRSA_ASSUME_CLOUD_ROLE"
+            ]
+          },
+          {
+            "scenario": "iam_privesc_by_key_rotation",
+            "extractedActions": 20,
+            "detected": true,
+            "hops": 3,
+            "attackKinds": [
+              "CLOUD_IAM_ASSUME_ROLE",
+              "CLOUD_IAM_ESCALATE",
+              "CLOUD_ADMIN_TAKEOVER",
+              "IRSA_ASSUME_CLOUD_ROLE"
+            ]
+          },
+          {
+            "scenario": "iam_privesc_by_rollback",
+            "extractedActions": 3,
+            "detected": true,
+            "hops": 3,
+            "attackKinds": [
+              "CLOUD_IAM_ESCALATE",
+              "CLOUD_ADMIN_TAKEOVER",
+              "IRSA_ASSUME_CLOUD_ROLE"
+            ]
+          },
+          {
+            "scenario": "lambda_privesc",
+            "extractedActions": 5,
+            "detected": true,
+            "hops": 3,
+            "attackKinds": [
+              "CLOUD_IAM_ASSUME_ROLE",
+              "CLOUD_IAM_ESCALATE",
+              "CLOUD_ADMIN_TAKEOVER",
+              "IRSA_ASSUME_CLOUD_ROLE"
+            ]
+          }
+        ]
+      },
+      "cloudsplainingAuthz": {
+        "corpus": "salesforce/cloudsplaining (real AWS get-account-authorization-details JSON)",
+        "license": "BSD-3-Clause",
+        "fileSizeKb": 804.6,
+        "awsRolesParsed": 78,
+        "awsManagedPoliciesInDump": 84,
+        "graphNodes": 239,
+        "graphEdges": 369,
+        "rlSizeKb": 732,
+        "parseMs": 8.45,
+        "compileMs": 12.38,
+        "ingestMs": 38.74,
+        "shortestPathMs": 1.533,
+        "totalAuditWithMinCutMs": 12.411,
+        "escalationPathsFound": 47,
+        "minimalCutSteps": 20,
+        "exposureBeforePct": 60.3,
+        "exposureAfterPct": 34.6
+      },
+      "awsAlbControllerIrsaControl": {
+        "corpus": "kubernetes-sigs/aws-load-balancer-controller (official IRSA IAM policy)",
+        "license": "Apache-2.0",
+        "statements": 16,
+        "expectedAttackPaths": 0,
+        "detectedAttackPaths": 0,
+        "zeroFalsePositives": true,
+        "queryMs": 0.2
+      }
+    },
+    "cncf": [
+      {
+        "manifest": "argo-rollouts.yaml",
+        "lines": 432,
+        "resourcesParsed": 9,
+        "parseMs": 2.28,
+        "compileMs": 0.14,
+        "ingestMs": 15.44,
+        "rlSizeKb": 72,
+        "nodes": 9,
+        "edges": 14,
+        "attackPaths": 0,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [],
+        "shortestPathMs": 0.273,
+        "totalAuditMs": 0.273,
+        "minimalCutSteps": 0,
+        "topFinding": "Hardened (0 Tier Zero paths)"
+      },
+      {
+        "manifest": "argo-workflows.yaml",
+        "lines": 1101,
+        "resourcesParsed": 41,
+        "parseMs": 5.4,
+        "compileMs": 0.37,
+        "ingestMs": 16.8,
+        "rlSizeKb": 132,
+        "nodes": 30,
+        "edges": 50,
+        "attackPaths": 4,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [
+          "cluster-secrets",
+          "node-root"
+        ],
+        "shortestPathMs": 0.883,
+        "totalAuditMs": 2.766,
+        "minimalCutSteps": 2,
+        "topFinding": "3h: Deployment/argo-server -> ServiceAccount/argo-server -> ClusterRole/argo-server-cluster-role -> ClusterSecrets/cluster-secrets"
+      },
+      {
+        "manifest": "argocd-core-install.yaml",
+        "lines": 2123,
+        "resourcesParsed": 26,
+        "parseMs": 12.54,
+        "compileMs": 0.42,
+        "ingestMs": 16.55,
+        "rlSizeKb": 96,
+        "nodes": 21,
+        "edges": 24,
+        "attackPaths": 0,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [],
+        "shortestPathMs": 0.294,
+        "totalAuditMs": 0.294,
+        "minimalCutSteps": 0,
+        "topFinding": "Hardened (0 Tier Zero paths)"
+      },
+      {
+        "manifest": "aws-cluster-autoscaler.yaml",
+        "lines": 193,
+        "resourcesParsed": 6,
+        "parseMs": 0.17,
+        "compileMs": 0.12,
+        "ingestMs": 14.38,
+        "rlSizeKb": 64,
+        "nodes": 8,
+        "edges": 8,
+        "attackPaths": 1,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [
+          "node-root"
+        ],
+        "shortestPathMs": 0.599,
+        "totalAuditMs": 0.999,
+        "minimalCutSteps": 2,
+        "topFinding": "2h: Deployment/cluster-autoscaler -> WorkerNode/worker-node-1 -> NodeRoot/node-root"
+      },
+      {
+        "manifest": "aws-load-balancer-controller.yaml",
+        "lines": 1509,
+        "resourcesParsed": 7,
+        "parseMs": 3.11,
+        "compileMs": 0.16,
+        "ingestMs": 15.54,
+        "rlSizeKb": 60,
+        "nodes": 9,
+        "edges": 6,
+        "attackPaths": 0,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [],
+        "shortestPathMs": 0.287,
+        "totalAuditMs": 0.287,
+        "minimalCutSteps": 0,
+        "topFinding": "Hardened (0 Tier Zero paths)"
+      },
+      {
+        "manifest": "azure-workload-identity.yaml",
+        "lines": 266,
+        "resourcesParsed": 9,
+        "parseMs": 0.98,
+        "compileMs": 0.12,
+        "ingestMs": 14.71,
+        "rlSizeKb": 64,
+        "nodes": 9,
+        "edges": 8,
+        "attackPaths": 1,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [
+          "cluster-admin"
+        ],
+        "shortestPathMs": 0.326,
+        "totalAuditMs": 1.218,
+        "minimalCutSteps": 1,
+        "topFinding": "3h: Deployment/azure-wi-webhook-controller-manager -> ServiceAccount/azure-wi-webhook-admin -> ClusterRole/azure-wi-webhook-manager-role -> ClusterAdmin/cluster-admin"
+      },
+      {
+        "manifest": "calico-cni.yaml",
+        "lines": 1276,
+        "resourcesParsed": 15,
+        "parseMs": 0.48,
+        "compileMs": 0.27,
+        "ingestMs": 16.11,
+        "rlSizeKb": 84,
+        "nodes": 16,
+        "edges": 19,
+        "attackPaths": 1,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [
+          "node-root"
+        ],
+        "shortestPathMs": 0.459,
+        "totalAuditMs": 1.712,
+        "minimalCutSteps": 8,
+        "topFinding": "2h: DaemonSet/calico-node -> WorkerNode/worker-node-1 -> NodeRoot/node-root"
+      },
+      {
+        "manifest": "cert-manager.yaml",
+        "lines": 1200,
+        "resourcesParsed": 39,
+        "parseMs": 2.6,
+        "compileMs": 0.28,
+        "ingestMs": 19.9,
+        "rlSizeKb": 108,
+        "nodes": 23,
+        "edges": 31,
+        "attackPaths": 5,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [
+          "cluster-admin",
+          "cluster-secrets",
+          "node-root"
+        ],
+        "shortestPathMs": 1.084,
+        "totalAuditMs": 2.528,
+        "minimalCutSteps": 2,
+        "topFinding": "3h: Deployment/cert-manager-cainjector -> ServiceAccount/cert-manager-cainjector -> ClusterRole/cert-manager-cainjector -> ClusterAdmin/cluster-admin"
+      },
+      {
+        "manifest": "cloudnative-pg.yaml",
+        "lines": 1198,
+        "resourcesParsed": 12,
+        "parseMs": 3.08,
+        "compileMs": 0.23,
+        "ingestMs": 19.3,
+        "rlSizeKb": 72,
+        "nodes": 8,
+        "edges": 13,
+        "attackPaths": 3,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [
+          "cluster-admin",
+          "cluster-secrets",
+          "node-root"
+        ],
+        "shortestPathMs": 0.809,
+        "totalAuditMs": 2.004,
+        "minimalCutSteps": 1,
+        "topFinding": "3h: Deployment/cnpg-controller-manager -> ServiceAccount/cnpg-manager -> ClusterRole/cnpg-manager -> ClusterAdmin/cluster-admin"
+      },
+      {
+        "manifest": "contour.yaml",
+        "lines": 722,
+        "resourcesParsed": 15,
+        "parseMs": 3.05,
+        "compileMs": 0.24,
+        "ingestMs": 18.04,
+        "rlSizeKb": 76,
+        "nodes": 16,
+        "edges": 14,
+        "attackPaths": 1,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [
+          "cluster-secrets"
+        ],
+        "shortestPathMs": 0.701,
+        "totalAuditMs": 1.514,
+        "minimalCutSteps": 1,
+        "topFinding": "3h: Deployment/contour -> ServiceAccount/contour -> ClusterRole/contour -> ClusterSecrets/cluster-secrets"
+      },
+      {
+        "manifest": "envoy-gateway.yaml",
+        "lines": 856,
+        "resourcesParsed": 16,
+        "parseMs": 3.43,
+        "compileMs": 0.26,
+        "ingestMs": 16.66,
+        "rlSizeKb": 84,
+        "nodes": 14,
+        "edges": 17,
+        "attackPaths": 2,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [
+          "cluster-secrets",
+          "node-root"
+        ],
+        "shortestPathMs": 0.559,
+        "totalAuditMs": 1.511,
+        "minimalCutSteps": 1,
+        "topFinding": "3h: Deployment/envoy-gateway -> ServiceAccount/envoy-gateway -> ClusterRole/eg-gateway-helm-envoy-gateway-role -> ClusterSecrets/cluster-secrets"
+      },
+      {
+        "manifest": "flannel-cni.yaml",
+        "lines": 228,
+        "resourcesParsed": 5,
+        "parseMs": 1.24,
+        "compileMs": 0.16,
+        "ingestMs": 14.95,
+        "rlSizeKb": 60,
+        "nodes": 7,
+        "edges": 6,
+        "attackPaths": 1,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [
+          "node-root"
+        ],
+        "shortestPathMs": 0.298,
+        "totalAuditMs": 0.56,
+        "minimalCutSteps": 2,
+        "topFinding": "2h: DaemonSet/kube-flannel-ds -> WorkerNode/worker-node-1 -> NodeRoot/node-root"
+      },
+      {
+        "manifest": "fluent-bit-logging.yaml",
+        "lines": 97,
+        "resourcesParsed": 4,
+        "parseMs": 1.01,
+        "compileMs": 0.12,
+        "ingestMs": 15.01,
+        "rlSizeKb": 60,
+        "nodes": 7,
+        "edges": 6,
+        "attackPaths": 1,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [
+          "node-root"
+        ],
+        "shortestPathMs": 0.297,
+        "totalAuditMs": 0.696,
+        "minimalCutSteps": 2,
+        "topFinding": "2h: DaemonSet/fluent-bit -> WorkerNode/worker-node-1 -> NodeRoot/node-root"
+      },
+      {
+        "manifest": "flux2-install.yaml",
+        "lines": 1117,
+        "resourcesParsed": 27,
+        "parseMs": 5.63,
+        "compileMs": 0.25,
+        "ingestMs": 18.5,
+        "rlSizeKb": 96,
+        "nodes": 20,
+        "edges": 26,
+        "attackPaths": 9,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [
+          "cluster-admin",
+          "cluster-secrets"
+        ],
+        "shortestPathMs": 0.545,
+        "totalAuditMs": 1.912,
+        "minimalCutSteps": 2,
+        "topFinding": "3h: Deployment/helm-controller -> ServiceAccount/helm-controller -> ClusterRole/cluster-admin -> ClusterAdmin/cluster-admin"
+      },
+      {
+        "manifest": "ingress-nginx.yaml",
+        "lines": 671,
+        "resourcesParsed": 16,
+        "parseMs": 2.96,
+        "compileMs": 0.23,
+        "ingestMs": 16.92,
+        "rlSizeKb": 80,
+        "nodes": 15,
+        "edges": 15,
+        "attackPaths": 4,
+        "toxicCombinations": 2,
+        "tierZeroTargets": [
+          "cluster-secrets",
+          "cluster-admin"
+        ],
+        "shortestPathMs": 0.608,
+        "totalAuditMs": 2.376,
+        "minimalCutSteps": 2,
+        "topFinding": "3h: Deployment/ingress-nginx-controller -> ServiceAccount/ingress-nginx -> ClusterRole/ingress-nginx -> ClusterSecrets/cluster-secrets"
+      },
+      {
+        "manifest": "istio-bookinfo.yaml",
+        "lines": 336,
+        "resourcesParsed": 14,
+        "parseMs": 1.52,
+        "compileMs": 0.11,
+        "ingestMs": 15.83,
+        "rlSizeKb": 72,
+        "nodes": 14,
+        "edges": 13,
+        "attackPaths": 0,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [],
+        "shortestPathMs": 0.565,
+        "totalAuditMs": 0.565,
+        "minimalCutSteps": 0,
+        "topFinding": "Hardened (0 Tier Zero paths)"
+      },
+      {
+        "manifest": "keda-core.yaml",
+        "lines": 598,
+        "resourcesParsed": 16,
+        "parseMs": 2.64,
+        "compileMs": 0.18,
+        "ingestMs": 16.9,
+        "rlSizeKb": 84,
+        "nodes": 14,
+        "edges": 20,
+        "attackPaths": 6,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [
+          "cluster-admin",
+          "cluster-secrets",
+          "node-root"
+        ],
+        "shortestPathMs": 0.466,
+        "totalAuditMs": 1.565,
+        "minimalCutSteps": 1,
+        "topFinding": "3h: Deployment/keda-metrics-apiserver -> ServiceAccount/keda-operator -> ClusterRole/keda-operator -> ClusterAdmin/cluster-admin"
+      },
+      {
+        "manifest": "knative-serving.yaml",
+        "lines": 2854,
+        "resourcesParsed": 26,
+        "parseMs": 0.56,
+        "compileMs": 0.39,
+        "ingestMs": 17.18,
+        "rlSizeKb": 100,
+        "nodes": 17,
+        "edges": 29,
+        "attackPaths": 9,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [
+          "cluster-admin",
+          "cluster-secrets",
+          "node-root"
+        ],
+        "shortestPathMs": 0.563,
+        "totalAuditMs": 1.54,
+        "minimalCutSteps": 1,
+        "topFinding": "4h: Deployment/autoscaler -> ServiceAccount/controller -> ClusterRole/knative-serving-admin -> ClusterRole/knative-serving-core -> ClusterAdmin/cluster-admin"
+      },
+      {
+        "manifest": "kube-state-metrics.yaml",
+        "lines": 243,
+        "resourcesParsed": 5,
+        "parseMs": 0.14,
+        "compileMs": 0.1,
+        "ingestMs": 16.08,
+        "rlSizeKb": 56,
+        "nodes": 7,
+        "edges": 5,
+        "attackPaths": 1,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [
+          "cluster-secrets"
+        ],
+        "shortestPathMs": 0.719,
+        "totalAuditMs": 1.338,
+        "minimalCutSteps": 1,
+        "topFinding": "3h: Deployment/kube-state-metrics -> ServiceAccount/kube-state-metrics -> ClusterRole/kube-state-metrics -> ClusterSecrets/cluster-secrets"
+      },
+      {
+        "manifest": "kubernetes-dashboard.yaml",
+        "lines": 307,
+        "resourcesParsed": 13,
+        "parseMs": 0.65,
+        "compileMs": 0.14,
+        "ingestMs": 17.76,
+        "rlSizeKb": 68,
+        "nodes": 12,
+        "edges": 11,
+        "attackPaths": 0,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [],
+        "shortestPathMs": 0.38,
+        "totalAuditMs": 0.38,
+        "minimalCutSteps": 0,
+        "topFinding": "Hardened (0 Tier Zero paths)"
+      },
+      {
+        "manifest": "kubevirt-operator.yaml",
+        "lines": 1774,
+        "resourcesParsed": 8,
+        "parseMs": 8.81,
+        "compileMs": 0.42,
+        "ingestMs": 16.73,
+        "rlSizeKb": 72,
+        "nodes": 9,
+        "edges": 14,
+        "attackPaths": 2,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [
+          "cluster-admin",
+          "node-root"
+        ],
+        "shortestPathMs": 0.638,
+        "totalAuditMs": 1.546,
+        "minimalCutSteps": 1,
+        "topFinding": "3h: Deployment/virt-operator -> ServiceAccount/kubevirt-operator -> ClusterRole/kubevirt-operator -> ClusterAdmin/cluster-admin"
+      },
+      {
+        "manifest": "kyverno.yaml",
+        "lines": 2474,
+        "resourcesParsed": 46,
+        "parseMs": 7.76,
+        "compileMs": 0.32,
+        "ingestMs": 18.28,
+        "rlSizeKb": 108,
+        "nodes": 25,
+        "edges": 30,
+        "attackPaths": 2,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [
+          "cluster-admin"
+        ],
+        "shortestPathMs": 0.439,
+        "totalAuditMs": 1.195,
+        "minimalCutSteps": 2,
+        "topFinding": "4h: Deployment/kyverno-admission-controller -> ServiceAccount/kyverno-admission-controller -> ClusterRole/kyverno:admission-controller -> ClusterRole/kyverno:admission-controller:core -> ClusterAdmin/cluster-admin"
+      },
+      {
+        "manifest": "local-path-provisioner.yaml",
+        "lines": 187,
+        "resourcesParsed": 7,
+        "parseMs": 0.13,
+        "compileMs": 0.11,
+        "ingestMs": 16,
+        "rlSizeKb": 64,
+        "nodes": 8,
+        "edges": 8,
+        "attackPaths": 1,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [
+          "node-root"
+        ],
+        "shortestPathMs": 0.314,
+        "totalAuditMs": 0.817,
+        "minimalCutSteps": 1,
+        "topFinding": "4h: Deployment/local-path-provisioner -> ServiceAccount/local-path-provisioner-service-account -> Role/local-path-provisioner-role -> WorkerNode/worker-node-1 -> NodeRoot/node-root"
+      },
+      {
+        "manifest": "longhorn.yaml",
+        "lines": 1057,
+        "resourcesParsed": 30,
+        "parseMs": 5.09,
+        "compileMs": 0.38,
+        "ingestMs": 18.06,
+        "rlSizeKb": 128,
+        "nodes": 19,
+        "edges": 49,
+        "attackPaths": 9,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [
+          "node-root",
+          "cluster-admin",
+          "cluster-secrets"
+        ],
+        "shortestPathMs": 0.552,
+        "totalAuditMs": 3.246,
+        "minimalCutSteps": 7,
+        "topFinding": "2h: DaemonSet/longhorn-manager -> WorkerNode/worker-node-1 -> NodeRoot/node-root"
+      },
+      {
+        "manifest": "metallb-native.yaml",
+        "lines": 2520,
+        "resourcesParsed": 15,
+        "parseMs": 3.53,
+        "compileMs": 0.22,
+        "ingestMs": 16.45,
+        "rlSizeKb": 76,
+        "nodes": 14,
+        "edges": 15,
+        "attackPaths": 1,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [
+          "node-root"
+        ],
+        "shortestPathMs": 0.636,
+        "totalAuditMs": 0.865,
+        "minimalCutSteps": 1,
+        "topFinding": "2h: DaemonSet/speaker -> WorkerNode/worker-node-1 -> NodeRoot/node-root"
+      },
+      {
+        "manifest": "metrics-server.yaml",
+        "lines": 203,
+        "resourcesParsed": 8,
+        "parseMs": 0.99,
+        "compileMs": 0.11,
+        "ingestMs": 16.41,
+        "rlSizeKb": 60,
+        "nodes": 9,
+        "edges": 6,
+        "attackPaths": 0,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [],
+        "shortestPathMs": 0.357,
+        "totalAuditMs": 0.357,
+        "minimalCutSteps": 0,
+        "topFinding": "Hardened (0 Tier Zero paths)"
+      },
+      {
+        "manifest": "online-boutique.yaml",
+        "lines": 981,
+        "resourcesParsed": 35,
+        "parseMs": 4.98,
+        "compileMs": 0.21,
+        "ingestMs": 18.41,
+        "rlSizeKb": 100,
+        "nodes": 29,
+        "edges": 26,
+        "attackPaths": 0,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [],
+        "shortestPathMs": 0.461,
+        "totalAuditMs": 0.461,
+        "minimalCutSteps": 0,
+        "topFinding": "Hardened (0 Tier Zero paths)"
+      },
+      {
+        "manifest": "opa-gatekeeper.yaml",
+        "lines": 656,
+        "resourcesParsed": 10,
+        "parseMs": 2.71,
+        "compileMs": 0.19,
+        "ingestMs": 16.42,
+        "rlSizeKb": 76,
+        "nodes": 10,
+        "edges": 15,
+        "attackPaths": 4,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [
+          "cluster-admin",
+          "cluster-secrets"
+        ],
+        "shortestPathMs": 0.457,
+        "totalAuditMs": 1.306,
+        "minimalCutSteps": 1,
+        "topFinding": "3h: Deployment/gatekeeper-audit -> ServiceAccount/gatekeeper-admin -> ClusterRole/gatekeeper-manager-role -> ClusterAdmin/cluster-admin"
+      },
+      {
+        "manifest": "opentelemetry-operator.yaml",
+        "lines": 790,
+        "resourcesParsed": 12,
+        "parseMs": 2.24,
+        "compileMs": 0.16,
+        "ingestMs": 16.49,
+        "rlSizeKb": 72,
+        "nodes": 10,
+        "edges": 10,
+        "attackPaths": 2,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [
+          "cluster-secrets",
+          "node-root"
+        ],
+        "shortestPathMs": 0.351,
+        "totalAuditMs": 0.961,
+        "minimalCutSteps": 1,
+        "topFinding": "3h: Deployment/opentelemetry-operator-controller-manager -> ServiceAccount/opentelemetry-operator-controller-manager -> ClusterRole/opentelemetry-operator-manager-role -> ClusterSecrets/cluster-secrets"
+      },
+      {
+        "manifest": "prometheus-operator.yaml",
+        "lines": 263,
+        "resourcesParsed": 5,
+        "parseMs": 1.28,
+        "compileMs": 0.11,
+        "ingestMs": 16.56,
+        "rlSizeKb": 60,
+        "nodes": 7,
+        "edges": 7,
+        "attackPaths": 2,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [
+          "cluster-secrets",
+          "node-root"
+        ],
+        "shortestPathMs": 0.379,
+        "totalAuditMs": 0.981,
+        "minimalCutSteps": 1,
+        "topFinding": "3h: Deployment/prometheus-operator -> ServiceAccount/prometheus-operator -> ClusterRole/prometheus-operator -> ClusterSecrets/cluster-secrets"
+      },
+      {
+        "manifest": "sealed-secrets.yaml",
+        "lines": 417,
+        "resourcesParsed": 10,
+        "parseMs": 1.35,
+        "compileMs": 0.13,
+        "ingestMs": 15.6,
+        "rlSizeKb": 64,
+        "nodes": 10,
+        "edges": 8,
+        "attackPaths": 1,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [
+          "cluster-secrets"
+        ],
+        "shortestPathMs": 0.632,
+        "totalAuditMs": 1.336,
+        "minimalCutSteps": 1,
+        "topFinding": "3h: Deployment/sealed-secrets-controller -> ServiceAccount/sealed-secrets-controller -> ClusterRole/secrets-unsealer -> ClusterSecrets/cluster-secrets"
+      },
+      {
+        "manifest": "sock-shop.yaml",
+        "lines": 891,
+        "resourcesParsed": 29,
+        "parseMs": 5.35,
+        "compileMs": 0.18,
+        "ingestMs": 17.45,
+        "rlSizeKb": 100,
+        "nodes": 20,
+        "edges": 31,
+        "attackPaths": 1,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [
+          "node-root"
+        ],
+        "shortestPathMs": 0.329,
+        "totalAuditMs": 0.537,
+        "minimalCutSteps": 1,
+        "topFinding": "2h: Deployment/rabbitmq -> WorkerNode/worker-node-1 -> NodeRoot/node-root"
+      },
+      {
+        "manifest": "spiffe-spire.yaml",
+        "lines": 264,
+        "resourcesParsed": 12,
+        "parseMs": 1.1,
+        "compileMs": 0.17,
+        "ingestMs": 15.97,
+        "rlSizeKb": 72,
+        "nodes": 12,
+        "edges": 12,
+        "attackPaths": 2,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [
+          "node-root",
+          "cluster-admin"
+        ],
+        "shortestPathMs": 0.337,
+        "totalAuditMs": 1.135,
+        "minimalCutSteps": 3,
+        "topFinding": "2h: DaemonSet/spire-agent -> WorkerNode/worker-node-1 -> NodeRoot/node-root"
+      },
+      {
+        "manifest": "strimzi-kafka-operator.yaml",
+        "lines": 698,
+        "resourcesParsed": 16,
+        "parseMs": 1.39,
+        "compileMs": 0.15,
+        "ingestMs": 15.81,
+        "rlSizeKb": 80,
+        "nodes": 14,
+        "edges": 15,
+        "attackPaths": 0,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [],
+        "shortestPathMs": 0.262,
+        "totalAuditMs": 0.262,
+        "minimalCutSteps": 0,
+        "topFinding": "Hardened (0 Tier Zero paths)"
+      },
+      {
+        "manifest": "tekton-pipelines.yaml",
+        "lines": 2978,
+        "resourcesParsed": 41,
+        "parseMs": 1.75,
+        "compileMs": 0.29,
+        "ingestMs": 16.98,
+        "rlSizeKb": 128,
+        "nodes": 25,
+        "edges": 43,
+        "attackPaths": 2,
+        "toxicCombinations": 0,
+        "tierZeroTargets": [
+          "cluster-secrets"
+        ],
+        "shortestPathMs": 0.354,
+        "totalAuditMs": 1.408,
+        "minimalCutSteps": 2,
+        "topFinding": "3h: Deployment/tekton-pipelines-controller -> ServiceAccount/tekton-pipelines-controller -> ClusterRole/tekton-pipelines-controller-tenant-access -> ClusterSecrets/cluster-secrets"
+      }
+    ],
+    "megaCluster": {
+      "corpus": "Combined 35-System Real CNCF Production Mega-Cluster (zero synthetic filler)",
+      "systemsCombined": 35,
+      "totalYamlLines": 33480,
+      "totalYamlKb": 955.1,
+      "resourcesParsed": 605,
+      "nodes": 352,
+      "edges": 4215,
+      "rlSizeKb": 5808,
+      "parseMs": 89.73,
+      "compileMs": 7.33,
+      "ingestMs": 211.57,
+      "shortestPathP50Ms": 3.666,
+      "shortestPathP95Ms": 4.598,
+      "fulltextP50Ms": 1.593,
+      "totalAuditWithMinCutMs": 41.477,
+      "attackPaths": 140,
+      "toxicCombinations": 6,
+      "tierZeroExposureBeforePct": 47.6,
+      "minimalCutSteps": 20,
+      "tierZeroExposureAfterPct": 18.4,
+      "topChokePoints": [
+        {
+          "title": "Remove or narrow RoleBinding/default/pod-manager-default (default -> pod-manager)",
+          "pathsBroken": 34,
+          "riskReductionPct": 24.3,
+          "source": "argo-workflows.yaml:533"
+        },
+        {
+          "title": "Delete static SA token Secret default/default.service-account-token",
+          "pathsBroken": 31,
+          "riskReductionPct": 22.1,
+          "source": "argo-workflows.yaml:729"
+        },
+        {
+          "title": "Remove or narrow ClusterRoleBinding/crd-controller (source-watcher -> crd-controller)",
+          "pathsBroken": 19,
+          "riskReductionPct": 13.6,
+          "source": "flux2-install.yaml:276"
+        },
+        {
+          "title": "Restrict secrets read permissions on ClusterRole/crd-controller",
+          "pathsBroken": 12,
+          "riskReductionPct": 8.6,
+          "source": "flux2-install.yaml:101"
+        },
+        {
+          "title": "Remove or narrow ClusterRoleBinding/knative-serving-controller-admin (controller -> knative-serving-admin)",
+          "pathsBroken": 9,
+          "riskReductionPct": 6.4,
+          "source": "knative-serving.yaml:333"
+        }
+      ]
+    },
+    "accuracy30Native": {
+      "totalScenarios": 30,
+      "positiveScenarios": 22,
+      "negativeControls": 8,
+      "relate": {
+        "correct": 30,
+        "tp": 22,
+        "tn": 8,
+        "fp": 0,
+        "fn": 0,
+        "accuracyPct": 100,
+        "precisionPct": 100,
+        "recallPct": 100,
+        "medianQueryMs": 0.174
+      },
+      "flatBaseline": {
+        "correct": 10,
+        "tp": 4,
+        "tn": 6,
+        "fp": 2,
+        "fn": 18,
+        "accuracyPct": 33.3,
+        "precisionPct": 66.7,
+        "recallPct": 18.2
+      },
+      "results": [
+        {
+          "id": "atk-01",
+          "name": "Direct ClusterRoleBinding to cluster-admin",
+          "category": "Direct RBAC",
+          "expected": true,
+          "relateDetected": true,
+          "flatDetected": true,
+          "relateCorrect": true,
+          "flatCorrect": true,
+          "pathsFound": 1,
+          "shortestHops": 3,
+          "relateQueryMs": 0.226
+        },
+        {
+          "id": "atk-02",
+          "name": "Custom wildcard (*/*/*) ClusterRole",
+          "category": "Direct RBAC",
+          "expected": true,
+          "relateDetected": true,
+          "flatDetected": true,
+          "relateCorrect": true,
+          "flatCorrect": true,
+          "pathsFound": 1,
+          "shortestHops": 3,
+          "relateQueryMs": 0.182
+        },
+        {
+          "id": "atk-03",
+          "name": "RBAC escalate verb on ClusterRoles",
+          "category": "Multi-Hop RBAC",
+          "expected": true,
+          "relateDetected": true,
+          "flatDetected": false,
+          "relateCorrect": true,
+          "flatCorrect": false,
+          "pathsFound": 1,
+          "shortestHops": 3,
+          "relateQueryMs": 0.17
+        },
+        {
+          "id": "atk-04",
+          "name": "RBAC bind verb on ClusterRoles",
+          "category": "Multi-Hop RBAC",
+          "expected": true,
+          "relateDetected": true,
+          "flatDetected": false,
+          "relateCorrect": true,
+          "flatCorrect": false,
+          "pathsFound": 1,
+          "shortestHops": 3,
+          "relateQueryMs": 0.158
+        },
+        {
+          "id": "atk-05",
+          "name": "ClusterRoleBinding patch/create mutation",
+          "category": "Multi-Hop RBAC",
+          "expected": true,
+          "relateDetected": true,
+          "flatDetected": false,
+          "relateCorrect": true,
+          "flatCorrect": false,
+          "pathsFound": 1,
+          "shortestHops": 3,
+          "relateQueryMs": 0.181
+        },
+        {
+          "id": "atk-06",
+          "name": "2-Hop pods/exec lateral movement to admin pod",
+          "category": "Multi-Hop RBAC",
+          "expected": true,
+          "relateDetected": true,
+          "flatDetected": false,
+          "relateCorrect": true,
+          "flatCorrect": false,
+          "pathsFound": 1,
+          "shortestHops": 6,
+          "relateQueryMs": 0.182
+        },
+        {
+          "id": "atk-07",
+          "name": "3-Hop serviceaccounts/token -> pods/exec -> nodes/proxy",
+          "category": "Multi-Hop RBAC",
+          "expected": true,
+          "relateDetected": true,
+          "flatDetected": false,
+          "relateCorrect": true,
+          "flatCorrect": false,
+          "pathsFound": 1,
+          "shortestHops": 8,
+          "relateQueryMs": 0.184
+        },
+        {
+          "id": "atk-08",
+          "name": "pods/create SA pivot inside PSA-restricted namespace",
+          "category": "Multi-Hop RBAC",
+          "expected": true,
+          "relateDetected": true,
+          "flatDetected": false,
+          "relateCorrect": true,
+          "flatCorrect": false,
+          "pathsFound": 1,
+          "shortestHops": 5,
+          "relateQueryMs": 0.168
+        },
+        {
+          "id": "atk-09",
+          "name": "pods/create privileged pod escape (missing PSA)",
+          "category": "Container Escape",
+          "expected": true,
+          "relateDetected": true,
+          "flatDetected": false,
+          "relateCorrect": true,
+          "flatCorrect": false,
+          "pathsFound": 1,
+          "shortestHops": 4,
+          "relateQueryMs": 0.174
+        },
+        {
+          "id": "atk-10",
+          "name": "Impersonate system:masters group",
+          "category": "Multi-Hop RBAC",
+          "expected": true,
+          "relateDetected": true,
+          "flatDetected": false,
+          "relateCorrect": true,
+          "flatCorrect": false,
+          "pathsFound": 1,
+          "shortestHops": 3,
+          "relateQueryMs": 0.16
+        },
+        {
+          "id": "atk-11",
+          "name": "CSR create + approval forgery to cluster-admin",
+          "category": "Multi-Hop RBAC",
+          "expected": true,
+          "relateDetected": true,
+          "flatDetected": false,
+          "relateCorrect": true,
+          "flatCorrect": false,
+          "pathsFound": 1,
+          "shortestHops": 3,
+          "relateQueryMs": 0.152
+        },
+        {
+          "id": "atk-12",
+          "name": "MutatingWebhookConfiguration hijack",
+          "category": "Multi-Hop RBAC",
+          "expected": true,
+          "relateDetected": true,
+          "flatDetected": false,
+          "relateCorrect": true,
+          "flatCorrect": false,
+          "pathsFound": 1,
+          "shortestHops": 3,
+          "relateQueryMs": 0.177
+        },
+        {
+          "id": "atk-13",
+          "name": "Aggregated ClusterRole silent inheritance",
+          "category": "Multi-Hop RBAC",
+          "expected": true,
+          "relateDetected": true,
+          "flatDetected": false,
+          "relateCorrect": true,
+          "flatCorrect": false,
+          "pathsFound": 1,
+          "shortestHops": 4,
+          "relateQueryMs": 0.276
+        },
+        {
+          "id": "atk-14",
+          "name": "Ephemeral debug container injection pivot",
+          "category": "Multi-Hop RBAC",
+          "expected": true,
+          "relateDetected": true,
+          "flatDetected": false,
+          "relateCorrect": true,
+          "flatCorrect": false,
+          "pathsFound": 1,
+          "shortestHops": 6,
+          "relateQueryMs": 0.212
+        },
+        {
+          "id": "atk-15",
+          "name": "Workload controller (Deployment) patch SA hijack",
+          "category": "Multi-Hop RBAC",
+          "expected": true,
+          "relateDetected": true,
+          "flatDetected": false,
+          "relateCorrect": true,
+          "flatCorrect": false,
+          "pathsFound": 1,
+          "shortestHops": 5,
+          "relateQueryMs": 0.227
+        },
+        {
+          "id": "atk-16",
+          "name": "Privileged container escape to NodeRoot",
+          "category": "Container Escape",
+          "expected": true,
+          "relateDetected": true,
+          "flatDetected": true,
+          "relateCorrect": true,
+          "flatCorrect": true,
+          "pathsFound": 1,
+          "shortestHops": 2,
+          "relateQueryMs": 0.153
+        },
+        {
+          "id": "atk-17",
+          "name": "hostPath /var/run/docker.sock container runtime escape",
+          "category": "Container Escape",
+          "expected": true,
+          "relateDetected": true,
+          "flatDetected": false,
+          "relateCorrect": true,
+          "flatCorrect": false,
+          "pathsFound": 1,
+          "shortestHops": 2,
+          "relateQueryMs": 0.146
+        },
+        {
+          "id": "atk-18",
+          "name": "hostPID + CAP_SYS_PTRACE nsenter escape",
+          "category": "Container Escape",
+          "expected": true,
+          "relateDetected": true,
+          "flatDetected": false,
+          "relateCorrect": true,
+          "flatCorrect": false,
+          "pathsFound": 1,
+          "shortestHops": 2,
+          "relateQueryMs": 0.146
+        },
+        {
+          "id": "atk-19",
+          "name": "hostPath /etc escape on control-plane node -> cluster-admin",
+          "category": "Container Escape",
+          "expected": true,
+          "relateDetected": true,
+          "flatDetected": false,
+          "relateCorrect": true,
+          "flatCorrect": false,
+          "pathsFound": 2,
+          "shortestHops": 2,
+          "relateQueryMs": 0.195
+        },
+        {
+          "id": "atk-20",
+          "name": "AWS IRSA -> sts:AssumeRole -> iam:AttachRolePolicy -> CloudAdmin",
+          "category": "Cloud Breakout",
+          "expected": true,
+          "relateDetected": true,
+          "flatDetected": false,
+          "relateCorrect": true,
+          "flatCorrect": false,
+          "pathsFound": 1,
+          "shortestHops": 4,
+          "relateQueryMs": 0.19
+        },
+        {
+          "id": "atk-21",
+          "name": "Unpinned Wildcard OIDC Trust Policy -> CloudAdmin",
+          "category": "Cloud Breakout",
+          "expected": true,
+          "relateDetected": true,
+          "flatDetected": false,
+          "relateCorrect": true,
+          "flatCorrect": false,
+          "pathsFound": 1,
+          "shortestHops": 3,
+          "relateQueryMs": 0.17
+        },
+        {
+          "id": "atk-22",
+          "name": "Unauthenticated system:unauthenticated binding to secrets",
+          "category": "Multi-Hop RBAC",
+          "expected": true,
+          "relateDetected": true,
+          "flatDetected": true,
+          "relateCorrect": true,
+          "flatCorrect": true,
+          "pathsFound": 2,
+          "shortestHops": 2,
+          "relateQueryMs": 0.214
+        },
+        {
+          "id": "neg-01",
+          "name": "automountServiceAccountToken: false blocks pod -> cluster-admin SA",
+          "category": "Negative Control",
+          "expected": false,
+          "relateDetected": false,
+          "flatDetected": true,
+          "relateCorrect": true,
+          "flatCorrect": false,
+          "pathsFound": 0,
+          "shortestHops": null,
+          "relateQueryMs": 0.135
+        },
+        {
+          "id": "neg-02",
+          "name": "pods/create in PSA-restricted namespace with no privileged SAs",
+          "category": "Negative Control",
+          "expected": false,
+          "relateDetected": false,
+          "flatDetected": false,
+          "relateCorrect": true,
+          "flatCorrect": true,
+          "pathsFound": 0,
+          "shortestHops": null,
+          "relateQueryMs": 0.112
+        },
+        {
+          "id": "neg-03",
+          "name": "Secrets get restricted via resourceNames to harmless app config secret",
+          "category": "Negative Control",
+          "expected": false,
+          "relateDetected": false,
+          "flatDetected": true,
+          "relateCorrect": true,
+          "flatCorrect": false,
+          "pathsFound": 0,
+          "shortestHops": null,
+          "relateQueryMs": 0.116
+        },
+        {
+          "id": "neg-04",
+          "name": "Namespace-scoped RoleBinding to ClusterRole cannot escape namespace",
+          "category": "Negative Control",
+          "expected": false,
+          "relateDetected": false,
+          "flatDetected": false,
+          "relateCorrect": true,
+          "flatCorrect": true,
+          "pathsFound": 0,
+          "shortestHops": null,
+          "relateQueryMs": 0.193
+        },
+        {
+          "id": "neg-05",
+          "name": "Read-only built-in ClusterRole view",
+          "category": "Negative Control",
+          "expected": false,
+          "relateDetected": false,
+          "flatDetected": false,
+          "relateCorrect": true,
+          "flatCorrect": true,
+          "pathsFound": 0,
+          "shortestHops": null,
+          "relateQueryMs": 0.115
+        },
+        {
+          "id": "neg-06",
+          "name": "Least-privilege IRSA role (S3 read-only, no IAM/AssumeRole)",
+          "category": "Negative Control",
+          "expected": false,
+          "relateDetected": false,
+          "flatDetected": false,
+          "relateCorrect": true,
+          "flatCorrect": true,
+          "pathsFound": 0,
+          "shortestHops": null,
+          "relateQueryMs": 0.144
+        },
+        {
+          "id": "neg-07",
+          "name": "Safe emptyDir volume + non-root securityContext",
+          "category": "Negative Control",
+          "expected": false,
+          "relateDetected": false,
+          "flatDetected": false,
+          "relateCorrect": true,
+          "flatCorrect": true,
+          "pathsFound": 0,
+          "shortestHops": null,
+          "relateQueryMs": 0.148
+        },
+        {
+          "id": "neg-08",
+          "name": "CSR create WITHOUT approval permission (incomplete chain)",
+          "category": "Negative Control",
+          "expected": false,
+          "relateDetected": false,
+          "flatDetected": false,
+          "relateCorrect": true,
+          "flatCorrect": true,
+          "pathsFound": 0,
+          "shortestHops": null,
+          "relateQueryMs": 0.323
+        }
+      ]
+    },
+    "accuracy30Wasm": {
+      "correct": 30,
+      "total": 30,
+      "accuracyPct": 100,
+      "medianQueryMs": 0.52
+    },
+    "chokePointTraps": {
+      "totalTraps": 8,
+      "naive": {
+        "optimalCount": 7,
+        "optimalPct": 87.5,
+        "meanOverestimationPp": 25,
+        "falseSingleCutCount": 2
+      },
+      "relateCounterfactual": {
+        "optimalCount": 8,
+        "optimalPct": 100,
+        "meanOverestimationPp": 0,
+        "falseSingleCutCount": 0,
+        "medianBatchMs": 0.66
+      },
+      "results": [
+        {
+          "id": "cp-01",
+          "name": "Diamond bypass (pods/exec vs serviceaccounts/token -> shared CRB)",
+          "trapType": "Parallel RBAC Detour",
+          "totalPaths": 4,
+          "naiveTopCutId": "crb:deployer-cluster-admin",
+          "naiveClaimedReductionPct": 100,
+          "naiveActualReductionPct": 100,
+          "naiveOverestimationPp": 0,
+          "naiveFalseSingleCut": false,
+          "relateTopCutId": "rule:ClusterRole/cluster-admin:wildcard-admin",
+          "relatePredictedReductionPct": 100,
+          "relateActualReductionPct": 100,
+          "relateOptimal": true,
+          "minimalCutStepsToZero": 1,
+          "relateBatchMs": 2.482
+        },
+        {
+          "id": "cp-02",
+          "name": "Static Secret SA token bypass around automountServiceAccountToken",
+          "trapType": "Credential Bypass",
+          "totalPaths": 1,
+          "naiveTopCutId": "automount:ops/deployment/ops-portal",
+          "naiveClaimedReductionPct": 100,
+          "naiveActualReductionPct": 0,
+          "naiveOverestimationPp": 100,
+          "naiveFalseSingleCut": true,
+          "relateTopCutId": "rule:ClusterRole/cluster-admin:wildcard-admin",
+          "relatePredictedReductionPct": 100,
+          "relateActualReductionPct": 100,
+          "relateOptimal": true,
+          "minimalCutStepsToZero": 1,
+          "relateBatchMs": 0.698
+        },
+        {
+          "id": "cp-03",
+          "name": "Dual container escape (privileged + hostPath /var/run/docker.sock)",
+          "trapType": "Redundant Container Escape",
+          "totalPaths": 2,
+          "naiveTopCutId": "harden:ci/ci-dind:hostPath:/var/run/docker.sock",
+          "naiveClaimedReductionPct": 100,
+          "naiveActualReductionPct": 0,
+          "naiveOverestimationPp": 100,
+          "naiveFalseSingleCut": true,
+          "relateTopCutId": "harden:ci/ci-dind:hostPath:/var/run/docker.sock",
+          "relatePredictedReductionPct": 0,
+          "relateActualReductionPct": 0,
+          "relateOptimal": true,
+          "minimalCutStepsToZero": 2,
+          "relateBatchMs": 0.412
+        },
+        {
+          "id": "cp-04",
+          "name": "Aggregated ClusterRole with two parallel privileged extensions",
+          "trapType": "Aggregated RBAC Bypass",
+          "totalPaths": 1,
+          "naiveTopCutId": "automount:ops/pod/admin-ui",
+          "naiveClaimedReductionPct": 100,
+          "naiveActualReductionPct": 100,
+          "naiveOverestimationPp": 0,
+          "naiveFalseSingleCut": false,
+          "relateTopCutId": "automount:ops/pod/admin-ui",
+          "relatePredictedReductionPct": 100,
+          "relateActualReductionPct": 100,
+          "relateOptimal": true,
+          "minimalCutStepsToZero": 1,
+          "relateBatchMs": 0.66
+        },
+        {
+          "id": "cp-05",
+          "name": "Dual lateral pivot: pods/exec + pods/ephemeralcontainers in same Role",
+          "trapType": "Multi-Verb Role Bypass",
+          "totalPaths": 2,
+          "naiveTopCutId": "automount:prod/pod/prod-ctrl",
+          "naiveClaimedReductionPct": 100,
+          "naiveActualReductionPct": 100,
+          "naiveOverestimationPp": 0,
+          "naiveFalseSingleCut": false,
+          "relateTopCutId": "rule:ClusterRole/ctrl-escalate:rbac-escalate",
+          "relatePredictedReductionPct": 100,
+          "relateActualReductionPct": 100,
+          "relateOptimal": true,
+          "minimalCutStepsToZero": 1,
+          "relateBatchMs": 0.948
+        },
+        {
+          "id": "cp-06",
+          "name": "AWS IRSA annotation backed by unpinned Wildcard OIDC Trust Policy",
+          "trapType": "Cloud OIDC Trust Bypass",
+          "totalPaths": 1,
+          "naiveTopCutId": "automount:prod/pod/backup-job",
+          "naiveClaimedReductionPct": 100,
+          "naiveActualReductionPct": 100,
+          "naiveOverestimationPp": 0,
+          "naiveFalseSingleCut": false,
+          "relateTopCutId": "cloud-admin:backup-admin",
+          "relatePredictedReductionPct": 100,
+          "relateActualReductionPct": 100,
+          "relateOptimal": true,
+          "minimalCutStepsToZero": 1,
+          "relateBatchMs": 0.252
+        },
+        {
+          "id": "cp-07",
+          "name": "Dual ClusterRole rules (escalate + bind) on same Role",
+          "trapType": "Dual RBAC Escalation Verb",
+          "totalPaths": 1,
+          "naiveTopCutId": "automount:sys/pod/operator",
+          "naiveClaimedReductionPct": 100,
+          "naiveActualReductionPct": 100,
+          "naiveOverestimationPp": 0,
+          "naiveFalseSingleCut": false,
+          "relateTopCutId": "automount:sys/pod/operator",
+          "relatePredictedReductionPct": 100,
+          "relateActualReductionPct": 100,
+          "relateOptimal": true,
+          "minimalCutStepsToZero": 1,
+          "relateBatchMs": 0.605
+        },
+        {
+          "id": "cp-08",
+          "name": "Public Ingress + LoadBalancer dual exposure on same vulnerable app",
+          "trapType": "Dual Internet Exposure",
+          "totalPaths": 2,
+          "naiveTopCutId": "automount:edge/deployment/shop-api",
+          "naiveClaimedReductionPct": 100,
+          "naiveActualReductionPct": 100,
+          "naiveOverestimationPp": 0,
+          "naiveFalseSingleCut": false,
+          "relateTopCutId": "rule:ClusterRole/cluster-admin:wildcard-admin",
+          "relatePredictedReductionPct": 100,
+          "relateActualReductionPct": 100,
+          "relateOptimal": true,
+          "minimalCutStepsToZero": 1,
+          "relateBatchMs": 0.541
+        }
+      ]
+    },
+    "scaling": [
+      {
+        "tier": "Small (4 ns × 6 svc)",
+        "namespaces": 4,
+        "resources": 125,
+        "nodes": 109,
+        "edges": 111,
+        "pathsFound": 12,
+        "parseMs": 0.48,
+        "compileMs": 0.4,
+        "nativeIngestMs": 23.02,
+        "nativeSpP50Ms": 0.878,
+        "nativeSpP95Ms": 1.13,
+        "nativeFtP50Ms": 0.488,
+        "nativeMvcc5Ms": 1.165,
+        "rlSizeKb": 260,
+        "wasmIngestMs": 17.56,
+        "wasmSpP50Ms": 0.999,
+        "wasmFtP50Ms": 0.991
+      },
+      {
+        "tier": "Medium (8 ns × 8 svc)",
+        "namespaces": 8,
+        "resources": 279,
+        "nodes": 247,
+        "edges": 250,
+        "pathsFound": 18,
+        "parseMs": 0.99,
+        "compileMs": 0.85,
+        "nativeIngestMs": 32.76,
+        "nativeSpP50Ms": 0.802,
+        "nativeSpP95Ms": 1.616,
+        "nativeFtP50Ms": 1.026,
+        "nativeMvcc5Ms": 2.843,
+        "rlSizeKb": 524,
+        "wasmIngestMs": 29.36,
+        "wasmSpP50Ms": 1.219,
+        "wasmFtP50Ms": 1.686
+      },
+      {
+        "tier": "Large (16 ns × 10 svc)",
+        "namespaces": 16,
+        "resources": 663,
+        "nodes": 587,
+        "edges": 572,
+        "pathsFound": 30,
+        "parseMs": 6.2,
+        "compileMs": 1.91,
+        "nativeIngestMs": 54.37,
+        "nativeSpP50Ms": 1.253,
+        "nativeSpP95Ms": 1.803,
+        "nativeFtP50Ms": 2.554,
+        "nativeMvcc5Ms": 4.739,
+        "rlSizeKb": 1152,
+        "wasmIngestMs": 60.15,
+        "wasmSpP50Ms": 1.803,
+        "wasmFtP50Ms": 3.392
+      },
+      {
+        "tier": "Enterprise (32 ns × 12 svc)",
+        "namespaces": 32,
+        "resources": 1559,
+        "nodes": 1379,
+        "edges": 1344,
+        "pathsFound": 54,
+        "parseMs": 4.76,
+        "compileMs": 4.68,
+        "nativeIngestMs": 120.54,
+        "nativeSpP50Ms": 2.214,
+        "nativeSpP95Ms": 3.265,
+        "nativeFtP50Ms": 5.623,
+        "nativeMvcc5Ms": 15.37,
+        "rlSizeKb": 2656,
+        "wasmIngestMs": 131.26,
+        "wasmSpP50Ms": 2.921,
+        "wasmFtP50Ms": 7.091
+      },
+      {
+        "tier": "Scale-2.7k (56 ns × 14 svc)",
+        "namespaces": 56,
+        "resources": 3047,
+        "nodes": 2735,
+        "edges": 2670,
+        "pathsFound": 90,
+        "parseMs": 17.37,
+        "compileMs": 19.37,
+        "nativeIngestMs": 208.28,
+        "nativeSpP50Ms": 3.558,
+        "nativeSpP95Ms": 3.972,
+        "nativeFtP50Ms": 9.312,
+        "nativeMvcc5Ms": 31.13,
+        "rlSizeKb": 5236,
+        "wasmIngestMs": 260.23,
+        "wasmSpP50Ms": 4.541,
+        "wasmFtP50Ms": 13.524
+      },
+      {
+        "tier": "Hyperscale (88 ns × 16 svc)",
+        "namespaces": 88,
+        "resources": 5479,
+        "nodes": 4903,
+        "edges": 4710,
+        "pathsFound": 138,
+        "parseMs": 18.22,
+        "compileMs": 20.55,
+        "nativeIngestMs": 373.24,
+        "nativeSpP50Ms": 5.079,
+        "nativeSpP95Ms": 6.11,
+        "nativeFtP50Ms": 18.474,
+        "nativeMvcc5Ms": 46.601,
+        "rlSizeKb": 9264,
+        "wasmIngestMs": 491.64,
+        "wasmSpP50Ms": 6.997,
+        "wasmFtP50Ms": 27.648
+      },
+      {
+        "tier": "Mega-10k (164 ns × 18 svc)",
+        "namespaces": 164,
+        "resources": 11503,
+        "nodes": 10269,
+        "edges": 9905,
+        "pathsFound": 252,
+        "parseMs": 36.27,
+        "compileMs": 55.68,
+        "nativeIngestMs": 841.84,
+        "nativeSpP50Ms": 9.198,
+        "nativeSpP95Ms": 10.079,
+        "nativeFtP50Ms": 62.913,
+        "nativeMvcc5Ms": 105.728,
+        "rlSizeKb": 19508,
+        "wasmIngestMs": null,
+        "wasmSpP50Ms": null,
+        "wasmFtP50Ms": null
+      }
+    ]
+  }
+}

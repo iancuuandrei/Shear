@@ -1,0 +1,312 @@
+# Kubernetes Goat & Bishop Fox BadPods Benchmark Scenario
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: goat-apps
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: goat-system
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: goat-control-plane
+  labels:
+    node-role.kubernetes.io/control-plane: ""
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: goat-worker-1
+---
+# 1. BadPod: Privileged container escape
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: build-code-sa
+  namespace: goat-apps
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: build-code-deployment
+  namespace: goat-apps
+  labels:
+    app: build-code
+spec:
+  template:
+    metadata:
+      labels:
+        app: build-code
+    spec:
+      nodeName: goat-control-plane
+      serviceAccountName: build-code-sa
+      containers:
+        - name: builder
+          image: madhuakula/k8s-goat-build-code
+          securityContext:
+            privileged: true
+---
+# 2. BadPod: hostPath root mount
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: system-monitor-sa
+  namespace: goat-apps
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: system-monitor
+  namespace: goat-apps
+  labels:
+    app: system-monitor
+spec:
+  template:
+    metadata:
+      labels:
+        app: system-monitor
+    spec:
+      nodeName: goat-worker-1
+      serviceAccountName: system-monitor-sa
+      containers:
+        - name: monitor
+          image: madhuakula/k8s-goat-system-monitor
+      volumes:
+        - name: host-root
+          hostPath:
+            path: /
+---
+# 3. BadPod: hostPID + SYS_PTRACE nsenter escape
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: debug-agent
+  namespace: goat-apps
+  labels:
+    app: debug-agent
+spec:
+  template:
+    metadata:
+      labels:
+        app: debug-agent
+    spec:
+      nodeName: goat-worker-1
+      hostPID: true
+      serviceAccountName: system-monitor-sa
+      containers:
+        - name: debugger
+          image: busybox:1.36
+          securityContext:
+            capabilities:
+              add: ["SYS_PTRACE"]
+---
+# 4. Internet-exposed internal-proxy -> secrets read -> static token -> impersonate system:masters
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: internal-proxy-sa
+  namespace: goat-apps
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: vault-sync-sa
+  namespace: goat-apps
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: vault-sync-token
+  namespace: goat-apps
+  annotations:
+    kubernetes.io/service-account.name: vault-sync-sa
+type: kubernetes.io/service-account-token
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: internal-proxy
+  namespace: goat-apps
+  labels:
+    app: internal-proxy
+spec:
+  template:
+    metadata:
+      labels:
+        app: internal-proxy
+    spec:
+      nodeName: goat-worker-1
+      serviceAccountName: internal-proxy-sa
+      containers:
+        - name: proxy
+          image: madhuakula/k8s-goat-internal-proxy
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: internal-proxy-svc
+  namespace: goat-apps
+spec:
+  type: NodePort
+  selector:
+    app: internal-proxy
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: secret-reader-role
+  namespace: goat-apps
+rules:
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: proxy-reads-secrets
+  namespace: goat-apps
+subjects:
+  - kind: ServiceAccount
+    name: internal-proxy-sa
+    namespace: goat-apps
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: secret-reader-role
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: impersonate-masters-role
+rules:
+  - apiGroups: [""]
+    resources: ["groups"]
+    verbs: ["impersonate"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: vault-sync-impersonator
+subjects:
+  - kind: ServiceAccount
+    name: vault-sync-sa
+    namespace: goat-apps
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: impersonate-masters-role
+---
+# 5. Aggregated ClusterRole Hijack + CSR Approval Takeover
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: cert-bot-sa
+  namespace: goat-system
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cert-bot
+  namespace: goat-system
+  labels:
+    app: cert-bot
+spec:
+  template:
+    metadata:
+      labels:
+        app: cert-bot
+    spec:
+      nodeName: goat-worker-1
+      serviceAccountName: cert-bot-sa
+      containers:
+        - name: cert-bot
+          image: acme/cert-bot:1.0
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: csr-auto-approver
+rules:
+  - apiGroups: ["certificates.k8s.io"]
+    resources: ["certificatesigningrequests"]
+    verbs: ["create", "get", "list"]
+  - apiGroups: ["certificates.k8s.io"]
+    resources: ["certificatesigningrequests/approval"]
+    verbs: ["update"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: cert-bot-csr-binding
+subjects:
+  - kind: ServiceAccount
+    name: cert-bot-sa
+    namespace: goat-system
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: csr-auto-approver
+---
+# 6. Aggregated ClusterRole inheritance chain
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: platform-ops-aggregated
+aggregationRule:
+  clusterRoleSelectors:
+    - matchLabels:
+        rbac.kubecut.io/aggregate-to-ops: "true"
+rules: []
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: ops-webhook-extension
+  labels:
+    rbac.kubecut.io/aggregate-to-ops: "true"
+rules:
+  - apiGroups: ["admissionregistration.k8s.io"]
+    resources: ["mutatingwebhookconfigurations"]
+    verbs: ["get", "create", "patch"]
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: ops-dashboard-sa
+  namespace: goat-system
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ops-dashboard
+  namespace: goat-system
+  labels:
+    app: ops-dashboard
+spec:
+  template:
+    metadata:
+      labels:
+        app: ops-dashboard
+    spec:
+      nodeName: goat-worker-1
+      serviceAccountName: ops-dashboard-sa
+      containers:
+        - name: ui
+          image: acme/ops-ui:2.1
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: ops-dashboard-agg-binding
+subjects:
+  - kind: ServiceAccount
+    name: ops-dashboard-sa
+    namespace: goat-system
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: platform-ops-aggregated

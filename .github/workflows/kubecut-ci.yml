@@ -1,0 +1,110 @@
+name: KubeCut CI & Attack-Path Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-audit:
+    name: Build, Test, Relate Benchmarks & Security Gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build @kubecut/core, @kubecut/cli, and @kubecut/web (WASM)
+        run: npm run build
+
+      - name: Run unit & security-regression tests (Vitest)
+        run: npm test
+
+      - name: Run 30-scenario Relate accuracy & 587-node scale check
+        run: npm run benchmark
+
+      - name: Audit committed single-file Relate stores (.rl), SARIF 2.1.0 & bash-safe fix plan
+        run: |
+          node packages/cli/dist/index.js summary stores/acme-prod-eks.rl --no-color
+          node packages/cli/dist/index.js explain stores/acme-prod-eks.rl crb:release-deployer-rbac-binding --no-color
+          node packages/cli/dist/index.js audit stores/acme-prod-eks.rl --format sarif --out kubecut.sarif
+          node -e "const s = JSON.parse(require('fs').readFileSync('kubecut.sarif','utf8')); if (s.version !== '2.1.0' || !s.runs?.[0]?.results?.length) process.exit(1); console.log('SARIF 2.1.0 valid:', s.runs[0].results.length, 'findings');"
+          node packages/cli/dist/index.js fix stores/acme-prod-eks.rl --out fix-plan.sh
+          bash -n fix-plan.sh
+
+      - name: Verify CI policy exit codes (stdin --fail-on-toxic & PR diff --fail-on-new)
+        run: |
+          set +e
+          cat examples/acme-prod-eks.yaml | node packages/cli/dist/index.js scan - --audit --format json --fail-on-toxic > /dev/null
+          TOXIC_EXIT=$?
+          node packages/cli/dist/index.js diff examples/pr-diff/base.yaml examples/pr-diff/head-risky-pr.yaml --fail-on-new --format markdown > /dev/null
+          DIFF_FAIL_EXIT=$?
+          node packages/cli/dist/index.js diff examples/pr-diff/base.yaml examples/pr-diff/base.yaml --fail-on-new > /dev/null
+          DIFF_PASS_EXIT=$?
+          set -e
+          echo "Exit codes -> toxic=$TOXIC_EXIT (expect 2), diff_fail=$DIFF_FAIL_EXIT (expect 1), diff_pass=$DIFF_PASS_EXIT (expect 0)"
+          test "$TOXIC_EXIT" -eq 2
+          test "$DIFF_FAIL_EXIT" -eq 1
+          test "$DIFF_PASS_EXIT" -eq 0
+
+      - name: Verify documentation links & Relate Hackathon README structure
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const mdFiles = [
+              "README.md", "AGENTS.md", "CONTRIBUTING.md", "SECURITY.md", "TESTING.md",
+              "docs/getting-started.md", "docs/architecture.md", "docs/benchmarks.md",
+              "docs/mcp-and-agents.md", "docs/attack-primitives.md"
+            ];
+            let broken = 0;
+            for (const file of mdFiles) {
+              const txt = fs.readFileSync(file, "utf8");
+              const dir = path.dirname(file);
+              const refs = [
+                ...[...txt.matchAll(/\]\(([^)#\s]+)(?:#[^)]*)?\)/g)].map(m => m[1]),
+                ...[...txt.matchAll(/(?:src|srcset|href)="([^"#\s]+)(?:#[^"]*)?"/g)].map(m => m[1]),
+              ];
+              for (const r of refs) {
+                if (/^https?:|^mailto:/.test(r)) continue;
+                if (!fs.existsSync(path.resolve(dir, r))) {
+                  console.error("BROKEN:", file, "->", r);
+                  broken++;
+                }
+              }
+            }
+            const readme = fs.readFileSync("README.md", "utf8");
+            const required = ["## Use case", "## How it uses Relate", "- **Mode:**", "- **Why this mode:**", "- **What the graph models:**", "## Setup and run", "## Where the data lives"];
+            const missing = required.filter(s => !readme.includes(s));
+            if (broken > 0 || missing.length > 0) {
+              console.error({ broken, missing });
+              process.exit(1);
+            }
+            console.log("Docs & hackathon checklist verified cleanly.");
+          '
+
+      - name: Upload SARIF & remediation script artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: kubecut-audit-artifacts
+          path: |
+            kubecut.sarif
+            fix-plan.sh
+          retention-days: 14

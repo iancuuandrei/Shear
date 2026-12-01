@@ -1,0 +1,447 @@
+{
+  "fetchedAt": "2026-12-01T17:06:55.475Z",
+  "sources": [
+    {
+      "corpus": "datadog-kubehound",
+      "repo": "DataDog/KubeHound",
+      "url": "https://github.com/DataDog/KubeHound",
+      "license": "Apache-2.0",
+      "commitSha": "2a0de2661bd3db5e1dc6117efec47fe3995f6752",
+      "fileCount": 24,
+      "description": "Official Datadog KubeHound system-test attack manifests"
+    },
+    {
+      "corpus": "bishopfox-badpods",
+      "repo": "BishopFox/badPods",
+      "url": "https://github.com/BishopFox/badPods",
+      "license": "MIT",
+      "commitSha": "107e5d8c23375edb27d723c112a36c93547afef8",
+      "fileCount": 128,
+      "description": "All 128 Bishop Fox BadPods manifests (112 vulnerable across 7 attack categories + 16 nothing-allowed safe controls)"
+    },
+    {
+      "corpus": "kubernetes-goat",
+      "repo": "madhuakula/kubernetes-goat",
+      "url": "https://github.com/madhuakula/kubernetes-goat",
+      "license": "MIT",
+      "commitSha": "723a0db478f050d173d23b4ce5044b65bce0bdd0",
+      "fileCount": 16,
+      "description": "Official Kubernetes Goat vulnerable-by-design scenario manifests"
+    },
+    {
+      "corpus": "cncf-production/ingress-nginx.yaml",
+      "repo": "kubernetes/ingress-nginx",
+      "url": "https://github.com/kubernetes/ingress-nginx",
+      "license": "Apache-2.0",
+      "commitSha": "dbb11b92ddb77bee9c35e462479129354c84f939",
+      "fileCount": 1,
+      "bytes": 16384,
+      "description": "Official Kubernetes Ingress-NGINX Cloud Controller deployment manifest"
+    },
+    {
+      "corpus": "cncf-production/kubernetes-dashboard.yaml",
+      "repo": "kubernetes/dashboard",
+      "url": "https://github.com/kubernetes/dashboard",
+      "license": "Apache-2.0",
+      "commitSha": "42deb6b32a27296ac47d1f9839a68fab6053e5fc",
+      "fileCount": 1,
+      "bytes": 7621,
+      "description": "Official Kubernetes Dashboard v2.7.0 recommended deployment manifest"
+    },
+    {
+      "corpus": "cncf-production/argocd-core-install.yaml",
+      "repo": "argoproj/argo-cd",
+      "url": "https://github.com/argoproj/argo-cd",
+      "license": "Apache-2.0",
+      "commitSha": "559db620ab261a327f050a449ef75c71faeb8824",
+      "fileCount": 1,
+      "bytes": 72956,
+      "description": "Official Argo CD core-install manifest (RBAC, ServiceAccounts, Deployments, StatefulSets)"
+    },
+    {
+      "corpus": "checkov-k8s",
+      "repo": "bridgecrewio/checkov",
+      "url": "https://github.com/bridgecrewio/checkov",
+      "license": "Apache-2.0",
+      "commitSha": "e03636b",
+      "fileCount": 37,
+      "description": "Checkov official Kubernetes RBAC & Container Escape PASS/FAIL ground-truth YAML fixtures"
+    },
+    {
+      "corpus": "bishopfox-iam-vulnerable",
+      "repo": "BishopFox/iam-vulnerable",
+      "url": "https://github.com/BishopFox/iam-vulnerable",
+      "license": "MIT",
+      "commitSha": "0f29866",
+      "fileCount": 34,
+      "description": "Bishop Fox iam-vulnerable official 34 AWS IAM privilege-escalation policy definitions"
+    },
+    {
+      "corpus": "cncf-production/metrics-server.yaml",
+      "repo": "kubernetes-sigs/metrics-server",
+      "url": "https://github.com/kubernetes-sigs/metrics-server",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml",
+      "fileCount": 1,
+      "storedBytes": 4330,
+      "description": "Kubernetes Metrics Server official release manifest"
+    },
+    {
+      "corpus": "cncf-production/cert-manager.yaml",
+      "repo": "cert-manager/cert-manager",
+      "url": "https://github.com/cert-manager/cert-manager",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/cert-manager/cert-manager/releases/latest/download/cert-manager.yaml",
+      "fileCount": 1,
+      "storedBytes": 38090,
+      "description": "CNCF cert-manager official release manifest (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/opa-gatekeeper.yaml",
+      "repo": "open-policy-agent/gatekeeper",
+      "url": "https://github.com/open-policy-agent/gatekeeper",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://raw.githubusercontent.com/open-policy-agent/gatekeeper/master/deploy/gatekeeper.yaml",
+      "fileCount": 1,
+      "storedBytes": 14375,
+      "description": "CNCF OPA Gatekeeper official deploy manifest (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/metallb-native.yaml",
+      "repo": "metallb/metallb",
+      "url": "https://github.com/metallb/metallb",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://raw.githubusercontent.com/metallb/metallb/main/config/manifests/metallb-native.yaml",
+      "fileCount": 1,
+      "storedBytes": 93530,
+      "description": "CNCF MetalLB native official manifest"
+    },
+    {
+      "corpus": "cncf-production/argo-workflows.yaml",
+      "repo": "argoproj/argo-workflows",
+      "url": "https://github.com/argoproj/argo-workflows",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/argoproj/argo-workflows/releases/latest/download/quick-start-minimal.yaml",
+      "fileCount": 1,
+      "storedBytes": 25500,
+      "description": "CNCF Argo Workflows official quick-start manifest (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/prometheus-operator.yaml",
+      "repo": "prometheus-operator/prometheus-operator",
+      "url": "https://github.com/prometheus-operator/prometheus-operator",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://raw.githubusercontent.com/prometheus-operator/prometheus-operator/main/bundle.yaml",
+      "fileCount": 1,
+      "storedBytes": 5463,
+      "description": "CNCF Prometheus Operator official bundle manifest (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/flux2-install.yaml",
+      "repo": "fluxcd/flux2",
+      "url": "https://github.com/fluxcd/flux2",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/fluxcd/flux2/releases/latest/download/install.yaml",
+      "fileCount": 1,
+      "storedBytes": 26945,
+      "description": "CNCF Flux v2 official release install manifest (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/online-boutique.yaml",
+      "repo": "GoogleCloudPlatform/microservices-demo",
+      "url": "https://github.com/GoogleCloudPlatform/microservices-demo",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://raw.githubusercontent.com/GoogleCloudPlatform/microservices-demo/main/release/kubernetes-manifests.yaml",
+      "fileCount": 1,
+      "storedBytes": 22638,
+      "description": "Google Cloud Online Boutique (12-microservice reference production app)"
+    },
+    {
+      "corpus": "cncf-production/sock-shop.yaml",
+      "repo": "microservices-demo/microservices-demo",
+      "url": "https://github.com/microservices-demo/microservices-demo",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://raw.githubusercontent.com/microservices-demo/microservices-demo/master/deploy/kubernetes/complete-demo.yaml",
+      "fileCount": 1,
+      "storedBytes": 17814,
+      "description": "Weaveworks Sock Shop (13-microservice production cluster)"
+    },
+    {
+      "corpus": "cncf-production/istio-bookinfo.yaml",
+      "repo": "istio/istio",
+      "url": "https://github.com/istio/istio",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://raw.githubusercontent.com/istio/istio/master/samples/bookinfo/platform/kube/bookinfo.yaml",
+      "fileCount": 1,
+      "storedBytes": 7799,
+      "description": "Istio Bookinfo reference production microservices application"
+    },
+    {
+      "corpus": "cncf-production/calico-cni.yaml",
+      "repo": "projectcalico/calico",
+      "url": "https://github.com/projectcalico/calico",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://raw.githubusercontent.com/projectcalico/calico/master/manifests/calico.yaml",
+      "fileCount": 1,
+      "storedBytes": 40656,
+      "description": "Project Calico CNI DaemonSet & kube-controllers production manifest"
+    },
+    {
+      "corpus": "cncf-production/flannel-cni.yaml",
+      "repo": "flannel-io/flannel",
+      "url": "https://github.com/flannel-io/flannel",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://raw.githubusercontent.com/flannel-io/flannel/master/Documentation/kube-flannel.yml",
+      "fileCount": 1,
+      "storedBytes": 4860,
+      "description": "Flannel CNI DaemonSet & RBAC official manifest"
+    },
+    {
+      "corpus": "cncf-production/kyverno.yaml",
+      "repo": "kyverno/kyverno",
+      "url": "https://github.com/kyverno/kyverno",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/kyverno/kyverno/releases/latest/download/install.yaml",
+      "fileCount": 1,
+      "storedBytes": 69411,
+      "description": "CNCF Kyverno Policy Engine official release manifest (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/tekton-pipelines.yaml",
+      "repo": "tektoncd/pipeline",
+      "url": "https://github.com/tektoncd/pipeline",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://storage.googleapis.com/tekton-releases/pipeline/latest/release.yaml",
+      "fileCount": 1,
+      "storedBytes": 113803,
+      "description": "CDF Tekton Pipelines CI/CD official release manifest (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/sealed-secrets.yaml",
+      "repo": "bitnami-labs/sealed-secrets",
+      "url": "https://github.com/bitnami-labs/sealed-secrets",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/bitnami-labs/sealed-secrets/releases/latest/download/controller.yaml",
+      "fileCount": 1,
+      "storedBytes": 11466,
+      "description": "Bitnami Sealed Secrets official controller manifest"
+    },
+    {
+      "corpus": "cncf-production/argo-rollouts.yaml",
+      "repo": "argoproj/argo-rollouts",
+      "url": "https://github.com/argoproj/argo-rollouts",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/argoproj/argo-rollouts/releases/latest/download/install.yaml",
+      "fileCount": 1,
+      "storedBytes": 7716,
+      "description": "CNCF Argo Rollouts progressive delivery operator (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/keda-core.yaml",
+      "repo": "kedacore/keda",
+      "url": "https://github.com/kedacore/keda",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/kedacore/keda/releases/download/v2.21.1/keda-2.21.1-core.yaml",
+      "fileCount": 1,
+      "storedBytes": 12672,
+      "description": "CNCF KEDA v2.21.1 event-driven autoscaler core manifest"
+    },
+    {
+      "corpus": "cncf-production/knative-serving.yaml",
+      "repo": "knative/serving",
+      "url": "https://github.com/knative/serving",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/knative/serving/releases/latest/download/serving-core.yaml",
+      "fileCount": 1,
+      "storedBytes": 110427,
+      "description": "CNCF Knative Serving serverless platform core manifest"
+    },
+    {
+      "corpus": "cncf-production/longhorn.yaml",
+      "repo": "longhorn/longhorn",
+      "url": "https://github.com/longhorn/longhorn",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://raw.githubusercontent.com/longhorn/longhorn/master/deploy/longhorn.yaml",
+      "fileCount": 1,
+      "storedBytes": 30497,
+      "description": "CNCF Longhorn distributed block storage CSI operator (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/contour.yaml",
+      "repo": "projectcontour/contour",
+      "url": "https://github.com/projectcontour/contour",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://projectcontour.io/quickstart/contour.yaml",
+      "fileCount": 1,
+      "storedBytes": 19154,
+      "description": "CNCF Contour Envoy Ingress controller official quickstart manifest (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/local-path-provisioner.yaml",
+      "repo": "rancher/local-path-provisioner",
+      "url": "https://github.com/rancher/local-path-provisioner",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://raw.githubusercontent.com/rancher/local-path-provisioner/master/deploy/local-path-storage.yaml",
+      "fileCount": 1,
+      "storedBytes": 4547,
+      "description": "Rancher Local Path Provisioner CSI official manifest"
+    },
+    {
+      "corpus": "trivy-k8s",
+      "repo": "aquasecurity/trivy-checks",
+      "url": "https://github.com/aquasecurity/trivy-checks",
+      "license": "Apache-2.0",
+      "commitSha": "0385b946785d",
+      "fileCount": 8,
+      "description": "Aqua Security Trivy official Kubernetes good/bad YAML misconfiguration fixtures"
+    },
+    {
+      "corpus": "kubescape-regolibrary",
+      "repo": "kubescape/regolibrary",
+      "url": "https://github.com/kubescape/regolibrary",
+      "license": "Apache-2.0",
+      "commitSha": "5f8ae7e018b6",
+      "fileCount": 218,
+      "description": "CNCF Kubescape official NSA-CISA & MITRE ATT&CK Kubernetes rule test fixtures (input + expected.json)"
+    },
+    {
+      "corpus": "cloudgoat-aws",
+      "repo": "RhinoSecurityLabs/cloudgoat",
+      "url": "https://github.com/RhinoSecurityLabs/cloudgoat",
+      "license": "BSD-3-Clause",
+      "commitSha": "8b0895b6e849",
+      "fileCount": 24,
+      "description": "Rhino Security Labs CloudGoat official AWS IAM privilege escalation scenario Terraform + policy definitions"
+    },
+    {
+      "corpus": "cncf-production/envoy-gateway.yaml",
+      "repo": "envoyproxy/gateway",
+      "url": "https://github.com/envoyproxy/gateway",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/envoyproxy/gateway/releases/latest/download/install.yaml",
+      "fileCount": 1,
+      "storedBytes": 23059,
+      "description": "CNCF Envoy Gateway API control plane manifest (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/opentelemetry-operator.yaml",
+      "repo": "open-telemetry/opentelemetry-operator",
+      "url": "https://github.com/open-telemetry/opentelemetry-operator",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/open-telemetry/opentelemetry-operator/releases/latest/download/opentelemetry-operator.yaml",
+      "fileCount": 1,
+      "storedBytes": 16987,
+      "description": "CNCF OpenTelemetry Operator auto-instrumentation & webhook manifest (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/cloudnative-pg.yaml",
+      "repo": "cloudnative-pg/cloudnative-pg",
+      "url": "https://github.com/cloudnative-pg/cloudnative-pg",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://raw.githubusercontent.com/cloudnative-pg/cloudnative-pg/release-1.27/releases/cnpg-1.27.4.yaml",
+      "fileCount": 1,
+      "storedBytes": 33588,
+      "description": "CNCF CloudNativePG stateful PostgreSQL operator manifest (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/kubevirt-operator.yaml",
+      "repo": "kubevirt/kubevirt",
+      "url": "https://github.com/kubevirt/kubevirt",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/kubevirt/kubevirt/releases/latest/download/kubevirt-operator.yaml",
+      "fileCount": 1,
+      "storedBytes": 29694,
+      "description": "CNCF KubeVirt VM/hypervisor operator manifest (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/aws-load-balancer-controller.yaml",
+      "repo": "kubernetes-sigs/aws-load-balancer-controller",
+      "url": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/kubernetes-sigs/aws-load-balancer-controller/releases/download/v2.14.1/v2_14_1_full.yaml",
+      "fileCount": 1,
+      "storedBytes": 47973,
+      "description": "AWS EKS Load Balancer Controller official manifest (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/aws-cluster-autoscaler.yaml",
+      "repo": "kubernetes/autoscaler",
+      "url": "https://github.com/kubernetes/autoscaler",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://raw.githubusercontent.com/kubernetes/autoscaler/master/cluster-autoscaler/cloudprovider/aws/examples/cluster-autoscaler-autodiscover.yaml",
+      "fileCount": 1,
+      "storedBytes": 5409,
+      "description": "Kubernetes Cluster Autoscaler for AWS EKS official autodiscover manifest"
+    },
+    {
+      "corpus": "cncf-production/azure-workload-identity.yaml",
+      "repo": "Azure/azure-workload-identity",
+      "url": "https://github.com/Azure/azure-workload-identity",
+      "license": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Azure/azure-workload-identity/main/deploy/azure-wi-webhook.yaml",
+      "fileCount": 1,
+      "storedBytes": 6284,
+      "description": "Microsoft Azure AKS Workload Identity mutating webhook manifest"
+    },
+    {
+      "corpus": "cncf-production/strimzi-kafka-operator.yaml",
+      "repo": "strimzi/strimzi-kafka-operator",
+      "url": "https://github.com/strimzi/strimzi-kafka-operator",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/strimzi/strimzi-kafka-operator/releases/latest/download/strimzi-cluster-operator-0.45.0.yaml",
+      "fileCount": 1,
+      "storedBytes": 20537,
+      "description": "CNCF Strimzi Kafka Operator production manifest (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/spiffe-spire.yaml",
+      "repo": "spiffe/spire-tutorials",
+      "url": "https://github.com/spiffe/spire-tutorials",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://raw.githubusercontent.com/spiffe/spire-tutorials/main/k8s/quickstart/spire-namespace.yaml",
+      "fileCount": 8,
+      "storedBytes": 7217,
+      "description": "CNCF SPIFFE/SPIRE zero-trust workload identity server + DaemonSet agent"
+    },
+    {
+      "corpus": "cncf-production/fluent-bit-logging.yaml",
+      "repo": "fluent/fluent-bit-kubernetes-logging",
+      "url": "https://github.com/fluent/fluent-bit-kubernetes-logging",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://raw.githubusercontent.com/fluent/fluent-bit-kubernetes-logging/master/fluent-bit-service-account.yaml",
+      "fileCount": 4,
+      "storedBytes": 2724,
+      "description": "CNCF Fluent Bit Kubernetes node logging DaemonSet & RBAC"
+    },
+    {
+      "corpus": "cncf-production/kube-state-metrics.yaml",
+      "repo": "kubernetes/kube-state-metrics",
+      "url": "https://github.com/kubernetes/kube-state-metrics",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://raw.githubusercontent.com/kubernetes/kube-state-metrics/main/examples/standard/service-account.yaml",
+      "fileCount": 5,
+      "storedBytes": 5862,
+      "description": "Kubernetes kube-state-metrics gold-standard read-only hardened control"
+    },
+    {
+      "corpus": "cloud-iam-production/salesforce-cloudsplaining-authz.json",
+      "repo": "salesforce/cloudsplaining",
+      "url": "https://github.com/salesforce/cloudsplaining",
+      "license": "BSD-3-Clause",
+      "sourceUrl": "https://raw.githubusercontent.com/salesforce/cloudsplaining/master/examples/files/example.json",
+      "fileCount": 1,
+      "storedBytes": 823925,
+      "description": "Real multi-role AWS get-account-authorization-details JSON benchmark from Salesforce Cloudsplaining"
+    },
+    {
+      "corpus": "cloud-iam-production/aws-alb-controller-iam-policy.json",
+      "repo": "kubernetes-sigs/aws-load-balancer-controller",
+      "url": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/main/docs/install/iam_policy.json",
+      "fileCount": 1,
+      "storedBytes": 9018,
+      "description": "Official AWS Load Balancer Controller production IRSA IAM policy (real non-admin control)"
+    }
+  ]
+}

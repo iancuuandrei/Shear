@@ -1,0 +1,27 @@
+{
+  "name": "kubecut",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero-server Kubernetes & Cloud IAM attack-path graph and choke-point remediation engine powered by Relate by Neo4j",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=@kubecut/core && npm run build --workspace=@kubecut/cli && npm run build --workspace=@kubecut/web",
+    "build:core": "npm run build --workspace=@kubecut/core",
+    "build:cli": "npm run build --workspace=@kubecut/cli",
+    "build:web": "npm run build --workspace=@kubecut/web",
+    "dev:web": "npm run dev --workspace=@kubecut/web",
+    "test": "npm run test --workspace=@kubecut/core",
+    "benchmark": "node packages/cli/dist/index.js benchmark",
+    "benchmark:full": "node scripts/run-full-benchmarks.mjs",
+    "benchmark:enterprise": "node scripts/install-enterprise-scanners.mjs && node scripts/run-enterprise-head-to-head.mjs",
+    "fetch:corpora": "node scripts/fetch-corpora.mjs && node scripts/fetch-extra-corpora.mjs && node scripts/fetch-production-corpora.mjs && node scripts/fetch-enterprise-extras.mjs",
+    "generate:stores": "node packages/cli/dist/index.js generate-stores",
+    "generate:visuals": "node scripts/generate-visuals.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}

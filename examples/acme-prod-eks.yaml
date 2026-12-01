@@ -1,0 +1,468 @@
+# Acme FinTech Production EKS Cluster (Multi-Namespace + AWS IRSA)
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: edge
+  labels:
+    pod-security.kubernetes.io/enforce: baseline
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: payments
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: platform-ci
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: observability
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: eks-control-plane-1
+  labels:
+    node-role.kubernetes.io/control-plane: ""
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: eks-worker-prod-1
+  annotations:
+    kubecut.io/instance-profile-arn: arn:aws:iam::111122223333:role/eks-node-instance-role
+---
+apiVersion: v1
+kind: Node
+metadata:
+  name: eks-worker-prod-2
+---
+# --- EDGE NAMESPACE (Internet-Facing Workloads) ---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: edge-gateway-sa
+  namespace: edge
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: checkout-api-sa
+  namespace: edge
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::111122223333:role/eks-checkout-irsa
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: static-docs-sa
+  namespace: edge
+automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: edge-gateway
+  namespace: edge
+  labels:
+    app: edge-gateway
+spec:
+  template:
+    metadata:
+      labels:
+        app: edge-gateway
+    spec:
+      nodeName: eks-worker-prod-1
+      serviceAccountName: edge-gateway-sa
+      containers:
+        - name: gateway
+          image: acme/edge-gateway:2.14.0
+          envFrom:
+            - secretRef:
+                name: gateway-legacy-token
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout-api
+  namespace: edge
+  labels:
+    app: checkout-api
+spec:
+  template:
+    metadata:
+      labels:
+        app: checkout-api
+    spec:
+      nodeName: eks-worker-prod-2
+      serviceAccountName: checkout-api-sa
+      containers:
+        - name: checkout
+          image: acme/checkout-api:4.3.1
+---
+# Hardened negative control: automount disabled + NetworkPolicy default-deny
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: static-docs
+  namespace: edge
+  labels:
+    app: static-docs
+spec:
+  template:
+    metadata:
+      labels:
+        app: static-docs
+    spec:
+      nodeName: eks-worker-prod-2
+      serviceAccountName: static-docs-sa
+      automountServiceAccountToken: false
+      containers:
+        - name: nginx
+          image: nginx:1.27-alpine
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: deny-static-docs-ingress
+  namespace: edge
+spec:
+  podSelector:
+    matchLabels:
+      app: static-docs
+  policyTypes:
+    - Ingress
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: edge-gateway-svc
+  namespace: edge
+spec:
+  type: ClusterIP
+  selector:
+    app: edge-gateway
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: public-api-ingress
+  namespace: edge
+spec:
+  rules:
+    - http:
+        paths:
+          - path: /api
+            backend:
+              service:
+                name: edge-gateway-svc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: checkout-public-lb
+  namespace: edge
+spec:
+  type: LoadBalancer
+  selector:
+    app: checkout-api
+---
+# Legacy static ServiceAccount token mounted in edge-gateway (creates fallback bypass!)
+apiVersion: v1
+kind: Secret
+metadata:
+  name: gateway-legacy-token
+  namespace: edge
+  annotations:
+    kubernetes.io/service-account.name: debug-relay-sa
+type: kubernetes.io/service-account-token
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: debug-relay-sa
+  namespace: edge
+---
+# --- PLATFORM-CI NAMESPACE (Choke Point Hub) ---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: ci-runner-sa
+  namespace: platform-ci
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: release-deployer-sa
+  namespace: platform-ci
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::111122223333:role/eks-release-deployer
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ci-runner
+  namespace: platform-ci
+  labels:
+    app: ci-runner
+spec:
+  template:
+    metadata:
+      labels:
+        app: ci-runner
+    spec:
+      nodeName: eks-worker-prod-1
+      serviceAccountName: ci-runner-sa
+      containers:
+        - name: runner
+          image: acme/ci-runner:1.9.0
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: release-deployer
+  namespace: platform-ci
+  labels:
+    app: release-deployer
+spec:
+  template:
+    metadata:
+      labels:
+        app: release-deployer
+    spec:
+      nodeName: eks-worker-prod-1
+      serviceAccountName: release-deployer-sa
+      containers:
+        - name: deployer
+          image: acme/deployer:3.2.0
+---
+# --- PAYMENTS NAMESPACE (Restricted PSA, Sensitive Secrets) ---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: ledger-worker-sa
+  namespace: payments
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: stripe-live-keys
+  namespace: payments
+stringData:
+  STRIPE_SECRET: sk_live_redacted
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ledger-worker
+  namespace: payments
+  labels:
+    app: ledger-worker
+spec:
+  template:
+    metadata:
+      labels:
+        app: ledger-worker
+    spec:
+      nodeName: eks-worker-prod-2
+      serviceAccountName: ledger-worker-sa
+      containers:
+        - name: ledger
+          image: acme/ledger:5.0.2
+          envFrom:
+            - secretRef:
+                name: stripe-live-keys
+---
+# --- OBSERVABILITY NAMESPACE (Container Escape DaemonSet) ---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: fluent-bit-sa
+  namespace: observability
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: fluent-bit-collector
+  namespace: observability
+  labels:
+    app: fluent-bit
+spec:
+  template:
+    metadata:
+      labels:
+        app: fluent-bit
+    spec:
+      serviceAccountName: fluent-bit-sa
+      containers:
+        - name: fluent-bit
+          image: fluent/fluent-bit:3.1
+          volumeMounts:
+            - name: containerd-sock
+              mountPath: /run/containerd/containerd.sock
+      volumes:
+        - name: containerd-sock
+          hostPath:
+            path: /run/containerd/containerd.sock
+---
+# --- RBAC ROLES & BINDINGS (Multi-Hop Escalation Chains) ---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: pod-diagnostics-exec
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "pods/log"]
+    verbs: ["get", "list"]
+  - apiGroups: [""]
+    resources: ["pods/exec"]
+    verbs: ["create"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: edge-can-exec-ci
+  namespace: platform-ci
+subjects:
+  - kind: ServiceAccount
+    name: edge-gateway-sa
+    namespace: edge
+  - kind: ServiceAccount
+    name: debug-relay-sa
+    namespace: edge
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: pod-diagnostics-exec
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: ci-token-minter
+  namespace: platform-ci
+rules:
+  - apiGroups: [""]
+    resources: ["serviceaccounts/token"]
+    verbs: ["create"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: ci-runner-mint-tokens
+  namespace: platform-ci
+subjects:
+  - kind: ServiceAccount
+    name: ci-runner-sa
+    namespace: platform-ci
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: ci-token-minter
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: release-rbac-operator
+rules:
+  - apiGroups: ["rbac.authorization.k8s.io"]
+    resources: ["clusterrolebindings"]
+    verbs: ["get", "list", "create", "patch"]
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: release-deployer-rbac-binding
+subjects:
+  - kind: ServiceAccount
+    name: release-deployer-sa
+    namespace: platform-ci
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: release-rbac-operator
+---
+# Safe read-only Role for ledger-worker (Negative Control)
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: ledger-config-reader
+  namespace: payments
+rules:
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: ledger-config-binding
+  namespace: payments
+subjects:
+  - kind: ServiceAccount
+    name: ledger-worker-sa
+    namespace: payments
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: ledger-config-reader
+---
+# --- AWS IAM ROLES (Cloud Control Plane Breakout via IRSA + AssumeRole) ---
+apiVersion: cloud.kubecut.io/v1
+kind: CloudIAMRole
+metadata:
+  name: eks-checkout-irsa
+spec:
+  provider: aws
+  arn: arn:aws:iam::111122223333:role/eks-checkout-irsa
+  policies:
+    - effect: Allow
+      actions: ["s3:GetObject", "dynamodb:Query"]
+      resources: ["arn:aws:s3:::acme-checkout/*"]
+    - effect: Allow
+      actions: ["sts:AssumeRole"]
+      resources: ["arn:aws:iam::111122223333:role/eks-platform-infra"]
+---
+apiVersion: cloud.kubecut.io/v1
+kind: CloudIAMRole
+metadata:
+  name: eks-platform-infra
+spec:
+  provider: aws
+  arn: arn:aws:iam::111122223333:role/eks-platform-infra
+  policies:
+    - effect: Allow
+      actions: ["iam:AttachRolePolicy", "ec2:DescribeInstances"]
+      resources: ["*"]
+---
+apiVersion: cloud.kubecut.io/v1
+kind: CloudIAMRole
+metadata:
+  name: eks-release-deployer
+spec:
+  provider: aws
+  arn: arn:aws:iam::111122223333:role/eks-release-deployer
+  managedPolicyArns:
+    - arn:aws:iam::aws:policy/AdministratorAccess
+---
+apiVersion: cloud.kubecut.io/v1
+kind: CloudIAMRole
+metadata:
+  name: eks-node-instance-role
+spec:
+  provider: aws
+  arn: arn:aws:iam::111122223333:role/eks-node-instance-role
+  policies:
+    - effect: Allow
+      actions: ["ecr:GetAuthorizationToken", "s3:ListBucket"]
+      resources: ["*"]

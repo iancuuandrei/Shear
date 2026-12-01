@@ -1,0 +1,473 @@
+{
+  "generatedAt": "2026-12-01T19:02:22.761Z",
+  "methodology": "apples-to-apples-security-only-fair-cli-cold-start",
+  "totalWallSeconds": 178.26,
+  "environment": {
+    "node": "v25.9.0",
+    "platform": "win32-x64",
+    "scanners": {
+      "kubecut": "1.0.0 (@relate/relate 1.5.0, full Node CLI cold-start)",
+      "trivy": "v0.77.0 (--skip-check-update --ignorefile trivy-security-only.ignore)",
+      "kubescape": "v4.0.21 (scan control <22 security-only controls>, offline artifacts)",
+      "kubeLinter": "v0.8.3 (--do-not-auto-add-defaults --include <9 security checks>)",
+      "polaris": "v10.2.7 (--config polaris-security-only.yaml, 6 security checks)"
+    }
+  },
+  "benchmarks": {
+    "badPods128": {
+      "corpus": "BishopFox/badPods (128 verbatim MIT third-party manifests)",
+      "tools": {
+        "kubecut": {
+          "total": 128,
+          "correct": 128,
+          "accuracyPct": 100,
+          "precisionPct": 100,
+          "recallPct": 100,
+          "tp": 112,
+          "tn": 16,
+          "fp": 0,
+          "fn": 0,
+          "cliColdMs": 364,
+          "inProcessMs": 178.4,
+          "securityAlerts": 112
+        },
+        "trivy": {
+          "total": 128,
+          "correct": 128,
+          "accuracyPct": 100,
+          "precisionPct": 100,
+          "recallPct": 100,
+          "tp": 112,
+          "tn": 16,
+          "fp": 0,
+          "fn": 0,
+          "cliColdMs": 3256.6,
+          "securityAlerts": 226
+        },
+        "kubescape": {
+          "total": 128,
+          "correct": 114,
+          "accuracyPct": 89.1,
+          "precisionPct": 100,
+          "recallPct": 87.5,
+          "tp": 98,
+          "tn": 16,
+          "fp": 0,
+          "fn": 14,
+          "cliColdMs": 3127,
+          "securityAlerts": 254
+        },
+        "kubeLinter": {
+          "total": 128,
+          "correct": 128,
+          "accuracyPct": 100,
+          "precisionPct": 100,
+          "recallPct": 100,
+          "tp": 112,
+          "tn": 16,
+          "fp": 0,
+          "fn": 0,
+          "cliColdMs": 169.2,
+          "securityAlerts": 226
+        },
+        "polaris": {
+          "total": 128,
+          "correct": 114,
+          "accuracyPct": 89.1,
+          "precisionPct": 100,
+          "recallPct": 87.5,
+          "tp": 98,
+          "tn": 16,
+          "fp": 0,
+          "fn": 14,
+          "cliColdMs": 192.3,
+          "securityAlerts": 194
+        }
+      }
+    },
+    "trivyChecks16": {
+      "corpus": "aquasecurity/trivy-checks (16 verbatim Apache-2.0 — Trivy home turf)",
+      "tools": {
+        "kubecut": {
+          "total": 16,
+          "correct": 15,
+          "accuracyPct": 93.8,
+          "precisionPct": 100,
+          "recallPct": 87.5,
+          "tp": 7,
+          "tn": 8,
+          "fp": 0,
+          "fn": 1
+        },
+        "trivy": {
+          "total": 16,
+          "correct": 16,
+          "accuracyPct": 100,
+          "precisionPct": 100,
+          "recallPct": 100,
+          "tp": 8,
+          "tn": 8,
+          "fp": 0,
+          "fn": 0
+        },
+        "kubescape": {
+          "total": 16,
+          "correct": 13,
+          "accuracyPct": 81.3,
+          "precisionPct": 100,
+          "recallPct": 62.5,
+          "tp": 5,
+          "tn": 8,
+          "fp": 0,
+          "fn": 3
+        },
+        "kubeLinter": {
+          "total": 16,
+          "correct": 12,
+          "accuracyPct": 75,
+          "precisionPct": 100,
+          "recallPct": 50,
+          "tp": 4,
+          "tn": 8,
+          "fp": 0,
+          "fn": 4
+        },
+        "polaris": {
+          "total": 16,
+          "correct": 15,
+          "accuracyPct": 93.8,
+          "precisionPct": 100,
+          "recallPct": 87.5,
+          "tp": 7,
+          "tn": 8,
+          "fp": 0,
+          "fn": 1
+        }
+      }
+    },
+    "checkov34": {
+      "corpus": "bridgecrewio/checkov (34 verbatim Apache-2.0 K8s RBAC & Escape fixtures)",
+      "tools": {
+        "kubecut": {
+          "total": 34,
+          "correct": 29,
+          "accuracyPct": 85.3,
+          "precisionPct": 93.3,
+          "recallPct": 77.8,
+          "tp": 14,
+          "tn": 15,
+          "fp": 1,
+          "fn": 4
+        },
+        "trivy": {
+          "total": 34,
+          "correct": 22,
+          "accuracyPct": 64.7,
+          "precisionPct": 65,
+          "recallPct": 72.2,
+          "tp": 13,
+          "tn": 9,
+          "fp": 7,
+          "fn": 5
+        },
+        "kubescape": {
+          "total": 34,
+          "correct": 25,
+          "accuracyPct": 73.5,
+          "precisionPct": 76.5,
+          "recallPct": 72.2,
+          "tp": 13,
+          "tn": 12,
+          "fp": 4,
+          "fn": 5
+        },
+        "kubeLinter": {
+          "total": 34,
+          "correct": 20,
+          "accuracyPct": 58.8,
+          "precisionPct": 83.3,
+          "recallPct": 27.8,
+          "tp": 5,
+          "tn": 15,
+          "fp": 1,
+          "fn": 13
+        },
+        "polaris": {
+          "total": 34,
+          "correct": 21,
+          "accuracyPct": 61.8,
+          "precisionPct": 85.7,
+          "recallPct": 33.3,
+          "tp": 6,
+          "tn": 15,
+          "fp": 1,
+          "fn": 12
+        }
+      }
+    },
+    "standardK8s28": {
+      "corpus": "28 Standard Kubernetes Multi-Hop & Hardened Guardrails (Cloud IAM excluded for K8s fairness)",
+      "totalScenarios": 28,
+      "tools": {
+        "kubecut": {
+          "total": 28,
+          "correct": 28,
+          "accuracyPct": 100,
+          "precisionPct": 100,
+          "recallPct": 100,
+          "tp": 20,
+          "tn": 8,
+          "fp": 0,
+          "fn": 0,
+          "multiHopRecall": "13/13",
+          "negativeControlClean": "8/8"
+        },
+        "trivy": {
+          "total": 28,
+          "correct": 18,
+          "accuracyPct": 64.3,
+          "precisionPct": 77.8,
+          "recallPct": 70,
+          "tp": 14,
+          "tn": 4,
+          "fp": 4,
+          "fn": 6,
+          "multiHopRecall": "7/13",
+          "negativeControlClean": "4/8"
+        },
+        "kubescape": {
+          "total": 28,
+          "correct": 19,
+          "accuracyPct": 67.9,
+          "precisionPct": 82.4,
+          "recallPct": 70,
+          "tp": 14,
+          "tn": 5,
+          "fp": 3,
+          "fn": 6,
+          "multiHopRecall": "10/13",
+          "negativeControlClean": "5/8"
+        },
+        "kubeLinter": {
+          "total": 28,
+          "correct": 11,
+          "accuracyPct": 39.3,
+          "precisionPct": 71.4,
+          "recallPct": 25,
+          "tp": 5,
+          "tn": 6,
+          "fp": 2,
+          "fn": 15,
+          "multiHopRecall": "1/13",
+          "negativeControlClean": "6/8"
+        },
+        "polaris": {
+          "total": 28,
+          "correct": 12,
+          "accuracyPct": 42.9,
+          "precisionPct": 100,
+          "recallPct": 20,
+          "tp": 4,
+          "tn": 8,
+          "fp": 0,
+          "fn": 16,
+          "multiHopRecall": "0/13",
+          "negativeControlClean": "8/8"
+        }
+      }
+    },
+    "combined206StandardK8s": {
+      "kubecut": {
+        "total": 206,
+        "correct": 200,
+        "accuracyPct": 97.1,
+        "precisionPct": 99.4,
+        "recallPct": 96.8,
+        "tp": 153,
+        "tn": 47,
+        "fp": 1,
+        "fn": 5
+      },
+      "trivy": {
+        "total": 206,
+        "correct": 184,
+        "accuracyPct": 89.3,
+        "precisionPct": 93,
+        "recallPct": 93,
+        "tp": 147,
+        "tn": 37,
+        "fp": 11,
+        "fn": 11
+      },
+      "kubescape": {
+        "total": 206,
+        "correct": 171,
+        "accuracyPct": 83,
+        "precisionPct": 94.9,
+        "recallPct": 82.3,
+        "tp": 130,
+        "tn": 41,
+        "fp": 7,
+        "fn": 28
+      },
+      "kubeLinter": {
+        "total": 206,
+        "correct": 171,
+        "accuracyPct": 83,
+        "precisionPct": 97.7,
+        "recallPct": 79.7,
+        "tp": 126,
+        "tn": 45,
+        "fp": 3,
+        "fn": 32
+      },
+      "polaris": {
+        "total": 206,
+        "correct": 162,
+        "accuracyPct": 78.6,
+        "precisionPct": 99.1,
+        "recallPct": 72.8,
+        "tp": 115,
+        "tn": 47,
+        "fp": 1,
+        "fn": 43
+      }
+    },
+    "acmeProdEks": {
+      "target": "acme-prod-eks.yaml",
+      "resourcesParsed": 40,
+      "kubecut": {
+        "cliColdMs": 200.6,
+        "inProcessMs": 30.5,
+        "cachedRlMs": 21.5,
+        "shortestPathMs": 0.891,
+        "nodes": 33,
+        "edges": 43,
+        "tierZeroPaths": 17,
+        "toxicCombinations": 7,
+        "minimalCutSteps": 4
+      },
+      "trivy": {
+        "cliColdMs": 594.1,
+        "securityAlerts": 3
+      },
+      "kubescape": {
+        "cliColdMs": 3026.6,
+        "securityChecks": 8,
+        "failedControls": 7
+      },
+      "kubeLinter": {
+        "cliColdMs": 61.5,
+        "securityAlerts": 2
+      },
+      "polaris": {
+        "cliColdMs": 57.6,
+        "securityAlerts": 1
+      }
+    },
+    "datadogKubeHound": {
+      "target": "DataDog/KubeHound (24 files)",
+      "resourcesParsed": 92,
+      "kubecut": {
+        "cliColdMs": 306.4,
+        "inProcessMs": 78.4,
+        "cachedRlMs": null,
+        "shortestPathMs": 1.668,
+        "nodes": 81,
+        "edges": 440,
+        "tierZeroPaths": 51,
+        "toxicCombinations": 4,
+        "minimalCutSteps": 20
+      },
+      "trivy": {
+        "cliColdMs": 1279.8,
+        "securityAlerts": 30
+      },
+      "kubescape": {
+        "cliColdMs": 2973.3,
+        "securityChecks": 43,
+        "failedControls": 12
+      },
+      "kubeLinter": {
+        "cliColdMs": 55.2,
+        "securityAlerts": 13
+      },
+      "polaris": {
+        "cliColdMs": 64.4,
+        "securityAlerts": 13
+      }
+    },
+    "cncf35MegaCluster": {
+      "target": "35-System CNCF Mega-Cluster (33,480 lines)",
+      "resourcesParsed": 605,
+      "kubecut": {
+        "cliColdMs": 455.7,
+        "inProcessMs": 358.3,
+        "cachedRlMs": null,
+        "shortestPathMs": 5.489,
+        "nodes": 352,
+        "edges": 4215,
+        "tierZeroPaths": 140,
+        "toxicCombinations": 6,
+        "minimalCutSteps": 20
+      },
+      "trivy": {
+        "cliColdMs": 3998.3,
+        "securityAlerts": 241
+      },
+      "kubescape": {
+        "cliColdMs": 4705.4,
+        "securityChecks": 213,
+        "failedControls": 20
+      },
+      "kubeLinter": {
+        "cliColdMs": 119.6,
+        "securityAlerts": 87
+      },
+      "polaris": {
+        "cliColdMs": 244.2,
+        "securityAlerts": 17
+      }
+    },
+    "scaleStress": [
+      {
+        "tier": "Enterprise (1,559 manifests / 1,379 nodes)",
+        "manifests": 1559,
+        "nodes": 1379,
+        "edges": 1344,
+        "kubecutCliColdMs": 247.5,
+        "kubecutInProcMs": 93.2,
+        "kubecutBfsMs": 2.849,
+        "kubecutPaths": 54,
+        "trivyMs": 8770.1,
+        "trivyAlerts": 19,
+        "kubescapeMs": 3605,
+        "kubescapeTimedOut": false,
+        "kubescapeChecks": 25,
+        "kubeLinterMs": 86.3,
+        "kubeLinterAlerts": 2,
+        "polarisMs": 256.2,
+        "polarisAlerts": 1
+      },
+      {
+        "tier": "Hyperscale (5,479 manifests / 4,903 nodes)",
+        "manifests": 5479,
+        "nodes": 4903,
+        "edges": 4710,
+        "kubecutCliColdMs": 397.5,
+        "kubecutInProcMs": 367.5,
+        "kubecutBfsMs": 7.363,
+        "kubecutPaths": 138,
+        "trivyMs": 38438.7,
+        "trivyAlerts": 47,
+        "kubescapeMs": 22282.1,
+        "kubescapeTimedOut": false,
+        "kubescapeChecks": 67,
+        "kubeLinterMs": 176.6,
+        "kubeLinterAlerts": 2,
+        "polarisMs": 814.2,
+        "polarisAlerts": 1
+      }
+    ]
+  }
+}
