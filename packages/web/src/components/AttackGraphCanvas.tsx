@@ -1,26 +1,18 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   Box,
-  Bug,
   Cloud,
   Crown,
-  Database,
-  GitBranch,
-  GitMerge,
   Globe,
   KeyRound,
   ListFilter,
   Maximize2,
   Minus,
-  Network,
-  Package,
   Plus,
   Scissors,
   Server,
   Shield,
-  ShieldAlert,
   UserRound,
-  Workflow,
   type LucideIcon,
 } from 'lucide-react';
 import type { AssetLabel, AttackLayer, AttackPath, GraphEdge, GraphNode, Severity } from '@kubecut/core';
@@ -46,10 +38,6 @@ const LAYER_LABELS: Record<AttackLayer, string> = {
   workload: 'Workload',
   credential: 'Credentials',
   cloud: 'Cloud IAM',
-  vulnerability: 'CVE / Vulnerability',
-  'supply-chain': 'CI/CD supply chain',
-  gitops: 'GitOps',
-  federation: 'Federation',
 };
 
 const KIND_ICON: Record<AssetLabel, LucideIcon> = {
@@ -61,14 +49,6 @@ const KIND_ICON: Record<AssetLabel, LucideIcon> = {
   Node: Server,
   CloudRole: Cloud,
   CrownJewel: Crown,
-  ExposureGate: Bug,
-  RuntimeGate: ShieldAlert,
-  CodeRepo: GitBranch,
-  Pipeline: Workflow,
-  RegistryImage: Package,
-  GitOpsApp: GitMerge,
-  DataAsset: Database,
-  ClusterPortal: Network,
 };
 
 interface AttackGraphCanvasProps {
@@ -105,12 +85,12 @@ interface AttackGraphCanvasProps {
 }
 
 const COLUMN_ORDER: Array<{ key: string; title: string; labels: AssetLabel[] }> = [
-  { key: 'entry', title: 'Entry points', labels: ['EntryPoint', 'CodeRepo', 'Pipeline', 'ExposureGate'] },
-  { key: 'workload', title: 'Workloads', labels: ['Workload', 'RegistryImage', 'GitOpsApp', 'RuntimeGate'] },
+  { key: 'entry', title: 'Entry points', labels: ['EntryPoint'] },
+  { key: 'workload', title: 'Workloads', labels: ['Workload'] },
   { key: 'identity', title: 'Identities and secrets', labels: ['Principal', 'Secret'] },
   { key: 'rbac', title: 'Roles', labels: ['Role'] },
-  { key: 'infra', title: 'Nodes and cloud IAM', labels: ['Node', 'CloudRole', 'ClusterPortal'] },
-  { key: 'tz', title: 'Tier Zero', labels: ['CrownJewel', 'DataAsset'] },
+  { key: 'infra', title: 'Nodes and cloud IAM', labels: ['Node', 'CloudRole'] },
+  { key: 'tz', title: 'Tier Zero', labels: ['CrownJewel'] },
 ];
 
 function getColumnIndex(node: GraphNode): number {
