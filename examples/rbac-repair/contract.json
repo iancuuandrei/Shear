@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "scope": "supplied-namespaced-rbac",
+  "forbidden": [
+    {
+      "serviceAccount": { "name": "release-bot", "namespace": "operations" },
+      "namespace": "payments", "apiGroup": "", "resource": "configmaps",
+      "verb": "update", "name": "release-info"
+    }
+  ],
+  "required": [
+    {
+      "serviceAccount": { "name": "release-bot", "namespace": "operations" },
+      "namespace": "payments", "apiGroup": "", "resource": "configmaps",
+      "verb": "get", "name": "release-info"
+    }
+  ],
+  "edits": [
+    {
+      "id": "unbind-release-bot", "cost": 1, "op": "remove-binding-subject",
+      "name": "release-operators", "namespace": "payments",
+      "subject": { "name": "release-bot", "namespace": "operations" }
+    },
+    {
+      "id": "remove-update-grant", "cost": 3, "op": "remove-role-rule",
+      "name": "release-config", "namespace": "payments", "ruleIndex": 1
+    }
+  ]
+}

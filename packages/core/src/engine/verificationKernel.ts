@@ -147,6 +147,8 @@ export type EpistemicVerdict =
   | 'PARTIAL_OR_UNVERIFIED';
 
 export interface SecurityKernelVerifyOptions {
+  /** Use checked integer millionths for dual capacity and bound arithmetic. */
+  exactDualUnits?: boolean;
   cutWeights?: Record<string, number>;
   excludedCutIds?: Iterable<string>;
   objective?: 'min-cost' | 'unweighted';
@@ -235,7 +237,7 @@ function encodeUtf8Bytes(input: string): Uint8Array {
   return new Uint8Array(bytes);
 }
 
-function kernelSha256Hex(input: string): string {
+export function kernelSha256Hex(input: string): string {
   const msg = encodeUtf8Bytes(input);
   const bitLen = msg.length * 8;
   const paddedLen = Math.ceil((msg.length + 9) / 64) * 64;
@@ -2490,6 +2492,18 @@ export function verifySecurityCertificate(
     edgeById.set(graph.edges[i].id, graph.edges[i]);
   }
 
+  const exactDual = options?.exactDualUnits === true;
+  const dualTolerance = exactDual ? 0 : DUAL_TOL;
+  function proofAmount(value: number): number {
+    if (!exactDual) return value;
+    const units = Math.round(value * KERNEL_COST_UNIT_SCALE);
+    if (!Number.isSafeInteger(units) || units < 0 || units / KERNEL_COST_UNIT_SCALE !== value) {
+      dualErrors.push('Proof amount is outside the exact fixed-point domain');
+      return NaN;
+    }
+    return units;
+  }
+  const requiredCostAmount = exactDual ? recomputedCostUnits : recomputedCost;
   const validateSingleDualWitness = (
     w: OptimalityDualWitness,
     contextLabel: string
@@ -2540,6 +2554,7 @@ export function verifySecurityCertificate(
         ok = false;
         continue;
       }
+      const amount = proofAmount(w.dualWeight);
       let freeCount = 0;
       for (let ci = 0; ci < vRes.actualCutIds.length; ci++) {
         const cid = vRes.actualCutIds[ci];
@@ -2550,22 +2565,26 @@ export function verifySecurityCertificate(
           ok = false;
         } else if (!fixedOutSet.has(cid)) {
           freeCount++;
-          usedByCut.set(cid, (usedByCut.get(cid) ?? 0) + w.dualWeight);
+          usedByCut.set(cid, (usedByCut.get(cid) ?? 0) + amount);
         }
       }
-      if (freeCount === 0 && w.dualWeight > COST_TOL) {
+      if (freeCount === 0 && amount > (exactDual ? 0 : COST_TOL)) {
         dualErrors.push(
           `${contextLabel}[${i}]: positive dualWeight=${w.dualWeight} assigned to witness with 0 free cuts`
         );
         ok = false;
       }
-      dualSum += w.dualWeight;
+      dualSum += amount;
+      if (exactDual && !Number.isSafeInteger(dualSum)) {
+        dualErrors.push(contextLabel + ': dual sum exceeds exact integer domain');
+        return { ok: false, dualSum: NaN };
+      }
     }
 
     for (const [cid, usedVal] of usedByCut.entries()) {
       const capUnits = resolvedWeights.eligibleWeightUnits.get(cid);
-      const cap = capUnits !== undefined ? capUnits / KERNEL_COST_UNIT_SCALE : 0;
-      if (usedVal > cap + DUAL_TOL) {
+      const cap = (capUnits ?? 0) / (exactDual ? 1 : KERNEL_COST_UNIT_SCALE);
+      if (usedVal > cap + dualTolerance) {
         dualErrors.push(
           `${contextLabel}: dual capacity violated on cut "${cid}" (sum=${usedVal} > w=${cap})`
         );
@@ -2619,7 +2638,7 @@ export function verifySecurityCertificate(
       }
 
       partitionLeaves.push({ fixedIn: fixedInSet, fixedOut: fixedOutSet });
-      const fixedInCost = fixedInUnits / KERNEL_COST_UNIT_SCALE;
+      const fixedInCost = fixedInUnits / (exactDual ? 1 : KERNEL_COST_UNIT_SCALE);
 
       if (leaf.status === 'infeasible') {
         const wList = leaf.dualWitnesses ?? [];
@@ -2646,7 +2665,7 @@ export function verifySecurityCertificate(
           );
         }
       } else if (leaf.status === 'incumbent') {
-        if (fixedInCost < recomputedCost - DUAL_TOL) {
+        if (fixedInCost < requiredCostAmount - dualTolerance) {
           dualErrors.push(
             `${label}: status='incumbent' has fixedInCost=${fixedInCost} < recomputedCost=${recomputedCost}`
           );
@@ -2654,12 +2673,12 @@ export function verifySecurityCertificate(
       } else if (leaf.status === 'fathomed-by-bound') {
         const wList = leaf.dualWitnesses ?? [];
         const packRes = validateDualPacking(wList, fixedInSet, fixedOutSet, `${label}.dual`);
-        if (packRes.dualSum < leaf.dualLowerBound - DUAL_TOL) {
+        if (packRes.dualSum < proofAmount(leaf.dualLowerBound) - dualTolerance) {
           dualErrors.push(
             `${label}: leaf dualWitnesses sum (${packRes.dualSum}) < dualLowerBound (${leaf.dualLowerBound})`
           );
         }
-        if (fixedInCost + packRes.dualSum < recomputedCost - DUAL_TOL) {
+        if (packRes.dualSum < requiredCostAmount - fixedInCost - dualTolerance) {
           dualErrors.push(
             `${label}: fixedInCost (${fixedInCost}) + dualSum (${packRes.dualSum}) = ${fixedInCost + packRes.dualSum} < recomputedCost (${recomputedCost})`
           );
@@ -2691,7 +2710,7 @@ export function verifySecurityCertificate(
       const targetBound = requireOptimality
         ? Math.max(certificate.lowerBound, recomputedCost)
         : certificate.lowerBound;
-      if (packRes.dualSum < targetBound - DUAL_TOL) {
+      if (packRes.dualSum < proofAmount(targetBound) - dualTolerance) {
         dualErrors.push(
           `Root dualWitnesses sum (${packRes.dualSum}) < required lower bound (${targetBound})`
         );

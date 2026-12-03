@@ -159,6 +159,15 @@ function codepointCmp(a: string, b: string): number {
   return a < b ? -1 : a > b ? 1 : 0;
 }
 
+function compareCutLists(a: string[], b: string[]): number {
+  if (a.length !== b.length) return a.length - b.length;
+  for (let i = 0; i < a.length; i++) {
+    const cmp = codepointCmp(a[i], b[i]);
+    if (cmp !== 0) return cmp;
+  }
+  return 0;
+}
+
 function nowMs(): number {
   return typeof performance !== 'undefined' && typeof performance.now === 'function'
     ? performance.now()
@@ -1273,8 +1282,218 @@ class SeparationOracle {
   }
 }
 
+interface PackedCutSolution {
+  selected: number[];
+  costUnits: number;
+  witnesses: OptimalityDualWitness[];
+  /** Rows after this index can subsume earlier disjoint rows. */
+  disjointCount: number;
+}
+
+/**
+ * Some paths share a label whose cost exceeds the cheapest edit on either path.
+ * Spend residual label capacity on additional witnesses, then try complementary
+ * slackness: tight labels covering every positive dual row exactly once.
+ * Failure to find such a cover says nothing about feasibility or optimality.
+ */
+function completePathPacking(
+  cg: CompiledLabelGraph,
+  oracle: SeparationOracle,
+  witnesses: OptimalityDualWitness[],
+  costUnits: number,
+  witnessArcs: number,
+  checkInterrupt: CheckInterruptFn
+): PackedCutSolution | null {
+  const disjointCount = witnesses.length;
+  const slack = cg.cutWeightUnits.slice();
+  const tight = new Uint8Array(slack.length);
+  const rowsByCut = new Map<number, number[]>();
+  const charge = (labels: number[], units: number, row: number): void => {
+    for (const cut of labels) {
+      slack[cut] -= units;
+      if (slack[cut] === 0) tight[cut] = 1;
+      const rows = rowsByCut.get(cut);
+      if (rows) rows.push(row);
+      else rowsByCut.set(cut, [row]);
+    }
+  };
+  for (let i = 0; i < witnesses.length; i++) {
+    if ((i & 255) === 0 && checkInterrupt() !== null) return null;
+    const row = witnesses[i];
+    const labels = row.cutIds.map(id => cg.cutIdxById.get(id)!);
+    // Initial rows have disjoint labels and were charged their minimum weight.
+    let units = Infinity;
+    for (const cut of labels) units = Math.min(units, cg.cutWeightUnits[cut]);
+    charge(labels, units, i);
+  }
+
+  // Limit additional full-graph oracle calls before handing a coupled instance
+  // to branch-and-cut. The cap changes search effort only.
+  const maxExtraWitnesses = 8;
+  for (let i = 0; ; i++) {
+    const path = oracle.findSurvivingWitnessPath(tight, checkInterrupt);
+    if (checkInterrupt() !== null) return null;
+    if (!path) break;
+    witnessArcs += path.edgeIds.length;
+    if (i === maxExtraWitnesses || witnessArcs > 4 * cg.edgeCount) return null;
+    let units = Infinity;
+    for (const cut of path.cutIndices) units = Math.min(units, slack[cut]);
+    if (!Number.isFinite(units) || units <= 0) return null;
+    charge(path.cutIndices, units, witnesses.length);
+    costUnits += units;
+    witnesses.push(witnessToDualObject(path, cg, units));
+  }
+
+  const candidates = [...rowsByCut.keys()].filter(cut => tight[cut]);
+  candidates.sort((a, b) => rowsByCut.get(b)!.length - rowsByCut.get(a)!.length || a - b);
+  const covered = new Uint8Array(witnesses.length);
+  const mask = new Uint8Array(slack.length);
+  const selected: number[] = [];
+  let selectedCost = 0;
+  let rowsCovered = 0;
+  for (const cut of candidates) {
+    if (checkInterrupt() !== null) return null;
+    const rows = rowsByCut.get(cut)!;
+    if (rows.some(row => covered[row])) continue;
+    for (const row of rows) covered[row] = 1;
+    mask[cut] = 1;
+    rowsCovered += rows.length;
+    selectedCost += cg.cutWeightUnits[cut];
+    selected.push(cut);
+  }
+  if (rowsCovered !== witnesses.length || selectedCost !== costUnits) return null;
+  if (oracle.findSurvivingWitnessPath(mask, checkInterrupt) || checkInterrupt() !== null) return null;
+  return { selected: selected.sort((a, b) => a - b), costUnits, witnesses, disjointCount };
+}
+
+/**
+ * Pack paths with disjoint sets of selectable labels in one reverse BFS level graph.
+ * A feasible cut pays at least the cheapest label on each packed path. If the set
+ * of those cheapest labels also separates the full graph, its cost attains that bound.
+ * Shared permanent edges and repeated occurrences of a label on one path are allowed.
+ */
+function tryPackedPathCertificate(
+  cg: CompiledLabelGraph,
+  first: WitnessPath,
+  oracle: SeparationOracle,
+  checkInterrupt: CheckInterruptFn
+): PackedCutSolution | null {
+  const { nodeCount, revHead, revFrom, revCutIdx } = cg;
+  const packed = new Uint8Array(cg.cutIds.length);
+  const selectedMask = new Uint8Array(cg.cutIds.length);
+  let firstCheapest = first.cutIndices[0];
+  for (const cut of first.cutIndices) {
+    packed[cut] = 1;
+    if (cg.cutWeightUnits[cut] < cg.cutWeightUnits[firstCheapest]) firstCheapest = cut;
+  }
+  selectedMask[firstCheapest] = 1;
+  const selected = [firstCheapest];
+  let costUnits = cg.cutWeightUnits[firstCheapest];
+  const witnesses = [witnessToDualObject(first, cg, costUnits)];
+
+  const level = new Int32Array(nodeCount).fill(-1);
+  const queue = new Int32Array(nodeCount);
+  let tail = 0;
+  for (const target of cg.targetIndices) {
+    level[target] = 0;
+    queue[tail++] = target;
+  }
+  let work = 0;
+  for (let head = 0; head < tail; head++) {
+    const node = queue[head];
+    for (let arc = revHead[node]; arc < revHead[node + 1]; arc++) {
+      if ((++work & 255) === 0 && checkInterrupt() !== null) return null;
+      const cut = revCutIdx[arc];
+      if (cut >= 0 && packed[cut]) continue;
+      const from = revFrom[arc];
+      if (level[from] < 0) {
+        level[from] = level[node] + 1;
+        queue[tail++] = from;
+      }
+    }
+  }
+
+  // Current arcs only advance. A suffix that was exhausted cannot become viable
+  // as additional labels are blocked. Levels make this traversal acyclic.
+  const next = revHead.slice(0, nodeCount);
+  const nodes = queue;
+  const arcs = new Int32Array(nodeCount);
+  let witnessArcs = first.edgeIds.length;
+  for (const target of cg.targetIndices) {
+    let depth = 0;
+    nodes[0] = target;
+    while (depth >= 0) {
+      if ((++work & 255) === 0 && checkInterrupt() !== null) return null;
+      const node = nodes[depth];
+      if (!cg.isEntry[node]) {
+        const arc = next[node];
+        if (arc === revHead[node + 1]) {
+          if (--depth >= 0) next[nodes[depth]]++;
+        } else {
+          const from = revFrom[arc];
+          const cut = revCutIdx[arc];
+          if (level[from] === level[node] + 1 && (cut < 0 || !packed[cut])) {
+            arcs[depth] = arc;
+            nodes[++depth] = from;
+          } else {
+            next[node]++;
+          }
+        }
+        continue;
+      }
+
+      // Avoid quadratic proof output on long shared permanent trunks. The
+      // general solver remains available if the bounded packing does not close.
+      witnessArcs += depth;
+      if (witnessArcs > 4 * cg.edgeCount) return null;
+      const nodeIds = [cg.nodeIds[node]];
+      const edgeIds: string[] = [];
+      const labels: number[] = [];
+      let cheapest = -1;
+      let resumeDepth = -1;
+      for (let d = depth - 1; d >= 0; d--) {
+        if ((++work & 255) === 0 && checkInterrupt() !== null) return null;
+        const arc = arcs[d];
+        edgeIds.push(cg.revEdgeId[arc]);
+        nodeIds.push(cg.nodeIds[nodes[d]]);
+        const cut = revCutIdx[arc];
+        if (cut < 0) continue;
+        resumeDepth = d;
+        if (packed[cut]) continue; // repeated label within this path
+        packed[cut] = 1;
+        labels.push(cut);
+        if (cheapest < 0 || cg.cutWeightUnits[cut] < cg.cutWeightUnits[cheapest] ||
+            (cg.cutWeightUnits[cut] === cg.cutWeightUnits[cheapest] && cut < cheapest)) {
+          cheapest = cut;
+        }
+      }
+      if (cheapest < 0) return null;
+      selected.push(cheapest);
+      selectedMask[cheapest] = 1;
+      costUnits += cg.cutWeightUnits[cheapest];
+      witnesses.push({
+        entryId: cg.nodeIds[node],
+        targetId: cg.nodeIds[target],
+        nodeIds,
+        edgeIds,
+        cutIds: labels.sort((a, b) => a - b).map(c => cg.cutIds[c]),
+        dualWeight: unitsToDecimal(cg.cutWeightUnits[cheapest]),
+      });
+      depth = resumeDepth;
+      next[nodes[depth]]++;
+    }
+  }
+
+  // The level graph can omit routes of different lengths. Only the unbounded
+  // full-graph oracle can establish that the primal candidate is feasible.
+  const surviving = oracle.findSurvivingWitnessPath(selectedMask, checkInterrupt);
+  if (checkInterrupt() !== null) return null;
+  if (surviving) return completePathPacking(cg, oracle, witnesses, costUnits, witnessArcs, checkInterrupt);
+  return { selected: selected.sort((a, b) => a - b), costUnits, witnesses, disjointCount: witnesses.length };
+}
+
 /** Checks if sorted array `a` is a subset of sorted array `b` in O(|a| + |b|). */
-function isSortedSubset(a: readonly number[], b: readonly number[]): boolean {
+function isSortedSubset<T extends number | string>(a: readonly T[], b: readonly T[]): boolean {
   if (a.length > b.length) return false;
   let i = 0;
   let j = 0;
@@ -2412,6 +2631,41 @@ export function solveCertifyingOptimalCut(
     );
   }
 
+  // Small instances already seed cheaply. Irremediable pairs cannot witness a
+  // lower bound for the remediable subproblem, and self-pairs are out of scope.
+  if (numCuts >= 8 && !irremediablePairs.length && !cg.hasSelfEntryTarget) {
+    const packing = tryPackedPathCertificate(cg, firstWitness, oracle, checkInterrupt);
+    if (packing) {
+      let baselineCost: number | undefined = packing.costUnits;
+      if (options?.initialIncumbentCutIds !== undefined) {
+        const warmMask = new Uint8Array(numCuts);
+        baselineCost = 0;
+        for (const id of options.initialIncumbentCutIds) {
+          const index = cg.cutIdxById.get(id);
+          if (index !== undefined && !warmMask[index]) {
+            warmMask[index] = 1;
+            baselineCost += cg.cutWeightUnits[index];
+          }
+        }
+        // Preserve the existing repair and baseline accounting for an incomplete warm start.
+        if (oracle.findSurvivingWitnessPath(warmMask, checkInterrupt)) baselineCost = undefined;
+      }
+      if (baselineCost !== undefined && checkInterrupt() === null) {
+        // A new row omits at least one tight label from every prior row.
+        // Only the few extra rows can subsume previous rows; keep the public
+        // constraint family minimal without a quadratic scan of disjoint rows.
+        const extra = packing.witnesses.slice(packing.disjointCount);
+        const constraints = packing.witnesses
+          .filter(w => !extra.some(other => other !== w && isSortedSubset(other.cutIds, w.cutIds)))
+          .map(w => [...w.cutIds]).sort(compareCutLists);
+        return buildCompletedResult(
+          packing.selected, packing.costUnits, packing.costUnits, true, 'optimal',
+          packing.witnesses.length, 0, baselineCost, constraints, 0, packing.witnesses
+        );
+      }
+    }
+  }
+
   // Step 2: Initial Constraint Seeding via Disjoint Witness Packing + Warm Incumbent
   const pool = new ConstraintPool();
   pool.add(firstWitness);
@@ -2493,14 +2747,7 @@ export function solveCertifyingOptimalCut(
   const formatLazyConstraints = (): string[][] =>
     pool.constraints
       .map((k) => k.map((idx) => cg.cutIds[idx]))
-      .sort((a, b) => {
-        if (a.length !== b.length) return a.length - b.length;
-        for (let i = 0; i < a.length; i++) {
-          const cmp = codepointCmp(a[i], b[i]);
-          if (cmp !== 0) return cmp;
-        }
-        return 0;
-      });
+      .sort(compareCutLists);
 
   // Step 3: Evaluate clean Root LP Dual BEFORE branching (respecting timeout/abort)
   const zeroState = new Int8Array(numCuts);

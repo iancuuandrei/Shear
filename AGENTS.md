@@ -6,7 +6,7 @@
 
 ```bash
 npm run build                   # Build @shear/core, @shear/cli, and @shear/web (Vite + WASM)
-npm test                        # Run all 21 Vitest suites (191 tests: 167 core incl. third-party conformance, differential & release gates + 24 CLI)
+npm test                        # Run all 26 Vitest suites (221 tests: core incl. protected-repair proofs & third-party conformance + CLI incl. RBAC source repair)
 npm run conformance:live        # Opt-in live-oracle differential check against local aws/kubectl/istioctl/cilium CLIs (see docs/conformance.md)
 npm run benchmark               # Fast 30-scenario accuracy + 587-node scale check
 npm run benchmark:full          # Wave 1 Suites 1-12 -> benchmarks/results/latest.json
@@ -38,6 +38,13 @@ npm run generate:visuals        # Rebuild all 26 dark/light 2x Retina PNG visual
 - **7-Layer Call-Graph, SCIP Compiler Index, `govulncheck` & Runtime Trace CVE Audit + Coverage-Sound Auto-OpenVEX:**
   ```bash
   node packages/cli/dist/index.js callgraph-audit ./k8s.yaml --sbom ./sbom.cdx.json --source-dir ./src --scip ./index.scip --govulncheck ./govulncheck.json --runtime-trace ./trace.json --vex-out auto.openvex.json
+  ```
+- **Certified Minimum-Cost Protected Repair (RBAC YAML Source & Graph Service Contracts):**
+  ```bash
+  node packages/cli/dist/index.js rbac-repair examples/rbac-repair/access.yaml examples/rbac-repair/contract.json --out receipt.json --patched-out candidate.yaml
+  node packages/cli/dist/index.js verify-rbac-repair examples/rbac-repair/access.yaml examples/rbac-repair/contract.json receipt.json candidate.yaml
+  node packages/cli/dist/index.js fix stores/acme-prod-eks.rl --preserve service.json --out plan.json
+  node packages/cli/dist/index.js verify-repair stores/acme-prod-eks.rl service.json plan.json
   ```
 - **Unpatched Zero-Day Virtual Patching & Zero-Downtime eBPF Remediation:**
   ```bash

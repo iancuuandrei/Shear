@@ -30,6 +30,8 @@ export interface ParsedTerraformPlanResult {
   awsSsoPermissionSets: AwsSsoPermissionSetBinding[];
   k8sDocuments: ParsedDocument[];
   awsIamDocuments: ParsedDocument[];
+  /** Unresolved resource values, grouped by input and address (paths are JSON Pointers). */
+  unknownValues: { sourceFile: string; address: string; paths: string[] }[];
   resourcesExtracted: number;
   modulesTraversed: number;
 }
@@ -374,20 +376,37 @@ function toHclResourceBlock(res: NormalizedPlanResource): HclResourceBlock {
 // 2. Extraction of Resources from Plan JSON & State v4
 // ============================================================================
 
-function mergeValuesPreferPrimary(
-  primary: Record<string, unknown>,
-  fallback?: Record<string, unknown>
-): Record<string, unknown> {
-  if (!fallback) return { ...primary };
-  const merged: Record<string, unknown> = { ...fallback };
-  for (const [k, v] of Object.entries(primary)) {
-    if (v !== null && v !== undefined) {
-      merged[k] = v;
-    } else if (!(k in merged)) {
-      merged[k] = v;
-    }
+/** Remove masked values while preserving known siblings and list positions. */
+function omitUnknownValues(
+  value: unknown,
+  mask: unknown,
+  pointer: string,
+  unknownPaths: Set<string>
+): unknown {
+  if (mask === true) {
+    unknownPaths.add(pointer);
+    return undefined;
   }
-  return merged;
+  if (Array.isArray(mask)) {
+    const items = Array.isArray(value) ? [...value] : undefined;
+    for (const [i, childMask] of mask.entries()) {
+      const item = omitUnknownValues(items?.[i], childMask, `${pointer}/${i}`, unknownPaths);
+      if (items && i < items.length) items[i] = item ?? null;
+    }
+    return items ?? value;
+  }
+  if (isPlainObject(mask)) {
+    const fields = isPlainObject(value) ? { ...value } : undefined;
+    for (const [key, childMask] of Object.entries(mask)) {
+      const token = key.replace(/~/g, '~0').replace(/\//g, '~1');
+      const child = omitUnknownValues(fields?.[key], childMask, `${pointer}/${token}`, unknownPaths);
+      if (!fields || !Object.hasOwn(fields, key)) continue;
+      if (child === undefined) delete fields[key];
+      else fields[key] = child;
+    }
+    return fields ?? value;
+  }
+  return value;
 }
 
 function buildCanonicalAddress(
@@ -442,7 +461,7 @@ function traversePlanModule(
 
     const existing = outMap.get(address);
     if (existing) {
-      existing.values = mergeValuesPreferPrimary(values, existing.values);
+      existing.values = { ...existing.values, ...values };
     } else {
       outMap.set(address, {
         address,
@@ -466,7 +485,7 @@ function traversePlanModule(
 function extractResourcesFromPlanJson(
   planObj: Record<string, unknown>,
   sourceFile: string
-): { resources: NormalizedPlanResource[]; modulesTraversed: number } {
+): { resources: NormalizedPlanResource[]; modulesTraversed: number; unknownValues: ParsedTerraformPlanResult['unknownValues'] } {
   const visitedModules = new Set<string>();
   const plannedMap = new Map<string, NormalizedPlanResource>();
   const priorMap = new Map<string, NormalizedPlanResource>();
@@ -483,13 +502,22 @@ function extractResourcesFromPlanJson(
     for (const m of priorModules) visitedModules.add(m);
   }
 
-  // Track pure-delete resource addresses from resource_changes
-  const deletedAddresses = new Set<string>();
-  const changeMap = new Map<string, NormalizedPlanResource>();
-
-  for (const rcRaw of asArr(planObj.resource_changes)) {
+  // A complete planned snapshot describes the post-state. A change-only export
+  // can still supply prior resources which have no change entry.
+  const finalMap = new Map(plannedRoot ? plannedMap : priorMap);
+  const masksByAddress = new Map<string, unknown>();
+  const changes = asArr(planObj.resource_changes);
+  if (!plannedRoot) {
+    // Remove old identities before applying the changes. Their addresses may
+    // legitimately be reused by newly created resources later in the plan.
+    for (const change of changes) {
+      const oldAddress = asStr(asRec(change)?.previous_address);
+      if (oldAddress) finalMap.delete(oldAddress);
+    }
+  }
+  for (const rcRaw of changes) {
     const rc = asRec(rcRaw);
-    if (!rc) continue;
+    if (!rc || rc.deposed) continue; // A deposed instance has a different identity.
     const type = asStr(rc.type).trim();
     const name = asStr(rc.name).trim();
     if (!type || !name) continue;
@@ -502,18 +530,23 @@ function extractResourcesFromPlanJson(
 
     const change = asRec(rc.change);
     const actions = asStrArr(change?.actions).map((a) => a.toLowerCase());
-    const isPureDelete = actions.length > 0 && actions.every((a) => a === 'delete');
-    if (isPureDelete) {
-      deletedAddresses.add(address);
+    if (actions.length > 0 && actions.every((a) => a === 'delete')) {
+      finalMap.delete(address);
       continue;
     }
 
     visitedModules.add(moduleAddr || 'root');
     const after = asRec(change?.after);
-    const before = asRec(change?.before);
-    const values = after ? mergeValuesPreferPrimary(after, before) : before ? { ...before } : {};
-
-    changeMap.set(address, {
+    const planned = plannedMap.get(address);
+    // Historical attributes are valid only for a no-op. In particular, a
+    // known null or an omitted, unknown future value must not resurrect them.
+    const unchanged = actions.length === 1 && actions[0] === 'no-op';
+    const baseline = unchanged ? asRec(change?.before) ?? priorMap.get(address)?.values : undefined;
+    const values = { ...baseline, ...planned?.values, ...after };
+    // An update without any future view cannot inherit certainty from "before".
+    const hasFutureView = Boolean(after || planned || baseline);
+    masksByAddress.set(address, hasFutureView ? change?.after_unknown : true);
+    finalMap.set(address, {
       address,
       moduleAddress: moduleAddr,
       mode,
@@ -526,38 +559,23 @@ function extractResourcesFromPlanJson(
     });
   }
 
-  // Combine: planned_values (primary) + resource_changes (merge/fill) + prior_state (fallback)
-  const finalMap = new Map<string, NormalizedPlanResource>();
-
-  // 1. Seed with planned_values, filling null computed attrs from prior_state / resource_changes
-  for (const [addr, res] of plannedMap.entries()) {
-    if (deletedAddresses.has(addr)) continue;
-    const prior = priorMap.get(addr);
-    const ch = changeMap.get(addr);
-    let mergedVals = res.values;
-    if (ch) mergedVals = mergeValuesPreferPrimary(mergedVals, ch.values);
-    if (prior) mergedVals = mergeValuesPreferPrimary(mergedVals, prior.values);
-    finalMap.set(addr, { ...res, values: mergedVals });
+  // Some producers supply a plan-wide unknown mask in the same module tree
+  // layout as planned_values, in addition to per-change after_unknown masks.
+  const proposedMasks = new Map<string, NormalizedPlanResource>();
+  const proposedRoot = asRec(asRec(planObj.proposed_unknown)?.root_module);
+  if (proposedRoot) traversePlanModule(proposedRoot, '', sourceFile, proposedMasks, visitedModules, 0);
+  const unknownValues: ParsedTerraformPlanResult['unknownValues'] = [];
+  for (const resource of finalMap.values()) {
+    const afterMask = masksByAddress.get(resource.address);
+    const proposedMask = proposedMasks.get(resource.address)?.values;
+    if (afterMask === undefined && proposedMask === undefined) continue;
+    const paths = new Set<string>();
+    let known = omitUnknownValues(resource.values, afterMask, '', paths);
+    known = omitUnknownValues(known, proposedMask, '', paths);
+    resource.values = asRec(known) ?? {};
+    if (paths.size) unknownValues.push({ sourceFile, address: resource.address, paths: [...paths].sort() });
   }
-
-  // 2. Add any non-deleted resources present in resource_changes but missing from partial planned_values
-  for (const [addr, ch] of changeMap.entries()) {
-    if (deletedAddresses.has(addr) || finalMap.has(addr)) continue;
-    const prior = priorMap.get(addr);
-    const mergedVals = prior ? mergeValuesPreferPrimary(ch.values, prior.values) : ch.values;
-    finalMap.set(addr, { ...ch, values: mergedVals });
-  }
-
-  // 3. Fallback to prior_state for any non-deleted resources not yet included
-  for (const [addr, prior] of priorMap.entries()) {
-    if (deletedAddresses.has(addr) || finalMap.has(addr)) continue;
-    finalMap.set(addr, prior);
-  }
-
-  return {
-    resources: [...finalMap.values()],
-    modulesTraversed: visitedModules.size,
-  };
+  return { resources: [...finalMap.values()], modulesTraversed: visitedModules.size, unknownValues };
 }
 
 function registerModuleHierarchy(moduleAddr: string, visitedModules: Set<string>): void {
@@ -1370,6 +1388,7 @@ export function parseTerraformPlanOrStateInputs(inputs: SourceInput[]): ParsedTe
   let sawTfState = false;
 
   const allResources: NormalizedPlanResource[] = [];
+  const unknownValues: ParsedTerraformPlanResult['unknownValues'] = [];
   let modulesTraversed = 0;
 
   for (const input of inputs) {
@@ -1385,6 +1404,7 @@ export function parseTerraformPlanOrStateInputs(inputs: SourceInput[]): ParsedTe
     if (fmt === 'terraform-plan-json') {
       sawPlanJson = true;
       const extracted = extractResourcesFromPlanJson(obj, input.filename);
+      for (const unknown of extracted.unknownValues) unknownValues.push(unknown);
       allResources.push(...extracted.resources);
       modulesTraversed += extracted.modulesTraversed;
     } else {
@@ -1416,6 +1436,7 @@ export function parseTerraformPlanOrStateInputs(inputs: SourceInput[]): ParsedTe
       awsSsoPermissionSets,
       k8sDocuments,
       awsIamDocuments,
+      unknownValues,
       resourcesExtracted: 0,
       modulesTraversed,
     };
@@ -1928,6 +1949,7 @@ export function parseTerraformPlanOrStateInputs(inputs: SourceInput[]): ParsedTe
     awsSsoPermissionSets,
     k8sDocuments,
     awsIamDocuments,
+    unknownValues,
     resourcesExtracted: allResources.length,
     modulesTraversed,
   };

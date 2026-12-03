@@ -907,6 +907,19 @@ export async function runMultiCloudCollection(
   return { inputs, report };
 }
 
+// Carry known inventory gaps into the same coverage metadata consumed by strict verification.
+export function compileCollectedSnapshot(name: string, inputs: SourceInput[], report: CollectorRunReport): CompiledGraph {
+  const graph = compileClusterGraph(name, inputs);
+  const gaps = report.statuses
+    .filter(row => row.status !== 'ok' || row.truncated)
+    .map(row => `Inventory ${row.provider}/${row.targetId}: ${row.status} (${row.completionReason ?? 'unknown'}).`);
+  if (gaps.length && graph.parseCoverage) {
+    graph.parseCoverage = { ...graph.parseCoverage, complete: false, warnings: [...graph.parseCoverage.warnings, ...gaps] };
+    graph.warnings.push(...gaps);
+  }
+  return graph;
+}
+
 // ============================================================================
 // Continuous Drift Watch Daemon & Deterministic Multi-Epoch Replay
 // ============================================================================
@@ -1953,7 +1966,7 @@ export async function runContinuousWatch(options: WatchOptions): Promise<WatchSu
         signal: options.signal ?? options.collectOptions?.signal,
       });
 
-      const compiled = compileClusterGraph(clusterName, inputs);
+      const compiled = compileCollectedSnapshot(clusterName, inputs, collectionReport);
       const parsed = parseManifests(inputs);
 
       memDriver.resetMemory();

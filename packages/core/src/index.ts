@@ -32,6 +32,7 @@ export * from './engine/unboundedReachability.js';
 export * from './engine/availabilityVerifier.js';
 export * from './engine/verificationKernel.js';
 export * from './engine/certifyingOptimizer.js';
+export * from './engine/protectedRepair.js';
 export * from './engine/securityMargin.js';
 export * from './engine/anytimeSequencer.js';
 export * from './engine/parallelSafeCelf.js';

@@ -1,0 +1,30 @@
+# Role owned by the platform team
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: release-config
+  namespace: payments
+rules:
+  - apiGroups: [""]
+    resources: [configmaps]
+    verbs: [get]
+    resourceNames: [release-info]
+  - apiGroups: [""]
+    resources: [configmaps]
+    verbs: [update]
+    resourceNames: [release-info]
+---
+# Both CI and recovery automation use this binding.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: release-operators
+  namespace: payments
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: release-config
+subjects:
+  - kind: ServiceAccount
+    name: release-bot
+    namespace: operations

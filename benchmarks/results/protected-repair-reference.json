@@ -1,0 +1,278 @@
+{
+  "suite": "protected-repair-reference-v1",
+  "scope": "Synthetic static deletion models. Security uses the upper projection. Service edges are declared guaranteed.",
+  "baseline": "Security-only solve uses the same build and edit weights. It has no service constraints. Timings compare different tasks.",
+  "validation": "Every joint result is independently replayed. Selected labels are also checked by a separate BFS and integer cost sum.",
+  "timing": "Node times use one process. The parallel-choice joint solve and replay are medians of five runs. Other per-instance timings are single observations. MIP timings exclude Python startup and model construction.",
+  "node": "v24.22.3",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "seededExhaustive": {
+    "seeds": [
+      1,
+      256
+    ],
+    "optimal": 141,
+    "infeasible": 115,
+    "elapsedMsIncludingOracle": 131.618
+  },
+  "decompositionExhaustiveCases": 36,
+  "boundedSearch": {
+    "maxSubproblems": 1,
+    "status": "budget",
+    "lowerBound": 3,
+    "cost": null
+  },
+  "parallelChoiceFamily": [
+    {
+      "labels": 16,
+      "securityEdges": 16,
+      "serviceRoutes": 8,
+      "securityOnlySameBuild": {
+        "cost": 8,
+        "meetsContract": false,
+        "elapsedMs": 0.164
+      },
+      "protectedRepair": {
+        "cost": 9,
+        "meetsContract": true,
+        "medianMs": 0.833,
+        "medianVerificationMs": 0.491,
+        "receiptBytes": 19476,
+        "runs": 5
+      }
+    },
+    {
+      "labels": 32,
+      "securityEdges": 32,
+      "serviceRoutes": 16,
+      "securityOnlySameBuild": {
+        "cost": 16,
+        "meetsContract": false,
+        "elapsedMs": 0.234
+      },
+      "protectedRepair": {
+        "cost": 17,
+        "meetsContract": true,
+        "medianMs": 2.743,
+        "medianVerificationMs": 1.898,
+        "receiptBytes": 55568,
+        "runs": 5
+      }
+    },
+    {
+      "labels": 64,
+      "securityEdges": 64,
+      "serviceRoutes": 32,
+      "securityOnlySameBuild": {
+        "cost": 32,
+        "meetsContract": false,
+        "elapsedMs": 0.275
+      },
+      "protectedRepair": {
+        "cost": 33,
+        "meetsContract": true,
+        "medianMs": 9.074,
+        "medianVerificationMs": 5.186,
+        "receiptBytes": 178892,
+        "runs": 5
+      }
+    }
+  ],
+  "independentServices": {
+    "maxSubproblems": 256,
+    "timeBudgetMs": 1500,
+    "cases": [
+      {
+        "services": 3,
+        "labels": 12,
+        "optimum": 9,
+        "monolithic": {
+          "cost": 9,
+          "lowerBound": 9,
+          "status": "optimal",
+          "subproblems": 15,
+          "elapsedMs": 1.328,
+          "receiptBytes": 18022
+        },
+        "factorized": {
+          "cost": 9,
+          "lowerBound": 9,
+          "status": "optimal",
+          "subproblems": 9,
+          "elapsedMs": 0.583,
+          "receiptBytes": 11192
+        }
+      },
+      {
+        "services": 6,
+        "labels": 24,
+        "optimum": 18,
+        "monolithic": {
+          "cost": 18,
+          "lowerBound": 18,
+          "status": "optimal",
+          "subproblems": 127,
+          "elapsedMs": 14.562,
+          "receiptBytes": 195640
+        },
+        "factorized": {
+          "cost": 18,
+          "lowerBound": 18,
+          "status": "optimal",
+          "subproblems": 18,
+          "elapsedMs": 1.599,
+          "receiptBytes": 22111
+        }
+      },
+      {
+        "services": 10,
+        "labels": 40,
+        "optimum": 30,
+        "monolithic": {
+          "cost": 30,
+          "lowerBound": 20,
+          "status": "budget",
+          "subproblems": 256,
+          "elapsedMs": 52.504,
+          "receiptBytes": 4345
+        },
+        "factorized": {
+          "cost": 30,
+          "lowerBound": 30,
+          "status": "optimal",
+          "subproblems": 30,
+          "elapsedMs": 1.769,
+          "receiptBytes": 36735
+        }
+      },
+      {
+        "services": 16,
+        "labels": 64,
+        "optimum": 48,
+        "monolithic": {
+          "cost": 48,
+          "lowerBound": 32,
+          "status": "budget",
+          "subproblems": 256,
+          "elapsedMs": 129.739,
+          "receiptBytes": 6013
+        },
+        "factorized": {
+          "cost": 48,
+          "lowerBound": 48,
+          "status": "optimal",
+          "subproblems": 48,
+          "elapsedMs": 3.266,
+          "receiptBytes": 58671
+        }
+      },
+      {
+        "services": 64,
+        "labels": 256,
+        "optimum": 192,
+        "monolithic": {
+          "cost": 192,
+          "lowerBound": 128,
+          "status": "budget",
+          "subproblems": 256,
+          "elapsedMs": 244.858,
+          "receiptBytes": 19659
+        },
+        "factorized": {
+          "cost": 192,
+          "lowerBound": 192,
+          "status": "optimal",
+          "subproblems": 192,
+          "elapsedMs": 9.672,
+          "receiptBytes": 234835
+        }
+      }
+    ]
+  },
+  "independentMip": {
+    "scipy": "1.17.0",
+    "shearBudgetMs": 1500,
+    "instances": [
+      {
+        "seed": 7,
+        "labels": 12,
+        "optimum": 15,
+        "referenceMs": 5.171,
+        "shearStatus": "optimal",
+        "shearLowerBound": 15,
+        "shearCost": 15,
+        "shearMs": 4.651
+      },
+      {
+        "seed": 91,
+        "labels": 12,
+        "optimum": 13,
+        "referenceMs": 1.975,
+        "shearStatus": "optimal",
+        "shearLowerBound": 13,
+        "shearCost": 13,
+        "shearMs": 0.61
+      },
+      {
+        "seed": 7,
+        "labels": 18,
+        "optimum": 26,
+        "referenceMs": 5.779,
+        "shearStatus": "optimal",
+        "shearLowerBound": 26,
+        "shearCost": 26,
+        "shearMs": 1.167
+      },
+      {
+        "seed": 91,
+        "labels": 18,
+        "optimum": 24,
+        "referenceMs": 2.757,
+        "shearStatus": "optimal",
+        "shearLowerBound": 24,
+        "shearCost": 24,
+        "shearMs": 0.593
+      },
+      {
+        "seed": 7,
+        "labels": 24,
+        "optimum": 32,
+        "referenceMs": 7.252,
+        "shearStatus": "optimal",
+        "shearLowerBound": 32,
+        "shearCost": 32,
+        "shearMs": 0.819
+      },
+      {
+        "seed": 91,
+        "labels": 24,
+        "optimum": 32,
+        "referenceMs": 4.87,
+        "shearStatus": "optimal",
+        "shearLowerBound": 32,
+        "shearCost": 32,
+        "shearMs": 1.909
+      },
+      {
+        "seed": 7,
+        "labels": 30,
+        "optimum": 39,
+        "referenceMs": 9.024,
+        "shearStatus": "optimal",
+        "shearLowerBound": 39,
+        "shearCost": 39,
+        "shearMs": 1.694
+      },
+      {
+        "seed": 91,
+        "labels": 30,
+        "optimum": 40,
+        "referenceMs": 8.004,
+        "shearStatus": "optimal",
+        "shearLowerBound": 40,
+        "shearCost": 40,
+        "shearMs": 1.851
+      }
+    ]
+  }
+}

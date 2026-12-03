@@ -369,6 +369,13 @@ export function compileClusterGraph(
         parsed.coverage.unsupportedDocuments === 0 &&
         parsed.coverage.acceptedDocuments > 0;
     }
+    for (const { sourceFile, address, paths } of tfPlanResult.unknownValues) {
+      const locations = paths.map((pointer) => pointer || '(entire resource)').join(', ');
+      const warning = `${sourceFile}: unresolved Terraform plan values for ${address}: ${locations}`;
+      parsed.coverage.complete = false;
+      parsed.coverage.warnings.push(warning);
+      parsed.warnings.push(warning);
+    }
   }
   const compileStart = performance.now();
 
