@@ -42,6 +42,12 @@ For full technical coverage of all **112 modeled attack primitives and cloud gua
 
 ---
 
+## Verified source repairs
+
+Generate a candidate Kubernetes RBAC manifest that removes forbidden access and preserves declared service operations. Shear checks the actual rendered bytes and emits a replayable minimum-cost proof for the supported edit catalog. The generic graph solver is available through `shear fix --preserve`. [Example and commands](docs/protected-repair.md#try-it-on-authored-source) · [Mathematics and measurements](docs/protected-repair.md#mathematics-and-implementation) · [Independent Kubernetes checks](docs/rbac-kubernetes-oracle.md)
+
+---
+
 ## Benchmarks
 
 Every result is reproducible offline with zero API keys across **80 open-source corpora** ([`SOURCES.json`](benchmarks/corpora/SOURCES.json), including 5 pinned third-party conformance suites — `mattfenwick/cyclonus` `243/243`, `DataDog/pathfinding.cloud` `55/55`, `kubernetes/k8s.io` `57` real prod files, `cilium/cilium`, and `istio/istio`) and **45 real OCI container images**, tested head-to-head against **8 pinned enterprise scanners** (Trivy `v0.77.0`, Kubescape `v4.0.21`, Grype `v0.122.1`, OSV-Scanner `v2.7.1`, zizmor `v1.33.1`, actionlint `v1.7.12`, KubeLinter `v0.8.3`, Polaris `v10.2.7`).

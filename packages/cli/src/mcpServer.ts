@@ -62,7 +62,7 @@ import {
   type SourceInput,
   type TemporalSnapshotInput,
 } from '@shear/core';
-import { runMultiCloudCollection } from './collectors/orchestrator.js';
+import { compileCollectedSnapshot, runMultiCloudCollection } from './collectors/orchestrator.js';
 import {
   createNativeMemoryDriver,
   NativeRelateDriver,
@@ -2085,7 +2085,7 @@ export async function createShearMcpServer(
           });
         }
 
-        const compiled = compileClusterGraph(clusterName ?? 'live-collected-estate', inputs);
+        const compiled = compileCollectedSnapshot(clusterName ?? 'live-collected-estate', inputs, collection);
         const shouldAudit = runAudit !== false;
         let auditSummary = null;
         let securityMargin = null;

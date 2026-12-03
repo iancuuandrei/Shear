@@ -43,6 +43,8 @@ import {
   sequenceAnytimeRiskIntegral,
   simulateZeroDayVirtualPatch,
   solveFederatedMinimalCut,
+  solveProtectedRepair,
+  verifyProtectedRepair,
   verifyCounterfactualAvailability,
   verifyPathWitness,
   verifySecurityCertificate,
@@ -64,9 +66,11 @@ import {
   type VexAssertion,
   type ZeroDowntimePlanSummary,
 } from '@shear/core';
+import { runRbacRepair, verifyRbacRepair } from './rbacRepair.js';
 import { createColors, shouldUseColor } from './ansi.js';
 import {
   ALL_COLLECTOR_PROVIDERS,
+  compileCollectedSnapshot,
   runContinuousWatch,
   runMultiCloudCollection,
   type CollectOptions,
@@ -168,6 +172,10 @@ const VALUE_FLAGS = new Set([
   'cve',
   'class',
   'timeout-ms',
+  'preserve',
+  'reuse',
+  'max-subproblems',
+  'patched-out',
   'baseline',
   'baseline-manifests',
   'regions',
@@ -421,6 +429,14 @@ Commands:
   shear explain <file.rl> <cutId> [--cut id1,id2] [--format terminal|json|markdown]
       Show exact paths eliminated, surviving fallback detours (+hop deltas), MITRE context, and companion cut.
 
+  shear fix <file.rl> --preserve <service-contract.json> [--reuse prior-receipt.json] [--out receipt.json] [--timeout-ms n] [--max-subproblems n]
+      Compute the minimum-cost modeled deletion plan preserving every declared service operation. Emits JSON.
+  shear rbac-repair <roles.yaml> <contract.json> [--patched-out candidate.yaml] [--out receipt.json]
+      Plan, render and verify scoped Kubernetes RBAC edits. Both outputs must be new files.
+  shear verify-rbac-repair <roles.yaml> <contract.json> <receipt.json> [candidate.yaml]
+      Replay the proof and check the exact candidate manifest bytes when supplied.
+  shear verify-repair <file.rl> <service-contract.json> <receipt.json>
+      Independently replay the incumbent and search proof against the original inputs.
   shear fix <file.rl> [--out remediation.sh] [--format shell|yaml|markdown] [--cut id1,id2]
               [--objective unweighted|triage|min-cost] [--zero-downtime] [--max-disrupted-rps <n>] [--anytime-sequence] [--apply]
       Generate an executable, dry-run-by-default bash script or YAML plan to reach 0% Tier Zero exposure.
@@ -1035,7 +1051,7 @@ async function main(): Promise<void> {
         process.exit(1);
       }
 
-      const compiled = compileClusterGraph(clusterName, inputs);
+      const compiled = compileCollectedSnapshot(clusterName, inputs, collection);
       const objective = parseObjectiveFlag(flags.objective);
       const auditOpts: CostAwareAuditOptions = {
         cutIds: parseCutIdsFlag(flags.cut),
@@ -2000,6 +2016,57 @@ async function main(): Promise<void> {
       return;
     }
 
+    case 'rbac-repair': {
+      if (positional.length !== 2 || Object.keys(flags).some(f => !['out', 'patched-out', 'timeout-ms', 'no-color'].includes(f))) {
+        throw new Error('Usage: shear rbac-repair <roles.yaml> <contract.json> [--out receipt.json] [--patched-out candidate.yaml] [--timeout-ms n]');
+      }
+      const [source, contract] = positional;
+      const output = typeof flags.out === 'string' ? flags.out : undefined;
+      const candidate = typeof flags['patched-out'] === 'string' ? flags['patched-out'] : undefined;
+      const paths = [output, candidate].filter((p): p is string => Boolean(p)).map(p => path.resolve(p));
+      if (paths.some(p => fs.existsSync(p)) || new Set(paths).size !== paths.length) throw new Error('Choose distinct new output files');
+      const bundle = runRbacRepair(source, contract, { timeBudgetMs: parseOptionalNumberFlag(flags, 'timeout-ms', { min: 0 }) });
+      const json = JSON.stringify(bundle, null, 2) + '\n';
+      if (candidate && bundle.patchedSource !== null) fs.writeFileSync(candidate, bundle.patchedSource, { flag: 'wx' });
+      if (output) fs.writeFileSync(output, json, { flag: 'wx' });
+      else process.stdout.write(json);
+      if (bundle.plan.status !== 'optimal') process.exitCode = 2;
+      break;
+    }
+
+    case 'verify-rbac-repair': {
+      if (positional.length < 3 || positional.length > 4) throw new Error('Usage: shear verify-rbac-repair <roles.yaml> <contract.json> <receipt.json> [candidate.yaml]');
+      const [source, contract, receiptPath, candidate] = positional;
+      const bundle = JSON.parse(fs.readFileSync(receiptPath, 'utf8'));
+      const verdict = verifyRbacRepair(source, contract, bundle);
+      if (candidate && (typeof bundle.patchedSource !== 'string' || !fs.readFileSync(candidate).equals(Buffer.from(bundle.patchedSource)))) {
+        verdict.valid = false;
+        verdict.errors.push('Candidate manifest differs from the verified bytes');
+      }
+      writeOutputOrStdout(JSON.stringify({ ...verdict, status: verdict.valid ? bundle.plan.status : null,
+        hasCandidate: verdict.valid && bundle.patchedSource !== null }, null, 2) + '\n', flags.out);
+      if (!verdict.valid) process.exitCode = 2;
+      break;
+    }
+
+    case 'verify-repair': {
+      if (positional.length !== 3) throw new Error('Usage: shear verify-repair <store.rl> <contract.json> <receipt.json>');
+      const [storePath, contractPath, receiptPath] = positional;
+      const contract = JSON.parse(fs.readFileSync(contractPath, 'utf8'));
+      const receipt = JSON.parse(fs.readFileSync(receiptPath, 'utf8'));
+      const driver = new NativeRelateDriver(path.resolve(storePath), { readOnly: true });
+      try {
+        const graph = await new RelateAttackAnalyzer(driver).loadCache();
+        const verdict = verifyProtectedRepair(graph, contract, receipt);
+        writeOutputOrStdout(JSON.stringify({ ...verdict, status: verdict.valid ? receipt.status : null,
+          hasCandidate: verdict.valid && receipt.selectedCutIds !== null }, null, 2) + '\n', flags.out);
+        if (!verdict.valid) process.exitCode = 2;
+      } finally {
+        await driver.close();
+      }
+      break;
+    }
+
     case 'fix': {
       const storePath = positional[0];
       if (!storePath) {
@@ -2007,6 +2074,32 @@ async function main(): Promise<void> {
           'Usage: shear fix <file.rl> [--out remediation.sh] [--format shell|yaml|markdown|json] [--apply] [--hubble <file>] [--tetragon <file>] [--falco <file>] [--zero-downtime] [--strict-zero-disruption] [--max-disrupted-rps <n>] [--anytime-sequence]'
         );
         process.exit(1);
+      }
+      if (flags.reuse && !flags.preserve) throw new Error('--reuse requires a protected repair contract via --preserve');
+      if (typeof flags.preserve === 'string') {
+        const allowed = new Set(['preserve', 'reuse', 'format', 'objective', 'out', 'timeout-ms', 'max-subproblems', 'no-color']);
+        const unsupported = Object.keys(flags).filter(flag => !allowed.has(flag));
+        if (positional.length !== 1 || unsupported.length || (flags.format && flags.format !== 'json')
+            || (flags.objective && flags.objective !== 'min-cost')) {
+          throw new Error('Protected planning requires one store, JSON output and the min-cost objective; unsupported flags: ' + unsupported.join(', '));
+        }
+        const contract = JSON.parse(fs.readFileSync(flags.preserve, 'utf8'));
+        const driver = new NativeRelateDriver(path.resolve(storePath), { readOnly: true });
+        try {
+          const graph = await new RelateAttackAnalyzer(driver).loadCache();
+          const result = solveProtectedRepair(graph, contract, {
+            previous: typeof flags.reuse === 'string' ? JSON.parse(fs.readFileSync(flags.reuse, 'utf8')) : undefined,
+            timeBudgetMs: parseOptionalNumberFlag(flags, 'timeout-ms', { min: 0 }),
+            maxSubproblems: parseOptionalNumberFlag(flags, 'max-subproblems', { min: 0 }),
+          });
+          const checked = verifyProtectedRepair(graph, contract, result);
+          if (!checked.valid) throw new Error('Internal repair verification failed: ' + checked.errors.join('; '));
+          writeOutputOrStdout(JSON.stringify(result, null, 2) + '\n', flags.out);
+          if (result.status !== 'optimal') process.exitCode = 2;
+        } finally {
+          await driver.close();
+        }
+        break;
       }
       const cutIds = parseCutIdsFlag(flags.cut);
       const objective = parseObjectiveFlag(flags.objective);
@@ -2069,7 +2162,9 @@ async function main(): Promise<void> {
             parseMs: 0,
             compileMs: 0,
           },
-          warnings: [],
+          warnings: [...(cache.parseCoverage?.warnings ?? [])],
+          parseCoverage: cache.parseCoverage,
+          blockedEdges: cache.blockedEdges,
           ...(runtimeTelemetry ? { runtimeTelemetry } : {}),
         };
 
@@ -2098,7 +2193,7 @@ async function main(): Promise<void> {
         if (shouldVerifyAvailability) {
           availabilityVerification = verifyCounterfactualAvailability(
             compiledSnap,
-            selectedCutIds,
+            appliedCuts,
             runtimeTelemetry,
             {
               maxDisruptedRps: availabilityOpts.maxDisruptedRps,
