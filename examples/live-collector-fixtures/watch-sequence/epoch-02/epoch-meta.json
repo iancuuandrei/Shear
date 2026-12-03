@@ -1,0 +1,6 @@
+{
+  "sha": "watch-e02",
+  "author": "ops-debug@acme.io",
+  "timestamp": "2026-03-01T09:15:00Z",
+  "message": "Relax PSA restricted on prod namespace for sidecar debug (M* decays 2->1)"
+}

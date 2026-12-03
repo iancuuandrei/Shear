@@ -1,0 +1,6 @@
+{
+  "sha": "watch-e01",
+  "author": "platform-sec@acme.io",
+  "timestamp": "2026-03-01T08:00:00Z",
+  "message": "Hardened baseline (PSA restricted + automount=false, M*=2)"
+}

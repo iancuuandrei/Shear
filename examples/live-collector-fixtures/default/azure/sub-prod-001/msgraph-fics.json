@@ -1,0 +1,25 @@
+{
+  "__kubecutFixture": true,
+  "provider": "azure",
+  "targetId": "sub-prod-001",
+  "endpointKey": "msgraph-fics",
+  "status": 200,
+  "body": {
+    "value": [
+      {
+        "id": "entra-app-deploy",
+        "displayName": "github-aks-deployer",
+        "federatedIdentityCredentials": [
+          {
+            "name": "gha-wildcard-fic",
+            "issuer": "https://token.actions.githubusercontent.com",
+            "claimsMatchingExpression": {
+              "value": "claims['sub'] matches 'repo:acme-corp/payments-api:*'"
+            },
+            "audiences": ["api://AzureADTokenExchange"]
+          }
+        ]
+      }
+    ]
+  }
+}

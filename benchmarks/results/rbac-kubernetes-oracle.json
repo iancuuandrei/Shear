@@ -1,0 +1,98 @@
+{
+  "versions": {
+    "apiserver": "Kubernetes v1.32.0",
+    "etcd": "etcd Version: 3.5.16"
+  },
+  "etcdSha256": "be73ad9e8fd3f2067f7528257ddb239ce9455c9e85a3c518181df12121d6b505",
+  "kube-apiserverSha256": "6a7a8d3ad88a85f6a52dd36a0a3f927826e65238b0ca84d02680657269964c91",
+  "result": [
+    {
+      "stage": "before",
+      "scope": "supplied-namespaced-rbac",
+      "queries": 144,
+      "allowed": 2,
+      "denied": 142,
+      "mismatches": 0
+    },
+    {
+      "stage": "after",
+      "scope": "supplied-namespaced-rbac",
+      "queries": 144,
+      "allowed": 1,
+      "denied": 143,
+      "mismatches": 0
+    },
+    {
+      "stage": "wildcard-verbs",
+      "scope": "supplied-namespaced-rbac",
+      "queries": 144,
+      "allowed": 4,
+      "denied": 140,
+      "mismatches": 0
+    },
+    {
+      "stage": "wildcard-groups-resources",
+      "scope": "supplied-namespaced-rbac",
+      "queries": 144,
+      "allowed": 12,
+      "denied": 132,
+      "mismatches": 0
+    },
+    {
+      "stage": "additive-overlap",
+      "scope": "supplied-namespaced-rbac",
+      "queries": 144,
+      "allowed": 11,
+      "denied": 133,
+      "mismatches": 0
+    },
+    {
+      "stage": "relational-before",
+      "scope": "supplied-namespaced-rbac",
+      "queries": 144,
+      "allowed": 4,
+      "denied": 140,
+      "mismatches": 0
+    },
+    {
+      "stage": "relational-after",
+      "scope": "supplied-namespaced-rbac",
+      "queries": 144,
+      "allowed": 3,
+      "denied": 141,
+      "mismatches": 0
+    },
+    {
+      "stage": "k8s-cluster-shadow-before",
+      "scope": "supplied-kubernetes-rbac",
+      "queries": 150,
+      "allowed": 46,
+      "denied": 104,
+      "mismatches": 0
+    },
+    {
+      "stage": "k8s-cluster-shadow-after",
+      "scope": "supplied-kubernetes-rbac",
+      "queries": 150,
+      "allowed": 26,
+      "denied": 124,
+      "mismatches": 0
+    },
+    {
+      "stage": "k8s-relational-before",
+      "scope": "supplied-kubernetes-rbac",
+      "queries": 150,
+      "allowed": 4,
+      "denied": 146,
+      "mismatches": 0
+    },
+    {
+      "stage": "k8s-relational-after",
+      "scope": "supplied-kubernetes-rbac",
+      "queries": 150,
+      "allowed": 3,
+      "denied": 147,
+      "mismatches": 0
+    }
+  ]
+}

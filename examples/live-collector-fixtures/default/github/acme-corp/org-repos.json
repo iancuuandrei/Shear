@@ -1,0 +1,15 @@
+{
+  "__kubecutFixture": true,
+  "provider": "github",
+  "targetId": "acme-corp",
+  "endpointKey": "org-repos",
+  "status": 200,
+  "body": [
+    {
+      "name": "payments-api",
+      "default_branch": "main",
+      "visibility": "private",
+      "private": true
+    }
+  ]
+}

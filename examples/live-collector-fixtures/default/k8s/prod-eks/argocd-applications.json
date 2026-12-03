@@ -1,0 +1,31 @@
+{
+  "__kubecutFixture": true,
+  "provider": "k8s",
+  "targetId": "prod-eks",
+  "endpointKey": "argocd-applications",
+  "status": 200,
+  "body": {
+    "apiVersion": "argoproj.io/v1alpha1",
+    "kind": "ApplicationList",
+    "items": [
+      {
+        "metadata": { "name": "prod-payments", "namespace": "argocd" },
+        "spec": {
+          "project": "default",
+          "source": {
+            "repoURL": "https://github.com/acme-corp/payments-api.git",
+            "targetRevision": "main",
+            "path": "deploy/prod"
+          },
+          "destination": {
+            "server": "https://kubernetes.default.svc",
+            "namespace": "prod"
+          },
+          "syncPolicy": {
+            "automated": { "prune": true, "selfHeal": true }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "__kubecutFixture": true,
+  "provider": "github",
+  "targetId": "acme-corp",
+  "endpointKey": "repo-payments-api-workflows",
+  "status": 200,
+  "body": [
+    {
+      "name": "deploy.yml",
+      "path": ".github/workflows/deploy.yml",
+      "type": "file"
+    }
+  ]
+}

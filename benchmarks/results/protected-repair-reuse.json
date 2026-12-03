@@ -1,0 +1,173 @@
+{
+  "node": "v24.22.3",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "repetitions": 7,
+  "warmups": 2,
+  "scope": "Synthetic deletion models with independent factors. All timing includes in-process replay and copying of accepted cached proofs; excludes receipt file I/O and the subsequent validation check. Each fresh or reused answer is checked against its analytic optimum and independently replayed.",
+  "results": [
+    {
+      "groups": 8,
+      "servicesPerGroup": 1,
+      "changedComponents": 0,
+      "cost": 24,
+      "receiptBytes": 30796,
+      "states": {
+        "warm": {
+          "represented": 24,
+          "fresh": 0
+        },
+        "cold": {
+          "represented": 24,
+          "fresh": 24
+        }
+      },
+      "medianMs": {
+        "cold": 2.388,
+        "warm": 1.177
+      },
+      "samplesMs": {
+        "cold": [
+          3.3099789999999985,
+          2.387941000000012,
+          3.0088930000000005,
+          1.7376170000000002,
+          1.8042660000000126,
+          1.934388999999996,
+          2.5216299999999876
+        ],
+        "warm": [
+          1.757677000000001,
+          1.1774060000000048,
+          1.389109999999988,
+          1.2152719999999988,
+          1.0139839999999936,
+          0.9558869999999899,
+          0.9438100000000134
+        ]
+      }
+    },
+    {
+      "groups": 8,
+      "servicesPerGroup": 1,
+      "changedComponents": 1,
+      "cost": 25,
+      "receiptBytes": 30796,
+      "states": {
+        "warm": {
+          "represented": 24,
+          "fresh": 3
+        },
+        "cold": {
+          "represented": 24,
+          "fresh": 24
+        }
+      },
+      "medianMs": {
+        "cold": 1.569,
+        "warm": 1.165
+      },
+      "samplesMs": {
+        "cold": [
+          1.5571899999999914,
+          1.693932000000018,
+          2.955943999999988,
+          1.7672509999999875,
+          1.5692569999999932,
+          1.3494619999999884,
+          1.3362010000000168
+        ],
+        "warm": [
+          1.36016699999999,
+          1.173180000000002,
+          1.2511160000000245,
+          0.9913699999999892,
+          1.1651679999999942,
+          0.9902390000000025,
+          1.0897659999999973
+        ]
+      }
+    },
+    {
+      "groups": 4,
+      "servicesPerGroup": 4,
+      "changedComponents": 0,
+      "cost": 48,
+      "receiptBytes": 181147,
+      "states": {
+        "warm": {
+          "represented": 124,
+          "fresh": 0
+        },
+        "cold": {
+          "represented": 124,
+          "fresh": 124
+        }
+      },
+      "medianMs": {
+        "cold": 13.757,
+        "warm": 6.73
+      },
+      "samplesMs": {
+        "cold": [
+          11.171448999999996,
+          14.526364000000001,
+          13.246035000000006,
+          17.521928000000003,
+          13.756903000000023,
+          15.017431999999985,
+          13.687880000000007
+        ],
+        "warm": [
+          5.029849000000013,
+          6.729861000000028,
+          4.722994999999969,
+          7.61887999999999,
+          6.6004199999999855,
+          9.078244999999981,
+          7.532300999999961
+        ]
+      }
+    },
+    {
+      "groups": 4,
+      "servicesPerGroup": 4,
+      "changedComponents": 1,
+      "cost": 49,
+      "receiptBytes": 181147,
+      "states": {
+        "warm": {
+          "represented": 124,
+          "fresh": 31
+        },
+        "cold": {
+          "represented": 124,
+          "fresh": 124
+        }
+      },
+      "medianMs": {
+        "cold": 12.657,
+        "warm": 7.836
+      },
+      "samplesMs": {
+        "cold": [
+          13.924882000000025,
+          12.568842000000018,
+          12.460719999999924,
+          12.82465000000002,
+          12.657402999999931,
+          15.059555000000046,
+          12.522682000000032
+        ],
+        "warm": [
+          7.337623000000008,
+          7.16242299999999,
+          8.946008000000006,
+          6.689251000000013,
+          8.147162999999978,
+          7.84074899999996,
+          7.835591000000022
+        ]
+      }
+    }
+  ]
+}

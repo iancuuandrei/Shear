@@ -1,0 +1,310 @@
+{
+  "generatedAt": "2026-12-02T23:21:10.667Z",
+  "sourceSha": "9d8194ed853d4948c0f85363d6e2f2f4642f76bf",
+  "engineVersion": "1.0.0",
+  "provenance": {
+    "sourceSha": "9d8194ed853d4948c0f85363d6e2f2f4642f76bf",
+    "engineVersion": "1.0.0",
+    "generatedAt": "2026-12-02T23:21:10.667Z",
+    "executedDimensions": [
+      "bfs",
+      "cut",
+      "cve"
+    ],
+    "skippedDimensions": [
+      "cve",
+      "cut"
+    ]
+  },
+  "runtime": {
+    "node": "v25.9.0",
+    "platform": "win32",
+    "arch": "x64",
+    "cpus": 32,
+    "uvThreadpoolSize": 8,
+    "relateEngine": "@relate/relate@1.5.0 + @relate/relate-wasm@1.5.0"
+  },
+  "tiersEvaluated": 9,
+  "fullExactTiers": 0,
+  "executedParityTiers": 9,
+  "totalDiffs": 0,
+  "executedDimensions": [
+    "bfs",
+    "cut",
+    "cve"
+  ],
+  "skippedDimensions": [
+    "cve",
+    "cut"
+  ],
+  "dimensionCoverage": {
+    "bfs": {
+      "executed": 9,
+      "skipped": 0
+    },
+    "cut": {
+      "executed": 4,
+      "skipped": 5
+    },
+    "cve": {
+      "executed": 4,
+      "skipped": 5
+    }
+  },
+  "exactParityPct": 0,
+  "executedDimensionsParityPct": 100,
+  "rows": [
+    {
+      "tier": 1,
+      "name": "33n Classic K8s (acme-prod-eks)",
+      "nodes": 33,
+      "edges": 43,
+      "nativeIngestMs": 15.68,
+      "wasmIngestMs": 29.31,
+      "nativeBfsP50Ms": 1.706,
+      "wasmBfsP50Ms": 4.389,
+      "wasmOverNativeRatio": 2.57,
+      "wasmLinearMemoryMb": 20.75,
+      "bfsRows": 17,
+      "bfsParity": "pass",
+      "cutParity": "pass",
+      "cveParity": "skipped",
+      "checksExecuted": 2,
+      "checksSkipped": 1,
+      "executedDimensions": [
+        "bfs",
+        "cut"
+      ],
+      "skippedDimensions": [
+        "cve"
+      ],
+      "executedDimensionsParity": true,
+      "exactParity": false,
+      "parityQualification": "PARTIAL_EXECUTED_EXACT"
+    },
+    {
+      "tier": 2,
+      "name": "587n Production EKS Scale",
+      "nodes": 361,
+      "edges": 363,
+      "nativeIngestMs": 82.71,
+      "wasmIngestMs": 167.96,
+      "nativeBfsP50Ms": 2.808,
+      "wasmBfsP50Ms": 5.308,
+      "wasmOverNativeRatio": 1.89,
+      "wasmLinearMemoryMb": 24.81,
+      "bfsRows": 24,
+      "bfsParity": "pass",
+      "cutParity": "pass",
+      "cveParity": "skipped",
+      "checksExecuted": 2,
+      "checksSkipped": 1,
+      "executedDimensions": [
+        "bfs",
+        "cut"
+      ],
+      "skippedDimensions": [
+        "cve"
+      ],
+      "executedDimensionsParity": true,
+      "exactParity": false,
+      "parityQualification": "PARTIAL_EXECUTED_EXACT"
+    },
+    {
+      "tier": 3,
+      "name": "Multi-Cloud Cross-Cloud Pivot (F4b)",
+      "nodes": 9,
+      "edges": 7,
+      "nativeIngestMs": 7.22,
+      "wasmIngestMs": 9.5,
+      "nativeBfsP50Ms": 0.799,
+      "wasmBfsP50Ms": 1.147,
+      "wasmOverNativeRatio": 1.44,
+      "wasmLinearMemoryMb": 24.81,
+      "bfsRows": 2,
+      "bfsParity": "pass",
+      "cutParity": "pass",
+      "cveParity": "skipped",
+      "checksExecuted": 2,
+      "checksSkipped": 1,
+      "executedDimensions": [
+        "bfs",
+        "cut"
+      ],
+      "skippedDimensions": [
+        "cve"
+      ],
+      "executedDimensionsParity": true,
+      "exactParity": false,
+      "parityQualification": "PARTIAL_EXECUTED_EXACT"
+    },
+    {
+      "tier": 4,
+      "name": "7-Layer Call-Graph + SBOM (F6a)",
+      "nodes": 13,
+      "edges": 11,
+      "nativeIngestMs": 9.65,
+      "wasmIngestMs": 19.46,
+      "nativeBfsP50Ms": 0.561,
+      "wasmBfsP50Ms": 1.475,
+      "wasmOverNativeRatio": 2.63,
+      "wasmLinearMemoryMb": 24.81,
+      "bfsRows": 2,
+      "bfsParity": "pass",
+      "cutParity": "skipped",
+      "cveParity": "pass",
+      "checksExecuted": 2,
+      "checksSkipped": 1,
+      "executedDimensions": [
+        "bfs",
+        "cve"
+      ],
+      "skippedDimensions": [
+        "cut"
+      ],
+      "executedDimensionsParity": true,
+      "exactParity": false,
+      "parityQualification": "PARTIAL_EXECUTED_EXACT"
+    },
+    {
+      "tier": 5,
+      "name": "Service Mesh + eBPF Zero-Downtime (F7b)",
+      "nodes": 9,
+      "edges": 6,
+      "nativeIngestMs": 5.84,
+      "wasmIngestMs": 9.67,
+      "nativeBfsP50Ms": 0.904,
+      "wasmBfsP50Ms": 1.685,
+      "wasmOverNativeRatio": 1.86,
+      "wasmLinearMemoryMb": 24.81,
+      "bfsRows": 4,
+      "bfsParity": "pass",
+      "cutParity": "pass",
+      "cveParity": "skipped",
+      "checksExecuted": 2,
+      "checksSkipped": 1,
+      "executedDimensions": [
+        "bfs",
+        "cut"
+      ],
+      "skippedDimensions": [
+        "cve"
+      ],
+      "executedDimensionsParity": true,
+      "exactParity": false,
+      "parityQualification": "PARTIAL_EXECUTED_EXACT"
+    },
+    {
+      "tier": 6,
+      "name": "15k Dual-Layer Single .rl",
+      "nodes": 14949,
+      "edges": 28355,
+      "nativeIngestMs": 1371.76,
+      "wasmIngestMs": 3373.54,
+      "nativeBfsP50Ms": 3.061,
+      "wasmBfsP50Ms": 5.235,
+      "wasmOverNativeRatio": 1.71,
+      "wasmLinearMemoryMb": 76.69,
+      "bfsRows": 24,
+      "bfsParity": "pass",
+      "cutParity": "skipped",
+      "cveParity": "pass",
+      "checksExecuted": 2,
+      "checksSkipped": 1,
+      "executedDimensions": [
+        "bfs",
+        "cve"
+      ],
+      "skippedDimensions": [
+        "cut"
+      ],
+      "executedDimensionsParity": true,
+      "exactParity": false,
+      "parityQualification": "PARTIAL_EXECUTED_EXACT"
+    },
+    {
+      "tier": 7,
+      "name": "50k Dual-Layer Single .rl",
+      "nodes": 49117,
+      "edges": 83707,
+      "nativeIngestMs": 4817.22,
+      "wasmIngestMs": 8416.3,
+      "nativeBfsP50Ms": 6.25,
+      "wasmBfsP50Ms": 11.019,
+      "wasmOverNativeRatio": 1.76,
+      "wasmLinearMemoryMb": 164.25,
+      "bfsRows": 52,
+      "bfsParity": "pass",
+      "cutParity": "skipped",
+      "cveParity": "pass",
+      "checksExecuted": 2,
+      "checksSkipped": 1,
+      "executedDimensions": [
+        "bfs",
+        "cve"
+      ],
+      "skippedDimensions": [
+        "cut"
+      ],
+      "executedDimensionsParity": true,
+      "exactParity": false,
+      "parityQualification": "PARTIAL_EXECUTED_EXACT"
+    },
+    {
+      "tier": 8,
+      "name": "105k Dual-Layer Single .rl (WASM Ceiling)",
+      "nodes": 102903,
+      "edges": 170067,
+      "nativeIngestMs": 11566.11,
+      "wasmIngestMs": 18156.18,
+      "nativeBfsP50Ms": 11.204,
+      "wasmBfsP50Ms": 14.049,
+      "wasmOverNativeRatio": 1.25,
+      "wasmLinearMemoryMb": 348.88,
+      "bfsRows": 92,
+      "bfsParity": "pass",
+      "cutParity": "skipped",
+      "cveParity": "pass",
+      "checksExecuted": 2,
+      "checksSkipped": 1,
+      "executedDimensions": [
+        "bfs",
+        "cve"
+      ],
+      "skippedDimensions": [
+        "cut"
+      ],
+      "executedDimensionsParity": true,
+      "exactParity": false,
+      "parityQualification": "PARTIAL_EXECUTED_EXACT"
+    },
+    {
+      "tier": 9,
+      "name": "1,000-Cluster (10M-Asset) 2-Level Hier Federation",
+      "nodes": 50,
+      "edges": 146,
+      "nativeIngestMs": 34.77,
+      "wasmIngestMs": 47.75,
+      "nativeBfsP50Ms": 2.548,
+      "wasmBfsP50Ms": 3.802,
+      "wasmOverNativeRatio": 1.49,
+      "wasmLinearMemoryMb": 164.25,
+      "bfsRows": 27,
+      "bfsParity": "pass",
+      "cutParity": "skipped",
+      "cveParity": "skipped",
+      "checksExecuted": 1,
+      "checksSkipped": 2,
+      "executedDimensions": [
+        "bfs"
+      ],
+      "skippedDimensions": [
+        "cut",
+        "cve"
+      ],
+      "executedDimensionsParity": true,
+      "exactParity": false,
+      "parityQualification": "PARTIAL_EXECUTED_EXACT"
+    }
+  ]
+}

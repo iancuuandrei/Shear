@@ -1,0 +1,464 @@
+{
+  "generatedAt": "2026-12-02T23:21:39.156Z",
+  "sourceSha": "9d8194ed853d4948c0f85363d6e2f2f4642f76bf",
+  "engineVersion": "1.0.0",
+  "provenance": {
+    "sourceSha": "9d8194ed853d4948c0f85363d6e2f2f4642f76bf",
+    "engineVersion": "1.0.0",
+    "generatedAt": "2026-12-02T23:21:39.156Z"
+  },
+  "runtime": {
+    "node": "v25.9.0",
+    "platform": "win32",
+    "cpus": 32,
+    "offlineOnly": true
+  },
+  "elapsedSeconds": 27.1,
+  "protocolF4MultiCloudIac": {
+    "f4aDomainLocalIac": {
+      "cases": 60,
+      "kubecutV3": {
+        "total": 60,
+        "correct": 60,
+        "accuracyPct": 100,
+        "precisionPct": 100,
+        "recallPct": 100,
+        "f1Pct": 100,
+        "tp": 30,
+        "tn": 30,
+        "fp": 0,
+        "fn": 0,
+        "wallClockMs": 57.2,
+        "byCloud": {
+          "aws": {
+            "total": 20,
+            "correct": 20,
+            "accuracyPct": 100,
+            "precisionPct": 100,
+            "recallPct": 100,
+            "f1Pct": 100,
+            "tp": 10,
+            "tn": 10,
+            "fp": 0,
+            "fn": 0
+          },
+          "gcp": {
+            "total": 20,
+            "correct": 20,
+            "accuracyPct": 100,
+            "precisionPct": 100,
+            "recallPct": 100,
+            "f1Pct": 100,
+            "tp": 10,
+            "tn": 10,
+            "fp": 0,
+            "fn": 0
+          },
+          "azure": {
+            "total": 20,
+            "correct": 20,
+            "accuracyPct": 100,
+            "precisionPct": 100,
+            "recallPct": 100,
+            "f1Pct": 100,
+            "tp": 10,
+            "tn": 10,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "trivyConfigOffline": {
+        "available": true,
+        "scoredCases": 60,
+        "wallClockMs": 10723.7,
+        "total": 60,
+        "correct": 38,
+        "accuracyPct": 63.3,
+        "precisionPct": 75,
+        "recallPct": 40,
+        "f1Pct": 52.2,
+        "tp": 12,
+        "tn": 26,
+        "fp": 4,
+        "fn": 18
+      },
+      "speedupVsTrivyX": 187.5,
+      "kubescape": {
+        "status": "N/A (out of tool scope for pure Terraform HCL)"
+      },
+      "checkovOptional": {
+        "available": false,
+        "scoredCases": 0,
+        "total": 0,
+        "correct": 0,
+        "accuracyPct": null,
+        "precisionPct": null,
+        "recallPct": null,
+        "f1Pct": null,
+        "tp": 0,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "wallClockMs": null,
+        "error": "Optional checkov venv not installed in .bench-tools/"
+      }
+    },
+    "f4bCrossCloudPivots": {
+      "cases": 24,
+      "kubecutV3": {
+        "total": 24,
+        "correct": 24,
+        "accuracyPct": 100,
+        "precisionPct": 100,
+        "recallPct": 100,
+        "f1Pct": 100,
+        "tp": 16,
+        "tn": 8,
+        "fp": 0,
+        "fn": 0,
+        "wallClockMs": 322.9
+      },
+      "trivyConfig": {
+        "crossPlanePathResolution": "N/A (single-resource IaC linter without K8s+GHA+Multi-Cloud attack graph)"
+      },
+      "kubescape": {
+        "crossPlanePathResolution": "N/A (K8s-only scanner without Terraform GCP/Azure WIF solver)"
+      }
+    }
+  },
+  "protocolF6SevenLayerCallGraph": {
+    "f6aFortyCaseGroundTruth": {
+      "total": 40,
+      "correct": 40,
+      "accuracyPct": 100,
+      "precisionPct": 100,
+      "recallPct": 100,
+      "f1Pct": 100,
+      "tp": 20,
+      "tn": 20,
+      "fp": 0,
+      "fn": 0,
+      "sevenLayerP50Ms": 2.207,
+      "flatScannerBaselineF1Pct": 66.7
+    },
+    "f6bFortyFiveImageFunnel": {
+      "realImagesScanned": 45,
+      "coverageDenominators": {
+        "totalWorkloads": 46,
+        "realOciImagesScanned": 45,
+        "constructedReferenceWorkloads": 1,
+        "internetExposedWorkloads": 5,
+        "internalIsolatedWorkloads": 41,
+        "mappedSourceWorkloads": 4,
+        "unmappedWorkloads": 42,
+        "exposedMappedSourceWorkloads": 4,
+        "exposedUnmappedWorkloads": 1,
+        "mappedSourceWorkloadIds": [
+          "wl:prod/deployment/boa-frontend",
+          "wl:prod/deployment/boa-balancereader",
+          "wl:prod/deployment/juice-shop",
+          "wl:prod/deployment/config-edge"
+        ],
+        "exposedUnmappedWorkloadIds": [
+          "wl:prod/deployment/ingress-nginx-v1-11-0"
+        ],
+        "stage2StateBreakdown": {
+          "callGraphProven": 1,
+          "uncertainDynamic": 0,
+          "packageImportedOnly": 0,
+          "unreachableDeadCode": 0,
+          "noSourceScanned": 0
+        }
+      },
+      "perWorkloadDisposition": [
+        {
+          "workloadId": "wl:prod/deployment/boa-frontend",
+          "slug": "boa-frontend",
+          "internetExposed": true,
+          "constructedReference": false,
+          "sourceMapped": true,
+          "sourceFilesCount": 3,
+          "stage1ClusterReachableFindings": 0,
+          "callGraphProven": 0,
+          "uncertainDynamic": 0,
+          "packageImportedOnly": 0,
+          "unreachableDeadCode": 0,
+          "noSourceScanned": 0,
+          "disposition": "VERIFIED_UNREACHABLE"
+        },
+        {
+          "workloadId": "wl:prod/deployment/boa-balancereader",
+          "slug": "boa-balancereader",
+          "internetExposed": true,
+          "constructedReference": false,
+          "sourceMapped": true,
+          "sourceFilesCount": 14,
+          "stage1ClusterReachableFindings": 0,
+          "callGraphProven": 0,
+          "uncertainDynamic": 0,
+          "packageImportedOnly": 0,
+          "unreachableDeadCode": 0,
+          "noSourceScanned": 0,
+          "disposition": "VERIFIED_UNREACHABLE"
+        },
+        {
+          "workloadId": "wl:prod/deployment/juice-shop",
+          "slug": "juice-shop",
+          "internetExposed": true,
+          "constructedReference": false,
+          "sourceMapped": true,
+          "sourceFilesCount": 8,
+          "stage1ClusterReachableFindings": 0,
+          "callGraphProven": 0,
+          "uncertainDynamic": 0,
+          "packageImportedOnly": 0,
+          "unreachableDeadCode": 0,
+          "noSourceScanned": 0,
+          "disposition": "VERIFIED_UNREACHABLE"
+        },
+        {
+          "workloadId": "wl:prod/deployment/ingress-nginx-v1-11-0",
+          "slug": "ingress-nginx-v1.11.0",
+          "internetExposed": true,
+          "constructedReference": false,
+          "sourceMapped": false,
+          "sourceFilesCount": 0,
+          "stage1ClusterReachableFindings": 0,
+          "callGraphProven": 0,
+          "uncertainDynamic": 0,
+          "packageImportedOnly": 0,
+          "unreachableDeadCode": 0,
+          "noSourceScanned": 0,
+          "disposition": "UNMAPPED_NO_SOURCE"
+        },
+        {
+          "workloadId": "wl:prod/deployment/config-edge",
+          "slug": "config-edge",
+          "internetExposed": true,
+          "constructedReference": true,
+          "sourceMapped": true,
+          "sourceFilesCount": 1,
+          "stage1ClusterReachableFindings": 2,
+          "callGraphProven": 1,
+          "uncertainDynamic": 0,
+          "packageImportedOnly": 0,
+          "unreachableDeadCode": 0,
+          "noSourceScanned": 0,
+          "disposition": "CALL_GRAPH_PROVEN"
+        }
+      ],
+      "stage0RawBaseline": {
+        "trivyOfflineFindings": 2681,
+        "grypeOfflineMatches": 10745,
+        "osvScannerAvailable": false,
+        "osvScannerSampleMs": null,
+        "osvScannerError": "osv-scanner exited with status 127: Warning: --sbom has been deprecated in favor of -L\nStarting filesystem walk for root: C:\\\nfserr (non-permission error): statat <workspace>"
+      },
+      "stage1ClusterPackageReachable": {
+        "actionableAlerts": 2,
+        "reductionVsTrivyPct": 99.93,
+        "reductionVsGrypePct": 99.98,
+        "relateQueryMs": 2.918,
+        "endToEndGraphMs": 1021.4
+      },
+      "stage2SevenLayerCallGraph": {
+        "actionableAlerts": 1,
+        "reductionVsTrivyPct": 99.96,
+        "reductionVsGrypePct": 99.99,
+        "relateQueryMs": 4.081,
+        "endToEndMs": 236.4,
+        "autoVexSuppressedCount": 0,
+        "pairedGroundTruthRecallPct": 100,
+        "pairedGroundTruthPrecisionPct": 100,
+        "pairedGroundTruthF1Pct": 100,
+        "pairedGroundTruthFp": 0
+      }
+    }
+  },
+  "protocolF7MeshEbpfZeroDowntime": {
+    "f7aMeshL7": {
+      "kubecutV3": {
+        "total": 24,
+        "correct": 24,
+        "accuracyPct": 100,
+        "precisionPct": 100,
+        "recallPct": 100,
+        "f1Pct": 100,
+        "tp": 12,
+        "tn": 12,
+        "fp": 0,
+        "fn": 0,
+        "wallClockMs": 266.3
+      },
+      "trivyK8sOffline": {
+        "available": true,
+        "scoredCases": 24,
+        "wallClockMs": 3094.9,
+        "total": 24,
+        "correct": 12,
+        "accuracyPct": 50,
+        "precisionPct": 50,
+        "recallPct": 100,
+        "f1Pct": 66.7,
+        "tp": 12,
+        "tn": 0,
+        "fp": 12,
+        "fn": 0
+      }
+    },
+    "f7bZeroDowntimeRps": {
+      "topologies": 12,
+      "measuredCount": 12,
+      "unmeasuredCount": 0,
+      "fullyRemediatedCount": 0,
+      "avgResidualExposurePct": 50,
+      "kubecutZeroDowntimeRpsPreservedPct": 100,
+      "naiveUnweightedMinCutRpsPreservedPct": 0,
+      "trivyAndKubescape": {
+        "capability": "N/A (static scanners do not weight cuts by live eBPF Hubble RPS)"
+      }
+    }
+  },
+  "protocolF8TemporalBisect": {
+    "kubecutV3": {
+      "timelinesEvaluated": 4,
+      "rootCauseExactPct": 100,
+      "results": [
+        {
+          "id": "f8-direct-breach-20",
+          "commitCount": 20,
+          "expectedGuiltySeq": 13,
+          "detectedGuiltySeq": 13,
+          "exact": true,
+          "queriesExecuted": 2,
+          "relateQueriesExecuted": 2,
+          "totalDriverQueriesExecuted": 15,
+          "linearQueriesRequired": 20,
+          "querySpeedupVsLinearX": 10,
+          "totalDriverQuerySpeedupVsLinearX": 1.33,
+          "speedupVsLinearX": 10,
+          "linearElapsedMs": 43.54,
+          "bisectMs": 23.47,
+          "bisectElapsedMs": 23.47,
+          "endToEndLatencySpeedupX": 1.86,
+          "collateralPreservedPct": 96.3
+        },
+        {
+          "id": "f8-margin-decay-50",
+          "commitCount": 50,
+          "expectedGuiltySeq": 41,
+          "detectedGuiltySeq": 41,
+          "exact": true,
+          "queriesExecuted": 2,
+          "relateQueriesExecuted": 2,
+          "totalDriverQueriesExecuted": 15,
+          "linearQueriesRequired": 50,
+          "querySpeedupVsLinearX": 25,
+          "totalDriverQuerySpeedupVsLinearX": 3.33,
+          "speedupVsLinearX": 25,
+          "linearElapsedMs": 159.48,
+          "bisectMs": 24.22,
+          "bisectElapsedMs": 24.22,
+          "endToEndLatencySpeedupX": 6.58,
+          "collateralPreservedPct": 96.2
+        },
+        {
+          "id": "f8-cross-cloud-regression-50",
+          "commitCount": 50,
+          "expectedGuiltySeq": 34,
+          "detectedGuiltySeq": 34,
+          "exact": true,
+          "queriesExecuted": 2,
+          "relateQueriesExecuted": 2,
+          "totalDriverQueriesExecuted": 14,
+          "linearQueriesRequired": 50,
+          "querySpeedupVsLinearX": 25,
+          "totalDriverQuerySpeedupVsLinearX": 3.57,
+          "speedupVsLinearX": 25,
+          "linearElapsedMs": 189.07,
+          "bisectMs": 22.2,
+          "bisectElapsedMs": 22.2,
+          "endToEndLatencySpeedupX": 8.52,
+          "collateralPreservedPct": 96.2
+        },
+        {
+          "id": "f8-flapping-100",
+          "commitCount": 100,
+          "expectedGuiltySeq": 78,
+          "detectedGuiltySeq": 78,
+          "exact": true,
+          "queriesExecuted": 2,
+          "relateQueriesExecuted": 2,
+          "totalDriverQueriesExecuted": 15,
+          "linearQueriesRequired": 100,
+          "querySpeedupVsLinearX": 50,
+          "totalDriverQuerySpeedupVsLinearX": 6.67,
+          "speedupVsLinearX": 50,
+          "linearElapsedMs": 519.63,
+          "bisectMs": 32.35,
+          "bisectElapsedMs": 32.35,
+          "endToEndLatencySpeedupX": 16.06,
+          "collateralPreservedPct": 96.3
+        }
+      ]
+    },
+    "enterprisePointInTimeScanners": {
+      "trivy": "N/A (no native bitemporal graph ledger or O(log T) attack-path bisect)",
+      "kubescape": "N/A (no native bitemporal graph ledger or defense-in-depth M* decay attribution)",
+      "kubeLinterAndPolaris": "N/A (point-in-time single-manifest linters only)"
+    }
+  },
+  "protocolF9IdpGuardrailsAndLiveCollectors": {
+    "cases": 24,
+    "kubecutV31": {
+      "total": 24,
+      "correct": 23,
+      "accuracyPct": 95.8,
+      "precisionPct": 92.3,
+      "recallPct": 100,
+      "f1Pct": 96,
+      "tp": 12,
+      "tn": 11,
+      "fp": 1,
+      "fn": 0,
+      "wallClockMs": 208.6,
+      "totalEdgesSuppressed": 9,
+      "marginCheckType": "lower-bound",
+      "latentGuardMarginLowerBoundMatches": 8,
+      "latentGuardMarginLowerBoundPct": 88.9,
+      "latentGuardMarginChecked": 9,
+      "liveCollectorProvidersOk": 6,
+      "liveCollectorProvidersFailed": 0,
+      "liveCollectorDocuments": 42,
+      "liveCollectorMs": 94.82,
+      "watchEpochsRecorded": 3,
+      "watchAlertsFired": 2
+    },
+    "guardrailBlindFlatIamBaseline": {
+      "total": 24,
+      "correct": 13,
+      "accuracyPct": 54.2,
+      "precisionPct": 52.2,
+      "recallPct": 100,
+      "f1Pct": 68.6,
+      "tp": 12,
+      "tn": 1,
+      "fp": 11,
+      "fn": 0,
+      "note": "Flat IAM/config scanners flag AdministratorAccess / roles/owner / SuperAdmin without intersecting AWS SCPs, Permission Boundaries, GCP IAM v2 Deny Policies, or Okta/Entra FIDO2/PIM."
+    },
+    "enterpriseStaticScanners": {
+      "trivy": "N/A (no Okta/Entra SSO/PIM graph, no AWS SCP/Boundary intersection, no live continuous bitemporal watch)",
+      "kubescape": "N/A (K8s-only posture scanner without IdP SSO or AWS SCP/GCP Deny guardrail evaluation)"
+    }
+  },
+  "qualification": {
+    "strict": false,
+    "passed": false,
+    "failures": [
+      "F7b zero-residual remediation=0/12",
+      "F9 accuracy=95.8% (expected 100%)"
+    ]
+  }
+}

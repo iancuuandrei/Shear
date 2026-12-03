@@ -1,0 +1,1078 @@
+{
+  "fetchedAt": "2026-12-01T21:10:53.219Z",
+  "sources": [
+    {
+      "corpus": "datadog-kubehound",
+      "repo": "DataDog/KubeHound",
+      "url": "https://github.com/DataDog/KubeHound",
+      "license": "Apache-2.0",
+      "commitSha": "2a0de2661bd3db5e1dc6117efec47fe3995f6752",
+      "fileCount": 24,
+      "description": "Official Datadog KubeHound system-test attack manifests"
+    },
+    {
+      "corpus": "bishopfox-badpods",
+      "repo": "BishopFox/badPods",
+      "url": "https://github.com/BishopFox/badPods",
+      "license": "MIT",
+      "commitSha": "107e5d8c23375edb27d723c112a36c93547afef8",
+      "fileCount": 128,
+      "description": "All 128 Bishop Fox BadPods manifests (112 vulnerable across 7 attack categories + 16 nothing-allowed safe controls)"
+    },
+    {
+      "corpus": "kubernetes-goat",
+      "repo": "madhuakula/kubernetes-goat",
+      "url": "https://github.com/madhuakula/kubernetes-goat",
+      "license": "MIT",
+      "commitSha": "723a0db478f050d173d23b4ce5044b65bce0bdd0",
+      "fileCount": 16,
+      "description": "Official Kubernetes Goat vulnerable-by-design scenario manifests"
+    },
+    {
+      "corpus": "cncf-production/ingress-nginx.yaml",
+      "repo": "kubernetes/ingress-nginx",
+      "url": "https://github.com/kubernetes/ingress-nginx",
+      "license": "Apache-2.0",
+      "commitSha": "dbb11b92ddb77bee9c35e462479129354c84f939",
+      "fileCount": 1,
+      "bytes": 16384,
+      "description": "Official Kubernetes Ingress-NGINX Cloud Controller deployment manifest"
+    },
+    {
+      "corpus": "cncf-production/kubernetes-dashboard.yaml",
+      "repo": "kubernetes/dashboard",
+      "url": "https://github.com/kubernetes/dashboard",
+      "license": "Apache-2.0",
+      "commitSha": "42deb6b32a27296ac47d1f9839a68fab6053e5fc",
+      "fileCount": 1,
+      "bytes": 7621,
+      "description": "Official Kubernetes Dashboard v2.7.0 recommended deployment manifest"
+    },
+    {
+      "corpus": "cncf-production/argocd-core-install.yaml",
+      "repo": "argoproj/argo-cd",
+      "url": "https://github.com/argoproj/argo-cd",
+      "license": "Apache-2.0",
+      "commitSha": "559db620ab261a327f050a449ef75c71faeb8824",
+      "fileCount": 1,
+      "bytes": 72956,
+      "description": "Official Argo CD core-install manifest (RBAC, ServiceAccounts, Deployments, StatefulSets)"
+    },
+    {
+      "corpus": "checkov-k8s",
+      "repo": "bridgecrewio/checkov",
+      "url": "https://github.com/bridgecrewio/checkov",
+      "license": "Apache-2.0",
+      "commitSha": "e03636b",
+      "fileCount": 37,
+      "description": "Checkov official Kubernetes RBAC & Container Escape PASS/FAIL ground-truth YAML fixtures"
+    },
+    {
+      "corpus": "bishopfox-iam-vulnerable",
+      "repo": "BishopFox/iam-vulnerable",
+      "url": "https://github.com/BishopFox/iam-vulnerable",
+      "license": "MIT",
+      "commitSha": "0f29866",
+      "fileCount": 34,
+      "description": "Bishop Fox iam-vulnerable official 34 AWS IAM privilege-escalation policy definitions"
+    },
+    {
+      "corpus": "cncf-production/metrics-server.yaml",
+      "repo": "kubernetes-sigs/metrics-server",
+      "url": "https://github.com/kubernetes-sigs/metrics-server",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml",
+      "fileCount": 1,
+      "storedBytes": 4330,
+      "description": "Kubernetes Metrics Server official release manifest"
+    },
+    {
+      "corpus": "cncf-production/cert-manager.yaml",
+      "repo": "cert-manager/cert-manager",
+      "url": "https://github.com/cert-manager/cert-manager",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/cert-manager/cert-manager/releases/latest/download/cert-manager.yaml",
+      "fileCount": 1,
+      "storedBytes": 38090,
+      "description": "CNCF cert-manager official release manifest (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/opa-gatekeeper.yaml",
+      "repo": "open-policy-agent/gatekeeper",
+      "url": "https://github.com/open-policy-agent/gatekeeper",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://raw.githubusercontent.com/open-policy-agent/gatekeeper/master/deploy/gatekeeper.yaml",
+      "fileCount": 1,
+      "storedBytes": 14375,
+      "description": "CNCF OPA Gatekeeper official deploy manifest (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/metallb-native.yaml",
+      "repo": "metallb/metallb",
+      "url": "https://github.com/metallb/metallb",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://raw.githubusercontent.com/metallb/metallb/main/config/manifests/metallb-native.yaml",
+      "fileCount": 1,
+      "storedBytes": 93530,
+      "description": "CNCF MetalLB native official manifest"
+    },
+    {
+      "corpus": "cncf-production/argo-workflows.yaml",
+      "repo": "argoproj/argo-workflows",
+      "url": "https://github.com/argoproj/argo-workflows",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/argoproj/argo-workflows/releases/latest/download/quick-start-minimal.yaml",
+      "fileCount": 1,
+      "storedBytes": 25500,
+      "description": "CNCF Argo Workflows official quick-start manifest (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/prometheus-operator.yaml",
+      "repo": "prometheus-operator/prometheus-operator",
+      "url": "https://github.com/prometheus-operator/prometheus-operator",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://raw.githubusercontent.com/prometheus-operator/prometheus-operator/main/bundle.yaml",
+      "fileCount": 1,
+      "storedBytes": 5463,
+      "description": "CNCF Prometheus Operator official bundle manifest (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/flux2-install.yaml",
+      "repo": "fluxcd/flux2",
+      "url": "https://github.com/fluxcd/flux2",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/fluxcd/flux2/releases/latest/download/install.yaml",
+      "fileCount": 1,
+      "storedBytes": 26945,
+      "description": "CNCF Flux v2 official release install manifest (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/online-boutique.yaml",
+      "category": "sbom-cve",
+      "repo": "GoogleCloudPlatform/microservices-demo",
+      "url": "https://github.com/GoogleCloudPlatform/microservices-demo",
+      "license": "Apache-2.0",
+      "commitSha": "c7cb6d5bfd6e",
+      "sourceUrl": "https://raw.githubusercontent.com/GoogleCloudPlatform/microservices-demo/c7cb6d5bfd6e/release/kubernetes-manifests.yaml",
+      "fileCount": 1,
+      "storedBytes": 22638,
+      "groundTruthSource": "12-microservice polyglot reference app (0 Tier Zero RBAC paths baseline)",
+      "description": "Google Cloud Online Boutique (12-microservice reference production app, 13 container images)"
+    },
+    {
+      "corpus": "cncf-production/sock-shop.yaml",
+      "repo": "microservices-demo/microservices-demo",
+      "url": "https://github.com/microservices-demo/microservices-demo",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://raw.githubusercontent.com/microservices-demo/microservices-demo/master/deploy/kubernetes/complete-demo.yaml",
+      "fileCount": 1,
+      "storedBytes": 17814,
+      "description": "Weaveworks Sock Shop (13-microservice production cluster)"
+    },
+    {
+      "corpus": "cncf-production/istio-bookinfo.yaml",
+      "repo": "istio/istio",
+      "url": "https://github.com/istio/istio",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://raw.githubusercontent.com/istio/istio/master/samples/bookinfo/platform/kube/bookinfo.yaml",
+      "fileCount": 1,
+      "storedBytes": 7799,
+      "description": "Istio Bookinfo reference production microservices application"
+    },
+    {
+      "corpus": "cncf-production/calico-cni.yaml",
+      "repo": "projectcalico/calico",
+      "url": "https://github.com/projectcalico/calico",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://raw.githubusercontent.com/projectcalico/calico/master/manifests/calico.yaml",
+      "fileCount": 1,
+      "storedBytes": 40656,
+      "description": "Project Calico CNI DaemonSet & kube-controllers production manifest"
+    },
+    {
+      "corpus": "cncf-production/flannel-cni.yaml",
+      "repo": "flannel-io/flannel",
+      "url": "https://github.com/flannel-io/flannel",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://raw.githubusercontent.com/flannel-io/flannel/master/Documentation/kube-flannel.yml",
+      "fileCount": 1,
+      "storedBytes": 4860,
+      "description": "Flannel CNI DaemonSet & RBAC official manifest"
+    },
+    {
+      "corpus": "cncf-production/kyverno.yaml",
+      "repo": "kyverno/kyverno",
+      "url": "https://github.com/kyverno/kyverno",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/kyverno/kyverno/releases/latest/download/install.yaml",
+      "fileCount": 1,
+      "storedBytes": 69411,
+      "description": "CNCF Kyverno Policy Engine official release manifest (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/tekton-pipelines.yaml",
+      "repo": "tektoncd/pipeline",
+      "url": "https://github.com/tektoncd/pipeline",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://storage.googleapis.com/tekton-releases/pipeline/latest/release.yaml",
+      "fileCount": 1,
+      "storedBytes": 113803,
+      "description": "CDF Tekton Pipelines CI/CD official release manifest (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/sealed-secrets.yaml",
+      "repo": "bitnami-labs/sealed-secrets",
+      "url": "https://github.com/bitnami-labs/sealed-secrets",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/bitnami-labs/sealed-secrets/releases/latest/download/controller.yaml",
+      "fileCount": 1,
+      "storedBytes": 11466,
+      "description": "Bitnami Sealed Secrets official controller manifest"
+    },
+    {
+      "corpus": "cncf-production/argo-rollouts.yaml",
+      "repo": "argoproj/argo-rollouts",
+      "url": "https://github.com/argoproj/argo-rollouts",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/argoproj/argo-rollouts/releases/latest/download/install.yaml",
+      "fileCount": 1,
+      "storedBytes": 7716,
+      "description": "CNCF Argo Rollouts progressive delivery operator (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/keda-core.yaml",
+      "repo": "kedacore/keda",
+      "url": "https://github.com/kedacore/keda",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/kedacore/keda/releases/download/v2.21.1/keda-2.21.1-core.yaml",
+      "fileCount": 1,
+      "storedBytes": 12672,
+      "description": "CNCF KEDA v2.21.1 event-driven autoscaler core manifest"
+    },
+    {
+      "corpus": "cncf-production/knative-serving.yaml",
+      "repo": "knative/serving",
+      "url": "https://github.com/knative/serving",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/knative/serving/releases/latest/download/serving-core.yaml",
+      "fileCount": 1,
+      "storedBytes": 110427,
+      "description": "CNCF Knative Serving serverless platform core manifest"
+    },
+    {
+      "corpus": "cncf-production/longhorn.yaml",
+      "repo": "longhorn/longhorn",
+      "url": "https://github.com/longhorn/longhorn",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://raw.githubusercontent.com/longhorn/longhorn/master/deploy/longhorn.yaml",
+      "fileCount": 1,
+      "storedBytes": 30497,
+      "description": "CNCF Longhorn distributed block storage CSI operator (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/contour.yaml",
+      "repo": "projectcontour/contour",
+      "url": "https://github.com/projectcontour/contour",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://projectcontour.io/quickstart/contour.yaml",
+      "fileCount": 1,
+      "storedBytes": 19154,
+      "description": "CNCF Contour Envoy Ingress controller official quickstart manifest (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/local-path-provisioner.yaml",
+      "repo": "rancher/local-path-provisioner",
+      "url": "https://github.com/rancher/local-path-provisioner",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://raw.githubusercontent.com/rancher/local-path-provisioner/master/deploy/local-path-storage.yaml",
+      "fileCount": 1,
+      "storedBytes": 4547,
+      "description": "Rancher Local Path Provisioner CSI official manifest"
+    },
+    {
+      "corpus": "trivy-k8s",
+      "repo": "aquasecurity/trivy-checks",
+      "url": "https://github.com/aquasecurity/trivy-checks",
+      "license": "MIT",
+      "commitSha": "0385b946785d",
+      "fileCount": 8,
+      "description": "Aqua Security Trivy official Kubernetes good/bad YAML misconfiguration fixtures"
+    },
+    {
+      "corpus": "kubescape-regolibrary",
+      "repo": "kubescape/regolibrary",
+      "url": "https://github.com/kubescape/regolibrary",
+      "license": "Apache-2.0",
+      "commitSha": "5f8ae7e018b6",
+      "fileCount": 218,
+      "description": "CNCF Kubescape official NSA-CISA & MITRE ATT&CK Kubernetes rule test fixtures (input + expected.json)"
+    },
+    {
+      "corpus": "cloudgoat-aws",
+      "repo": "RhinoSecurityLabs/cloudgoat",
+      "url": "https://github.com/RhinoSecurityLabs/cloudgoat",
+      "license": "BSD-3-Clause",
+      "commitSha": "8b0895b6e849",
+      "fileCount": 24,
+      "description": "Rhino Security Labs CloudGoat official AWS IAM privilege escalation scenario Terraform + policy definitions"
+    },
+    {
+      "corpus": "cncf-production/envoy-gateway.yaml",
+      "repo": "envoyproxy/gateway",
+      "url": "https://github.com/envoyproxy/gateway",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/envoyproxy/gateway/releases/latest/download/install.yaml",
+      "fileCount": 1,
+      "storedBytes": 23059,
+      "description": "CNCF Envoy Gateway API control plane manifest (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/opentelemetry-operator.yaml",
+      "repo": "open-telemetry/opentelemetry-operator",
+      "url": "https://github.com/open-telemetry/opentelemetry-operator",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/open-telemetry/opentelemetry-operator/releases/latest/download/opentelemetry-operator.yaml",
+      "fileCount": 1,
+      "storedBytes": 16987,
+      "description": "CNCF OpenTelemetry Operator auto-instrumentation & webhook manifest (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/cloudnative-pg.yaml",
+      "repo": "cloudnative-pg/cloudnative-pg",
+      "url": "https://github.com/cloudnative-pg/cloudnative-pg",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://raw.githubusercontent.com/cloudnative-pg/cloudnative-pg/release-1.27/releases/cnpg-1.27.4.yaml",
+      "fileCount": 1,
+      "storedBytes": 33588,
+      "description": "CNCF CloudNativePG stateful PostgreSQL operator manifest (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/kubevirt-operator.yaml",
+      "repo": "kubevirt/kubevirt",
+      "url": "https://github.com/kubevirt/kubevirt",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/kubevirt/kubevirt/releases/latest/download/kubevirt-operator.yaml",
+      "fileCount": 1,
+      "storedBytes": 29694,
+      "description": "CNCF KubeVirt VM/hypervisor operator manifest (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/aws-load-balancer-controller.yaml",
+      "repo": "kubernetes-sigs/aws-load-balancer-controller",
+      "url": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/kubernetes-sigs/aws-load-balancer-controller/releases/download/v2.14.1/v2_14_1_full.yaml",
+      "fileCount": 1,
+      "storedBytes": 47973,
+      "description": "AWS EKS Load Balancer Controller official manifest (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/aws-cluster-autoscaler.yaml",
+      "repo": "kubernetes/autoscaler",
+      "url": "https://github.com/kubernetes/autoscaler",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://raw.githubusercontent.com/kubernetes/autoscaler/master/cluster-autoscaler/cloudprovider/aws/examples/cluster-autoscaler-autodiscover.yaml",
+      "fileCount": 1,
+      "storedBytes": 5409,
+      "description": "Kubernetes Cluster Autoscaler for AWS EKS official autodiscover manifest"
+    },
+    {
+      "corpus": "cncf-production/azure-workload-identity.yaml",
+      "repo": "Azure/azure-workload-identity",
+      "url": "https://github.com/Azure/azure-workload-identity",
+      "license": "MIT",
+      "sourceUrl": "https://raw.githubusercontent.com/Azure/azure-workload-identity/main/deploy/azure-wi-webhook.yaml",
+      "fileCount": 1,
+      "storedBytes": 6284,
+      "description": "Microsoft Azure AKS Workload Identity mutating webhook manifest"
+    },
+    {
+      "corpus": "cncf-production/strimzi-kafka-operator.yaml",
+      "repo": "strimzi/strimzi-kafka-operator",
+      "url": "https://github.com/strimzi/strimzi-kafka-operator",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://github.com/strimzi/strimzi-kafka-operator/releases/latest/download/strimzi-cluster-operator-0.45.0.yaml",
+      "fileCount": 1,
+      "storedBytes": 20537,
+      "description": "CNCF Strimzi Kafka Operator production manifest (non-CRD)"
+    },
+    {
+      "corpus": "cncf-production/spiffe-spire.yaml",
+      "repo": "spiffe/spire-tutorials",
+      "url": "https://github.com/spiffe/spire-tutorials",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://raw.githubusercontent.com/spiffe/spire-tutorials/main/k8s/quickstart/spire-namespace.yaml",
+      "fileCount": 8,
+      "storedBytes": 7217,
+      "description": "CNCF SPIFFE/SPIRE zero-trust workload identity server + DaemonSet agent"
+    },
+    {
+      "corpus": "cncf-production/fluent-bit-logging.yaml",
+      "repo": "fluent/fluent-bit-kubernetes-logging",
+      "url": "https://github.com/fluent/fluent-bit-kubernetes-logging",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://raw.githubusercontent.com/fluent/fluent-bit-kubernetes-logging/master/fluent-bit-service-account.yaml",
+      "fileCount": 4,
+      "storedBytes": 2724,
+      "description": "CNCF Fluent Bit Kubernetes node logging DaemonSet & RBAC"
+    },
+    {
+      "corpus": "cncf-production/kube-state-metrics.yaml",
+      "repo": "kubernetes/kube-state-metrics",
+      "url": "https://github.com/kubernetes/kube-state-metrics",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://raw.githubusercontent.com/kubernetes/kube-state-metrics/main/examples/standard/service-account.yaml",
+      "fileCount": 5,
+      "storedBytes": 5862,
+      "description": "Kubernetes kube-state-metrics gold-standard read-only hardened control"
+    },
+    {
+      "corpus": "cloud-iam-production/salesforce-cloudsplaining-authz.json",
+      "repo": "salesforce/cloudsplaining",
+      "url": "https://github.com/salesforce/cloudsplaining",
+      "license": "BSD-3-Clause",
+      "sourceUrl": "https://raw.githubusercontent.com/salesforce/cloudsplaining/master/examples/files/example.json",
+      "fileCount": 1,
+      "storedBytes": 823925,
+      "description": "Real multi-role AWS get-account-authorization-details JSON benchmark from Salesforce Cloudsplaining"
+    },
+    {
+      "corpus": "cloud-iam-production/aws-alb-controller-iam-policy.json",
+      "repo": "kubernetes-sigs/aws-load-balancer-controller",
+      "url": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
+      "license": "Apache-2.0",
+      "sourceUrl": "https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/main/docs/install/iam_policy.json",
+      "fileCount": 1,
+      "storedBytes": 9018,
+      "description": "Official AWS Load Balancer Controller production IRSA IAM policy (real non-admin control)"
+    },
+    {
+      "corpus": "cisa-kev",
+      "category": "sbom-cve",
+      "repo": "cisagov/kev-data",
+      "url": "https://github.com/cisagov/kev-data",
+      "license": "CC0-1.0",
+      "commitSha": "cba9bd5ebbcd",
+      "catalogVersion": "2026.11.30",
+      "kevCount": 1810,
+      "fileCount": 1,
+      "storedBytes": 1907769,
+      "groundTruthSource": "known_exploited_vulnerabilities.json (official CISA KEV)",
+      "description": "Official CISA Known Exploited Vulnerabilities catalog (2026.11.30, 1810 CVEs, CC0-1.0)"
+    },
+    {
+      "corpus": "vex-bench",
+      "category": "sbom-cve",
+      "repo": "steven1518/vex-bench",
+      "url": "https://github.com/steven1518/vex-bench",
+      "license": "MIT",
+      "commitSha": "80cddeac3132",
+      "fileCount": 1,
+      "caseCount": 75,
+      "storedBytes": 27291,
+      "groundTruthSource": "vex_bench.jsonl (exploitable / not_exploitable + VEX justification)",
+      "description": "VEX-Bench real-world CVE reachability benchmark (75 cases: 22 exploitable, 53 not_exploitable)"
+    },
+    {
+      "corpus": "cyclonedx-vex",
+      "category": "sbom-cve",
+      "repo": "CycloneDX/bom-examples",
+      "url": "https://github.com/CycloneDX/bom-examples",
+      "license": "CC0-1.0",
+      "commitSha": "7d9172d00c88",
+      "fileCount": 19,
+      "storedBytes": 1374347,
+      "groundTruthSource": "CycloneDX VEX CISA-Use-Cases analysis.state + real SBOMs",
+      "description": "Official CycloneDX BOM & VEX examples (15 CISA VEX JSONs + 4 real SBOMs incl. Juice Shop & Dropwizard)"
+    },
+    {
+      "corpus": "trivy-sbom-fixtures",
+      "category": "sbom-cve",
+      "repo": "aquasecurity/trivy",
+      "url": "https://github.com/aquasecurity/trivy",
+      "license": "Apache-2.0",
+      "commitSha": "c0c0dd272bb6",
+      "fileCount": 5,
+      "storedBytes": 31412,
+      "groundTruthSource": "Trivy official CycloneDX + SPDX 2.3 SBOM parser testdata",
+      "description": "Aqua Trivy official SBOM integration fixtures (5 JSON files: CycloneDX + SPDX 2.3 + KBOM)"
+    },
+    {
+      "corpus": "zizmor-gha",
+      "category": "cicd",
+      "repo": "zizmorcore/zizmor",
+      "url": "https://github.com/zizmorcore/zizmor",
+      "license": "MIT",
+      "commitSha": "ce9d94bc2c45",
+      "fileCount": 122,
+      "storedBytes": 73833,
+      "groundTruthSource": "zizmor crates/zizmor/tests/integration/audit/*.rs security audit fixtures",
+      "description": "zizmor official GitHub Actions security audit workflow fixtures (122 YAMLs across 13 security audit categories)"
+    },
+    {
+      "corpus": "github-actions-goat",
+      "category": "cicd",
+      "repo": "step-security/github-actions-goat",
+      "url": "https://github.com/step-security/github-actions-goat",
+      "license": "Apache-2.0",
+      "commitSha": "4da23c8602b4",
+      "fileCount": 24,
+      "storedBytes": 18978,
+      "groundTruthSource": "Paired vulnerable vs hardened workflows (incl. CVE-2025-30066 tj-actions)",
+      "description": "StepSecurity GitHub Actions Goat (24 vulnerable & paired hardened workflows incl. CVE-2025-30066 & ARC simulations)"
+    },
+    {
+      "corpus": "poutine-gha",
+      "category": "cicd",
+      "repo": "boostsecurityio/poutine",
+      "url": "https://github.com/boostsecurityio/poutine",
+      "license": "Apache-2.0",
+      "commitSha": "24960c3839dd",
+      "fileCount": 27,
+      "storedBytes": 13587,
+      "groundTruthSource": "poutine opa/rego/rules/*_test.rego supply-chain fixtures",
+      "description": "BoostSecurity Poutine CI/CD supply-chain testdata (27 GitHub Actions/pipeline YAML fixtures)"
+    },
+    {
+      "corpus": "checkov-gha",
+      "category": "cicd",
+      "repo": "bridgecrewio/checkov",
+      "url": "https://github.com/bridgecrewio/checkov",
+      "license": "Apache-2.0",
+      "commitSha": "e03636b3ef72",
+      "fileCount": 29,
+      "storedBytes": 31724,
+      "groundTruthSource": "Checkov tests/github_actions/ pass/fail/expected fixtures",
+      "description": "Bridgecrew Checkov official GitHub Actions security test fixtures (29 YAML files)"
+    },
+    {
+      "corpus": "gitops-flux/flux2-multi-tenancy",
+      "category": "gitops",
+      "repo": "fluxcd/flux2-multi-tenancy",
+      "url": "https://github.com/fluxcd/flux2-multi-tenancy",
+      "license": "Apache-2.0",
+      "commitSha": "16752eb2929f",
+      "fileCount": 26,
+      "storedBytes": 13023,
+      "groundTruthSource": "Official Flux2 multi-tenant isolation hardened reference (0 cross-tenant takeover negative control)",
+      "description": "CNCF Flux2 Multi-Tenancy official hardened GitOps repository (26 YAMLs, tenant SA isolation control)"
+    },
+    {
+      "corpus": "gitops-flux/flux2-kustomize-helm-example",
+      "category": "gitops",
+      "repo": "fluxcd/flux2-kustomize-helm-example",
+      "url": "https://github.com/fluxcd/flux2-kustomize-helm-example",
+      "license": "Apache-2.0",
+      "commitSha": "4f1a5b1051b4",
+      "fileCount": 27,
+      "storedBytes": 10007,
+      "groundTruthSource": "Official Flux2 Kustomization/GitRepository/HelmRelease production GitOps repo",
+      "description": "CNCF Flux2 Kustomize & Helm production example (27 YAMLs incl. GitRepository, Kustomization, HelmRelease)"
+    },
+    {
+      "corpus": "cncf-production/gcp-bank-of-anthos.yaml",
+      "category": "sbom-cve",
+      "repo": "GoogleCloudPlatform/bank-of-anthos",
+      "url": "https://github.com/GoogleCloudPlatform/bank-of-anthos",
+      "license": "Apache-2.0",
+      "commitSha": "db35fea9fd09",
+      "fileCount": 10,
+      "storedBytes": 34806,
+      "groundTruthSource": "9 @sha256 digest-pinned Java/Python/Postgres production microservices",
+      "description": "Google Cloud Bank of Anthos (10 K8s manifests, all 9 v0.6.11 container images immutably @sha256 digest-pinned)"
+    },
+    {
+      "corpus": "juice-shop",
+      "category": "sbom-cve",
+      "repo": "juice-shop/juice-shop",
+      "url": "https://github.com/juice-shop/juice-shop",
+      "license": "MIT",
+      "commitSha": "bbcf26970885",
+      "fileCount": 1,
+      "storedBytes": 1674,
+      "groundTruthSource": "OWASP Juice Shop vulnerable Node.js container reference",
+      "description": "OWASP Juice Shop official Dockerfile (paired with CycloneDX SBOM & MultiJuicer K8s manifests)"
+    },
+    {
+      "corpus": "juice-shop-k8s-helm",
+      "category": "sbom-cve",
+      "repo": "juice-shop/multi-juicer",
+      "url": "https://github.com/juice-shop/multi-juicer",
+      "license": "Apache-2.0",
+      "commitSha": "65e864edaf59",
+      "fileCount": 18,
+      "storedBytes": 28255,
+      "groundTruthSource": "Official OWASP MultiJuicer Kubernetes Helm manifests",
+      "description": "OWASP MultiJuicer Kubernetes Helm manifests for Juice Shop (18 YAML files)"
+    },
+    {
+      "corpus": "sbom-snapshots",
+      "category": "sbom-cve",
+      "repo": "open-telemetry/opentelemetry-demo + GoogleCloudPlatform/bank-of-anthos + microservices-demo + CNCF + juice-shop",
+      "url": "https://github.com/open-telemetry/opentelemetry-demo",
+      "license": "Apache-2.0",
+      "commitSha": "trivy-db:2026-12-01T19:01:25.410722442Z",
+      "trivyDbUpdatedAt": "2026-12-01T19:01:25.410722442Z",
+      "grypeDbBuilt": "2026-12-01T06:28:10Z",
+      "imagesScanned": 45,
+      "resolvedDigestsCount": 45,
+      "resolvedDigests": {
+        "boa-frontend": {
+          "image": "us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/frontend:v0.6.11@sha256:5746f018f3d85475e25b8283bf8fb476e2501196bbe71e3ce144527e7280e7ae",
+          "digest": "sha256:5746f018f3d85475e25b8283bf8fb476e2501196bbe71e3ce144527e7280e7ae"
+        },
+        "boa-userservice": {
+          "image": "us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/userservice:v0.6.11@sha256:4fcd6638b5ba9ac29096e83ea04f4ff280d1c66874908c7e1156337cad459dc0",
+          "digest": "sha256:4fcd6638b5ba9ac29096e83ea04f4ff280d1c66874908c7e1156337cad459dc0"
+        },
+        "boa-balancereader": {
+          "image": "us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/balancereader:v0.6.11@sha256:42a51d724d0537a5214b653d63c00fd60eb9d8ee0df3f396716c9e47262ae1ee",
+          "digest": "sha256:42a51d724d0537a5214b653d63c00fd60eb9d8ee0df3f396716c9e47262ae1ee"
+        },
+        "boa-ledgerwriter": {
+          "image": "us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/ledgerwriter:v0.6.11@sha256:b66efed587c295788369459898e7ae5a5e15150c3fcd782170c19a8c4b31059d",
+          "digest": "sha256:b66efed587c295788369459898e7ae5a5e15150c3fcd782170c19a8c4b31059d"
+        },
+        "boa-accounts-db": {
+          "image": "us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/accounts-db:v0.6.11@sha256:e86d6533bcd05bf9e4d7d495bf03b0a5ca571f526f3a419572b6df2c7913d588",
+          "digest": "sha256:e86d6533bcd05bf9e4d7d495bf03b0a5ca571f526f3a419572b6df2c7913d588"
+        },
+        "ob-frontend": {
+          "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7",
+          "digest": "sha256:e1cbd4561d3c9d27497dc0e8b1c12da194c4bf2ea82648f58bf38f073698f483"
+        },
+        "ob-checkoutservice": {
+          "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice:v0.10.7",
+          "digest": "sha256:f0e72ff7b438dd2e8776fb142d5132cfa5ba02c523466f1491270c576412d33f"
+        },
+        "ob-adservice": {
+          "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice:v0.10.7",
+          "digest": "sha256:7b26b5ea1a6472ca62b3c20c6f6ac12dd1fbcf18ba596a2c174982bcccdfc0c8"
+        },
+        "ob-currencyservice": {
+          "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice:v0.10.7",
+          "digest": "sha256:c581681bbf9abec8563e520aac3f3dbe3e7498853b6eb263193bc80c87e42f74"
+        },
+        "ob-paymentservice": {
+          "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice:v0.10.7",
+          "digest": "sha256:e1ff27c553f7e0c31f4a10f1950ec0ee34cd41d77dd819b1fcfa139273891602"
+        },
+        "ob-redis-alpine": {
+          "image": "redis:alpine",
+          "digest": "sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483"
+        },
+        "juice-shop": {
+          "image": "bkimminich/juice-shop:v17.1.1",
+          "digest": "sha256:9e437b456e444ff001d1663e4f6f05c796fe02f1058dd2651d6791a15b43dfeb"
+        },
+        "ingress-nginx-v1.11.0": {
+          "image": "registry.k8s.io/ingress-nginx/controller:v1.11.0",
+          "digest": "sha256:a886e56d532d1388c77c8340261149d974370edca1093af4c97a96fb1467cb39"
+        },
+        "argocd-v2.12.0": {
+          "image": "quay.io/argoproj/argocd:v2.12.0",
+          "digest": "sha256:3eb03fb533e5152ef3b4b57e6d8a5294963a3afe1cf5a6ee0459bce93fd309f7"
+        },
+        "flux-helm-controller": {
+          "image": "ghcr.io/fluxcd/helm-controller:v1.7.2",
+          "digest": "sha256:cc944eff709767f9a4d22de6b52dfa330f872962465868ed7787320b056b84f8"
+        },
+        "istio-bookinfo-productpage": {
+          "image": "docker.io/istio/examples-bookinfo-productpage-v1:1.20.3",
+          "digest": "sha256:1e339866b782d22b063539d19c87b4682291c889e67c3d4abdea947bef917958"
+        },
+        "fluent-bit-1.5": {
+          "image": "fluent/fluent-bit:1.5",
+          "digest": "sha256:41448b59d60226f8a7c7d613b0e72505e8463591dc7e4a1f224db0e660f89728"
+        },
+        "cloudnative-pg-1.27.4": {
+          "image": "ghcr.io/cloudnative-pg/cloudnative-pg:1.27.4",
+          "digest": "sha256:e817c165bd1f6edc69a9d75e34d2f39d4e44c4c8b891b2cd74016ca048608e85"
+        },
+        "otel-checkout": {
+          "image": "ghcr.io/open-telemetry/demo:3.1.0-checkout",
+          "digest": "sha256:d4448ff541290fc57cca71d4bfd35d522959edf62a8bb55158467583f9fad4e2"
+        },
+        "otel-frontend-proxy": {
+          "image": "ghcr.io/open-telemetry/demo:3.1.0-frontend-proxy",
+          "digest": "sha256:fd4da88bfeaadd9437a4ee00f708e129a9eedb9c48874cea8e94b034983280a1"
+        },
+        "otel-frontend": {
+          "image": "ghcr.io/open-telemetry/demo:3.1.0-frontend",
+          "digest": "sha256:28358db4620686eda30dfabfc770b9ff0db73819ebac0895064271b446110289"
+        },
+        "otel-product-catalog": {
+          "image": "ghcr.io/open-telemetry/demo:3.1.0-product-catalog",
+          "digest": "sha256:7578cbf65fa4f0fc68e077e4f299ecccaa31d9778d407e41ab5973d247fd4b8e"
+        },
+        "otel-recommendation": {
+          "image": "ghcr.io/open-telemetry/demo:3.1.0-recommendation",
+          "digest": "sha256:9dd7d7c320d2794a87c78cf534892519dace661a9022eb2cad5de1b75d994c18"
+        },
+        "otel-ad": {
+          "image": "ghcr.io/open-telemetry/demo:3.1.0-ad",
+          "digest": "sha256:dfd7a4697116d7f961f2c6e8be1bd187f2af7555d6d4138c016097921d7c7ed0"
+        },
+        "otel-payment": {
+          "image": "ghcr.io/open-telemetry/demo:3.1.0-payment",
+          "digest": "sha256:10d6bd20d8a00abe7705d553ab23a4f35e29b2816ab021049e63e89d07cc9192"
+        },
+        "otel-email": {
+          "image": "ghcr.io/open-telemetry/demo:3.1.0-email",
+          "digest": "sha256:bd7754c1e0986f892b86ed6ab9067a372640d342ff8eee2074bedb61c649ce71"
+        },
+        "otel-fraud-detection": {
+          "image": "ghcr.io/open-telemetry/demo:3.1.0-fraud-detection",
+          "digest": "sha256:a07ee694304b23e3e4e1ca9bdaa7a02e3eb30d1805d87dfe95e7ea31cd3aa703"
+        },
+        "otel-quote": {
+          "image": "ghcr.io/open-telemetry/demo:3.1.0-quote",
+          "digest": "sha256:e0b1ab3784fdbf0112521d3c5c733643f1cefa4eef5f592f845977465400181e"
+        },
+        "otel-cart": {
+          "image": "ghcr.io/open-telemetry/demo:3.1.0-cart",
+          "digest": "sha256:17c881cf29af5032e47d3dbd677afb132cbde66aad6355c7c2af8a6dbfc80581"
+        },
+        "otel-shipping": {
+          "image": "ghcr.io/open-telemetry/demo:3.1.0-shipping",
+          "digest": "sha256:7130dba0e77e90575b3f04fa8be39182cffe05f39df586a6620e9d221ee31e77"
+        },
+        "otel-collector-contrib": {
+          "image": "ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib:0.166.0",
+          "digest": "sha256:3e18fe04181de50bdd72e23ad4a4d6214b54351e63d496f1c58127cc4541ad7f"
+        },
+        "otel-flagd": {
+          "image": "ghcr.io/open-feature/flagd:v0.19.0",
+          "digest": "sha256:ff8a3331927805db001af431d27580a404e3dbcdcc1b94426984c46f7564d808"
+        },
+        "prometheus-3.16": {
+          "image": "quay.io/prometheus/prometheus:v3.16.0",
+          "digest": "sha256:9332054523223e2ddc18d8101799d54a4a8d823b030c53216f063a6c117773cd"
+        },
+        "jaeger-2.23": {
+          "image": "quay.io/jaegertracing/jaeger:2.23.0",
+          "digest": "sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e"
+        },
+        "valkey-9.2-alpine": {
+          "image": "ghcr.io/valkey-io/valkey:9.2.1-alpine3.24",
+          "digest": "sha256:3ad5a213cb1bc2fd4a113c89b6248a88655a6bf1dda69519d04e03cd3e3d2742"
+        },
+        "postgres-19": {
+          "image": "docker.io/library/postgres:19.0-alpine",
+          "digest": "sha256:cac45fb483caee3668946088a1c0532db89d5285c28dbfeac889b4068296e06f"
+        },
+        "istio-pilot": {
+          "image": "docker.io/istio/pilot:1.31.4",
+          "digest": "sha256:4adbb158444f033f11d6814b9c85ff3d13a7f5714cf27cbc64461e4d7d876ddf"
+        },
+        "istio-proxyv2": {
+          "image": "docker.io/istio/proxyv2:1.31.4",
+          "digest": "sha256:04f0f4a8d494f17ae6c67ee400194f646f90460a220811acaaedafb0c332dd1d"
+        },
+        "grafana-13.3": {
+          "image": "docker.io/grafana/grafana:13.3.2",
+          "digest": "sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101"
+        },
+        "cilium-agent": {
+          "image": "quay.io/cilium/cilium:v1.19.11",
+          "digest": "sha256:645cc6f3bca651f48255c08aa235581ff39129c158c4d12af5f656e19995ca63"
+        },
+        "envoy-proxy": {
+          "image": "docker.io/envoyproxy/envoy:v1.39.6",
+          "digest": "sha256:1fde8efee875e4e4f6a39a90fe49d9338e1caacce5762034ef9fb4bbb9ad6aed"
+        },
+        "coredns": {
+          "image": "registry.k8s.io/coredns/coredns:v1.14.7",
+          "digest": "sha256:7efd3c635b03efd68c4e8398fc45f0d993d0e9ab016f72c1cefb0fd6d01aa286"
+        },
+        "kyverno": {
+          "image": "ghcr.io/kyverno/kyverno:v1.20.0",
+          "digest": "sha256:9de49c5416ea536f00a205527197ac048abdf32c5a75d633cd9afff8928f359d"
+        },
+        "cert-manager-controller": {
+          "image": "quay.io/jetstack/cert-manager-controller:v1.20.5",
+          "digest": "sha256:62df7490e10bc668edc34d4083a5439b4b684073eb78ddadf58cf35e655d8298"
+        },
+        "ingress-nginx-v1.11.5": {
+          "image": "registry.k8s.io/ingress-nginx/controller:v1.11.5",
+          "digest": "sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb"
+        }
+      },
+      "fileCount": 138,
+      "storedBytes": 10301883,
+      "groundTruthSource": "Real Syft v1.57.2 CycloneDX/SPDX SBOMs + Trivy v0.77.0 & Grype v0.122.1 offline vuln scans",
+      "description": "Deterministic offline CycloneDX/SPDX SBOM + Trivy & Grype JSON snapshots for 45 real production container images (35756 packages, 2681 Trivy CVEs, 10745 Grype matches)"
+    },
+    {
+      "corpus": "terragoat",
+      "category": "multi-cloud-iac",
+      "repo": "bridgecrewio/terragoat",
+      "url": "https://github.com/bridgecrewio/terragoat",
+      "license": "Apache-2.0",
+      "commitSha": "729f8da62c6a",
+      "fileCount": 38,
+      "storedBytes": 91805,
+      "groundTruthSource": "TerraGoat AWS/GCP/Azure intentionally vulnerable Terraform modules",
+      "description": "Bridgecrew TerraGoat multi-cloud Terraform corpus (38 .tf files across AWS, Azure, and GCP)"
+    },
+    {
+      "corpus": "stratus-red-team",
+      "category": "multi-cloud-iac",
+      "repo": "DataDog/stratus-red-team",
+      "url": "https://github.com/DataDog/stratus-red-team",
+      "license": "Apache-2.0",
+      "commitSha": "2e8d01329f7a",
+      "techniqueCount": 22,
+      "fileCount": 22,
+      "storedBytes": 32582,
+      "groundTruthSource": "MITRE ATT&CK technique-labeled Terraform definitions across AWS, GCP, Azure, Entra ID, EKS, K8s",
+      "description": "Datadog Stratus Red Team multi-cloud Terraform attack fixtures (22 techniques, 22 .tf files)"
+    },
+    {
+      "corpus": "checkov-tf-cloud",
+      "category": "multi-cloud-iac",
+      "repo": "bridgecrewio/checkov",
+      "url": "https://github.com/bridgecrewio/checkov",
+      "license": "Apache-2.0",
+      "commitSha": "e03636b3ef72",
+      "fileCount": 36,
+      "breakdown": {
+        "aws": 12,
+        "gcp": 12,
+        "azure": 12
+      },
+      "storedBytes": 67308,
+      "groundTruthSource": "Checkov paired pass/fail Terraform check test fixtures across AWS, GCP, and Azure",
+      "description": "Bridgecrew Checkov paired PASS/FAIL multi-cloud Terraform fixtures (12 AWS, 12 GCP, 12 Azure)"
+    },
+    {
+      "corpus": "gcpgoat",
+      "category": "multi-cloud-iac",
+      "repo": "ine-labs/GCPGoat",
+      "url": "https://github.com/ine-labs/GCPGoat",
+      "license": "MIT",
+      "commitSha": "44605c4bff4b",
+      "fileCount": 1,
+      "storedBytes": 67871,
+      "groundTruthSource": "GCPGoat multi-hop GCP IAM/GCS/CloudFunction Terraform attack scenario",
+      "description": "INE Labs GCPGoat real vulnerable GCP Terraform stack (1 .tf files, MIT)"
+    },
+    {
+      "corpus": "azuregoat",
+      "category": "multi-cloud-iac",
+      "repo": "ine-labs/AzureGoat",
+      "url": "https://github.com/ine-labs/AzureGoat",
+      "license": "MIT",
+      "commitSha": "b97045952e6d",
+      "fileCount": 1,
+      "storedBytes": 22154,
+      "groundTruthSource": "AzureGoat multi-hop Azure Storage/KeyVault/FunctionApp/RBAC Terraform attack scenario",
+      "description": "INE Labs AzureGoat real vulnerable Azure Terraform stack (1 .tf files, MIT)"
+    },
+    {
+      "corpus": "cloudgoat-azure",
+      "category": "multi-cloud-iac",
+      "repo": "RhinoSecurityLabs/cloudgoat",
+      "url": "https://github.com/RhinoSecurityLabs/cloudgoat",
+      "license": "BSD-3-Clause",
+      "commitSha": "8b0895b6e849",
+      "fileCount": 11,
+      "storedBytes": 5531,
+      "groundTruthSource": "CloudGoat Azure Terraform attack scenarios (datafactory_secret_theft + azure_test)",
+      "description": "Rhino Security Labs CloudGoat Azure Terraform corpus (11 .tf files, BSD-3-Clause)"
+    },
+    {
+      "corpus": "otel-demo",
+      "category": "polyglot-callgraph",
+      "repo": "open-telemetry/opentelemetry-demo",
+      "url": "https://github.com/open-telemetry/opentelemetry-demo",
+      "license": "Apache-2.0",
+      "commitSha": "bc13c662be7b",
+      "fileCount": 26,
+      "storedBytes": 226979,
+      "groundTruthSource": "OpenTelemetry Astronomy Shop v3.1.0 polyglot Go/TS/Python/Java/Node.js route handlers & image pins",
+      "description": "OpenTelemetry Demo v3.1.0 polyglot microservice source & image inventory (26 files across Go, TS, Python, Java, Node.js)"
+    },
+    {
+      "corpus": "otel-helm-chart",
+      "category": "polyglot-callgraph",
+      "repo": "open-telemetry/opentelemetry-helm-charts",
+      "url": "https://github.com/open-telemetry/opentelemetry-helm-charts",
+      "license": "Apache-2.0",
+      "commitSha": "279d3f31a32b",
+      "fileCount": 11,
+      "storedBytes": 72561,
+      "groundTruthSource": "Official OpenTelemetry Demo Kubernetes Helm chart templates & values",
+      "description": "OpenTelemetry Demo official Helm chart (11 Chart/values/template files, Apache-2.0)"
+    },
+    {
+      "corpus": "polyglot-callgraph-src",
+      "category": "polyglot-callgraph",
+      "repo": "GoogleCloudPlatform/bank-of-anthos + microservices-demo + juice-shop + google/osv-scanner",
+      "url": "https://github.com/GoogleCloudPlatform/bank-of-anthos",
+      "license": "Apache-2.0",
+      "commitSha": "boa:db35fea9fd09|ob:c7cb6d5bfd6e|js:v17.1.1|osv:837966e74d9b",
+      "fileCount": 35,
+      "storedBytes": 250361,
+      "groundTruthSource": "Real JS/TS, Python, Go, Java route handlers + Google OSV-Scanner callanalysis govulncheck cassettes",
+      "description": "Real polyglot production microservice source handlers across JS/TS, Python, Go, and Java + OSV-Scanner callanalysis cassettes (35 files)"
+    },
+    {
+      "corpus": "istio-mesh",
+      "category": "service-mesh-ebpf",
+      "repo": "istio/istio",
+      "url": "https://github.com/istio/istio",
+      "license": "Apache-2.0",
+      "commitSha": "4d68dd88ce65",
+      "fileCount": 10,
+      "storedBytes": 25386,
+      "groundTruthSource": "Official Istio Bookinfo manifests, Gateway, DestinationRule mTLS, PeerAuthentication & AuthorizationPolicy tasks",
+      "description": "Istio Bookinfo & Security Policy corpus (10 YAMLs incl. STRICT/PERMISSIVE PeerAuthentication & L7 AuthorizationPolicy)"
+    },
+    {
+      "corpus": "cilium-policies",
+      "category": "service-mesh-ebpf",
+      "repo": "cilium/cilium",
+      "url": "https://github.com/cilium/cilium",
+      "license": "Apache-2.0",
+      "commitSha": "ffefa32ababd",
+      "fileCount": 18,
+      "storedBytes": 5676,
+      "groundTruthSource": "Official Cilium L3/L4/L7 CiliumNetworkPolicy & CiliumClusterwideNetworkPolicy examples",
+      "description": "Cilium official L3/L4/L7 & Clusterwide policy corpus (18 YAMLs, Apache-2.0)"
+    },
+    {
+      "corpus": "cilium-tetragon",
+      "category": "service-mesh-ebpf",
+      "repo": "cilium/tetragon",
+      "url": "https://github.com/cilium/tetragon",
+      "license": "Apache-2.0",
+      "commitSha": "8a23276f31ed",
+      "fileCount": 9,
+      "storedBytes": 10338,
+      "groundTruthSource": "Official Tetragon eBPF TracingPolicy definitions (kprobes, capabilities, namespaces, CVEs)",
+      "description": "Cilium Tetragon official eBPF TracingPolicy corpus (9 YAMLs incl. real CVE & privilege-escalation policies)"
+    },
+    {
+      "corpus": "ebpf-runtime-traces",
+      "category": "service-mesh-ebpf",
+      "repo": "cilium/hubble + cilium/tetragon + falcosecurity/falco",
+      "url": "https://github.com/cilium/hubble",
+      "license": "Apache-2.0",
+      "commitSha": "hubble:86741326a2ca|tetragon:8a23276f31ed|falco:74ccf76b7b2d",
+      "fileCount": 4,
+      "flowCount": 2400,
+      "storedBytes": 59132,
+      "groundTruthSource": "Official Hubble flow.proto + Tetragon + Falco JSON schemas with deterministic production RPS & exec traces",
+      "description": "Schema-conformant eBPF runtime telemetry corpus (2400 Hubble flows, Tetragon exec/kprobe, Falco alerts)"
+    },
+    {
+      "corpus": "temporal-microservices-demo",
+      "category": "temporal-history",
+      "repo": "GoogleCloudPlatform/microservices-demo",
+      "url": "https://github.com/GoogleCloudPlatform/microservices-demo",
+      "license": "Apache-2.0",
+      "commitSha": "v0.5.2..v0.10.7",
+      "tags": [
+        "v0.5.2",
+        "v0.6.0",
+        "v0.7.0",
+        "v0.8.0",
+        "v0.9.0",
+        "v0.10.0",
+        "v0.10.2",
+        "v0.10.4",
+        "v0.10.6",
+        "v0.10.7"
+      ],
+      "fileCount": 10,
+      "storedBytes": 29391,
+      "groundTruthSource": "Real multi-year Online Boutique release/kubernetes-manifests.yaml history across 10 pinned tags",
+      "description": "Online Boutique real multi-release K8s manifest timeline (10 pinned tags v0.5.2..v0.10.7, gzipped)"
+    },
+    {
+      "corpus": "temporal-bank-of-anthos",
+      "category": "temporal-history",
+      "repo": "GoogleCloudPlatform/bank-of-anthos",
+      "url": "https://github.com/GoogleCloudPlatform/bank-of-anthos",
+      "license": "Apache-2.0",
+      "commitSha": "v0.5.10..v0.6.11",
+      "tags": [
+        "v0.5.10",
+        "v0.6.0",
+        "v0.6.2",
+        "v0.6.4",
+        "v0.6.6",
+        "v0.6.8",
+        "v0.6.10",
+        "v0.6.11"
+      ],
+      "fileCount": 8,
+      "storedBytes": 46339,
+      "groundTruthSource": "Real Bank of Anthos @sha256-pinned manifest evolution across 8 upstream release tags",
+      "description": "Bank of Anthos real multi-release K8s manifest timeline (8 pinned tags v0.5.10..v0.6.11, gzipped)"
+    },
+    {
+      "corpus": "temporal-ingress-nginx-cve-2025-1974",
+      "category": "temporal-history",
+      "repo": "kubernetes/ingress-nginx",
+      "url": "https://github.com/kubernetes/ingress-nginx",
+      "license": "Apache-2.0",
+      "commitSha": "v1.11.0(52c50467d67d)..v1.11.5(795b6964d3cb)|v1.12.0..v1.12.1",
+      "fileCount": 6,
+      "storedBytes": 11897,
+      "groundTruthSource": "Official kubernetes/ingress-nginx deploy.yaml across exact CVE-2025-1974 IngressNightmare vulnerable->patched boundary",
+      "description": "Ingress-NGINX real CVE-2025-1974 boundary timeline (v1.11.0/v1.11.4 vulnerable -> v1.11.5 patched, v1.12.0 -> v1.12.1 patched)"
+    },
+    {
+      "corpus": "external-conformance/cyclonus",
+      "repo": "mattfenwick/cyclonus",
+      "url": "https://github.com/mattfenwick/cyclonus",
+      "license": "MIT",
+      "commitSha": "12f646fbd7d348dedb538e4bb7f076e4d927d7a6",
+      "fileCount": 17,
+      "storedBytes": 21594,
+      "description": "Kubernetes SIG-Network Cyclonus NetworkPolicy conformance policies and official 9x9 ingress/egress/combined truth-table probe output"
+    },
+    {
+      "corpus": "external-conformance/datadog-pathfinding-cloud",
+      "repo": "DataDog/pathfinding.cloud",
+      "url": "https://github.com/DataDog/pathfinding.cloud",
+      "license": "Apache-2.0",
+      "commitSha": "b3f449e50cb7f06a881a4703237d4ce7be627683",
+      "fileCount": 55,
+      "storedBytes": 822957,
+      "description": "Datadog pathfinding.cloud structured AWS (IAM/STS/Lambda/EC2/ECS/CloudFormation/SSM) and GCP (IAM/CloudFunctions/CloudRun) privilege-escalation catalog"
+    },
+    {
+      "corpus": "external-conformance/kubernetes-k8s-io",
+      "repo": "kubernetes/k8s.io",
+      "url": "https://github.com/kubernetes/k8s.io",
+      "license": "Apache-2.0",
+      "commitSha": "050adcd7cf571dcb1cd3020ef0a0e355d9102e4a",
+      "fileCount": 57,
+      "storedBytes": 93733,
+      "description": "Real production Kubernetes infrastructure manifests (apps/codesearch, gcsweb, k8s-io, cert-manager) and AWS/GCP Terraform (artifacts.k8s.io, audit-account, boskos, gcve)"
+    },
+    {
+      "corpus": "external-conformance/cilium-policies",
+      "repo": "cilium/cilium",
+      "url": "https://github.com/cilium/cilium",
+      "license": "Apache-2.0",
+      "commitSha": "28a6f5a5f41ac404e2cc08f7e2e1048a338bd863",
+      "fileCount": 10,
+      "storedBytes": 3410,
+      "description": "Official upstream Cilium L3/L4/L7 CiliumNetworkPolicy and CiliumClusterwideNetworkPolicy example manifests"
+    },
+    {
+      "corpus": "external-conformance/istio-authz",
+      "repo": "istio/istio",
+      "url": "https://github.com/istio/istio",
+      "license": "Apache-2.0",
+      "commitSha": "2131a0a6725e00a6173c85fd0af46727d079e6fe",
+      "fileCount": 16,
+      "storedBytes": 11895,
+      "description": "Official upstream Istio pilot/pkg/security/authz AuthorizationPolicy test manifests"
+    }
+  ]
+}

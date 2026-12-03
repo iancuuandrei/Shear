@@ -1,0 +1,14 @@
+{
+  "__kubecutFixture": true,
+  "provider": "github",
+  "targetId": "acme-corp",
+  "endpointKey": "repo-payments-api-branch-protection",
+  "status": 200,
+  "body": {
+    "required_pull_request_reviews": {
+      "required_approving_review_count": 2,
+      "dismiss_stale_reviews": true
+    },
+    "enforce_admins": { "enabled": true }
+  }
+}

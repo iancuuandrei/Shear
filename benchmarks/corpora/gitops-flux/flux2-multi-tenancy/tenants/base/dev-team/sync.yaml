@@ -1,0 +1,24 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: dev-team
+  namespace: apps
+spec:
+  interval: 1m
+  url: https://github.com/fluxcd/flux2-multi-tenancy
+  ref:
+    branch: dev-team
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: dev-team
+  namespace: apps
+spec:
+  serviceAccountName: flux
+  interval: 5m
+  sourceRef:
+    kind: GitRepository
+    name: dev-team
+  prune: true
+

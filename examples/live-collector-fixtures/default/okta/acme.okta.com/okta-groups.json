@@ -1,0 +1,20 @@
+{
+  "__kubecutFixture": true,
+  "provider": "okta",
+  "targetId": "acme.okta.com",
+  "endpointKey": "okta-groups",
+  "status": 200,
+  "body": [
+    {
+      "id": "00g-k8s-admins",
+      "profile": {
+        "name": "okta-k8s-admins",
+        "mappedK8sGroup": "okta-k8s-admins",
+        "mappedCloudRoles": ["arn:aws:iam::111122223333:role/eks-api-role"]
+      },
+      "_embedded": {
+        "users": [{ "id": "00u-contractor-01" }, { "id": "00u-sre-lead-02" }]
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "__kubecutFixture": true,
+  "provider": "k8s",
+  "targetId": "prod-eks",
+  "endpointKey": "namespaces",
+  "status": 200,
+  "body": {
+    "apiVersion": "v1",
+    "kind": "NamespaceList",
+    "items": [
+      {
+        "metadata": {
+          "name": "prod"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+# Source: istio/istio.io@9789c806b3bc (Apache-2.0) — Permissive mTLS & Wildcard AuthorizationPolicy (Vulnerable Control)
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: permissive-mtls
+  namespace: legacy-mesh
+spec:
+  mtls:
+    mode: PERMISSIVE
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: allow-all-wildcard
+  namespace: legacy-mesh
+spec:
+  action: ALLOW
+  rules:
+    - {}

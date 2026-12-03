@@ -1,0 +1,215 @@
+# Default values for MultiJuicer.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+imagePullPolicy: IfNotPresent
+# -- imagePullSecrets used for the multi-juicer image. You'll also need to set `config.juiceShop.imagePullSecrets` to set the imagePullSecrets if you are using a private registry for all images
+imagePullSecrets: []
+nodeSelector: {}
+
+ingress:
+  enabled: false
+  ingressClassName: nginx
+  annotations: {}
+    # kubernetes.io/tls-acme: "true"
+  hosts:
+    - host: multi-juicer.local
+      paths:
+        - "/"
+  tls: []
+  #  - secretName: chart-example-tls
+  #    hosts:
+  #      - chart-example.local
+
+cookie:
+  # SET THIS TO TRUE IF IN PRODUCTION
+  # Sets secure Flag in cookie
+  # -- Sets the secure attribute on cookie so that it only be send over https
+  secure: false
+  # -- Changes the cookies name used to identify teams.
+  name: multi-juicer
+  # -- Set this to a fixed random alpha-numeric string (recommended length 24 chars). If not set this gets randomly generated with every helm upgrade, each rotation invalidates all active cookies / sessions requiring users to login again.
+  cookieParserSecret: null
+# -- Content Security Policy header configuration for index.html responses. Set to empty string to disable CSP header.
+contentSecurityPolicy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+repository: ghcr.io/juice-shop/multi-juicer/multi-juicer
+tag: null
+# -- Number of replicas of the multi-juicer deployment
+replicas: 1
+service:
+  # -- Kubernetes service type
+  type: ClusterIP
+  # -- Service port for the multi-juicer service
+  port: 8080
+  # -- internal cluster service IP
+  clusterIP: null
+  # -- IP address to assign to load balancer (if supported)
+  loadBalancerIP: null
+  # -- list of IP CIDRs allowed access to lb (if supported)
+  loadBalancerSourceRanges: null
+  # -- IP address to assign to load balancer (if supported)
+  externalIPs: null
+resources:
+  requests:
+    memory: 256Mi
+    cpu: 400m
+  limits:
+    memory: 256Mi
+    cpu: 400m
+# -- Optional securityContext on pod level: https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.28/#podsecuritycontext-v1-core
+podSecurityContext:
+  runAsNonRoot: true
+  seccompProfile:
+    type: RuntimeDefault
+# -- Optional securityContext on container level: https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.28/#securitycontext-v1-core
+containerSecurityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
+# -- Optional Configure kubernetes scheduling affinity for the created JuiceShops (see: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#affinity-and-anti-affinity)
+affinity: {}
+# -- Optional Configure kubernetes toleration for the created JuiceShops (see: https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/)
+tolerations: []
+# -- Log level for the multi-juicer service. One of: debug, info, warn, error
+logLevel: "info"
+pod:
+  # -- Optional Additional annotations for the multi-juicer pods.
+  annotations: {}
+  # -- Optional Additional labels for the multi-juicer pods.
+  labels: {}
+metrics:
+  dashboards:
+    # -- if true, creates a Grafana Dashboard Config Map. These will automatically be imported by Grafana when using the Grafana helm chart, see: https://github.com/grafana/helm-charts/tree/main/charts/grafana#sidecar-for-datasources
+    enabled: false
+  serviceMonitor:
+    # -- If true, creates a Prometheus Operator ServiceMonitor. This will also deploy a servicemonitor which monitors metrics from the Juice Shop instances
+    enabled: false
+    # -- Optional Allows to add additional labels to the service monitor. The Prometheus Operator can be adjusted to look for specific labels in ServiceMonitors.
+    # -- If you use the kube-prometheus-stack helm chart, the default label looked for is `release=<kube-prometheus-release-name>
+    labels: {}
+
+config:
+  # -- Specifies how many JuiceShop instances MultiJuicer should start at max. Set to -1 to remove the max Juice Shop instance cap
+  maxInstances: 10
+  # -- Passcode length for the team passcode, needs to be at least 8 characters long and a multiple of 4. e.g 8, 12, 16.
+  teamPasscodeLength: 12
+  # Enable / disable the optional pages of the MultiJuicer balancer UI to fit the type of event you are running.
+  # Disabled pages are removed from the navigation and redirect to the start page when opened directly.
+  views:
+    scoreOverview:
+      # -- Enables the "Score Overview" page of the MultiJuicer balancer UI, including the team and challenge detail pages linked from it.
+      enabled: true
+    ctf:
+      # -- Enables the "CTF View" page of the MultiJuicer balancer UI. Meant to be put on a projector at in-person events.
+      enabled: true
+    classProgress:
+      # -- Enables the "Class Progress" page of the MultiJuicer balancer UI. Meant for trainings, it shows which team solved which of the challenges listed in `config.views.classProgress.groups`.
+      enabled: false
+      # -- Groups of challenges shown on the "Class Progress" page, e.g. one per week or topic. Each group has a `name` and a list of challenge keys (`challenges`).
+      groups: []
+  theme:
+    # -- Optional URL to a custom logo for the MultiJuicer balancer UI (the team join, scoreboard and admin pages), e.g. `http://example.com/logo.svg`. A horizontally-oriented logo is preferred, as the default MultiJuicer logo combines an icon with the "MultiJuicer" wordmark. This does NOT theme the Juice Shop instances themselves — use `config.juiceShop.config.application.logo` for that. If this points to an external host, update `contentSecurityPolicy` to allow that image source.
+    logoUrl: ""
+    # -- Optional URL to a custom favicon for the MultiJuicer balancer UI (the team join, scoreboard and admin pages), e.g. `http://example.com/favicon.svg`. An `.svg` is the preferred format; raster formats (`.ico`/`.png`) also work for the regular favicon, might come with issues in some browsers. This does NOT theme the Juice Shop instances themselves — use `config.juiceShop.config.application.favicon` for that. If this points to an external host, update `contentSecurityPolicy` to allow that image source.
+    faviconUrl: ""
+  juiceShop:
+    # -- Juice Shop Image to use
+    image: bkimminich/juice-shop
+    tag: v20.4.0
+    imagePullSecrets: []
+    imagePullPolicy: IfNotPresent
+    # -- How long a Juice Shop instance may sit idle (no end-user requests) before MultiJuicer deletes it. Accepts Go duration strings, e.g. "24h", "30m", "90m".
+    deleteInactiveAfter: 24h
+    # -- Change the key when hosting a CTF event. This key gets used to generate the challenge flags. See: https://pwning.owasp-juice.shop/companion-guide/latest/part4/ctf.html#_overriding_the_ctf_key
+    ctfKey: "zLp@.-6fMW6L-7R3b!9uR_K!NfkkTr"
+    # -- Specify a custom Juice Shop config.yaml. See the JuiceShop Config Docs for more detail: https://pwning.owasp-juice.shop/companion-guide/latest/part4/customization.html#_yaml_configuration_file
+    # @default -- See values.yaml for full details
+    config:
+      application:
+        logo: https://raw.githubusercontent.com/juice-shop/multi-juicer/main/images/multijuicer-icon-only-padding.png
+        favicon: https://raw.githubusercontent.com/juice-shop/multi-juicer/main/ui/public/favicon.ico
+        showVersionNumber: false
+        showGitHubLinks: false
+      challenges:
+        showHints: true
+      hackingInstructor:
+        isEnabled: true
+      ctf:
+        showFlagsInNotifications: false
+        systemWideNotifications:
+          url: /multi-juicer/api/notifications
+          pollFrequencySeconds: 15
+    # -- Specify a custom NODE_ENV for JuiceShop. If value is changed to something other than 'multi-juicer' it's not possible to set a custom config via `juiceShop.config`.
+    nodeEnv: "multi-juicer"
+    # -- Optional resources definitions to set for each JuiceShop instance
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        memory: 384Mi
+    # -- Optional securityContext on pod level: https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.28/#podsecuritycontext-v1-core
+    podSecurityContext:
+      runAsNonRoot: true
+      seccompProfile:
+        type: RuntimeDefault
+    # -- Optional securityContext on container level: https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.28/#securitycontext-v1-core
+    containerSecurityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+          - ALL
+    # -- Optional environment variables to set for each JuiceShop instance (see: https://kubernetes.io/docs/tasks/inject-data-application/define-environment-variable-container/)
+    env: []
+    # env:
+    #   - name: FOO
+    #     valueFrom:
+    #       secretKeyRef:
+    #         key: FOO
+    #         name: secret-resource
+    # -- Optional mount environment variables from configMaps or secrets (see: https://kubernetes.io/docs/tasks/inject-data-application/distribute-credentials-secure/#configure-all-key-value-pairs-in-a-secret-as-container-environment-variables)
+    envFrom: []
+    # -- Optional Volumes to set for each JuiceShop instance (see: https://kubernetes.io/docs/concepts/storage/volumes/)
+    volumes: []
+    # create config map with a custom logo via: kubectl create configmap custom-logo --from-file custom.png=your-logo.png
+    # then switch out the logo parameter in the juice-shop config section above to the mounted filename.
+    # volumes:
+    # - name: logo
+    #   configMap:
+    #     name: custom-logo
+    # -- Optional VolumeMounts to set for each JuiceShop instance (see: https://kubernetes.io/docs/concepts/storage/volumes/)
+    volumeMounts: []
+    # volumeMounts:
+    # - name: logo
+    #   mountPath: /juice-shop/frontend/dist/frontend/assets/public/images/custom.png
+    #   subPath: custom.png
+    #   readOnly: true
+
+    # -- Optional Configure kubernetes scheduling affinity for the created JuiceShops (see: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#affinity-and-anti-affinity)
+    affinity: {}
+    # -- Optional Configure kubernetes toleration for the created JuiceShops (see: https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/)
+    tolerations: []
+    pod:
+      # -- Optional Additional annotations for the Juice Shop pods.
+      annotations: {}
+      # -- Optional Additional labels for the Juice Shop pods.
+      labels: {}
+    # -- Optional Can be used to configure the runtime class for the JuiceShop pods to add an additional layer of isolation to reduce the impact of potential container escapes. (see: https://kubernetes.io/docs/concepts/containers/runtime-class/)
+    runtimeClassName: null
+    # -- Optional LLM / AI chatbot gateway configuration. When enabled, MultiJuicer proxies LLM requests
+    # from JuiceShop instances through an internal gateway, keeping the real API key out of JuiceShop pods.
+    llm:
+      # -- Set to true to enable the LLM gateway
+      enabled: false
+      # -- The model identifier passed to JuiceShop's chatBot config, e.g. "qwen/qwen3.5-9b"
+      model: ""
+      # -- The upstream OpenAI-compatible API base URL, including the path prefix (e.g. https://api.openai.com/v1, https://openrouter.ai/api/v1, http://ollama:11434/v1)
+      apiUrl: ""
+      # -- Reference to an existing Kubernetes Secret containing the LLM API key
+      existingSecret:
+        # -- Name of the secret
+        name: "multi-juicer-llm"
+        # -- Key within the secret that holds the API key
+        key: "token"

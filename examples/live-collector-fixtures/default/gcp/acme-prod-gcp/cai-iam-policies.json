@@ -1,0 +1,46 @@
+{
+  "__kubecutFixture": true,
+  "provider": "gcp",
+  "targetId": "acme-prod-gcp",
+  "endpointKey": "cai-iam-policies",
+  "status": 200,
+  "body": {
+    "results": [
+      {
+        "resource": "//cloudresourcemanager.googleapis.com/projects/acme-prod-gcp",
+        "policy": {
+          "bindings": [
+            {
+              "role": "roles/container.admin",
+              "members": ["serviceAccount:gke-deployer@acme-prod-gcp.iam.gserviceaccount.com"]
+            }
+          ]
+        }
+      },
+      {
+        "resource": "//iam.googleapis.com/projects/acme-prod-gcp/serviceAccounts/gke-deployer@acme-prod-gcp.iam.gserviceaccount.com",
+        "policy": {
+          "bindings": [
+            {
+              "role": "roles/iam.workloadIdentityUser",
+              "members": [
+                "principalSet://iam.googleapis.com/projects/123456789/locations/global/workloadIdentityPools/github-pool/*"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "resource": "//storage.googleapis.com/acme-prod-billing-exports",
+        "policy": {
+          "bindings": [
+            {
+              "role": "roles/storage.objectViewer",
+              "members": ["serviceAccount:gke-deployer@acme-prod-gcp.iam.gserviceaccount.com"]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

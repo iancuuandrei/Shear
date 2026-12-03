@@ -1,0 +1,19 @@
+{
+  "__kubecutFixture": true,
+  "provider": "azure",
+  "targetId": "sub-prod-001",
+  "endpointKey": "role-assignments",
+  "status": 200,
+  "body": {
+    "data": [
+      {
+        "id": "/subscriptions/sub-prod-001/providers/Microsoft.Authorization/roleAssignments/ra-001",
+        "properties": {
+          "scope": "/subscriptions/sub-prod-001",
+          "principalId": "uami-oid-workload-001",
+          "roleDefinitionName": "Azure Kubernetes Service Cluster Admin Role"
+        }
+      }
+    ]
+  }
+}

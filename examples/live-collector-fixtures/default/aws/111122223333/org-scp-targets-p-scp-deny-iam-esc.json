@@ -1,0 +1,16 @@
+{
+  "__kubecutFixture": true,
+  "provider": "aws",
+  "targetId": "111122223333",
+  "endpointKey": "org-scp-targets-p-scp-deny-iam-esc",
+  "status": 200,
+  "body": {
+    "Targets": [
+      {
+        "TargetId": "111122223333",
+        "Name": "acme-prod",
+        "Type": "ACCOUNT"
+      }
+    ]
+  }
+}
