@@ -8,6 +8,7 @@
   "result": [
     {
       "stage": "before",
+      "scope": "supplied-namespaced-rbac",
       "queries": 144,
       "allowed": 2,
       "denied": 142,
@@ -15,6 +16,7 @@
     },
     {
       "stage": "after",
+      "scope": "supplied-namespaced-rbac",
       "queries": 144,
       "allowed": 1,
       "denied": 143,
@@ -22,6 +24,7 @@
     },
     {
       "stage": "wildcard-verbs",
+      "scope": "supplied-namespaced-rbac",
       "queries": 144,
       "allowed": 4,
       "denied": 140,
@@ -29,6 +32,7 @@
     },
     {
       "stage": "wildcard-groups-resources",
+      "scope": "supplied-namespaced-rbac",
       "queries": 144,
       "allowed": 12,
       "denied": 132,
@@ -36,6 +40,7 @@
     },
     {
       "stage": "additive-overlap",
+      "scope": "supplied-namespaced-rbac",
       "queries": 144,
       "allowed": 11,
       "denied": 133,
@@ -43,6 +48,7 @@
     },
     {
       "stage": "relational-before",
+      "scope": "supplied-namespaced-rbac",
       "queries": 144,
       "allowed": 4,
       "denied": 140,
@@ -50,9 +56,42 @@
     },
     {
       "stage": "relational-after",
+      "scope": "supplied-namespaced-rbac",
       "queries": 144,
       "allowed": 3,
       "denied": 141,
+      "mismatches": 0
+    },
+    {
+      "stage": "k8s-cluster-shadow-before",
+      "scope": "supplied-kubernetes-rbac",
+      "queries": 150,
+      "allowed": 46,
+      "denied": 104,
+      "mismatches": 0
+    },
+    {
+      "stage": "k8s-cluster-shadow-after",
+      "scope": "supplied-kubernetes-rbac",
+      "queries": 150,
+      "allowed": 26,
+      "denied": 124,
+      "mismatches": 0
+    },
+    {
+      "stage": "k8s-relational-before",
+      "scope": "supplied-kubernetes-rbac",
+      "queries": 150,
+      "allowed": 4,
+      "denied": 146,
+      "mismatches": 0
+    },
+    {
+      "stage": "k8s-relational-after",
+      "scope": "supplied-kubernetes-rbac",
+      "queries": 150,
+      "allowed": 3,
+      "denied": 147,
       "mismatches": 0
     }
   ]

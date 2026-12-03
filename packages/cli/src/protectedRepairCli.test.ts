@@ -53,6 +53,67 @@ describe('protected repair through the CLI', () => {
       rmSync(dir, { recursive: true, force: true });
     }
   });
+  it('repairs a real mixed CNCF bundle via CLI with preserveOtherSupportedAccess while leaving non-RBAC YAML byte-identical', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'shear-cncf-repair-'));
+    try {
+      const source = join(root, 'benchmarks/corpora/cncf-production/ingress-nginx.yaml');
+      const contract = join(dir, 'contract.json');
+      const receipt = join(dir, 'receipt.json');
+      const candidate = join(dir, 'candidate.yaml');
+      writeFileSync(
+        contract,
+        JSON.stringify({
+          version: 1,
+          scope: 'supplied-kubernetes-rbac',
+          forbidden: [
+            {
+              serviceAccount: { namespace: 'ingress-nginx', name: 'ingress-nginx' },
+              namespace: 'ingress-nginx',
+              apiGroup: 'coordination.k8s.io',
+              resource: 'leases',
+              verb: 'update',
+              name: 'ingress-nginx-leader',
+            },
+          ],
+          required: [
+            {
+              serviceAccount: { namespace: 'ingress-nginx', name: 'ingress-nginx' },
+              namespace: 'ingress-nginx',
+              apiGroup: 'coordination.k8s.io',
+              resource: 'leases',
+              verb: 'get',
+              name: 'ingress-nginx-leader',
+            },
+          ],
+          preserveOtherSupportedAccess: true,
+        })
+      );
+      execFileSync(process.execPath, [
+        cli,
+        'rbac-repair',
+        source,
+        contract,
+        '--out',
+        receipt,
+        '--patched-out',
+        candidate,
+      ]);
+      const result = JSON.parse(readFileSync(receipt, 'utf8'));
+      expect(result.scope).toBe('supplied-kubernetes-rbac');
+      expect(result.plan.status).toBe('optimal');
+      expect(result.plan.cost).toBe(1);
+      expect(readFileSync(candidate, 'utf8')).toContain('kind: Deployment');
+      const verify = JSON.parse(
+        execFileSync(process.execPath, [cli, 'verify-rbac-repair', source, contract, receipt, candidate], {
+          encoding: 'utf8',
+        })
+      );
+      expect(verify.valid).toBe(true);
+      expect(verify.hasCandidate).toBe(true);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
   it('propagates incomplete collector status through the graph', () => {
     const name = 'example';
     const input = [
