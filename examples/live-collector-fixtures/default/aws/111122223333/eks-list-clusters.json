@@ -1,0 +1,10 @@
+{
+  "__kubecutFixture": true,
+  "provider": "aws",
+  "targetId": "111122223333",
+  "endpointKey": "eks-list-clusters",
+  "status": 200,
+  "body": {
+    "clusters": ["acme-prod-eks"]
+  }
+}

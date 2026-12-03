@@ -1,0 +1,18 @@
+{
+  "__kubecutFixture": true,
+  "provider": "k8s",
+  "targetId": "prod-eks",
+  "endpointKey": "rolebindings",
+  "status": 200,
+  "body": {
+    "apiVersion": "rbac.authorization.k8s.io/v1",
+    "kind": "RoleBindingList",
+    "items": [
+      {
+        "metadata": { "name": "api-pod-runner", "namespace": "prod" },
+        "subjects": [{ "kind": "ServiceAccount", "name": "api-sa", "namespace": "prod" }],
+        "roleRef": { "apiGroup": "rbac.authorization.k8s.io", "kind": "Role", "name": "pod-runner" }
+      }
+    ]
+  }
+}

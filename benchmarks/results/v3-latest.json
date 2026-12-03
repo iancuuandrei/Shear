@@ -1,0 +1,2410 @@
+{
+  "generatedAt": "2026-12-02T23:21:10.667Z",
+  "sourceSha": "9d8194ed853d4948c0f85363d6e2f2f4642f76bf",
+  "engineVersion": "1.0.0",
+  "provenance": {
+    "sourceSha": "9d8194ed853d4948c0f85363d6e2f2f4642f76bf",
+    "engineVersion": "1.0.0",
+    "generatedAt": "2026-12-02T23:21:10.667Z",
+    "executedDimensions": [
+      "bfs",
+      "cut",
+      "cve"
+    ],
+    "skippedDimensions": [
+      "cve",
+      "cut"
+    ]
+  },
+  "runtime": {
+    "node": "v25.9.0",
+    "platform": "win32",
+    "arch": "x64",
+    "cpus": 32,
+    "uvThreadpoolSize": 8,
+    "relateEngine": "@relate/relate@1.5.0 + @relate/relate-wasm@1.5.0"
+  },
+  "elapsedSeconds": 114.9,
+  "suite18MultiCloud": {
+    "realCorpora": {
+      "tfFilesParsed": 73,
+      "hclParseMs": 68.58,
+      "resourcesEvaluated": 299,
+      "gcpBindings": 6,
+      "gcpWifProviders": 0,
+      "azureRoleAssignments": 6,
+      "azureFics": 0,
+      "dataAssets": 43
+    },
+    "crossCloudF4b": {
+      "total": 24,
+      "correct": 24,
+      "accuracyPct": 100,
+      "precisionPct": 100,
+      "recallPct": 100,
+      "f1Pct": 100,
+      "tp": 16,
+      "tn": 8,
+      "fp": 0,
+      "fn": 0,
+      "maxTierZeroCardinality": 4,
+      "tierZeroLawPass": true,
+      "p50QueryMs": 0.667,
+      "details": [
+        {
+          "id": "f4-gke-wif-owner",
+          "group": "GKE Workload Identity & GCP IAM",
+          "expectedReachable": true,
+          "detected": true,
+          "reachedTargets": [
+            "tz:cloud-admin"
+          ],
+          "tierZeroCount": 4,
+          "pass": true
+        },
+        {
+          "id": "f4-gke-wif-cluster-admin",
+          "group": "GKE Workload Identity & GCP IAM",
+          "expectedReachable": true,
+          "detected": true,
+          "reachedTargets": [
+            "tz:cluster-admin"
+          ],
+          "tierZeroCount": 3,
+          "pass": true
+        },
+        {
+          "id": "f4-gke-wif-cloud-data",
+          "group": "GKE Workload Identity & GCP IAM",
+          "expectedReachable": true,
+          "detected": true,
+          "reachedTargets": [
+            "tz:cloud-data"
+          ],
+          "tierZeroCount": 4,
+          "pass": true
+        },
+        {
+          "id": "f4-gcp-actas-compute-escalation",
+          "group": "GKE Workload Identity & GCP IAM",
+          "expectedReachable": true,
+          "detected": true,
+          "reachedTargets": [
+            "tz:cloud-admin"
+          ],
+          "tierZeroCount": 4,
+          "pass": true
+        },
+        {
+          "id": "f4-tn-gcp-standalone-actas",
+          "group": "GKE Workload Identity & GCP IAM",
+          "expectedReachable": false,
+          "detected": false,
+          "reachedTargets": [],
+          "tierZeroCount": 3,
+          "pass": true
+        },
+        {
+          "id": "f4-tn-gcp-count-zero-disabled",
+          "group": "GKE Workload Identity & GCP IAM",
+          "expectedReachable": false,
+          "detected": false,
+          "reachedTargets": [],
+          "tierZeroCount": 3,
+          "pass": true
+        },
+        {
+          "id": "f4-aks-wi-owner",
+          "group": "AKS Workload Identity & Azure RBAC",
+          "expectedReachable": true,
+          "detected": true,
+          "reachedTargets": [
+            "tz:cloud-admin"
+          ],
+          "tierZeroCount": 4,
+          "pass": true
+        },
+        {
+          "id": "f4-aks-contributor-admin-cred",
+          "group": "AKS Workload Identity & Azure RBAC",
+          "expectedReachable": true,
+          "detected": true,
+          "reachedTargets": [
+            "tz:cluster-admin"
+          ],
+          "tierZeroCount": 3,
+          "pass": true
+        },
+        {
+          "id": "f4-aks-keyvault-cloud-data",
+          "group": "AKS Workload Identity & Azure RBAC",
+          "expectedReachable": true,
+          "detected": true,
+          "reachedTargets": [
+            "tz:cloud-data"
+          ],
+          "tierZeroCount": 4,
+          "pass": true
+        },
+        {
+          "id": "f4-aks-rbac-disabled-public-blob",
+          "group": "AKS Workload Identity & Azure RBAC",
+          "expectedReachable": true,
+          "detected": true,
+          "reachedTargets": [
+            "tz:cluster-admin",
+            "tz:cloud-data"
+          ],
+          "tierZeroCount": 4,
+          "pass": true
+        },
+        {
+          "id": "f4-tn-aks-local-account-disabled",
+          "group": "AKS Workload Identity & Azure RBAC",
+          "expectedReachable": false,
+          "detected": false,
+          "reachedTargets": [],
+          "tierZeroCount": 3,
+          "pass": true
+        },
+        {
+          "id": "f4-tn-aks-subject-mismatch",
+          "group": "AKS Workload Identity & Azure RBAC",
+          "expectedReachable": false,
+          "detected": false,
+          "reachedTargets": [],
+          "tierZeroCount": 3,
+          "pass": true
+        },
+        {
+          "id": "f4-xcloud-eks-to-gcp-wif",
+          "group": "Cross-Cloud Federation Pivot",
+          "expectedReachable": true,
+          "detected": true,
+          "reachedTargets": [
+            "tz:cloud-admin"
+          ],
+          "tierZeroCount": 4,
+          "pass": true
+        },
+        {
+          "id": "f4-xcloud-eks-to-gcp-bigquery-data",
+          "group": "Cross-Cloud Federation Pivot",
+          "expectedReachable": true,
+          "detected": true,
+          "reachedTargets": [
+            "tz:cloud-data"
+          ],
+          "tierZeroCount": 4,
+          "pass": true
+        },
+        {
+          "id": "f4-xcloud-gcp-sa-to-aws-oidc",
+          "group": "Cross-Cloud Federation Pivot",
+          "expectedReachable": true,
+          "detected": true,
+          "reachedTargets": [
+            "tz:cloud-admin"
+          ],
+          "tierZeroCount": 4,
+          "pass": true
+        },
+        {
+          "id": "f4-xcloud-public-gcs-and-azure-blob",
+          "group": "Cross-Cloud Federation Pivot",
+          "expectedReachable": true,
+          "detected": true,
+          "reachedTargets": [
+            "tz:cloud-data"
+          ],
+          "tierZeroCount": 4,
+          "pass": true
+        },
+        {
+          "id": "f4-tn-xcloud-gcp-wif-pinned",
+          "group": "Cross-Cloud Federation Pivot",
+          "expectedReachable": false,
+          "detected": false,
+          "reachedTargets": [],
+          "tierZeroCount": 3,
+          "pass": true
+        },
+        {
+          "id": "f4-tn-xcloud-aws-oidc-sub-pinned",
+          "group": "Cross-Cloud Federation Pivot",
+          "expectedReachable": false,
+          "detected": false,
+          "reachedTargets": [],
+          "tierZeroCount": 3,
+          "pass": true
+        },
+        {
+          "id": "f4-gha-tricloud-fanout",
+          "group": "GHA OIDC Multi-Cloud Fan-Out",
+          "expectedReachable": true,
+          "detected": true,
+          "reachedTargets": [
+            "tz:cloud-admin"
+          ],
+          "tierZeroCount": 4,
+          "pass": true
+        },
+        {
+          "id": "f4-gha-gcp-wif-wildcard",
+          "group": "GHA OIDC Multi-Cloud Fan-Out",
+          "expectedReachable": true,
+          "detected": true,
+          "reachedTargets": [
+            "tz:cloud-admin"
+          ],
+          "tierZeroCount": 4,
+          "pass": true
+        },
+        {
+          "id": "f4-gha-azure-flexible-fic-wildcard",
+          "group": "GHA OIDC Multi-Cloud Fan-Out",
+          "expectedReachable": true,
+          "detected": true,
+          "reachedTargets": [
+            "tz:cloud-admin"
+          ],
+          "tierZeroCount": 4,
+          "pass": true
+        },
+        {
+          "id": "f4-gha-gcp-secret-exfil",
+          "group": "GHA OIDC Multi-Cloud Fan-Out",
+          "expectedReachable": true,
+          "detected": true,
+          "reachedTargets": [
+            "tz:cloud-data"
+          ],
+          "tierZeroCount": 4,
+          "pass": true
+        },
+        {
+          "id": "f4-tn-gha-tricloud-hardened-env-pin",
+          "group": "GHA OIDC Multi-Cloud Fan-Out",
+          "expectedReachable": false,
+          "detected": false,
+          "reachedTargets": [],
+          "tierZeroCount": 3,
+          "pass": true
+        },
+        {
+          "id": "f4-tn-gha-readonly-permissions",
+          "group": "GHA OIDC Multi-Cloud Fan-Out",
+          "expectedReachable": false,
+          "detected": false,
+          "reachedTargets": [],
+          "tierZeroCount": 3,
+          "pass": true
+        }
+      ]
+    }
+  },
+  "suite19CallGraph": {
+    "f6aFortyCaseMatrix": {
+      "total": 40,
+      "correct": 40,
+      "accuracyPct": 100,
+      "precisionPct": 100,
+      "recallPct": 100,
+      "f1Pct": 100,
+      "tp": 20,
+      "tn": 20,
+      "fp": 0,
+      "fn": 0,
+      "safeArgCommentDeadFp": 0,
+      "sevenLayerP50Ms": 2.046,
+      "sevenLayerP95Ms": 2.345,
+      "profileVerified": true,
+      "plannerWarnings": 0,
+      "hasCartesianProduct": false,
+      "byLanguage": {
+        "js-ts": {
+          "total": 10,
+          "correct": 10,
+          "accuracyPct": 100,
+          "precisionPct": 100,
+          "recallPct": 100,
+          "f1Pct": 100,
+          "tp": 5,
+          "tn": 5,
+          "fp": 0,
+          "fn": 0
+        },
+        "python": {
+          "total": 10,
+          "correct": 10,
+          "accuracyPct": 100,
+          "precisionPct": 100,
+          "recallPct": 100,
+          "f1Pct": 100,
+          "tp": 5,
+          "tn": 5,
+          "fp": 0,
+          "fn": 0
+        },
+        "go": {
+          "total": 10,
+          "correct": 10,
+          "accuracyPct": 100,
+          "precisionPct": 100,
+          "recallPct": 100,
+          "f1Pct": 100,
+          "tp": 5,
+          "tn": 5,
+          "fp": 0,
+          "fn": 0
+        },
+        "java": {
+          "total": 10,
+          "correct": 10,
+          "accuracyPct": 100,
+          "precisionPct": 100,
+          "recallPct": 100,
+          "f1Pct": 100,
+          "tp": 5,
+          "tn": 5,
+          "fp": 0,
+          "fn": 0
+        }
+      },
+      "details": [
+        {
+          "id": "f6-js-tp1-vm2",
+          "language": "typescript",
+          "cveId": "CVE-2023-37466",
+          "expectedReachable": true,
+          "detected": true,
+          "detectedState": "CALL_GRAPH_PROVEN",
+          "negativeReason": null,
+          "pass": true
+        },
+        {
+          "id": "f6-js-tp2-lodash-alias",
+          "language": "typescript",
+          "cveId": "CVE-2020-8203",
+          "expectedReachable": true,
+          "detected": true,
+          "detectedState": "CALL_GRAPH_PROVEN",
+          "negativeReason": null,
+          "pass": true
+        },
+        {
+          "id": "f6-js-tp3-jwt-barrel",
+          "language": "typescript",
+          "cveId": "CVE-2022-23540",
+          "expectedReachable": true,
+          "detected": true,
+          "detectedState": "CALL_GRAPH_PROVEN",
+          "negativeReason": null,
+          "pass": true
+        },
+        {
+          "id": "f6-js-tp4-axios-nextjs",
+          "language": "typescript",
+          "cveId": "CVE-2023-45857",
+          "expectedReachable": true,
+          "detected": true,
+          "detectedState": "CALL_GRAPH_PROVEN",
+          "negativeReason": null,
+          "pass": true
+        },
+        {
+          "id": "f6-js-tp5-handlebars",
+          "language": "javascript",
+          "cveId": "CVE-2021-23369",
+          "expectedReachable": true,
+          "detected": true,
+          "detectedState": "CALL_GRAPH_PROVEN",
+          "negativeReason": null,
+          "pass": true
+        },
+        {
+          "id": "f6-js-tn1-dead-code",
+          "language": "typescript",
+          "cveId": "CVE-2023-37466",
+          "expectedReachable": false,
+          "detected": false,
+          "detectedState": "UNCERTAIN_DYNAMIC",
+          "negativeReason": "dead-code",
+          "pass": true
+        },
+        {
+          "id": "f6-js-tn2-comment",
+          "language": "typescript",
+          "cveId": "CVE-2020-8203",
+          "expectedReachable": false,
+          "detected": false,
+          "detectedState": "UNCERTAIN_DYNAMIC",
+          "negativeReason": "comment-or-docstring",
+          "pass": true
+        },
+        {
+          "id": "f6-js-tn3-safe-arg-jwt",
+          "language": "typescript",
+          "cveId": "CVE-2022-23540",
+          "expectedReachable": false,
+          "detected": false,
+          "detectedState": "UNCERTAIN_DYNAMIC",
+          "negativeReason": "safe-arg",
+          "pass": true
+        },
+        {
+          "id": "f6-js-tn4-test-file",
+          "language": "typescript",
+          "cveId": "CVE-2025-27152",
+          "expectedReachable": false,
+          "detected": false,
+          "detectedState": "UNCERTAIN_DYNAMIC",
+          "negativeReason": "test-file",
+          "pass": true
+        },
+        {
+          "id": "f6-js-tn5-cluster-isolated",
+          "language": "javascript",
+          "cveId": "CVE-2021-23369",
+          "expectedReachable": false,
+          "detected": false,
+          "detectedState": "CALL_GRAPH_PROVEN",
+          "negativeReason": "cluster-isolated",
+          "pass": true
+        },
+        {
+          "id": "f6-py-tp1-pyyaml-3hop",
+          "language": "python",
+          "cveId": "CVE-2020-14343",
+          "expectedReachable": true,
+          "detected": true,
+          "detectedState": "CALL_GRAPH_PROVEN",
+          "negativeReason": null,
+          "pass": true
+        },
+        {
+          "id": "f6-py-tp2-jinja2-fastapi",
+          "language": "python",
+          "cveId": "CVE-2024-22195",
+          "expectedReachable": true,
+          "detected": true,
+          "detectedState": "CALL_GRAPH_PROVEN",
+          "negativeReason": null,
+          "pass": true
+        },
+        {
+          "id": "f6-py-tp3-urllib3",
+          "language": "python",
+          "cveId": "CVE-2023-45803",
+          "expectedReachable": true,
+          "detected": true,
+          "detectedState": "CALL_GRAPH_PROVEN",
+          "negativeReason": null,
+          "pass": true
+        },
+        {
+          "id": "f6-py-tp4-lxml-django",
+          "language": "python",
+          "cveId": "CVE-2022-2309",
+          "expectedReachable": true,
+          "detected": true,
+          "detectedState": "CALL_GRAPH_PROVEN",
+          "negativeReason": null,
+          "pass": true
+        },
+        {
+          "id": "f6-py-tp5-pillow-imagemath",
+          "language": "python",
+          "cveId": "CVE-2023-50447",
+          "expectedReachable": true,
+          "detected": true,
+          "detectedState": "CALL_GRAPH_PROVEN",
+          "negativeReason": null,
+          "pass": true
+        },
+        {
+          "id": "f6-py-tn1-safeloader",
+          "language": "python",
+          "cveId": "CVE-2020-14343",
+          "expectedReachable": false,
+          "detected": false,
+          "detectedState": "UNCERTAIN_DYNAMIC",
+          "negativeReason": "safe-arg",
+          "pass": true
+        },
+        {
+          "id": "f6-py-tn2-pillow-safe-symbol",
+          "language": "python",
+          "cveId": "CVE-2023-50447",
+          "expectedReachable": false,
+          "detected": false,
+          "detectedState": "UNCERTAIN_DYNAMIC",
+          "negativeReason": "safe-symbol",
+          "pass": true
+        },
+        {
+          "id": "f6-py-tn3-docstring",
+          "language": "python",
+          "cveId": "CVE-2020-14343",
+          "expectedReachable": false,
+          "detected": false,
+          "detectedState": "UNCERTAIN_DYNAMIC",
+          "negativeReason": "comment-or-docstring",
+          "pass": true
+        },
+        {
+          "id": "f6-py-tn4-dead-cli",
+          "language": "python",
+          "cveId": "CVE-2022-29217",
+          "expectedReachable": false,
+          "detected": false,
+          "detectedState": "UNCERTAIN_DYNAMIC",
+          "negativeReason": "dead-code",
+          "pass": true
+        },
+        {
+          "id": "f6-py-tn5-cluster-isolated",
+          "language": "python",
+          "cveId": "CVE-2024-22195",
+          "expectedReachable": false,
+          "detected": false,
+          "detectedState": "CALL_GRAPH_PROVEN",
+          "negativeReason": "cluster-isolated",
+          "pass": true
+        },
+        {
+          "id": "f6-go-tp1-ssh-crossfile",
+          "language": "go",
+          "cveId": "CVE-2024-45337",
+          "expectedReachable": true,
+          "detected": true,
+          "detectedState": "CALL_GRAPH_PROVEN",
+          "negativeReason": null,
+          "pass": true
+        },
+        {
+          "id": "f6-go-tp2-jwt-gin",
+          "language": "go",
+          "cveId": "CVE-2025-30204",
+          "expectedReachable": true,
+          "detected": true,
+          "detectedState": "CALL_GRAPH_PROVEN",
+          "negativeReason": null,
+          "pass": true
+        },
+        {
+          "id": "f6-go-tp3-gin-fileattachment",
+          "language": "go",
+          "cveId": "CVE-2023-29401",
+          "expectedReachable": true,
+          "detected": true,
+          "detectedState": "CALL_GRAPH_PROVEN",
+          "negativeReason": null,
+          "pass": true
+        },
+        {
+          "id": "f6-go-tp4-netip-ssrf",
+          "language": "go",
+          "cveId": "CVE-2024-24790",
+          "expectedReachable": true,
+          "detected": true,
+          "detectedState": "CALL_GRAPH_PROVEN",
+          "negativeReason": null,
+          "pass": true
+        },
+        {
+          "id": "f6-go-tp5-yaml-chi",
+          "language": "go",
+          "cveId": "CVE-2022-28948",
+          "expectedReachable": true,
+          "detected": true,
+          "detectedState": "CALL_GRAPH_PROVEN",
+          "negativeReason": null,
+          "pass": true
+        },
+        {
+          "id": "f6-go-tn1-dead-code",
+          "language": "go",
+          "cveId": "CVE-2024-45337",
+          "expectedReachable": false,
+          "detected": false,
+          "detectedState": "UNCERTAIN_DYNAMIC",
+          "negativeReason": "dead-code",
+          "pass": true
+        },
+        {
+          "id": "f6-go-tn2-test-file",
+          "language": "go",
+          "cveId": "CVE-2024-45337",
+          "expectedReachable": false,
+          "detected": false,
+          "detectedState": "UNCERTAIN_DYNAMIC",
+          "negativeReason": "test-file",
+          "pass": true
+        },
+        {
+          "id": "f6-go-tn3-safe-symbol-gin",
+          "language": "go",
+          "cveId": "CVE-2023-29401",
+          "expectedReachable": false,
+          "detected": false,
+          "detectedState": "UNCERTAIN_DYNAMIC",
+          "negativeReason": "safe-symbol",
+          "pass": true
+        },
+        {
+          "id": "f6-go-tn4-comment-string",
+          "language": "go",
+          "cveId": "CVE-2024-45337",
+          "expectedReachable": false,
+          "detected": false,
+          "detectedState": "UNCERTAIN_DYNAMIC",
+          "negativeReason": "comment-or-docstring",
+          "pass": true
+        },
+        {
+          "id": "f6-go-tn5-cluster-isolated",
+          "language": "go",
+          "cveId": "CVE-2025-30204",
+          "expectedReachable": false,
+          "detected": false,
+          "detectedState": "CALL_GRAPH_PROVEN",
+          "negativeReason": "cluster-isolated",
+          "pass": true
+        },
+        {
+          "id": "f6-java-tp1-snakeyaml",
+          "language": "java",
+          "cveId": "CVE-2022-1471",
+          "expectedReachable": true,
+          "detected": true,
+          "detectedState": "CALL_GRAPH_PROVEN",
+          "negativeReason": null,
+          "pass": true
+        },
+        {
+          "id": "f6-java-tp2-text4shell",
+          "language": "java",
+          "cveId": "CVE-2022-42889",
+          "expectedReachable": true,
+          "detected": true,
+          "detectedState": "CALL_GRAPH_PROVEN",
+          "negativeReason": null,
+          "pass": true
+        },
+        {
+          "id": "f6-java-tp3-log4shell",
+          "language": "java",
+          "cveId": "CVE-2021-44228",
+          "expectedReachable": true,
+          "detected": true,
+          "detectedState": "CALL_GRAPH_PROVEN",
+          "negativeReason": null,
+          "pass": true
+        },
+        {
+          "id": "f6-java-tp4-jackson",
+          "language": "java",
+          "cveId": "CVE-2019-12384",
+          "expectedReachable": true,
+          "detected": true,
+          "detectedState": "CALL_GRAPH_PROVEN",
+          "negativeReason": null,
+          "pass": true
+        },
+        {
+          "id": "f6-java-tp5-h2-jdbc",
+          "language": "java",
+          "cveId": "CVE-2021-42392",
+          "expectedReachable": true,
+          "detected": true,
+          "detectedState": "CALL_GRAPH_PROVEN",
+          "negativeReason": null,
+          "pass": true
+        },
+        {
+          "id": "f6-java-tn1-safeconstructor",
+          "language": "java",
+          "cveId": "CVE-2022-1471",
+          "expectedReachable": false,
+          "detected": false,
+          "detectedState": "UNCERTAIN_DYNAMIC",
+          "negativeReason": "safe-arg",
+          "pass": true
+        },
+        {
+          "id": "f6-java-tn2-javadoc",
+          "language": "java",
+          "cveId": "CVE-2022-1471",
+          "expectedReachable": false,
+          "detected": false,
+          "detectedState": "UNCERTAIN_DYNAMIC",
+          "negativeReason": "comment-or-docstring",
+          "pass": true
+        },
+        {
+          "id": "f6-java-tn3-safe-symbol-text",
+          "language": "java",
+          "cveId": "CVE-2022-42889",
+          "expectedReachable": false,
+          "detected": false,
+          "detectedState": "UNCERTAIN_DYNAMIC",
+          "negativeReason": "safe-symbol",
+          "pass": true
+        },
+        {
+          "id": "f6-java-tn4-dead-method",
+          "language": "java",
+          "cveId": "CVE-2021-42392",
+          "expectedReachable": false,
+          "detected": false,
+          "detectedState": "UNCERTAIN_DYNAMIC",
+          "negativeReason": "dead-code",
+          "pass": true
+        },
+        {
+          "id": "f6-java-tn5-cluster-isolated",
+          "language": "java",
+          "cveId": "CVE-2022-42889",
+          "expectedReachable": false,
+          "detected": false,
+          "detectedState": "CALL_GRAPH_PROVEN",
+          "negativeReason": "cluster-isolated",
+          "pass": true
+        }
+      ]
+    },
+    "realPolyglotCorporaParse": {
+      "sourceFilesParsed": 57,
+      "parseMs": 172.66,
+      "routesExtracted": 257,
+      "symbolsExtracted": 698,
+      "callEdgesExtracted": 363
+    }
+  },
+  "suite20MeshEbpfGameTheory": {
+    "f7aMeshL7": {
+      "total": 24,
+      "correct": 24,
+      "accuracyPct": 100,
+      "precisionPct": 100,
+      "recallPct": 100,
+      "f1Pct": 100,
+      "tp": 12,
+      "tn": 12,
+      "fp": 0,
+      "fn": 0,
+      "details": [
+        {
+          "id": "f7-istio-tp1-permissive-mtls",
+          "mesh": "istio",
+          "expected": true,
+          "detected": true,
+          "pass": true
+        },
+        {
+          "id": "f7-istio-tp2-wildcard-rules",
+          "mesh": "istio",
+          "expected": true,
+          "detected": true,
+          "pass": true
+        },
+        {
+          "id": "f7-istio-tp3-wildcard-principals",
+          "mesh": "istio",
+          "expected": true,
+          "detected": true,
+          "pass": true
+        },
+        {
+          "id": "f7-istio-tp4-hostnetwork-bypass",
+          "mesh": "istio",
+          "expected": true,
+          "detected": true,
+          "pass": true
+        },
+        {
+          "id": "f7-istio-tp5-exclude-outbound-ports",
+          "mesh": "istio",
+          "expected": true,
+          "detected": true,
+          "pass": true
+        },
+        {
+          "id": "f7-istio-tp6-gateway-virtualservice",
+          "mesh": "istio",
+          "expected": true,
+          "detected": true,
+          "pass": true
+        },
+        {
+          "id": "f7-istio-tn1",
+          "mesh": "istio",
+          "expected": false,
+          "detected": false,
+          "pass": true
+        },
+        {
+          "id": "f7-istio-tn2",
+          "mesh": "istio",
+          "expected": false,
+          "detected": false,
+          "pass": true
+        },
+        {
+          "id": "f7-istio-tn3",
+          "mesh": "istio",
+          "expected": false,
+          "detected": false,
+          "pass": true
+        },
+        {
+          "id": "f7-istio-tn4",
+          "mesh": "istio",
+          "expected": false,
+          "detected": false,
+          "pass": true
+        },
+        {
+          "id": "f7-istio-tn5",
+          "mesh": "istio",
+          "expected": false,
+          "detected": false,
+          "pass": true
+        },
+        {
+          "id": "f7-istio-tn6",
+          "mesh": "istio",
+          "expected": false,
+          "detected": false,
+          "pass": true
+        },
+        {
+          "id": "f7-cilium-tp1-wildcard-ccnp",
+          "mesh": "cilium",
+          "expected": true,
+          "detected": true,
+          "pass": true
+        },
+        {
+          "id": "f7-cilium-tp2-from-world",
+          "mesh": "cilium",
+          "expected": true,
+          "detected": true,
+          "pass": true
+        },
+        {
+          "id": "f7-cilium-tp3-egress-allow-all",
+          "mesh": "cilium",
+          "expected": true,
+          "detected": true,
+          "pass": true
+        },
+        {
+          "id": "f7-cilium-tp4-l7-wildcard",
+          "mesh": "cilium",
+          "expected": true,
+          "detected": true,
+          "pass": true
+        },
+        {
+          "id": "f7-cilium-tp5-no-webhook-isolation",
+          "mesh": "cilium",
+          "expected": true,
+          "detected": true,
+          "pass": true
+        },
+        {
+          "id": "f7-cilium-tp6-hostnet-bypass",
+          "mesh": "cilium",
+          "expected": true,
+          "detected": true,
+          "pass": true
+        },
+        {
+          "id": "f7-cilium-tn1-from-world-deny",
+          "mesh": "cilium",
+          "expected": false,
+          "detected": false,
+          "pass": true
+        },
+        {
+          "id": "f7-cilium-tn2-isolate-ns",
+          "mesh": "cilium",
+          "expected": false,
+          "detected": false,
+          "pass": true
+        },
+        {
+          "id": "f7-cilium-tn3-l7-strict-healthz",
+          "mesh": "cilium",
+          "expected": false,
+          "detected": false,
+          "pass": true
+        },
+        {
+          "id": "f7-cilium-tn4-imds-egress-deny",
+          "mesh": "cilium",
+          "expected": false,
+          "detected": false,
+          "pass": true
+        },
+        {
+          "id": "f7-cilium-tn5-sa-policy",
+          "mesh": "cilium",
+          "expected": false,
+          "detected": false,
+          "pass": true
+        },
+        {
+          "id": "f7-cilium-tn6-default-deny",
+          "mesh": "cilium",
+          "expected": false,
+          "detected": false,
+          "pass": true
+        }
+      ]
+    },
+    "f7bZeroDowntime": {
+      "topologiesEvaluated": 12,
+      "measuredCount": 12,
+      "unmeasuredCount": 0,
+      "fullyRemediatedCount": 0,
+      "avgResidualExposurePct": 50,
+      "avgLiveRpsPreservedPct": 100,
+      "avgNaiveRpsPreservedPct": 0,
+      "activeIncidentTop1RatePct": 100,
+      "rows": [
+        {
+          "id": "zd-01-online-boutique",
+          "liveRpsTotal": 1400,
+          "chosenCutIds": [
+            "sa-automount:zd-01-online-boutique:live"
+          ],
+          "avoidedHighRpsCut": true,
+          "disruptedRps": 0,
+          "liveRpsPreservedPct": 100,
+          "naivePreservedPct": 0,
+          "exposureBeforePct": 100,
+          "exposureAfterPct": 50,
+          "residualPairCount": 2,
+          "residualPairIds": [
+            "wl:prod/deployment/online-boutique-dormant=>tz:cluster-secrets",
+            "entry:internet=>tz:cluster-secrets"
+          ],
+          "activeIncidentRankedFirst": true
+        },
+        {
+          "id": "zd-02-bank-of-anthos",
+          "liveRpsTotal": 2267,
+          "chosenCutIds": [
+            "sa-automount:zd-02-bank-of-anthos:live"
+          ],
+          "avoidedHighRpsCut": true,
+          "disruptedRps": 0,
+          "liveRpsPreservedPct": 100,
+          "naivePreservedPct": 0,
+          "exposureBeforePct": 100,
+          "exposureAfterPct": 50,
+          "residualPairCount": 2,
+          "residualPairIds": [
+            "wl:prod/deployment/bank-of-anthos-dormant=>tz:cluster-secrets",
+            "entry:internet=>tz:cluster-secrets"
+          ],
+          "activeIncidentRankedFirst": true
+        },
+        {
+          "id": "zd-03-istio-bookinfo",
+          "liveRpsTotal": 1050,
+          "chosenCutIds": [
+            "sa-automount:zd-03-istio-bookinfo:live"
+          ],
+          "avoidedHighRpsCut": true,
+          "disruptedRps": 0,
+          "liveRpsPreservedPct": 100,
+          "naivePreservedPct": 0,
+          "exposureBeforePct": 100,
+          "exposureAfterPct": 50,
+          "residualPairCount": 2,
+          "residualPairIds": [
+            "wl:prod/deployment/istio-bookinfo-dormant=>tz:cluster-secrets",
+            "entry:internet=>tz:cluster-secrets"
+          ],
+          "activeIncidentRankedFirst": true
+        },
+        {
+          "id": "zd-04-otel-demo",
+          "liveRpsTotal": 2500,
+          "chosenCutIds": [
+            "sa-automount:zd-04-otel-demo:live"
+          ],
+          "avoidedHighRpsCut": true,
+          "disruptedRps": 0,
+          "liveRpsPreservedPct": 100,
+          "naivePreservedPct": 0,
+          "exposureBeforePct": 100,
+          "exposureAfterPct": 50,
+          "residualPairCount": 2,
+          "residualPairIds": [
+            "wl:prod/deployment/otel-demo-dormant=>tz:cluster-secrets",
+            "entry:internet=>tz:cluster-secrets"
+          ],
+          "activeIncidentRankedFirst": true
+        },
+        {
+          "id": "zd-05-eks-payments",
+          "liveRpsTotal": 2500,
+          "chosenCutIds": [
+            "sa-automount:zd-05-eks-payments:live"
+          ],
+          "avoidedHighRpsCut": true,
+          "disruptedRps": 0,
+          "liveRpsPreservedPct": 100,
+          "naivePreservedPct": 0,
+          "exposureBeforePct": 100,
+          "exposureAfterPct": 50,
+          "residualPairCount": 2,
+          "residualPairIds": [
+            "wl:prod/deployment/eks-payments-dormant=>tz:cluster-secrets",
+            "entry:internet=>tz:cluster-secrets"
+          ],
+          "activeIncidentRankedFirst": true
+        },
+        {
+          "id": "zd-06-gke-analytics",
+          "liveRpsTotal": 1800,
+          "chosenCutIds": [
+            "sa-automount:zd-06-gke-analytics:live"
+          ],
+          "avoidedHighRpsCut": true,
+          "disruptedRps": 0,
+          "liveRpsPreservedPct": 100,
+          "naivePreservedPct": 0,
+          "exposureBeforePct": 100,
+          "exposureAfterPct": 50,
+          "residualPairCount": 2,
+          "residualPairIds": [
+            "wl:prod/deployment/gke-analytics-dormant=>tz:cluster-secrets",
+            "entry:internet=>tz:cluster-secrets"
+          ],
+          "activeIncidentRankedFirst": true
+        },
+        {
+          "id": "zd-07-aks-banking",
+          "liveRpsTotal": 2500,
+          "chosenCutIds": [
+            "sa-automount:zd-07-aks-banking:live"
+          ],
+          "avoidedHighRpsCut": true,
+          "disruptedRps": 0,
+          "liveRpsPreservedPct": 100,
+          "naivePreservedPct": 0,
+          "exposureBeforePct": 100,
+          "exposureAfterPct": 50,
+          "residualPairCount": 2,
+          "residualPairIds": [
+            "wl:prod/deployment/aks-banking-dormant=>tz:cluster-secrets",
+            "entry:internet=>tz:cluster-secrets"
+          ],
+          "activeIncidentRankedFirst": true
+        },
+        {
+          "id": "zd-08-argocd-prod",
+          "liveRpsTotal": 1050,
+          "chosenCutIds": [
+            "sa-automount:zd-08-argocd-prod:live"
+          ],
+          "avoidedHighRpsCut": true,
+          "disruptedRps": 0,
+          "liveRpsPreservedPct": 100,
+          "naivePreservedPct": 0,
+          "exposureBeforePct": 100,
+          "exposureAfterPct": 50,
+          "residualPairCount": 2,
+          "residualPairIds": [
+            "wl:prod/deployment/argocd-dormant=>tz:cluster-secrets",
+            "entry:internet=>tz:cluster-secrets"
+          ],
+          "activeIncidentRankedFirst": true
+        },
+        {
+          "id": "zd-09-ingress-nginx",
+          "liveRpsTotal": 2500,
+          "chosenCutIds": [
+            "sa-automount:zd-09-ingress-nginx:live"
+          ],
+          "avoidedHighRpsCut": true,
+          "disruptedRps": 0,
+          "liveRpsPreservedPct": 100,
+          "naivePreservedPct": 0,
+          "exposureBeforePct": 100,
+          "exposureAfterPct": 50,
+          "residualPairCount": 2,
+          "residualPairIds": [
+            "wl:prod/deployment/ingress-nginx-dormant=>tz:cluster-secrets",
+            "entry:internet=>tz:cluster-secrets"
+          ],
+          "activeIncidentRankedFirst": true
+        },
+        {
+          "id": "zd-10-cilium-mesh",
+          "liveRpsTotal": 2500,
+          "chosenCutIds": [
+            "sa-automount:zd-10-cilium-mesh:live"
+          ],
+          "avoidedHighRpsCut": true,
+          "disruptedRps": 0,
+          "liveRpsPreservedPct": 100,
+          "naivePreservedPct": 0,
+          "exposureBeforePct": 100,
+          "exposureAfterPct": 50,
+          "residualPairCount": 2,
+          "residualPairIds": [
+            "wl:prod/deployment/cilium-mesh-dormant=>tz:cluster-secrets",
+            "entry:internet=>tz:cluster-secrets"
+          ],
+          "activeIncidentRankedFirst": true
+        },
+        {
+          "id": "zd-11-ml-inference",
+          "liveRpsTotal": 1200,
+          "chosenCutIds": [
+            "sa-automount:zd-11-ml-inference:live"
+          ],
+          "avoidedHighRpsCut": true,
+          "disruptedRps": 0,
+          "liveRpsPreservedPct": 100,
+          "naivePreservedPct": 0,
+          "exposureBeforePct": 100,
+          "exposureAfterPct": 50,
+          "residualPairCount": 2,
+          "residualPairIds": [
+            "wl:prod/deployment/ml-serving-dormant=>tz:cluster-secrets",
+            "entry:internet=>tz:cluster-secrets"
+          ],
+          "activeIncidentRankedFirst": true
+        },
+        {
+          "id": "zd-12-saas-edge",
+          "liveRpsTotal": 2500,
+          "chosenCutIds": [
+            "sa-automount:zd-12-saas-edge:live"
+          ],
+          "avoidedHighRpsCut": true,
+          "disruptedRps": 0,
+          "liveRpsPreservedPct": 100,
+          "naivePreservedPct": 0,
+          "exposureBeforePct": 100,
+          "exposureAfterPct": 50,
+          "residualPairCount": 2,
+          "residualPairIds": [
+            "wl:prod/deployment/saas-edge-dormant=>tz:cluster-secrets",
+            "entry:internet=>tz:cluster-secrets"
+          ],
+          "activeIncidentRankedFirst": true
+        }
+      ]
+    },
+    "f7cGameTheoryResilience": {
+      "topologiesEvaluated": 16,
+      "dominatorExactMatches": 12,
+      "dominatorExactPct": 75,
+      "securityMarginExactMatches": 16,
+      "securityMarginExactPct": 100,
+      "anytimeRiskHoursSavedAvgPct": 84.8,
+      "anytimeSavingsPerTopology": [
+        84.81,
+        84.81,
+        84.81,
+        84.81
+      ],
+      "details": [
+        {
+          "id": "f7c-chain-1",
+          "kind": "chain",
+          "expectedBridges": [
+            "cut:f7c-chain-1:bind",
+            "cut:f7c-chain-1:role",
+            "cut:f7c-chain-1:sa"
+          ],
+          "foundBridges": [
+            "cut:f7c-chain-1:bind",
+            "cut:f7c-chain-1:role",
+            "cut:f7c-chain-1:sa"
+          ],
+          "domExact": true,
+          "expectedClusterMargin": 0,
+          "actualClusterMargin": 0,
+          "marginExact": true
+        },
+        {
+          "id": "f7c-chain-2",
+          "kind": "chain",
+          "expectedBridges": [
+            "cut:f7c-chain-2:bind",
+            "cut:f7c-chain-2:role",
+            "cut:f7c-chain-2:sa"
+          ],
+          "foundBridges": [
+            "cut:f7c-chain-2:bind",
+            "cut:f7c-chain-2:role",
+            "cut:f7c-chain-2:sa"
+          ],
+          "domExact": true,
+          "expectedClusterMargin": 0,
+          "actualClusterMargin": 0,
+          "marginExact": true
+        },
+        {
+          "id": "f7c-chain-3",
+          "kind": "chain",
+          "expectedBridges": [
+            "cut:f7c-chain-3:bind",
+            "cut:f7c-chain-3:role",
+            "cut:f7c-chain-3:sa"
+          ],
+          "foundBridges": [
+            "cut:f7c-chain-3:bind",
+            "cut:f7c-chain-3:role",
+            "cut:f7c-chain-3:sa"
+          ],
+          "domExact": true,
+          "expectedClusterMargin": 0,
+          "actualClusterMargin": 0,
+          "marginExact": true
+        },
+        {
+          "id": "f7c-chain-4",
+          "kind": "chain",
+          "expectedBridges": [
+            "cut:f7c-chain-4:bind",
+            "cut:f7c-chain-4:role",
+            "cut:f7c-chain-4:sa"
+          ],
+          "foundBridges": [
+            "cut:f7c-chain-4:bind",
+            "cut:f7c-chain-4:role",
+            "cut:f7c-chain-4:sa"
+          ],
+          "domExact": true,
+          "expectedClusterMargin": 0,
+          "actualClusterMargin": 0,
+          "marginExact": true
+        },
+        {
+          "id": "f7c-diamond-1",
+          "kind": "diamond",
+          "expectedBridges": [
+            "cut:f7c-diamond-1:stem"
+          ],
+          "foundBridges": [
+            "cut:f7c-diamond-1:stem"
+          ],
+          "domExact": true,
+          "expectedClusterMargin": 0,
+          "actualClusterMargin": 0,
+          "marginExact": true
+        },
+        {
+          "id": "f7c-diamond-2",
+          "kind": "diamond",
+          "expectedBridges": [
+            "cut:f7c-diamond-2:stem"
+          ],
+          "foundBridges": [
+            "cut:f7c-diamond-2:stem"
+          ],
+          "domExact": true,
+          "expectedClusterMargin": 0,
+          "actualClusterMargin": 0,
+          "marginExact": true
+        },
+        {
+          "id": "f7c-diamond-3",
+          "kind": "diamond",
+          "expectedBridges": [
+            "cut:f7c-diamond-3:stem"
+          ],
+          "foundBridges": [
+            "cut:f7c-diamond-3:stem"
+          ],
+          "domExact": true,
+          "expectedClusterMargin": 0,
+          "actualClusterMargin": 0,
+          "marginExact": true
+        },
+        {
+          "id": "f7c-diamond-4",
+          "kind": "diamond",
+          "expectedBridges": [
+            "cut:f7c-diamond-4:stem"
+          ],
+          "foundBridges": [
+            "cut:f7c-diamond-4:stem"
+          ],
+          "domExact": true,
+          "expectedClusterMargin": 0,
+          "actualClusterMargin": 0,
+          "marginExact": true
+        },
+        {
+          "id": "f7c-anytime-1",
+          "kind": "multi-diamond",
+          "expectedBridges": [
+            "cut:f7c-anytime-1:quick-hub",
+            "cut:f7c-anytime-1:slow-rewrite"
+          ],
+          "foundBridges": [
+            "cut:f7c-anytime-1:quick-hub",
+            "cut:f7c-anytime-1:slow-rewrite",
+            "cut:f7c-anytime-1:w0",
+            "cut:f7c-anytime-1:w1",
+            "cut:f7c-anytime-1:w2",
+            "cut:f7c-anytime-1:w3",
+            "cut:f7c-anytime-1:w4",
+            "cut:f7c-anytime-1:w5"
+          ],
+          "domExact": false,
+          "expectedClusterMargin": 0,
+          "actualClusterMargin": 0,
+          "marginExact": true
+        },
+        {
+          "id": "f7c-anytime-2",
+          "kind": "multi-diamond",
+          "expectedBridges": [
+            "cut:f7c-anytime-2:quick-hub",
+            "cut:f7c-anytime-2:slow-rewrite"
+          ],
+          "foundBridges": [
+            "cut:f7c-anytime-2:quick-hub",
+            "cut:f7c-anytime-2:slow-rewrite",
+            "cut:f7c-anytime-2:w0",
+            "cut:f7c-anytime-2:w1",
+            "cut:f7c-anytime-2:w2",
+            "cut:f7c-anytime-2:w3",
+            "cut:f7c-anytime-2:w4",
+            "cut:f7c-anytime-2:w5"
+          ],
+          "domExact": false,
+          "expectedClusterMargin": 0,
+          "actualClusterMargin": 0,
+          "marginExact": true
+        },
+        {
+          "id": "f7c-anytime-3",
+          "kind": "multi-diamond",
+          "expectedBridges": [
+            "cut:f7c-anytime-3:quick-hub",
+            "cut:f7c-anytime-3:slow-rewrite"
+          ],
+          "foundBridges": [
+            "cut:f7c-anytime-3:quick-hub",
+            "cut:f7c-anytime-3:slow-rewrite",
+            "cut:f7c-anytime-3:w0",
+            "cut:f7c-anytime-3:w1",
+            "cut:f7c-anytime-3:w2",
+            "cut:f7c-anytime-3:w3",
+            "cut:f7c-anytime-3:w4",
+            "cut:f7c-anytime-3:w5"
+          ],
+          "domExact": false,
+          "expectedClusterMargin": 0,
+          "actualClusterMargin": 0,
+          "marginExact": true
+        },
+        {
+          "id": "f7c-anytime-4",
+          "kind": "multi-diamond",
+          "expectedBridges": [
+            "cut:f7c-anytime-4:quick-hub",
+            "cut:f7c-anytime-4:slow-rewrite"
+          ],
+          "foundBridges": [
+            "cut:f7c-anytime-4:quick-hub",
+            "cut:f7c-anytime-4:slow-rewrite",
+            "cut:f7c-anytime-4:w0",
+            "cut:f7c-anytime-4:w1",
+            "cut:f7c-anytime-4:w2",
+            "cut:f7c-anytime-4:w3",
+            "cut:f7c-anytime-4:w4",
+            "cut:f7c-anytime-4:w5"
+          ],
+          "domExact": false,
+          "expectedClusterMargin": 0,
+          "actualClusterMargin": 0,
+          "marginExact": true
+        },
+        {
+          "id": "f7c-margin-m1-1",
+          "kind": "defense-in-depth",
+          "expectedBridges": [],
+          "foundBridges": [],
+          "domExact": true,
+          "expectedClusterMargin": 1,
+          "actualClusterMargin": 1,
+          "marginExact": true
+        },
+        {
+          "id": "f7c-margin-m1-2",
+          "kind": "defense-in-depth",
+          "expectedBridges": [],
+          "foundBridges": [],
+          "domExact": true,
+          "expectedClusterMargin": 1,
+          "actualClusterMargin": 1,
+          "marginExact": true
+        },
+        {
+          "id": "f7c-margin-m2-3",
+          "kind": "defense-in-depth",
+          "expectedBridges": [],
+          "foundBridges": [],
+          "domExact": true,
+          "expectedClusterMargin": 2,
+          "actualClusterMargin": 2,
+          "marginExact": true
+        },
+        {
+          "id": "f7c-margin-m2-4",
+          "kind": "defense-in-depth",
+          "expectedBridges": [],
+          "foundBridges": [],
+          "domExact": true,
+          "expectedClusterMargin": 2,
+          "actualClusterMargin": 2,
+          "marginExact": true
+        }
+      ]
+    }
+  },
+  "suite21TemporalBisect": {
+    "timelinesEvaluated": 4,
+    "rootCauseAccuracyPct": 100,
+    "decayAttributionPct": 100,
+    "bisectP50Ms": 25.64,
+    "rows": [
+      {
+        "id": "f8-direct-breach-20",
+        "faultClass": "direct-breach",
+        "commitCount": 20,
+        "expectedGuiltySeq": 13,
+        "detectedGuiltySeq": 13,
+        "rootCauseExact": true,
+        "algorithm": "indexed-intervals",
+        "relateQueriesExecuted": 2,
+        "log2UpperBound": 6,
+        "withinLogBound": true,
+        "speedupVsLinear": 10,
+        "expectedPrecursorDecaySeq": null,
+        "decayMatched": null,
+        "collateralPreservedPct": 96.3,
+        "headQueryMs": 0.7995,
+        "buildMs": 793.58,
+        "ingestMs": 80.91,
+        "bisectMs": 25.64,
+        "rlSizeKb": 468,
+        "commitsStored": 20
+      },
+      {
+        "id": "f8-margin-decay-50",
+        "faultClass": "margin-decay",
+        "commitCount": 50,
+        "expectedGuiltySeq": 41,
+        "detectedGuiltySeq": 41,
+        "rootCauseExact": true,
+        "algorithm": "indexed-intervals",
+        "relateQueriesExecuted": 2,
+        "log2UpperBound": 7,
+        "withinLogBound": true,
+        "speedupVsLinear": 25,
+        "expectedPrecursorDecaySeq": 17,
+        "decayMatched": true,
+        "collateralPreservedPct": 96.2,
+        "headQueryMs": 0.8141,
+        "buildMs": 1940.95,
+        "ingestMs": 136.69,
+        "bisectMs": 24.14,
+        "rlSizeKb": 992,
+        "commitsStored": 50
+      },
+      {
+        "id": "f8-cross-cloud-regression-50",
+        "faultClass": "cross-cloud-regression",
+        "commitCount": 50,
+        "expectedGuiltySeq": 34,
+        "detectedGuiltySeq": 34,
+        "rootCauseExact": true,
+        "algorithm": "indexed-intervals",
+        "relateQueriesExecuted": 2,
+        "log2UpperBound": 7,
+        "withinLogBound": true,
+        "speedupVsLinear": 25,
+        "expectedPrecursorDecaySeq": null,
+        "decayMatched": null,
+        "collateralPreservedPct": 96.2,
+        "headQueryMs": 0.8647,
+        "buildMs": 1638.91,
+        "ingestMs": 146.8,
+        "bisectMs": 26.1,
+        "rlSizeKb": 988,
+        "commitsStored": 50
+      },
+      {
+        "id": "f8-flapping-100",
+        "faultClass": "flapping-partial-fix",
+        "commitCount": 100,
+        "expectedGuiltySeq": 78,
+        "detectedGuiltySeq": 78,
+        "rootCauseExact": true,
+        "algorithm": "indexed-intervals",
+        "relateQueriesExecuted": 2,
+        "log2UpperBound": 8,
+        "withinLogBound": true,
+        "speedupVsLinear": 50,
+        "expectedPrecursorDecaySeq": null,
+        "decayMatched": null,
+        "collateralPreservedPct": 96.3,
+        "headQueryMs": 0.7464999999999999,
+        "buildMs": 3600.8,
+        "ingestMs": 238.92,
+        "bisectMs": 28.41,
+        "rlSizeKb": 1860,
+        "commitsStored": 100
+      }
+    ],
+    "realIngressNginxBoundary": {
+      "cve": "CVE-2025-1974",
+      "tagsPinned": 5,
+      "vulnerableTags": [
+        "controller-v1.11.0",
+        "controller-v1.11.4",
+        "controller-v1.12.0"
+      ],
+      "patchedTags": [
+        "controller-v1.11.5",
+        "controller-v1.12.1"
+      ]
+    }
+  },
+  "suite22ScaleAblationParity": {
+    "ablation22a": {
+      "uvThreadpoolSize": 8,
+      "availableParallelism": 32,
+      "workersConfigured": 8,
+      "nodes": 4531,
+      "edges": 35130,
+      "candidateCuts": 3020,
+      "baselineCutCount": 32,
+      "baselineMvccQueries": 130,
+      "domMvccQueries": 2,
+      "domZeroQueryHits": 232,
+      "domPrunedCount": 528,
+      "baselineSeqMs": 434.06,
+      "domSeqMs": 111.34,
+      "domSpeedupX": 3.9,
+      "domEquivalent": true,
+      "parOnlyMs": 227.27,
+      "parSpeedupX": 1.91,
+      "parEquivalent": true,
+      "parConflicts": 0,
+      "combinedMs": 107.68,
+      "combinedSpeedupX": 4.03,
+      "combinedEquivalent": true,
+      "combinedConflicts": 0
+    },
+    "ceiling250k22b": {
+      "planeANodes": 8265,
+      "planeAEdges": 5791,
+      "planeBNodes": 240100,
+      "planeBEdges": 393714,
+      "callGraphNodes": 2000,
+      "callGraphEdges": 2040,
+      "totalNodes": 250365,
+      "totalEdges": 401545,
+      "rawPackageRefs": 253000,
+      "uniquePackageNodes": 207000,
+      "purlDedupRatio": 1.22,
+      "rawCveFindings": 138026,
+      "uniqueCveNodes": 32000,
+      "cveDedupRatio": 4.31,
+      "kevCveCount": 135,
+      "criticalCvePct": 6.22,
+      "ingestMs": 36654.08,
+      "nodesPerSec": 6830,
+      "rlSizeMb": 157.96,
+      "bytesPerNode": 662,
+      "rssDeltaMb": 679.6,
+      "bfsPaths": 21,
+      "bfsP50Ms": 1.949,
+      "bfsP95Ms": 2.953,
+      "kevCveRows": 155,
+      "kevCveP50Ms": 16.412,
+      "kevCveP95Ms": 18.909,
+      "sevenLayerRows": 50,
+      "sevenLayerP50Ms": 11.345,
+      "borrowChecker250k": {
+        "verdictAccuracyPct": 100,
+        "p50Ms": 6.552,
+        "p95Ms": 13.126,
+        "throughputReqSec": 176.1,
+        "concurrentConflicts": 0,
+        "atomicRollbackExact": true
+      }
+    },
+    "hierarchicalFederation1000_22c": {
+      "clusterCount": 1000,
+      "totalEffectiveAssets": 10000000,
+      "totalEffectiveEdges": 18500000,
+      "flat1Level": {
+        "superNodes": 1024,
+        "superEdges": 1025,
+        "compressionRatio": 9765.6,
+        "rlSizeKb": 3284,
+        "bfsP50Ms": 37.014,
+        "bfsP95Ms": 45.353,
+        "pathsFound": 632
+      },
+      "hierarchical2Level": {
+        "regionCount": 25,
+        "globalSuperNodes": 50,
+        "globalSuperEdges": 146,
+        "compressionRatio": 200000,
+        "rlSizeKb": 368,
+        "foldingMs": 96.82,
+        "nativeBfsP50Ms": 1.801,
+        "nativeBfsP95Ms": 2.954,
+        "wasmBfsP50Ms": 5.744,
+        "wasmLinearMemoryMb": 20.75,
+        "pathsFoundNative": 27,
+        "pathsFoundWasm": 27,
+        "nativeWasmPathParity": true,
+        "speedupVsFlatX": 20.55,
+        "compromisedClustersBefore": 630,
+        "compromisedClustersAfter": 0,
+        "orgSinksBefore": 2,
+        "orgSinksAfter": 0,
+        "globalMinCutSteps": 3,
+        "globalMinCutMs": 5.657,
+        "rejectedDecoyCut": true
+      }
+    },
+    "nativeVsWasmParity22d": {
+      "tiersEvaluated": 9,
+      "fullExactTiers": 0,
+      "executedParityTiers": 9,
+      "totalDiffs": 0,
+      "executedDimensions": [
+        "bfs",
+        "cut",
+        "cve"
+      ],
+      "skippedDimensions": [
+        "cve",
+        "cut"
+      ],
+      "dimensionCoverage": {
+        "bfs": {
+          "executed": 9,
+          "skipped": 0
+        },
+        "cut": {
+          "executed": 4,
+          "skipped": 5
+        },
+        "cve": {
+          "executed": 4,
+          "skipped": 5
+        }
+      },
+      "exactParityPct": 0,
+      "executedDimensionsParityPct": 100,
+      "rows": [
+        {
+          "tier": 1,
+          "name": "33n Classic K8s (acme-prod-eks)",
+          "nodes": 33,
+          "edges": 43,
+          "nativeIngestMs": 15.68,
+          "wasmIngestMs": 29.31,
+          "nativeBfsP50Ms": 1.706,
+          "wasmBfsP50Ms": 4.389,
+          "wasmOverNativeRatio": 2.57,
+          "wasmLinearMemoryMb": 20.75,
+          "bfsRows": 17,
+          "bfsParity": "pass",
+          "cutParity": "pass",
+          "cveParity": "skipped",
+          "checksExecuted": 2,
+          "checksSkipped": 1,
+          "executedDimensions": [
+            "bfs",
+            "cut"
+          ],
+          "skippedDimensions": [
+            "cve"
+          ],
+          "executedDimensionsParity": true,
+          "exactParity": false,
+          "parityQualification": "PARTIAL_EXECUTED_EXACT"
+        },
+        {
+          "tier": 2,
+          "name": "587n Production EKS Scale",
+          "nodes": 361,
+          "edges": 363,
+          "nativeIngestMs": 82.71,
+          "wasmIngestMs": 167.96,
+          "nativeBfsP50Ms": 2.808,
+          "wasmBfsP50Ms": 5.308,
+          "wasmOverNativeRatio": 1.89,
+          "wasmLinearMemoryMb": 24.81,
+          "bfsRows": 24,
+          "bfsParity": "pass",
+          "cutParity": "pass",
+          "cveParity": "skipped",
+          "checksExecuted": 2,
+          "checksSkipped": 1,
+          "executedDimensions": [
+            "bfs",
+            "cut"
+          ],
+          "skippedDimensions": [
+            "cve"
+          ],
+          "executedDimensionsParity": true,
+          "exactParity": false,
+          "parityQualification": "PARTIAL_EXECUTED_EXACT"
+        },
+        {
+          "tier": 3,
+          "name": "Multi-Cloud Cross-Cloud Pivot (F4b)",
+          "nodes": 9,
+          "edges": 7,
+          "nativeIngestMs": 7.22,
+          "wasmIngestMs": 9.5,
+          "nativeBfsP50Ms": 0.799,
+          "wasmBfsP50Ms": 1.147,
+          "wasmOverNativeRatio": 1.44,
+          "wasmLinearMemoryMb": 24.81,
+          "bfsRows": 2,
+          "bfsParity": "pass",
+          "cutParity": "pass",
+          "cveParity": "skipped",
+          "checksExecuted": 2,
+          "checksSkipped": 1,
+          "executedDimensions": [
+            "bfs",
+            "cut"
+          ],
+          "skippedDimensions": [
+            "cve"
+          ],
+          "executedDimensionsParity": true,
+          "exactParity": false,
+          "parityQualification": "PARTIAL_EXECUTED_EXACT"
+        },
+        {
+          "tier": 4,
+          "name": "7-Layer Call-Graph + SBOM (F6a)",
+          "nodes": 13,
+          "edges": 11,
+          "nativeIngestMs": 9.65,
+          "wasmIngestMs": 19.46,
+          "nativeBfsP50Ms": 0.561,
+          "wasmBfsP50Ms": 1.475,
+          "wasmOverNativeRatio": 2.63,
+          "wasmLinearMemoryMb": 24.81,
+          "bfsRows": 2,
+          "bfsParity": "pass",
+          "cutParity": "skipped",
+          "cveParity": "pass",
+          "checksExecuted": 2,
+          "checksSkipped": 1,
+          "executedDimensions": [
+            "bfs",
+            "cve"
+          ],
+          "skippedDimensions": [
+            "cut"
+          ],
+          "executedDimensionsParity": true,
+          "exactParity": false,
+          "parityQualification": "PARTIAL_EXECUTED_EXACT"
+        },
+        {
+          "tier": 5,
+          "name": "Service Mesh + eBPF Zero-Downtime (F7b)",
+          "nodes": 9,
+          "edges": 6,
+          "nativeIngestMs": 5.84,
+          "wasmIngestMs": 9.67,
+          "nativeBfsP50Ms": 0.904,
+          "wasmBfsP50Ms": 1.685,
+          "wasmOverNativeRatio": 1.86,
+          "wasmLinearMemoryMb": 24.81,
+          "bfsRows": 4,
+          "bfsParity": "pass",
+          "cutParity": "pass",
+          "cveParity": "skipped",
+          "checksExecuted": 2,
+          "checksSkipped": 1,
+          "executedDimensions": [
+            "bfs",
+            "cut"
+          ],
+          "skippedDimensions": [
+            "cve"
+          ],
+          "executedDimensionsParity": true,
+          "exactParity": false,
+          "parityQualification": "PARTIAL_EXECUTED_EXACT"
+        },
+        {
+          "tier": 6,
+          "name": "15k Dual-Layer Single .rl",
+          "nodes": 14949,
+          "edges": 28355,
+          "nativeIngestMs": 1371.76,
+          "wasmIngestMs": 3373.54,
+          "nativeBfsP50Ms": 3.061,
+          "wasmBfsP50Ms": 5.235,
+          "wasmOverNativeRatio": 1.71,
+          "wasmLinearMemoryMb": 76.69,
+          "bfsRows": 24,
+          "bfsParity": "pass",
+          "cutParity": "skipped",
+          "cveParity": "pass",
+          "checksExecuted": 2,
+          "checksSkipped": 1,
+          "executedDimensions": [
+            "bfs",
+            "cve"
+          ],
+          "skippedDimensions": [
+            "cut"
+          ],
+          "executedDimensionsParity": true,
+          "exactParity": false,
+          "parityQualification": "PARTIAL_EXECUTED_EXACT"
+        },
+        {
+          "tier": 7,
+          "name": "50k Dual-Layer Single .rl",
+          "nodes": 49117,
+          "edges": 83707,
+          "nativeIngestMs": 4817.22,
+          "wasmIngestMs": 8416.3,
+          "nativeBfsP50Ms": 6.25,
+          "wasmBfsP50Ms": 11.019,
+          "wasmOverNativeRatio": 1.76,
+          "wasmLinearMemoryMb": 164.25,
+          "bfsRows": 52,
+          "bfsParity": "pass",
+          "cutParity": "skipped",
+          "cveParity": "pass",
+          "checksExecuted": 2,
+          "checksSkipped": 1,
+          "executedDimensions": [
+            "bfs",
+            "cve"
+          ],
+          "skippedDimensions": [
+            "cut"
+          ],
+          "executedDimensionsParity": true,
+          "exactParity": false,
+          "parityQualification": "PARTIAL_EXECUTED_EXACT"
+        },
+        {
+          "tier": 8,
+          "name": "105k Dual-Layer Single .rl (WASM Ceiling)",
+          "nodes": 102903,
+          "edges": 170067,
+          "nativeIngestMs": 11566.11,
+          "wasmIngestMs": 18156.18,
+          "nativeBfsP50Ms": 11.204,
+          "wasmBfsP50Ms": 14.049,
+          "wasmOverNativeRatio": 1.25,
+          "wasmLinearMemoryMb": 348.88,
+          "bfsRows": 92,
+          "bfsParity": "pass",
+          "cutParity": "skipped",
+          "cveParity": "pass",
+          "checksExecuted": 2,
+          "checksSkipped": 1,
+          "executedDimensions": [
+            "bfs",
+            "cve"
+          ],
+          "skippedDimensions": [
+            "cut"
+          ],
+          "executedDimensionsParity": true,
+          "exactParity": false,
+          "parityQualification": "PARTIAL_EXECUTED_EXACT"
+        },
+        {
+          "tier": 9,
+          "name": "1,000-Cluster (10M-Asset) 2-Level Hier Federation",
+          "nodes": 50,
+          "edges": 146,
+          "nativeIngestMs": 34.77,
+          "wasmIngestMs": 47.75,
+          "nativeBfsP50Ms": 2.548,
+          "wasmBfsP50Ms": 3.802,
+          "wasmOverNativeRatio": 1.49,
+          "wasmLinearMemoryMb": 164.25,
+          "bfsRows": 27,
+          "bfsParity": "pass",
+          "cutParity": "skipped",
+          "cveParity": "skipped",
+          "checksExecuted": 1,
+          "checksSkipped": 2,
+          "executedDimensions": [
+            "bfs"
+          ],
+          "skippedDimensions": [
+            "cut",
+            "cve"
+          ],
+          "executedDimensionsParity": true,
+          "exactParity": false,
+          "parityQualification": "PARTIAL_EXECUTED_EXACT"
+        }
+      ]
+    }
+  },
+  "suite23IdpGuardrailsAndCollectors": {
+    "f9IdpAndGuardrails": {
+      "total": 24,
+      "correct": 23,
+      "accuracyPct": 95.8,
+      "precisionPct": 92.3,
+      "recallPct": 100,
+      "f1Pct": 96,
+      "tp": 12,
+      "tn": 11,
+      "fp": 1,
+      "fn": 0,
+      "maxTierZeroCardinality": 4,
+      "tierZeroLawPass": true,
+      "totalEdgesSuppressed": 9,
+      "marginCheckType": "lower-bound",
+      "latentGuardMarginChecked": 9,
+      "latentGuardMarginLowerBoundMatches": 8,
+      "latentGuardMarginLowerBoundPct": 88.9,
+      "p50AuditMs": 0.644,
+      "byGroup": {
+        "Okta / Entra SSO & PIM Escalation": {
+          "total": 14,
+          "correct": 14,
+          "accuracyPct": 100,
+          "precisionPct": 100,
+          "recallPct": 100,
+          "f1Pct": 100,
+          "tp": 8,
+          "tn": 6,
+          "fp": 0,
+          "fn": 0
+        },
+        "AWS SCP & Permission Boundary Guardrails": {
+          "total": 7,
+          "correct": 7,
+          "accuracyPct": 100,
+          "precisionPct": 100,
+          "recallPct": 100,
+          "f1Pct": 100,
+          "tp": 3,
+          "tn": 4,
+          "fp": 0,
+          "fn": 0
+        },
+        "GCP IAM v2 Deny Guardrails": {
+          "total": 3,
+          "correct": 2,
+          "accuracyPct": 66.7,
+          "precisionPct": 50,
+          "recallPct": 100,
+          "f1Pct": 66.7,
+          "tp": 1,
+          "tn": 1,
+          "fp": 1,
+          "fn": 0
+        }
+      },
+      "details": [
+        {
+          "id": "f9-tp01-okta-nomfa-aws-admin",
+          "group": "Okta / Entra SSO & PIM Escalation",
+          "expectedReachable": true,
+          "detected": true,
+          "edgesSuppressed": 0,
+          "clusterMargin": null,
+          "clusterMarginUnbounded": false,
+          "expectedMinMargin": null,
+          "marginCheckType": null,
+          "marginPass": null,
+          "pass": true
+        },
+        {
+          "id": "f9-tp02-okta-nomfa-github-org",
+          "group": "Okta / Entra SSO & PIM Escalation",
+          "expectedReachable": true,
+          "detected": true,
+          "edgesSuppressed": 0,
+          "clusterMargin": null,
+          "clusterMarginUnbounded": false,
+          "expectedMinMargin": null,
+          "marginCheckType": null,
+          "marginPass": null,
+          "pass": true
+        },
+        {
+          "id": "f9-tp03-okta-nomfa-k8s-oidc",
+          "group": "Okta / Entra SSO & PIM Escalation",
+          "expectedReachable": true,
+          "detected": true,
+          "edgesSuppressed": 0,
+          "clusterMargin": null,
+          "clusterMarginUnbounded": false,
+          "expectedMinMargin": null,
+          "marginCheckType": null,
+          "marginPass": null,
+          "pass": true
+        },
+        {
+          "id": "f9-tp04-okta-static-token-bypass",
+          "group": "Okta / Entra SSO & PIM Escalation",
+          "expectedReachable": true,
+          "detected": true,
+          "edgesSuppressed": 0,
+          "clusterMargin": null,
+          "clusterMarginUnbounded": false,
+          "expectedMinMargin": null,
+          "marginCheckType": null,
+          "marginPass": null,
+          "pass": true
+        },
+        {
+          "id": "f9-tp05-entra-pim-unprotected",
+          "group": "Okta / Entra SSO & PIM Escalation",
+          "expectedReachable": true,
+          "detected": true,
+          "edgesSuppressed": 0,
+          "clusterMargin": null,
+          "clusterMarginUnbounded": false,
+          "expectedMinMargin": null,
+          "marginCheckType": null,
+          "marginPass": null,
+          "pass": true
+        },
+        {
+          "id": "f9-tp06-entra-ca-report-only-trap",
+          "group": "Okta / Entra SSO & PIM Escalation",
+          "expectedReachable": true,
+          "detected": true,
+          "edgesSuppressed": 0,
+          "clusterMargin": null,
+          "clusterMarginUnbounded": false,
+          "expectedMinMargin": null,
+          "marginCheckType": null,
+          "marginPass": null,
+          "pass": true
+        },
+        {
+          "id": "f9-tp07-entra-ca-breakglass-excluded",
+          "group": "Okta / Entra SSO & PIM Escalation",
+          "expectedReachable": true,
+          "detected": true,
+          "edgesSuppressed": 0,
+          "clusterMargin": null,
+          "clusterMarginUnbounded": false,
+          "expectedMinMargin": null,
+          "marginCheckType": null,
+          "marginPass": null,
+          "pass": true
+        },
+        {
+          "id": "f9-tp08-aws-scp-breakglass-exempt",
+          "group": "AWS SCP & Permission Boundary Guardrails",
+          "expectedReachable": true,
+          "detected": true,
+          "edgesSuppressed": 0,
+          "clusterMargin": null,
+          "clusterMarginUnbounded": false,
+          "expectedMinMargin": null,
+          "marginCheckType": null,
+          "marginPass": null,
+          "pass": true
+        },
+        {
+          "id": "f9-tp09-aws-scp-wrong-account",
+          "group": "AWS SCP & Permission Boundary Guardrails",
+          "expectedReachable": true,
+          "detected": true,
+          "edgesSuppressed": 0,
+          "clusterMargin": null,
+          "clusterMarginUnbounded": false,
+          "expectedMinMargin": null,
+          "marginCheckType": null,
+          "marginPass": null,
+          "pass": true
+        },
+        {
+          "id": "f9-tp10-aws-boundary-permissive-iam",
+          "group": "AWS SCP & Permission Boundary Guardrails",
+          "expectedReachable": true,
+          "detected": true,
+          "edgesSuppressed": 0,
+          "clusterMargin": null,
+          "clusterMarginUnbounded": false,
+          "expectedMinMargin": null,
+          "marginCheckType": null,
+          "marginPass": null,
+          "pass": true
+        },
+        {
+          "id": "f9-tp11-gcp-deny-exempt-principal",
+          "group": "GCP IAM v2 Deny Guardrails",
+          "expectedReachable": true,
+          "detected": true,
+          "edgesSuppressed": 0,
+          "clusterMargin": null,
+          "clusterMarginUnbounded": false,
+          "expectedMinMargin": null,
+          "marginCheckType": null,
+          "marginPass": null,
+          "pass": true
+        },
+        {
+          "id": "f9-tp12-okta-nomfa-gcp-owner",
+          "group": "Okta / Entra SSO & PIM Escalation",
+          "expectedReachable": true,
+          "detected": true,
+          "edgesSuppressed": 0,
+          "clusterMargin": null,
+          "clusterMarginUnbounded": false,
+          "expectedMinMargin": null,
+          "marginCheckType": null,
+          "marginPass": null,
+          "pass": true
+        },
+        {
+          "id": "f9-tn01-okta-fido2-enforced",
+          "group": "Okta / Entra SSO & PIM Escalation",
+          "expectedReachable": false,
+          "detected": false,
+          "edgesSuppressed": 1,
+          "clusterMargin": 1,
+          "clusterMarginUnbounded": false,
+          "expectedMinMargin": 1,
+          "marginCheckType": "lower-bound",
+          "marginPass": true,
+          "pass": true
+        },
+        {
+          "id": "f9-tn02-okta-suspended-superadmin",
+          "group": "Okta / Entra SSO & PIM Escalation",
+          "expectedReachable": false,
+          "detected": false,
+          "edgesSuppressed": 0,
+          "clusterMargin": null,
+          "clusterMarginUnbounded": false,
+          "expectedMinMargin": null,
+          "marginCheckType": null,
+          "marginPass": null,
+          "pass": true
+        },
+        {
+          "id": "f9-tn03-okta-deprovisioned-token",
+          "group": "Okta / Entra SSO & PIM Escalation",
+          "expectedReachable": false,
+          "detected": false,
+          "edgesSuppressed": 0,
+          "clusterMargin": null,
+          "clusterMarginUnbounded": false,
+          "expectedMinMargin": null,
+          "marginCheckType": null,
+          "marginPass": null,
+          "pass": true
+        },
+        {
+          "id": "f9-tn04-entra-ca-fido2-enforced",
+          "group": "Okta / Entra SSO & PIM Escalation",
+          "expectedReachable": false,
+          "detected": false,
+          "edgesSuppressed": 1,
+          "clusterMargin": 1,
+          "clusterMarginUnbounded": false,
+          "expectedMinMargin": 1,
+          "marginCheckType": "lower-bound",
+          "marginPass": true,
+          "pass": true
+        },
+        {
+          "id": "f9-tn05-entra-pim-hardened",
+          "group": "Okta / Entra SSO & PIM Escalation",
+          "expectedReachable": false,
+          "detected": false,
+          "edgesSuppressed": 2,
+          "clusterMargin": 2,
+          "clusterMarginUnbounded": false,
+          "expectedMinMargin": 1,
+          "marginCheckType": "lower-bound",
+          "marginPass": true,
+          "pass": true
+        },
+        {
+          "id": "f9-tn06-aws-scp-explicit-deny",
+          "group": "AWS SCP & Permission Boundary Guardrails",
+          "expectedReachable": false,
+          "detected": false,
+          "edgesSuppressed": 1,
+          "clusterMargin": 1,
+          "clusterMarginUnbounded": false,
+          "expectedMinMargin": 1,
+          "marginCheckType": "lower-bound",
+          "marginPass": true,
+          "pass": true
+        },
+        {
+          "id": "f9-tn07-aws-scp-whitelist-only",
+          "group": "AWS SCP & Permission Boundary Guardrails",
+          "expectedReachable": false,
+          "detected": false,
+          "edgesSuppressed": 1,
+          "clusterMargin": 1,
+          "clusterMarginUnbounded": false,
+          "expectedMinMargin": 1,
+          "marginCheckType": "lower-bound",
+          "marginPass": true,
+          "pass": true
+        },
+        {
+          "id": "f9-tn08-aws-permission-boundary-ceiling",
+          "group": "AWS SCP & Permission Boundary Guardrails",
+          "expectedReachable": false,
+          "detected": false,
+          "edgesSuppressed": 1,
+          "clusterMargin": 1,
+          "clusterMarginUnbounded": false,
+          "expectedMinMargin": 1,
+          "marginCheckType": "lower-bound",
+          "marginPass": true,
+          "pass": true
+        },
+        {
+          "id": "f9-tn09-aws-scp-plus-boundary-layered",
+          "group": "AWS SCP & Permission Boundary Guardrails",
+          "expectedReachable": false,
+          "detected": false,
+          "edgesSuppressed": 1,
+          "clusterMargin": 1,
+          "clusterMarginUnbounded": false,
+          "expectedMinMargin": 1,
+          "marginCheckType": "lower-bound",
+          "marginPass": true,
+          "pass": true
+        },
+        {
+          "id": "f9-tn10-gcp-deny-sa-key-create",
+          "group": "GCP IAM v2 Deny Guardrails",
+          "expectedReachable": false,
+          "detected": false,
+          "edgesSuppressed": 1,
+          "clusterMargin": 1,
+          "clusterMarginUnbounded": false,
+          "expectedMinMargin": 1,
+          "marginCheckType": "lower-bound",
+          "marginPass": true,
+          "pass": true
+        },
+        {
+          "id": "f9-tn11-gcp-deny-owner-setiampolicy",
+          "group": "GCP IAM v2 Deny Guardrails",
+          "expectedReachable": false,
+          "detected": true,
+          "edgesSuppressed": 0,
+          "clusterMargin": 0,
+          "clusterMarginUnbounded": false,
+          "expectedMinMargin": 1,
+          "marginCheckType": "lower-bound",
+          "marginPass": false,
+          "pass": false
+        },
+        {
+          "id": "f9-tn12-okta-readonly-cloud-app",
+          "group": "Okta / Entra SSO & PIM Escalation",
+          "expectedReachable": false,
+          "detected": false,
+          "edgesSuppressed": 0,
+          "clusterMargin": null,
+          "clusterMarginUnbounded": false,
+          "expectedMinMargin": null,
+          "marginCheckType": null,
+          "marginPass": null,
+          "pass": true
+        }
+      ]
+    },
+    "liveCollectorSixProviderReplay": {
+      "mode": "replay",
+      "providers": [
+        "k8s",
+        "aws",
+        "gcp",
+        "azure",
+        "github",
+        "okta"
+      ],
+      "accountsOk": 6,
+      "accountsFailed": 0,
+      "totalDocuments": 42,
+      "totalFilesEmitted": 12,
+      "collectElapsedMs": 86.08,
+      "relateIngestMs": 14.08,
+      "edgesSuppressedByGuardrails": 1,
+      "liveTierZeroPaths": 7,
+      "minimalCutSteps": 5
+    },
+    "continuousDriftWatchReplay": {
+      "epochsRecorded": 3,
+      "alertsFired": [
+        {
+          "seq": 2,
+          "kind": "MARGIN_DECAY",
+          "severity": "HIGH",
+          "marginBefore": 2,
+          "marginAfter": 1,
+          "exposureBeforePct": 0,
+          "exposureAfterPct": 0
+        },
+        {
+          "seq": 3,
+          "kind": "NEW_TIER_ZERO_PATH",
+          "severity": "CRITICAL",
+          "marginBefore": 1,
+          "marginAfter": 0,
+          "exposureBeforePct": 0,
+          "exposureAfterPct": 100
+        }
+      ],
+      "detectedMarginDecay": true,
+      "detectedNewTierZeroPath": true,
+      "bisectGuiltySeq": 3,
+      "bisectPrecursorCount": 1,
+      "bisectExact": true,
+      "totalElapsedMs": 154.38
+    }
+  },
+  "qualification": {
+    "strict": false,
+    "passed": false,
+    "failures": [
+      "Suite 20 F7b zero-residual remediation=0/12",
+      "Suite 20 F7c dominator exactness=75% (expected 100%)",
+      "Suite 23 F9 accuracy=95.8% (expected 100%)"
+    ]
+  }
+}

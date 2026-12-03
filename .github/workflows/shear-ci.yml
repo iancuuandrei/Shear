@@ -1,0 +1,354 @@
+name: Shear v1.0 CI & Attack-Path Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-audit:
+    name: Build, Purity, Tests, Benchmarks, CLI/Collectors/MCP & Hygiene Gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      UV_THREADPOOL_SIZE: '8'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build @shear/core, @shear/cli, and @shear/web (Vite + WASM)
+        run: npm run build
+
+      - name: Enforce browser-WASM purity (0 node:* imports in packages/core/src/**)
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => {
+              const p = path.join(d, e.name);
+              return e.isDirectory() ? walk(p) : [p];
+            });
+            const prodFiles = walk("packages/core/src").filter((f) => f.endsWith(".ts") && !f.endsWith(".test.ts"));
+            if (prodFiles.length < 20) {
+              console.error("Unexpectedly few core source files:", prodFiles.length);
+              process.exit(1);
+            }
+            const leaks = [];
+            for (const f of prodFiles) {
+              const src = fs.readFileSync(f, "utf8");
+              if (/(?:from|require\()\s*["\x27]node:/.test(src)) leaks.push(f);
+            }
+            if (leaks.length > 0) {
+              console.error("Browser-WASM purity violation (node:* import):", leaks);
+              process.exit(1);
+            }
+            console.log(`Browser-WASM purity verified: 0 node:* imports across ${prodFiles.length} production files.`);
+          '
+
+      - name: Run full unit, Relate 1.5.0 PROFILE & Native-vs-WASM test suite (Vitest)
+        run: npm test
+
+      - name: Run 30-scenario Relate accuracy & 587-node scale check
+        run: npm run benchmark
+
+      - name: Audit v1/v2 single-file Relate stores (.rl), SARIF 2.1.0 & bash-safe fix plan
+        run: |
+          node packages/cli/dist/index.js summary stores/acme-prod-eks.rl --no-color
+          node packages/cli/dist/index.js explain stores/acme-prod-eks.rl crb:release-deployer-rbac-binding --no-color
+          node packages/cli/dist/index.js audit stores/acme-prod-eks.rl --format sarif --out kubecut.sarif
+          node -e '
+            const fs = require("fs");
+            const s = JSON.parse(fs.readFileSync("kubecut.sarif", "utf8"));
+            if (s.version !== "2.1.0" || !s.runs?.[0]?.results?.length) process.exit(1);
+            console.log("SARIF 2.1.0 valid:", s.runs[0].results.length, "findings");
+          '
+          node packages/cli/dist/index.js fix stores/acme-prod-eks.rl --out fix-plan.sh
+          bash -n fix-plan.sh
+
+      - name: Verify CI policy exit codes (stdin --fail-on-toxic & PR diff --fail-on-new)
+        run: |
+          set +e
+          cat examples/acme-prod-eks.yaml | node packages/cli/dist/index.js scan - --audit --format json --fail-on-toxic > /dev/null
+          TOXIC_EXIT=$?
+          node packages/cli/dist/index.js diff examples/pr-diff/base.yaml examples/pr-diff/head-risky-pr.yaml --fail-on-new --format markdown > /dev/null
+          DIFF_FAIL_EXIT=$?
+          node packages/cli/dist/index.js diff examples/pr-diff/base.yaml examples/pr-diff/base.yaml --fail-on-new > /dev/null
+          DIFF_PASS_EXIT=$?
+          set -e
+          echo "Exit codes -> toxic=$TOXIC_EXIT (expect 2), diff_fail=$DIFF_FAIL_EXIT (expect 1), diff_pass=$DIFF_PASS_EXIT (expect 0)"
+          test "$TOXIC_EXIT" -eq 2
+          test "$DIFF_FAIL_EXIT" -eq 1
+          test "$DIFF_PASS_EXIT" -eq 0
+
+      - name: Verify v3 CLI gates (resilience, temporal history/bisect & 1,000-cluster federation .rl)
+        run: |
+          node packages/cli/dist/index.js capabilities --format json > shear-capabilities.json
+          node -e '
+            const fs = require("fs");
+            const c = JSON.parse(fs.readFileSync("shear-capabilities.json", "utf8"));
+            if (!c.ruleVersion || !Array.isArray(c.providers) || c.providers.length < 8) {
+              console.error("Invalid capabilities contract:", Object.keys(c));
+              process.exit(1);
+            }
+            console.log(`Capabilities verified: ${c.providers.length} providers, rule=${c.ruleVersion}`);
+          '
+          npm run conformance:live
+
+          node packages/cli/dist/index.js resilience stores/acme-prod-eks.rl --format json > kubecut-resilience.json
+          node -e '
+            const fs = require("fs");
+            const r = JSON.parse(fs.readFileSync("kubecut-resilience.json", "utf8"));
+            if (!r.securityMargin || !r.dominators || !r.anytimeSequence) {
+              console.error("Invalid resilience JSON output:", Object.keys(r));
+              process.exit(1);
+            }
+            console.log(`Resilience verified: M*=${r.securityMargin.clusterMargin}, bridges=${r.dominators.certifiedBridgesCount}, saved=${r.anytimeSequence.riskHoursSavedPct}%`);
+          '
+
+          if test -f stores/temporal-ingress-history.rl; then
+            node packages/cli/dist/index.js history stores/temporal-ingress-history.rl --format json > kubecut-history.json
+            node packages/cli/dist/index.js bisect stores/temporal-ingress-history.rl --mode path --surgical-revert --format json > kubecut-bisect.json
+            node -e '
+              const fs = require("fs");
+              const h = JSON.parse(fs.readFileSync("kubecut-history.json", "utf8"));
+              const b = JSON.parse(fs.readFileSync("kubecut-bisect.json", "utf8"));
+              if (!h.commitCount || h.commitCount < 2 || !Array.isArray(h.commits)) {
+                console.error("Invalid temporal history JSON:", h);
+                process.exit(1);
+              }
+              if (!b.found || !b.guiltyCommit) {
+                console.error("Temporal bisect failed to locate guilty commit:", b);
+                process.exit(1);
+              }
+              console.log(`Temporal ledger verified: ${h.commitCount} commits, guilty=#${b.guiltyCommit.seq} (${b.relateQueriesExecuted} Relate queries)`);
+            '
+          else
+            echo "::error::Missing committed showcase store stores/temporal-ingress-history.rl"
+            exit 1
+          fi
+
+          if test -f stores/federation-1000-clusters.rl; then
+            node packages/cli/dist/index.js summary stores/federation-1000-clusters.rl --format json > kubecut-federation.json
+            node packages/cli/dist/index.js cypher stores/federation-1000-clusters.rl "MATCH (n:Asset) RETURN count(n) AS superNodes" > kubecut-federation-cypher.json
+            node -e '
+              const fs = require("fs");
+              const f = JSON.parse(fs.readFileSync("kubecut-federation.json", "utf8"));
+              const c = JSON.parse(fs.readFileSync("kubecut-federation-cypher.json", "utf8"));
+              const superNodes = Number(c.rows?.[0]?.superNodes ?? 0);
+              if (!f.summary || superNodes <= 0) {
+                console.error("Invalid federation showcase store inspection:", { summary: f.summary, superNodes });
+                process.exit(1);
+              }
+              console.log(`1,000-cluster federation store verified: ${superNodes} super-nodes, ${f.summary.totalEdges} edges`);
+            '
+          else
+            echo "::error::Missing committed showcase store stores/federation-1000-clusters.rl"
+            exit 1
+          fi
+
+      - name: Verify Live Collectors (offline 6-provider replay) & Continuous Drift Watch
+        run: |
+          node packages/cli/dist/index.js collect --replay-fixtures examples/live-collector-fixtures/default --audit --format json > shear-collect.json
+          node packages/cli/dist/index.js watch --replay-sequence examples/live-collector-fixtures/watch-sequence --ledger /tmp/ci-watch.rl --iterations 3 --format json > shear-watch.json
+          node packages/cli/dist/index.js bisect /tmp/ci-watch.rl --mode path --surgical-revert --format json > shear-watch-bisect.json
+          rm -f /tmp/ci-watch.rl
+          node -e '
+            const fs = require("fs");
+            const col = JSON.parse(fs.readFileSync("shear-collect.json", "utf8"));
+            const watch = JSON.parse(fs.readFileSync("shear-watch.json", "utf8"));
+            const bis = JSON.parse(fs.readFileSync("shear-watch-bisect.json", "utf8"));
+            if (col.collection?.accountsOk !== 6 || (col.idpGuardrailSummary?.edgesSuppressedByGuardrails ?? 0) < 1) {
+              console.error("Collector replay check failed:", col.collection, col.idpGuardrailSummary);
+              process.exit(1);
+            }
+            const kinds = new Set((watch.alertsFired || []).map((a) => a.kind));
+            if (watch.epochsRecorded !== 3 || !kinds.has("MARGIN_DECAY") || !kinds.has("NEW_TIER_ZERO_PATH")) {
+              console.error("Continuous watch replay check failed:", watch);
+              process.exit(1);
+            }
+            if (!bis.found || bis.guiltyCommit?.seq !== 3) {
+              console.error("Watch ledger bisect check failed:", bis);
+              process.exit(1);
+            }
+            console.log(`Live collectors & watch verified: 6/6 providers (${col.collection.totalDocuments} docs), 3 watch epochs, bisect guilty=#${bis.guiltyCommit.seq}.`);
+          '
+
+      - name: Verify live MCP stdio server (shear-relate v1.0.0 exposing 27 tools)
+        run: |
+          node -e '
+            const { spawnSync } = require("child_process");
+            const payload = [
+              JSON.stringify({
+                jsonrpc: "2.0",
+                id: 1,
+                method: "initialize",
+                params: {
+                  protocolVersion: "2024-11-05",
+                  capabilities: {},
+                  clientInfo: { name: "shear-ci", version: "1.0.0" }
+                }
+              }),
+              JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }),
+              JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} })
+            ].join("\n") + "\n";
+
+            const res = spawnSync(
+              process.execPath,
+              ["packages/cli/dist/index.js", "mcp", "stores/acme-prod-eks.rl"],
+              { input: payload, encoding: "utf8", timeout: 15000 }
+            );
+            if (res.error) {
+              console.error("MCP server spawn failed:", res.error);
+              process.exit(1);
+            }
+            const msgs = (res.stdout || "")
+              .trim()
+              .split(/\r?\n/)
+              .filter(Boolean)
+              .map((line) => JSON.parse(line));
+            const init = msgs.find((m) => m.id === 1);
+            const list = msgs.find((m) => m.id === 2);
+            const serverInfo = init?.result?.serverInfo;
+            const tools = list?.result?.tools || [];
+            if (serverInfo?.name !== "shear-relate" || serverInfo?.version !== "1.0.0" || tools.length !== 27) {
+              console.error("MCP verification failed:", { serverInfo, toolCount: tools.length });
+              process.exit(1);
+            }
+            console.log(`MCP stdio verified: ${serverInfo.name} v${serverInfo.version} (${tools.length} structured tools).`);
+          '
+
+      - name: Audit corpora license quarantine (SOURCES.json), secret hygiene & git hygiene
+        run: |
+          node -e '
+            const fs = require("fs");
+            const data = JSON.parse(fs.readFileSync("benchmarks/corpora/SOURCES.json", "utf8"));
+            const sources = Array.isArray(data.sources) ? data.sources : [];
+            const allowlist = new Set(["MIT", "Apache-2.0", "BSD-3-Clause", "CC0-1.0"]);
+            const disallowed = sources.filter((s) => !allowlist.has(s.license));
+            if (sources.length < 75 || disallowed.length > 0) {
+              console.error("License quarantine failure:", { total: sources.length, disallowed });
+              process.exit(1);
+            }
+            console.log(`License quarantine passed: ${sources.length} allowlisted sources, 0 disallowed licenses.`);
+          '
+          node --input-type=module -e '
+            import fs from "node:fs";
+            import { execFileSync } from "node:child_process";
+            import { scanContentForSecrets } from "./scripts/sanitize-corpora.mjs";
+            const inertCanary = ["AK", "IA", "0000000000000000"].join("");
+            const canaryHits = scanContentForSecrets("canary.txt", "key=" + inertCanary);
+            if (
+              canaryHits.length !== 1 ||
+              canaryHits[0].rule !== "aws-access-key" ||
+              canaryHits[0].line !== 1 ||
+              canaryHits[0].matchLength !== inertCanary.length ||
+              "snippet" in canaryHits[0] ||
+              JSON.stringify(canaryHits).includes(inertCanary) ||
+              JSON.stringify(canaryHits).includes(inertCanary.slice(0, 8))
+            ) {
+              console.error("Secret scanner inert-canary check FAILED.");
+              process.exit(1);
+            }
+            const files = execFileSync("git", ["ls-files", "-z"], { maxBuffer: 64 * 1024 * 1024 })
+              .toString("utf8")
+              .split("\0")
+              .filter(Boolean)
+              .filter((f) => !/\.(png|jpg|jpeg|gif|webp|ico|pdf|wasm|rl|gz|woff2?|ttf|zip|tar|exe|dll|so|dylib)$/i.test(f));
+            const hits = [];
+            for (const f of files) {
+              if (!fs.existsSync(f)) continue;
+              const content = fs.readFileSync(f, "utf8");
+              hits.push(...scanContentForSecrets(f, content));
+            }
+            if (hits.length > 0) {
+              const formatted = hits.slice(0, 20).map((h) => `${h.relPath}:${h.line} [${h.rule}]`);
+              console.error("Tracked-file secret hygiene gate FAILED:\n" + formatted.join("\n"));
+              process.exit(1);
+            }
+            console.log(`Tracked-file secret hygiene gate passed: 0 secret hits across ${files.length} tracked text files (canary verified).`);
+          '
+          TRACKED_TOOLS="$(git ls-files .bench-cache .bench-tools)"
+          if [ -n "$TRACKED_TOOLS" ]; then
+            echo "::error::Forbidden local cache/tool binaries tracked in git: $TRACKED_TOOLS"
+            exit 1
+          fi
+
+      - name: Verify documentation links, images & Relate Hackathon README structure
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const mdFiles = [
+              "README.md", "AGENTS.md", "CONTRIBUTING.md", "SECURITY.md", "TESTING.md",
+              "docs/getting-started.md", "docs/conformance.md", "docs/architecture.md", "docs/benchmarks.md",
+              "docs/mcp-and-agents.md", "docs/attack-primitives.md", "docs/demo-script.md",
+              "examples/readonly-collectors/README.md"
+            ];
+            let broken = 0;
+            for (const file of mdFiles) {
+              if (!fs.existsSync(file)) {
+                console.error("MISSING DOC:", file);
+                broken++;
+                continue;
+              }
+              const txt = fs.readFileSync(file, "utf8");
+              const dir = path.dirname(file);
+              const refs = [
+                ...[...txt.matchAll(/\]\(([^)#\s]+)(?:#[^)]*)?\)/g)].map((m) => m[1]),
+                ...[...txt.matchAll(/(?:src|srcset|href)="([^"#\s]+)(?:#[^"]*)?"/g)].map((m) => m[1]),
+              ];
+              for (const r of refs) {
+                if (/^https?:|^mailto:|^data:/.test(r)) continue;
+                if (!fs.existsSync(path.resolve(dir, r))) {
+                  console.error("BROKEN:", file, "->", r);
+                  broken++;
+                }
+              }
+            }
+            const readme = fs.readFileSync("README.md", "utf8");
+            const required = [
+              "## Use case",
+              "## How it uses Relate",
+              "- **Mode:**",
+              "- **Why this mode:**",
+              "- **What the graph models:**",
+              "## Setup and run",
+              "## Where the data lives"
+            ];
+            const missing = required.filter((s) => !readme.includes(s));
+            if (broken > 0 || missing.length > 0) {
+              console.error({ broken, missing });
+              process.exit(1);
+            }
+            console.log(`Docs & Relate Hackathon checklist verified cleanly across ${mdFiles.length} Markdown files.`);
+          '
+
+      - name: Upload SARIF, remediation script & v3 audit artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: kubecut-audit-artifacts
+          path: |
+            kubecut.sarif
+            fix-plan.sh
+            kubecut-resilience.json
+            kubecut-history.json
+            kubecut-bisect.json
+            kubecut-federation.json
+          retention-days: 14

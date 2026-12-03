@@ -1,0 +1,53 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: prod
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: api-sa, namespace: prod }
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: release-sa, namespace: prod }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: public-api
+  namespace: prod
+  labels: { app: public-api }
+spec:
+  template:
+    metadata: { labels: { app: public-api } }
+    spec:
+      serviceAccountName: api-sa
+      containers: [{ name: api, image: acme/api:1.2 }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: public-api-lb, namespace: prod }
+spec:
+  type: LoadBalancer
+  selector: { app: public-api }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: release-bot
+  namespace: prod
+  labels: { app: release-bot }
+spec:
+  template:
+    metadata: { labels: { app: release-bot } }
+    spec:
+      serviceAccountName: release-sa
+      containers: [{ name: bot, image: acme/release-bot:2.0 }]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: { name: release-bot-admin }
+subjects: [{ kind: ServiceAccount, name: release-sa, namespace: prod }]
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: cluster-admin }

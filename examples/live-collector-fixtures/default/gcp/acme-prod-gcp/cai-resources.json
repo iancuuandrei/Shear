@@ -1,0 +1,65 @@
+{
+  "__kubecutFixture": true,
+  "provider": "gcp",
+  "targetId": "acme-prod-gcp",
+  "endpointKey": "cai-resources",
+  "status": 200,
+  "body": {
+    "results": [
+      {
+        "name": "//container.googleapis.com/projects/acme-prod-gcp/locations/us-central1/clusters/prod-gke",
+        "assetType": "container.googleapis.com/Cluster",
+        "displayName": "prod-gke",
+        "additionalAttributes": {
+          "workloadPool": "acme-prod-gcp.svc.id.goog",
+          "legacyAbac": false,
+          "masterAuthorizedNetworksEnabled": true,
+          "workloadMetadataMode": "GKE_METADATA",
+          "nodeServiceAccount": "gke-node@acme-prod-gcp.iam.gserviceaccount.com"
+        }
+      },
+      {
+        "name": "//iam.googleapis.com/projects/123456789/locations/global/workloadIdentityPools/github-pool",
+        "assetType": "iam.googleapis.com/WorkloadIdentityPool",
+        "displayName": "github-pool",
+        "additionalAttributes": {
+          "workloadIdentityPoolId": "github-pool"
+        }
+      },
+      {
+        "name": "//iam.googleapis.com/projects/123456789/locations/global/workloadIdentityPools/github-pool/providers/github-oidc",
+        "assetType": "iam.googleapis.com/WorkloadIdentityPoolProvider",
+        "displayName": "github-oidc",
+        "additionalAttributes": {
+          "workloadIdentityPoolId": "github-pool",
+          "workloadIdentityPoolProviderId": "github-oidc",
+          "oidc": {
+            "issuerUri": "https://token.actions.githubusercontent.com"
+          }
+        }
+      },
+      {
+        "name": "//iam.googleapis.com/projects/acme-prod-gcp/serviceAccounts/gke-deployer@acme-prod-gcp.iam.gserviceaccount.com",
+        "assetType": "iam.googleapis.com/ServiceAccount",
+        "displayName": "gke-deployer",
+        "additionalAttributes": {
+          "email": "gke-deployer@acme-prod-gcp.iam.gserviceaccount.com"
+        }
+      },
+      {
+        "name": "//storage.googleapis.com/acme-prod-billing-exports",
+        "assetType": "storage.googleapis.com/Bucket",
+        "displayName": "acme-prod-billing-exports",
+        "additionalAttributes": {
+          "publicAccessPrevention": "enforced"
+        }
+      },
+      {
+        "name": "//secretmanager.googleapis.com/projects/acme-prod-gcp/secrets/stripe-prod-api-key",
+        "assetType": "secretmanager.googleapis.com/Secret",
+        "displayName": "stripe-prod-api-key",
+        "additionalAttributes": {}
+      }
+    ]
+  }
+}

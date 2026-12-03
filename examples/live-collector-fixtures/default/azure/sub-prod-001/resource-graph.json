@@ -1,0 +1,69 @@
+{
+  "__kubecutFixture": true,
+  "provider": "azure",
+  "targetId": "sub-prod-001",
+  "endpointKey": "resource-graph",
+  "status": 200,
+  "body": {
+    "data": [
+      {
+        "id": "/subscriptions/sub-prod-001/resourceGroups/rg-prod/providers/Microsoft.ContainerService/managedClusters/prod-aks",
+        "name": "prod-aks",
+        "type": "microsoft.containerservice/managedclusters",
+        "resourceGroup": "rg-prod",
+        "properties": {
+          "enableRBAC": true,
+          "disableLocalAccounts": false,
+          "oidcIssuerProfile": { "enabled": true },
+          "securityProfile": { "workloadIdentity": { "enabled": true } },
+          "apiServerAccessProfile": {
+            "enablePrivateCluster": false,
+            "authorizedIPRanges": ["0.0.0.0/0"]
+          },
+          "identityProfile": {
+            "kubeletidentity": { "objectId": "uami-oid-kubelet-001" }
+          }
+        }
+      },
+      {
+        "id": "/subscriptions/sub-prod-001/resourceGroups/rg-prod/providers/Microsoft.ManagedIdentity/userAssignedIdentities/aks-workload-uami",
+        "name": "aks-workload-uami",
+        "type": "microsoft.managedidentity/userassignedidentities",
+        "resourceGroup": "rg-prod",
+        "properties": {
+          "clientId": "11111111-2222-3333-4444-555555555555",
+          "principalId": "uami-oid-workload-001"
+        }
+      },
+      {
+        "id": "/subscriptions/sub-prod-001/resourceGroups/rg-prod/providers/Microsoft.KeyVault/vaults/acme-prod-kv",
+        "name": "acme-prod-kv",
+        "type": "microsoft.keyvault/vaults",
+        "resourceGroup": "rg-prod",
+        "properties": {
+          "enableRbacAuthorization": false,
+          "accessPolicies": [
+            {
+              "objectId": "uami-oid-workload-001",
+              "permissions": {
+                "secrets": ["get", "list"],
+                "keys": ["decrypt"]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "/subscriptions/sub-prod-001/resourceGroups/rg-prod/providers/Microsoft.Storage/storageAccounts/acmeprodfinancedata",
+        "name": "acmeprodfinancedata",
+        "type": "microsoft.storage/storageaccounts",
+        "resourceGroup": "rg-prod",
+        "properties": {
+          "allowBlobPublicAccess": false,
+          "publicNetworkAccess": "Enabled",
+          "networkAcls": { "defaultAction": "Deny" }
+        }
+      }
+    ]
+  }
+}

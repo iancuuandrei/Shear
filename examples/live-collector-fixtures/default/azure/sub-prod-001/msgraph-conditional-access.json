@@ -1,0 +1,28 @@
+{
+  "__kubecutFixture": true,
+  "provider": "azure",
+  "targetId": "sub-prod-001",
+  "endpointKey": "msgraph-conditional-access",
+  "status": 200,
+  "body": {
+    "value": [
+      {
+        "id": "ca-require-mfa-all",
+        "displayName": "Require MFA for Cloud Apps (Excludes Legacy Ops)",
+        "state": "enabled",
+        "conditions": {
+          "users": {
+            "includeUsers": ["All"],
+            "excludeUsers": ["entra-u-001"]
+          },
+          "applications": {
+            "includeApplications": ["All"]
+          }
+        },
+        "grantControls": {
+          "builtInControls": ["mfa"]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@shear/cli",
+  "version": "1.0.0",
+  "type": "module",
+  "bin": {
+    "shear": "./dist/index.js",
+    "kubecut": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@shear/core": "*",
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "@relate/relate": "^1.5.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.2"
+  }
+}

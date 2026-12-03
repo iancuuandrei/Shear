@@ -1,0 +1,12 @@
+{
+  "__kubecutFixture": true,
+  "provider": "aws",
+  "targetId": "111122223333",
+  "endpointKey": "s3-list-buckets",
+  "status": 200,
+  "body": {
+    "Buckets": [
+      { "Name": "acme-prod-customer-pii" }
+    ]
+  }
+}

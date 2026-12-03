@@ -1,0 +1,35 @@
+{
+  "__kubecutFixture": true,
+  "provider": "okta",
+  "targetId": "acme.okta.com",
+  "endpointKey": "okta-users",
+  "status": 200,
+  "body": [
+    {
+      "id": "00u-contractor-01",
+      "status": "ACTIVE",
+      "profile": {
+        "firstName": "Casey",
+        "lastName": "Contractor",
+        "email": "casey.contractor@vendor.io",
+        "login": "casey.contractor@vendor.io"
+      },
+      "factors": [],
+      "isSuperAdmin": false
+    },
+    {
+      "id": "00u-sre-lead-02",
+      "status": "ACTIVE",
+      "profile": {
+        "firstName": "Morgan",
+        "lastName": "SRE",
+        "email": "morgan.sre@acme.io",
+        "login": "morgan.sre@acme.io"
+      },
+      "factors": [
+        { "factorType": "webauthn", "status": "ACTIVE" }
+      ],
+      "isSuperAdmin": true
+    }
+  ]
+}

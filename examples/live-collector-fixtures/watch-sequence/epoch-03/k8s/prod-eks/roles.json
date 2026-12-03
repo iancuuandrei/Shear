@@ -1,0 +1,17 @@
+{
+  "__kubecutFixture": true,
+  "provider": "k8s",
+  "targetId": "prod-eks",
+  "endpointKey": "roles",
+  "status": 200,
+  "body": {
+    "apiVersion": "rbac.authorization.k8s.io/v1",
+    "kind": "RoleList",
+    "items": [
+      {
+        "metadata": { "name": "pod-runner", "namespace": "prod" },
+        "rules": [{ "apiGroups": [""], "resources": ["pods"], "verbs": ["create"] }]
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "__kubecutFixture": true,
+  "provider": "azure",
+  "targetId": "sub-prod-001",
+  "endpointKey": "msgraph-pim-eligibility",
+  "status": 200,
+  "body": {
+    "value": [
+      {
+        "principalId": "entra-u-001",
+        "directoryScopeId": "/",
+        "roleDefinition": { "displayName": "Global Administrator" },
+        "requiresMfa": false,
+        "requiresApproval": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+[
+    {
+        "alertMessage": "Pod: test is connected to the host network",
+        "deletePaths": [
+            "spec.hostNetwork"
+        ],
+        "failedPaths": [
+            "spec.hostNetwork"
+        ],
+        "fixPaths":[],
+        "ruleStatus": "",
+        "packagename": "armo_builtins",
+        "alertScore": 9,
+        "alertObject": {
+            "k8sApiObjects": [
+                {
+                    "apiVersion": "v1",
+                    "kind": "Pod",
+                    "metadata": {
+                        "name": "test"
+                    }
+                }
+            ]
+        }
+    }
+]
