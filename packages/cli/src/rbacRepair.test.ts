@@ -50,9 +50,9 @@ describe('RBAC repair of authored, namespaced manifests', () => {
 
   it('rejects unmodeled role references, group subjects, duplicate objects and scope expansion', () => {
     for (const invalid of [
-      original.replace('  kind: Role\n', '  kind: ClusterRole\n'),
+      original.replace(/  kind: Role(\r?\n)/, '  kind: ClusterRole$1'),
       original.replace('kind: ServiceAccount', 'kind: Group'),
-      original.replace('  name: release-config\nsubjects:', '  name: missing-role\nsubjects:'),
+      original.replace(/  name: release-config(\r?\n)subjects:/, '  name: missing-role$1subjects:'),
       original + '---\n' + original,
     ]) {
       writeFileSync(source, invalid);
