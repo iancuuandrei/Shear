@@ -1751,6 +1751,45 @@ export function verifyRbacRepairFromStrings(
   }
 }
 
+export interface ResolvedRbacEdit {
+  id: string;
+  op: 'remove-binding-subject' | 'remove-role-rule' | 'remove-rule-verb' | 'remove-rule-resource';
+  targetKind: 'Role' | 'ClusterRole' | 'RoleBinding' | 'ClusterRoleBinding';
+  namespace: string;
+  name: string;
+  field: 'rules' | 'subjects';
+  index: number;
+  verb?: string;
+  resource?: string;
+}
+
+export function resolveSelectedRbacEdits(
+  source: string,
+  contract: string,
+  selectedCutIds: string[]
+): ResolvedRbacEdit[] {
+  const { spec, inv, edits } = prepareFromStrings(source, contract);
+  const editById = new Map(spec.edits.map((e) => [e.id, e]));
+  return selectedCutIds.map((id) => {
+    const loc = edits.get(id);
+    const meta = editById.get(id);
+    if (!loc || !meta) throw new Error('Unknown selected RBAC edit ' + id);
+    const target = inv.resources[loc.document];
+    if (!target) throw new Error('Missing target RBAC resource for edit ' + id);
+    return {
+      id,
+      op: meta.op,
+      targetKind: target.kind,
+      namespace: target.namespace,
+      name: target.name,
+      field: loc.field,
+      index: loc.index,
+      ...(loc.verb ? { verb: loc.verb } : {}),
+      ...(loc.resource ? { resource: loc.resource } : {}),
+    };
+  });
+}
+
 export function runRbacRepair(
   sourceFile: string,
   contractFile: string,

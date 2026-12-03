@@ -190,7 +190,7 @@ jobs:
             console.log(`Live collectors & watch verified: 6/6 providers (${col.collection.totalDocuments} docs), 3 watch epochs, bisect guilty=#${bis.guiltyCommit.seq}.`);
           '
 
-      - name: Verify live MCP stdio server (shear-relate v1.0.0 exposing 27 tools)
+      - name: Verify live MCP stdio server (shear-relate v1.0.0 exposing 29 tools)
         run: |
           node -e '
             const { spawnSync } = require("child_process");
@@ -227,12 +227,26 @@ jobs:
             const list = msgs.find((m) => m.id === 2);
             const serverInfo = init?.result?.serverInfo;
             const tools = list?.result?.tools || [];
-            if (serverInfo?.name !== "shear-relate" || serverInfo?.version !== "1.0.0" || tools.length !== 27) {
+            const toolNames = new Set(tools.map((t) => t.name));
+            if (
+              serverInfo?.name !== "shear-relate" ||
+              serverInfo?.version !== "1.0.0" ||
+              tools.length !== 29 ||
+              !toolNames.has("rbac_repair") ||
+              !toolNames.has("verify_rbac_repair")
+            ) {
               console.error("MCP verification failed:", { serverInfo, toolCount: tools.length });
               process.exit(1);
             }
             console.log(`MCP stdio verified: ${serverInfo.name} v${serverInfo.version} (${tools.length} structured tools).`);
           '
+
+      - name: Verify Kustomize authored-source protected RBAC repair & replay
+        run: |
+          rm -rf /tmp/ci-kustomize-receipt.json /tmp/ci-kustomize-patched
+          node packages/cli/dist/index.js source-repair examples/kustomize-repair/overlays/prod examples/kustomize-repair/contract.json --out /tmp/ci-kustomize-receipt.json --patched-overlay-out /tmp/ci-kustomize-patched
+          node packages/cli/dist/index.js verify-source-repair examples/kustomize-repair/overlays/prod examples/kustomize-repair/contract.json /tmp/ci-kustomize-receipt.json /tmp/ci-kustomize-patched
+          rm -rf /tmp/ci-kustomize-receipt.json /tmp/ci-kustomize-patched
 
       - name: Audit corpora license quarantine (SOURCES.json), secret hygiene & git hygiene
         run: |

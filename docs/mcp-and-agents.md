@@ -1,6 +1,6 @@
 # MCP server, coding agents & CI integration
 
-**Shear v1.0** exposes a native **Model Context Protocol (MCP)** stdio server (`shear-relate` `v1.0.0`) providing **27 structured security-graph tools**. It runs either attached to a persistent single-file `.rl` Relate store **or statelessly with zero `.rl` file** (auditing live multi-cloud snapshots, Okta/Entra SSO &amp; AWS SCP/GCP Deny bundles, inline K8s YAML, Terraform HCL2, GitHub Actions, SBOMs, source code, eBPF logs, and PR diffs directly in memory). The MCP SDK is lazy-loaded inside `shear mcp` so cold non-MCP CLI commands remain fast (~257 ms).
+**Shear v1.0** exposes a native **Model Context Protocol (MCP)** stdio server (`shear-relate` `v1.0.0`) providing **29 structured security-graph tools**. It runs either attached to a persistent single-file `.rl` Relate store **or statelessly with zero `.rl` file** (auditing live multi-cloud snapshots, Okta/Entra SSO &amp; AWS SCP/GCP Deny bundles, inline K8s YAML, certified protected RBAC repairs, Terraform HCL2, GitHub Actions, SBOMs, source code, eBPF logs, and PR diffs directly in memory). The MCP SDK is lazy-loaded inside `shear mcp` so cold non-MCP CLI commands remain fast (~257 ms).
 
 ## One-command setup (`init-mcp`)
 
@@ -30,7 +30,7 @@ node packages/cli/dist/index.js init-mcp --client codex
 }
 ```
 
-### Attached `.rl` store mode (all 27 tools enabled)
+### Attached `.rl` store mode (all 29 tools enabled)
 
 ```json
 {
@@ -43,7 +43,7 @@ node packages/cli/dist/index.js init-mcp --client codex
 }
 ```
 
-## Available MCP tools (27)
+## Available MCP tools (29)
 
 ### Core Kubernetes, Choke-Point & Cypher Tools (1–11)
 
@@ -85,12 +85,14 @@ node packages/cli/dist/index.js init-mcp --client codex
 | 24 | `audit_multicloud_iac` | **Stateless** | Parses & audits Terraform HCL2 (`.tf`/`.tfvars`) + K8s + GitHub Actions across AWS, GCP, Azure & cloud data stores (`cloud-data`) | `files`, `cutIds?` |
 | 25 | `federate_global_min_cut` | **Stateless** | Folds multi-region clusters into a 2-Level Hierarchical Tropical-Semiring Super-Graph and solves exact Global Minimal Cut | `clusters?`, `shardPaths?`, `globalIamYaml?` |
 
-### v1.0 Enterprise Identity Plane, Cloud Guardrails & Live Collector Tools (26–27)
+### v1.0 Enterprise Identity Plane, Live Collectors & Certified Protected Repair Tools (26–29)
 
 | # | Tool | Mode | Purpose | Key Arguments |
 |---:|---|---|---|---|
 | 26 | `audit_idp_sso_graph` | **Stateless** | Audits Okta / Entra ID SSO, Conditional Access & PIM + AWS SCP / IAM Permission Boundary / GCP IAM v2 Deny intersection, returning live Tier-Zero paths, zero-FP guardrail suppressions & Security Margin $M^*$ | `inputs`, `clusterName?` |
 | 27 | `collect_live_snapshot` | **Stateless or Persist `.rl`** | Runs read-only multi-cloud & IdP collectors across `k8s`, `aws`, `gcp`, `azure`, `github`, `okta` (live or deterministic `replayFixturesDir` with LKG cache) and returns `CollectorRunReport` + Tier-Zero audit | `providers?`, `replayFixturesDir?`, `cacheDir?`, `outStorePath?`, `runAudit?` |
+| 28 | `rbac_repair` | **Stateless** | Computes certified minimum-cost protected Kubernetes RBAC repair on inline YAML (`supplied-namespaced-rbac` & full mixed-manifest `supplied-kubernetes-rbac` with `ClusterRole`/`ClusterRoleBinding`, subresources, `nonResourceURLs`, `remove-rule-resource`, and data-driven `preserveOtherSupportedAccess`; 0 disk writes) | `yaml`, `contract`, `timeBudgetMs?` |
+| 29 | `verify_rbac_repair` | **Stateless** | Independently replays a `shear-rbac-repair-v1` proof receipt and checks exact candidate patched YAML bytes against the original YAML and contract (0 disk writes) | `yaml`, `contract`, `bundle`, `candidateYaml?` |
 
 ## Example coding-agent workflows
 

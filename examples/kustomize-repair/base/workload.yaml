@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: payments
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: release-bot
+  namespace: operations
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: release-info
+  namespace: payments
+data:
+  releaseChannel: stable
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-api
+  namespace: payments
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: billing-api
+  template:
+    metadata:
+      labels:
+        app: billing-api
+    spec:
+      serviceAccountName: release-bot
+      containers:
+        - name: api
+          image: ghcr.io/acme/billing-api:2.4.1
+          ports:
+            - containerPort: 8080

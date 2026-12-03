@@ -6,7 +6,7 @@
 
 ```bash
 npm run build                   # Build @shear/core, @shear/cli, and @shear/web (Vite + WASM)
-npm test                        # Run all 26 Vitest suites (221 tests: core incl. protected-repair proofs & third-party conformance + CLI incl. RBAC source repair)
+npm test                        # Run all 28 Vitest suites (232 tests: core incl. protected-repair proofs & third-party conformance + CLI incl. RBAC & Kustomize source repair + 29-tool MCP)
 npm run conformance:live        # Opt-in live-oracle differential check against local aws/kubectl/istioctl/cilium CLIs (see docs/conformance.md)
 npm run benchmark               # Fast 30-scenario accuracy + 587-node scale check
 npm run benchmark:full          # Wave 1 Suites 1-12 -> benchmarks/results/latest.json
@@ -39,10 +39,12 @@ npm run generate:visuals        # Rebuild all 26 dark/light 2x Retina PNG visual
   ```bash
   node packages/cli/dist/index.js callgraph-audit ./k8s.yaml --sbom ./sbom.cdx.json --source-dir ./src --scip ./index.scip --govulncheck ./govulncheck.json --runtime-trace ./trace.json --vex-out auto.openvex.json
   ```
-- **Certified Minimum-Cost Protected Repair (RBAC YAML Source & Graph Service Contracts):**
+- **Certified Minimum-Cost Protected Repair (RBAC YAML Source, Kustomize Overlays & Graph Service Contracts):**
   ```bash
   node packages/cli/dist/index.js rbac-repair examples/rbac-repair/access.yaml examples/rbac-repair/contract.json --out receipt.json --patched-out candidate.yaml
   node packages/cli/dist/index.js verify-rbac-repair examples/rbac-repair/access.yaml examples/rbac-repair/contract.json receipt.json candidate.yaml
+  node packages/cli/dist/index.js source-repair examples/kustomize-repair/overlays/prod examples/kustomize-repair/contract.json --out source-receipt.json --patched-overlay-out patched-kustomize
+  node packages/cli/dist/index.js verify-source-repair examples/kustomize-repair/overlays/prod examples/kustomize-repair/contract.json source-receipt.json patched-kustomize
   node packages/cli/dist/index.js fix stores/acme-prod-eks.rl --preserve service.json --out plan.json
   node packages/cli/dist/index.js verify-repair stores/acme-prod-eks.rl service.json plan.json
   ```
@@ -64,7 +66,7 @@ npm run generate:visuals        # Rebuild all 26 dark/light 2x Retina PNG visual
   ```
 - **Exit codes:** `0` = pass / `ALLOW`, `1` = runtime/usage error or `--fail-on-new` regression, `2` = policy gate breached (`--fail-on-toxic`, `--fail-on-critical`, `--fail-on-exposure <pct>`, `admit-check` `REJECT`, or `watch --fail-on-drift`).
 
-## MCP Server (`shear-relate v1.0.0` — 27 Structured Tools)
+## MCP Server (`shear-relate v1.0.0` — 29 Structured Tools)
 
 ```bash
 node packages/cli/dist/index.js init-mcp stores/acme-prod-eks.rl --client claude --write
@@ -101,6 +103,8 @@ node packages/cli/dist/index.js mcp
 | `blast_radius` | Yes | Reachable Tier-Zero targets, Secrets, CloudRoles, DataAssets, and Workloads from one asset |
 | `search_assets` | Yes | Relate native `FULLTEXT INDEX SEARCH` across all cluster nodes |
 | `run_cypher` | Yes | Execute ad-hoc read-only Cypher 25 directly against the `.rl` store |
+| `rbac_repair` | No | Compute certified minimum-cost protected Kubernetes RBAC repair on inline YAML (`supplied-namespaced-rbac` & full mixed-manifest `supplied-kubernetes-rbac`) |
+| `verify_rbac_repair` | No | Independently replay `shear-rbac-repair-v1` proof receipts and verify candidate patched YAML bytes in memory |
 
 ## Relate Graph Schema & Key Cypher 25 Patterns
 

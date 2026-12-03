@@ -67,6 +67,7 @@ import {
   type ZeroDowntimePlanSummary,
 } from '@shear/core';
 import { runRbacRepair, verifyRbacRepair } from './rbacRepair.js';
+import { runKustomizeSourceRepair, verifyKustomizeSourceRepair } from './sourceRepair.js';
 import { createColors, shouldUseColor } from './ansi.js';
 import {
   ALL_COLLECTOR_PROVIDERS,
@@ -176,6 +177,7 @@ const VALUE_FLAGS = new Set([
   'reuse',
   'max-subproblems',
   'patched-out',
+  'patched-overlay-out',
   'baseline',
   'baseline-manifests',
   'regions',
@@ -435,6 +437,10 @@ Commands:
       Plan, render and verify scoped Kubernetes RBAC edits. Both outputs must be new files.
   shear verify-rbac-repair <roles.yaml> <contract.json> <receipt.json> [candidate.yaml]
       Replay the proof and check the exact candidate manifest bytes when supplied.
+  shear source-repair <kustomize-overlay-dir> <contract.json> [--patched-overlay-out dir] [--out receipt.json] [--timeout-ms n]
+      Render a Kustomize overlay, solve protected RBAC repair, synthesize idiomatic RFC 6902 overlay patches, re-render, and independently verify.
+  shear verify-source-repair <kustomize-overlay-dir> <contract.json> <receipt.json> [patched-workspace-dir]
+      Replay Kustomize render, protected RBAC proof, overlay patches, re-render equivalence, and untouched base-file bytes.
   shear verify-repair <file.rl> <service-contract.json> <receipt.json>
       Independently replay the incumbent and search proof against the original inputs.
   shear fix <file.rl> [--out remediation.sh] [--format shell|yaml|markdown] [--cut id1,id2]
@@ -451,7 +457,7 @@ Commands:
       Execute ad-hoc Cypher 25 directly against a persistent .rl store.
 
   shear mcp [file.rl]
-      Launch a stdio MCP server exposing 27 attack-path, IdP/SCP, live collector, CVE, call-graph, eBPF/mesh, multi-cloud, temporal, resilience & federation tools.
+      Launch a stdio MCP server exposing 29 attack-path, protected RBAC repair, IdP/SCP, live collector, CVE, call-graph, eBPF/mesh, multi-cloud, temporal, resilience & federation tools.
 
   shear init-mcp [file.rl] [--client claude|cursor|codex] [--write]
       Print (or write with --write) ready-to-use MCP client config for Claude Code, Cursor, or Codex/Antigravity.
@@ -2045,6 +2051,59 @@ async function main(): Promise<void> {
       }
       writeOutputOrStdout(JSON.stringify({ ...verdict, status: verdict.valid ? bundle.plan.status : null,
         hasCandidate: verdict.valid && bundle.patchedSource !== null }, null, 2) + '\n', flags.out);
+      if (!verdict.valid) process.exitCode = 2;
+      break;
+    }
+
+    case 'source-repair': {
+      if (
+        positional.length !== 2 ||
+        Object.keys(flags).some((f) => !['out', 'patched-overlay-out', 'timeout-ms', 'no-color'].includes(f))
+      ) {
+        throw new Error(
+          'Usage: shear source-repair <kustomize-overlay-dir> <contract.json> [--out receipt.json] [--patched-overlay-out dir] [--timeout-ms n]'
+        );
+      }
+      const [overlayDir, contract] = positional;
+      const output = typeof flags.out === 'string' ? flags.out : undefined;
+      const patchedOverlayOut =
+        typeof flags['patched-overlay-out'] === 'string' ? flags['patched-overlay-out'] : undefined;
+      const targets = [output, patchedOverlayOut].filter((p): p is string => Boolean(p)).map((p) => path.resolve(p));
+      if (targets.some((p) => fs.existsSync(p)) || new Set(targets).size !== targets.length) {
+        throw new Error('Choose distinct new output paths');
+      }
+      const receipt = runKustomizeSourceRepair(overlayDir, contract, {
+        timeBudgetMs: parseOptionalNumberFlag(flags, 'timeout-ms', { min: 0 }),
+        patchedOverlayOut,
+      });
+      const json = JSON.stringify(receipt, null, 2) + '\n';
+      if (output) fs.writeFileSync(output, json, { flag: 'wx' });
+      else process.stdout.write(json);
+      if (receipt.rbacRepair.plan.status !== 'optimal') process.exitCode = 2;
+      break;
+    }
+
+    case 'verify-source-repair': {
+      if (positional.length < 3 || positional.length > 4) {
+        throw new Error(
+          'Usage: shear verify-source-repair <kustomize-overlay-dir> <contract.json> <receipt.json> [patched-workspace-dir]'
+        );
+      }
+      const [overlayDir, contract, receiptPath, patchedWorkspace] = positional;
+      const receipt = JSON.parse(fs.readFileSync(receiptPath, 'utf8'));
+      const verdict = verifyKustomizeSourceRepair(overlayDir, contract, receipt, patchedWorkspace);
+      writeOutputOrStdout(
+        JSON.stringify(
+          {
+            ...verdict,
+            status: verdict.valid ? receipt.rbacRepair?.plan?.status ?? null : null,
+            hasCandidate: verdict.valid && receipt.overlayEdits !== null,
+          },
+          null,
+          2
+        ) + '\n',
+        flags.out
+      );
       if (!verdict.valid) process.exitCode = 2;
       break;
     }

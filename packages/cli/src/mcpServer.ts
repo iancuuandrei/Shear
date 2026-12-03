@@ -68,6 +68,7 @@ import {
   NativeRelateDriver,
   publishRelateStoreAtomically,
 } from './driver.js';
+import { runRbacRepairFromStrings, verifyRbacRepairFromStrings } from './rbacRepair.js';
 
 export interface McpServerAuthorityOptions {
   /** Allow live remote cloud/K8s/IdP collection egress and custom TLS/proxy settings (default: false). */
@@ -2130,6 +2131,83 @@ export async function createShearMcpServer(
           summary: auditSummary,
           minimalCutPlan,
         });
+      } catch (err) {
+        return jsonErr(err instanceof Error ? err.message : String(err));
+      }
+    }
+  );
+
+  // 28. rbac_repair (Certified minimum-cost protected Kubernetes RBAC repair, 100% in-memory)
+  server.tool(
+    'rbac_repair',
+    'Compute a certified minimum-cost protected Kubernetes RBAC repair on inline YAML (supporting both supplied-namespaced-rbac and full mixed-manifest supplied-kubernetes-rbac with ClusterRole/ClusterRoleBinding, subresources, nonResourceURLs, remove-rule-resource, and data-driven preserveOtherSupportedAccess). Runs 100% in memory with zero disk writes.',
+    {
+      yaml: z.string().min(1).describe('Multi-document Kubernetes YAML manifest stream'),
+      contract: z
+        .union([z.string().min(1), z.record(z.unknown())])
+        .describe('Protected RBAC repair contract as JSON string or object'),
+      timeBudgetMs: z
+        .number()
+        .int()
+        .min(0)
+        .optional()
+        .describe('Optional solver time budget in milliseconds'),
+    },
+    async ({ yaml, contract, timeBudgetMs }) => {
+      try {
+        const contractStr = typeof contract === 'string' ? contract : JSON.stringify(contract);
+        const bundle = runRbacRepairFromStrings(yaml, contractStr, { timeBudgetMs });
+        return jsonOk({
+          format: bundle.format,
+          scope: bundle.scope,
+          status: bundle.plan.status,
+          hasCandidate: bundle.patchedSource !== null,
+          bundle,
+        });
+      } catch (err) {
+        return jsonErr(err instanceof Error ? err.message : String(err));
+      }
+    }
+  );
+
+  // 29. verify_rbac_repair (Independent receipt & candidate YAML verifier, 100% in-memory)
+  server.tool(
+    'verify_rbac_repair',
+    'Independently verify a shear-rbac-repair-v1 receipt (and optional candidate YAML bytes) against the original Kubernetes YAML and contract, replaying the optimality proof and re-evaluating every forbidden and preserved request.',
+    {
+      yaml: z.string().min(1).describe('Original multi-document Kubernetes YAML manifest stream'),
+      contract: z
+        .union([z.string().min(1), z.record(z.unknown())])
+        .describe('Original protected RBAC repair contract as JSON string or object'),
+      bundle: z
+        .union([z.string().min(1), z.record(z.unknown())])
+        .describe('shear-rbac-repair-v1 receipt bundle as JSON string or object'),
+      candidateYaml: z
+        .string()
+        .optional()
+        .describe('Optional candidate patched YAML bytes to verify exact equality against the receipt'),
+    },
+    async ({ yaml, contract, bundle, candidateYaml }) => {
+      try {
+        const contractStr = typeof contract === 'string' ? contract : JSON.stringify(contract);
+        const parsedBundle = typeof bundle === 'string' ? JSON.parse(bundle) : bundle;
+        const verdict = verifyRbacRepairFromStrings(yaml, contractStr, parsedBundle);
+        if (
+          candidateYaml !== undefined &&
+          (typeof (parsedBundle as { patchedSource?: unknown })?.patchedSource !== 'string' ||
+            candidateYaml !== (parsedBundle as { patchedSource?: string }).patchedSource)
+        ) {
+          verdict.valid = false;
+          verdict.errors.push('Candidate manifest differs from the verified bytes');
+        }
+        const planStatus =
+          verdict.valid && parsedBundle && typeof parsedBundle === 'object'
+            ? ((parsedBundle as { plan?: { status?: string } }).plan?.status ?? null)
+            : null;
+        const hasCandidate =
+          verdict.valid &&
+          Boolean(parsedBundle && typeof parsedBundle === 'object' && (parsedBundle as { patchedSource?: unknown }).patchedSource !== null);
+        return jsonOk({ ...verdict, status: planStatus, hasCandidate });
       } catch (err) {
         return jsonErr(err instanceof Error ? err.message : String(err));
       }

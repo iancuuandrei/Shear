@@ -23,6 +23,17 @@ Two contract scopes are supported:
 
 Set `preserveOtherSupportedAccess: true` to preserve every other previously allowed request within the contract's scope. In `supplied-kubernetes-rbac`, the checker constructs a data-driven finite quotient across every API group, resource/subresource, verb, `resourceNames` literal, `nonResourceURL`, namespace, cluster scope, and subject present in the supplied policy, plus fresh representatives for every wildcard dimension and implicit group. Two obligations whose surviving edit alternatives are identical share one optimization constraint; the rendered YAML is independently reparsed and checked on the full set of representatives. A cluster may still have additional grants outside the supplied documents.
 
+### End-to-end Kustomize authored-source repair (`source-repair`)
+
+For Kustomize repositories with shared bases and environment overlays (including overlay `namespace:`, `namePrefix:`, and `nameSuffix:` transformers), Shear renders the overlay locally via `kubectl kustomize` (or `kustomize build`), solves exact minimum-cost protected RBAC repair across the complete rendered cluster manifest, traces edited RBAC objects back to their authored base/overlay files, synthesizes minimal RFC 6902 JSON Patch files inside the overlay without mutating shared `base/` manifests, re-renders the patched overlay, and independently verifies canonical RBAC equality, non-RBAC workload invariance, and zero-edit contract satisfaction:
+
+```sh
+node packages/cli/dist/index.js source-repair examples/kustomize-repair/overlays/prod examples/kustomize-repair/contract.json --out source-receipt.json --patched-overlay-out patched-kustomize
+node packages/cli/dist/index.js verify-source-repair examples/kustomize-repair/overlays/prod examples/kustomize-repair/contract.json source-receipt.json patched-kustomize
+```
+
+The same in-memory protected RBAC solver and independent verifier are also exposed over MCP stdio as `rbac_repair` and `verify_rbac_repair` (`shear mcp`, 29 tools total, zero disk writes).
+
 ## Use the graph model
 
 ```sh

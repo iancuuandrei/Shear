@@ -154,16 +154,16 @@ node packages/cli/dist/index.js bisect drift.rl --mode path --surgical-revert
 node packages/cli/dist/index.js admit-check stores/acme-prod-eks.rl examples/pr-diff/head-risky-pr.yaml
 node packages/cli/dist/index.js zero-day stores/acme-prod-eks.rl --purl pkg:oci/ingress-nginx --cve CVE-2025-1974 --virtual-patch-only
 
-# Start the 27-tool MCP server (Claude Code, Cursor, Codex) or open the Browser WASM app locally
+# Start the 29-tool MCP server (Claude Code, Cursor, Codex) or open the Browser WASM app locally
 node packages/cli/dist/index.js init-mcp stores/acme-prod-eks.rl --client claude --write
 npm run dev:web
 ```
 
 | Surface | Entry point | Purpose |
 |---|---|---|
-| **CLI &amp; Watch** | `shear collect \| watch \| scan \| admit-check \| callgraph-audit \| zero-day \| bisect \| federate \| fix \| capabilities` | Live polling, CI/CD gates, SARIF, OpenVEX, capability contract &amp; remediation scripts |
+| **CLI &amp; Watch** | `shear collect \| watch \| scan \| admit-check \| callgraph-audit \| zero-day \| bisect \| federate \| fix \| rbac-repair \| source-repair \| capabilities` | Live polling, CI/CD gates, SARIF, OpenVEX, certified protected RBAC &amp; Kustomize repair, capability contract &amp; remediation scripts |
 | **Browser WASM** | **[Live Demo](https://iancuuandrei.github.io/Shear/?demo=1)** or `npm run dev:web` | Zero-upload drag-and-drop analysis, interactive cuts &amp; Cypher console |
-| **MCP Server** | `shear mcp [store.rl]` / `shear init-mcp` | 27 structured tools for AI coding agents |
+| **MCP Server** | `shear mcp [store.rl]` / `shear init-mcp` | 29 structured tools for AI coding agents |
 | **TypeScript SDK** | `import { auditManifests } from '@shear/core'` | Pure-TS (`0` `node:*` imports) graph engine for custom tooling |
 
 ---
@@ -174,8 +174,8 @@ npm run dev:web
 
 | Path | Contents |
 |---|---|
-| [`packages/core/`](packages/core/) | `@shear/core` — pure-TS evidence-aware parsers (K8s, HCL2, Terraform Plan/State, AWS Org SCP hierarchy, GCP Deny v2 + CEL, Entra/Okta CA, SCIP/`govulncheck`), Relate Cypher 25 solvers, capability contract &amp; standalone linear-time verification kernel (`17` suites, `167` tests) |
-| [`packages/cli/`](packages/cli/) | `@shear/cli` — `shear` CLI (`kubecut` alias), native Relate driver, transport-redacted live collectors &amp; HTTPS chaos suite, restart-safe atomic watch daemon, read-only-by-default 27-tool MCP (`4` suites, `24` tests) |
+| [`packages/core/`](packages/core/) | `@shear/core` — pure-TS evidence-aware parsers (K8s, HCL2, Terraform Plan/State, AWS Org SCP hierarchy, GCP Deny v2 + CEL, Entra/Okta CA, SCIP/`govulncheck`), Relate Cypher 25 solvers, certified protected-repair planner, capability contract &amp; standalone linear-time verification kernel (`21` suites, `188` tests) |
+| [`packages/cli/`](packages/cli/) | `@shear/cli` — `shear` CLI (`kubecut` alias), native Relate driver, transport-redacted live collectors &amp; HTTPS chaos suite, restart-safe atomic watch daemon, certified RBAC &amp; Kustomize source repair, read-only-by-default 29-tool MCP (`7` suites, `44` tests) |
 | [`packages/web/`](packages/web/) | `@shear/web` — Browser WASM workbench ([`DESIGN.md`](packages/web/DESIGN.md), [`PRODUCT.md`](packages/web/PRODUCT.md)) |
 | [`examples/readonly-collectors/`](examples/readonly-collectors/README.md) | Standalone least-privilege read-only Terraform modules for [AWS](examples/readonly-collectors/aws/main.tf), [GCP](examples/readonly-collectors/gcp/main.tf) &amp; [Azure](examples/readonly-collectors/azure/main.tf) |
 | [`examples/live-collector-fixtures/`](examples/live-collector-fixtures/) | Recorded offline API snapshots across all 6 providers + 3-epoch drift sequence |
@@ -196,7 +196,7 @@ npm run dev:web
 Reproduce tests, stores, benchmarks, and charts locally:
 
 ```bash
-npm test                                                                                   # 21 Vitest suites (191 tests, incl. third-party conformance)
+npm test                                                                                   # 28 Vitest suites (232 tests, incl. protected-repair proofs & third-party conformance)
 npm run conformance:live                                                                   # Opt-in live-oracle differential check (aws/kubectl/istioctl)
 npm run generate:stores                                                                    # Rebuild stores/*.rl
 npm run benchmark:full && npm run benchmark:v2 && npm run benchmark:v3                     # Suites 1–23

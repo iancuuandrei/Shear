@@ -191,4 +191,4 @@ Every row in [`benchmarks/results/v3-wasm-parity.json`](../benchmarks/results/v3
 | **Bitemporal `.rl` Ledger & $O(\log T)$ Attack Bisect** | **Yes (`5` q @ `T=100`)** | No | No | No | No | No | No |
 | **Sub-5 ms Speculative MVCC Admission Borrow-Checker** | **Yes (`2,133 req/s`)** | No | No | No | No | Admission lint only | No |
 | **1,000-Cluster (`10M`-Asset) Hierarchical Federation** | **Yes (`332 KB`, `1.01 ms`)** | Cloud SaaS | No | No | No | No | No |
-| **Native AI Coding Agent MCP Server** | **Yes (`27` tools)** | SaaS API | No | No | No | No | No |
+| **Native AI Coding Agent MCP Server** | **Yes (`29` tools)** | SaaS API | No | No | No | No | No |
