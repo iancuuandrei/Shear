@@ -1,0 +1,99 @@
+{
+  "__kubecutFixture": true,
+  "provider": "aws",
+  "targetId": "111122223333",
+  "endpointKey": "iam-auth-details",
+  "status": 200,
+  "body": {
+    "IsTruncated": false,
+    "RoleDetailList": [
+      {
+        "RoleName": "eks-api-role",
+        "Arn": "arn:aws:iam::111122223333:role/eks-api-role",
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Federated": "arn:aws:iam::111122223333:oidc-provider/oidc.eks.us-east-1.amazonaws.com/id/EXAMPLED539D4633E53DE1B716D3041E"
+              },
+              "Action": "sts:AssumeRoleWithWebIdentity",
+              "Condition": {
+                "StringEquals": {
+                  "oidc.eks.us-east-1.amazonaws.com/id/EXAMPLED539D4633E53DE1B716D3041E:sub": "system:serviceaccount:prod:api-sa"
+                }
+              }
+            }
+          ]
+        },
+        "RolePolicyList": [],
+        "AttachedManagedPolicies": [
+          {
+            "PolicyName": "AdministratorAccess",
+            "PolicyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+          }
+        ],
+        "PermissionsBoundary": {
+          "PermissionsBoundaryType": "Policy",
+          "PermissionsBoundaryArn": "arn:aws:iam::111122223333:policy/DeveloperGuardrailBoundary"
+        }
+      },
+      {
+        "RoleName": "github-deploy-role",
+        "Arn": "arn:aws:iam::111122223333:role/github-deploy-role",
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Federated": "arn:aws:iam::111122223333:oidc-provider/token.actions.githubusercontent.com"
+              },
+              "Action": "sts:AssumeRoleWithWebIdentity",
+              "Condition": {
+                "StringLike": {
+                  "token.actions.githubusercontent.com:sub": "repo:acme-corp/payments-api:*"
+                }
+              }
+            }
+          ]
+        },
+        "RolePolicyList": [],
+        "AttachedManagedPolicies": [
+          {
+            "PolicyName": "AdministratorAccess",
+            "PolicyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+          }
+        ]
+      }
+    ],
+    "Policies": [
+      {
+        "PolicyName": "DeveloperGuardrailBoundary",
+        "Arn": "arn:aws:iam::111122223333:policy/DeveloperGuardrailBoundary",
+        "PolicyVersionList": [
+          {
+            "VersionId": "v1",
+            "IsDefaultVersion": true,
+            "Document": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": ["s3:GetObject", "s3:ListBucket", "logs:*"],
+                  "Resource": "*"
+                },
+                {
+                  "Effect": "Deny",
+                  "Action": ["iam:*", "organizations:*"],
+                  "Resource": "*"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

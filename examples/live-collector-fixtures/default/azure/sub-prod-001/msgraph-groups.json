@@ -1,0 +1,17 @@
+{
+  "__kubecutFixture": true,
+  "provider": "azure",
+  "targetId": "sub-prod-001",
+  "endpointKey": "msgraph-groups",
+  "status": 200,
+  "body": {
+    "value": [
+      {
+        "id": "entra-g-aks-admins",
+        "displayName": "AKS Cluster Admins",
+        "members": [{ "id": "entra-u-001" }],
+        "mappedCloudRoles": ["Azure Kubernetes Service Cluster Admin Role"]
+      }
+    ]
+  }
+}

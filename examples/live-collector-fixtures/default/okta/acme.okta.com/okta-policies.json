@@ -1,0 +1,24 @@
+{
+  "__kubecutFixture": true,
+  "provider": "okta",
+  "targetId": "acme.okta.com",
+  "endpointKey": "okta-policies",
+  "status": 200,
+  "body": [
+    {
+      "id": "00p-default-signon",
+      "name": "Default Okta Sign-On Policy",
+      "status": "ACTIVE",
+      "rules": [
+        {
+          "name": "Legacy Contractor Rule",
+          "actions": {
+            "signon": {
+              "requireFactor": false
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

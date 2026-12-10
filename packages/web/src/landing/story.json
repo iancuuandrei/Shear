@@ -1,0 +1,787 @@
+{
+ "source": "stores/acme-prod-eks.rl",
+ "cluster": "acme-prod-eks",
+ "baseline": {
+  "assets": 33,
+  "attackSteps": 43,
+  "paths": 17,
+  "exposure": 71.4,
+  "grade": "F",
+  "footholds": "5/7",
+  "relateMs": 22.22
+ },
+ "nodes": [
+  {
+   "id": "wl:edge/deployment/checkout-api",
+   "name": "checkout-api",
+   "kind": "Deployment",
+   "col": 1,
+   "tz": false
+  },
+  {
+   "id": "sa:edge/checkout-api-sa",
+   "name": "checkout-api-sa",
+   "kind": "ServiceAccount",
+   "col": 2,
+   "tz": false
+  },
+  {
+   "id": "cloud:arn:aws:iam::111122223333:role/eks-checkout-irsa",
+   "name": "eks-checkout-irsa",
+   "kind": "AWSRole",
+   "col": 4,
+   "tz": false
+  },
+  {
+   "id": "cloud:arn:aws:iam::111122223333:role/eks-platform-infra",
+   "name": "eks-platform-infra",
+   "kind": "AWSRole",
+   "col": 4,
+   "tz": false
+  },
+  {
+   "id": "tz:cloud-admin",
+   "name": "cloud-admin",
+   "kind": "CloudAdmin",
+   "col": 5,
+   "tz": true
+  },
+  {
+   "id": "entry:internet",
+   "name": "Internet",
+   "kind": "Internet",
+   "col": 0,
+   "tz": false
+  },
+  {
+   "id": "wl:edge/deployment/edge-gateway",
+   "name": "edge-gateway",
+   "kind": "Deployment",
+   "col": 1,
+   "tz": false
+  },
+  {
+   "id": "sa:edge/edge-gateway-sa",
+   "name": "edge-gateway-sa",
+   "kind": "ServiceAccount",
+   "col": 2,
+   "tz": false
+  },
+  {
+   "id": "clusterrole:pod-diagnostics-exec@platform-ci",
+   "name": "pod-diagnostics-exec (platform-ci)",
+   "kind": "ClusterRole",
+   "col": 3,
+   "tz": false
+  },
+  {
+   "id": "wl:platform-ci/deployment/release-deployer",
+   "name": "release-deployer",
+   "kind": "Deployment",
+   "col": 1,
+   "tz": false
+  },
+  {
+   "id": "sa:platform-ci/release-deployer-sa",
+   "name": "release-deployer-sa",
+   "kind": "ServiceAccount",
+   "col": 2,
+   "tz": false
+  },
+  {
+   "id": "clusterrole:release-rbac-operator@*",
+   "name": "release-rbac-operator",
+   "kind": "ClusterRole",
+   "col": 3,
+   "tz": false
+  },
+  {
+   "id": "tz:cluster-admin",
+   "name": "cluster-admin",
+   "kind": "ClusterAdmin",
+   "col": 5,
+   "tz": true
+  },
+  {
+   "id": "tz:cluster-secrets",
+   "name": "cluster-secrets",
+   "kind": "ClusterSecrets",
+   "col": 5,
+   "tz": true
+  },
+  {
+   "id": "cloud:arn:aws:iam::111122223333:role/eks-release-deployer",
+   "name": "eks-release-deployer",
+   "kind": "AWSRole",
+   "col": 4,
+   "tz": false
+  },
+  {
+   "id": "wl:observability/daemonset/fluent-bit-collector",
+   "name": "fluent-bit-collector",
+   "kind": "DaemonSet",
+   "col": 1,
+   "tz": false
+  },
+  {
+   "id": "node:eks-worker-prod-2",
+   "name": "eks-worker-prod-2",
+   "kind": "WorkerNode",
+   "col": 4,
+   "tz": false
+  },
+  {
+   "id": "tz:node-root",
+   "name": "node-root",
+   "kind": "NodeRoot",
+   "col": 5,
+   "tz": true
+  },
+  {
+   "id": "wl:platform-ci/deployment/ci-runner",
+   "name": "ci-runner",
+   "kind": "Deployment",
+   "col": 1,
+   "tz": false
+  },
+  {
+   "id": "sa:platform-ci/ci-runner-sa",
+   "name": "ci-runner-sa",
+   "kind": "ServiceAccount",
+   "col": 2,
+   "tz": false
+  },
+  {
+   "id": "role:ci-token-minter@platform-ci",
+   "name": "ci-token-minter",
+   "kind": "Role",
+   "col": 3,
+   "tz": false
+  },
+  {
+   "id": "node:eks-worker-prod-1",
+   "name": "eks-worker-prod-1",
+   "kind": "WorkerNode",
+   "col": 4,
+   "tz": false
+  },
+  {
+   "id": "secret:edge/gateway-legacy-token",
+   "name": "gateway-legacy-token",
+   "kind": "Secret",
+   "col": 2,
+   "tz": false
+  },
+  {
+   "id": "sa:edge/debug-relay-sa",
+   "name": "debug-relay-sa",
+   "kind": "ServiceAccount",
+   "col": 2,
+   "tz": false
+  }
+ ],
+ "edges": [
+  {
+   "id": "e12",
+   "from": "wl:edge/deployment/checkout-api",
+   "to": "sa:edge/checkout-api-sa",
+   "cut": "automount:edge/deployment/checkout-api",
+   "technique": "Mounted ServiceAccount Token"
+  },
+  {
+   "id": "e29",
+   "from": "sa:edge/checkout-api-sa",
+   "to": "cloud:arn:aws:iam::111122223333:role/eks-checkout-irsa",
+   "cut": "irsa:edge/checkout-api-sa",
+   "technique": "Kubernetes-to-Cloud Workload Identity (IRSA / WI)"
+  },
+  {
+   "id": "e6",
+   "from": "cloud:arn:aws:iam::111122223333:role/eks-checkout-irsa",
+   "to": "cloud:arn:aws:iam::111122223333:role/eks-platform-infra",
+   "cut": "cloud-assume:eks-checkout-irsa->eks-platform-infra",
+   "technique": "Cloud IAM Role Chaining (sts:AssumeRole)"
+  },
+  {
+   "id": "e7",
+   "from": "cloud:arn:aws:iam::111122223333:role/eks-platform-infra",
+   "to": "tz:cloud-admin",
+   "cut": "cloud-esc:eks-platform-infra:iam:attachrolepolicy",
+   "technique": "Cloud IAM Privilege Escalation (PassRole / Policy Mutation)"
+  },
+  {
+   "id": "e27",
+   "from": "entry:internet",
+   "to": "wl:edge/deployment/checkout-api",
+   "cut": "expose:svc/edge/checkout-public-lb",
+   "technique": "Internet Ingress / LoadBalancer Exposure"
+  },
+  {
+   "id": "e9",
+   "from": "wl:edge/deployment/edge-gateway",
+   "to": "sa:edge/edge-gateway-sa",
+   "cut": "automount:edge/deployment/edge-gateway",
+   "technique": "Mounted ServiceAccount Token"
+  },
+  {
+   "id": "e33",
+   "from": "sa:edge/edge-gateway-sa",
+   "to": "clusterrole:pod-diagnostics-exec@platform-ci",
+   "cut": "rb:platform-ci/edge-can-exec-ci",
+   "technique": "RBAC Role Binding"
+  },
+  {
+   "id": "e32",
+   "from": "clusterrole:pod-diagnostics-exec@platform-ci",
+   "to": "wl:platform-ci/deployment/release-deployer",
+   "cut": "rule:ClusterRole/pod-diagnostics-exec:pods-exec",
+   "technique": "Pod Exec Lateral Execution"
+  },
+  {
+   "id": "e17",
+   "from": "wl:platform-ci/deployment/release-deployer",
+   "to": "sa:platform-ci/release-deployer-sa",
+   "cut": "automount:platform-ci/deployment/release-deployer",
+   "technique": "Mounted ServiceAccount Token"
+  },
+  {
+   "id": "e43",
+   "from": "sa:platform-ci/release-deployer-sa",
+   "to": "clusterrole:release-rbac-operator@*",
+   "cut": "crb:release-deployer-rbac-binding",
+   "technique": "RBAC Role Binding"
+  },
+  {
+   "id": "e39",
+   "from": "clusterrole:release-rbac-operator@*",
+   "to": "tz:cluster-admin",
+   "cut": "rule:ClusterRole/release-rbac-operator:crb-mutate",
+   "technique": "ClusterRoleBinding / RoleBinding Mutation"
+  },
+  {
+   "id": "e40",
+   "from": "clusterrole:release-rbac-operator@*",
+   "to": "tz:cluster-secrets",
+   "cut": "rule:ClusterRole/release-rbac-operator:cluster-secrets-read",
+   "technique": "Cluster-Wide Secret Exfiltration"
+  },
+  {
+   "id": "e30",
+   "from": "sa:platform-ci/release-deployer-sa",
+   "to": "cloud:arn:aws:iam::111122223333:role/eks-release-deployer",
+   "cut": "irsa:platform-ci/release-deployer-sa",
+   "technique": "Kubernetes-to-Cloud Workload Identity (IRSA / WI)"
+  },
+  {
+   "id": "e8",
+   "from": "cloud:arn:aws:iam::111122223333:role/eks-release-deployer",
+   "to": "tz:cloud-admin",
+   "cut": "cloud-admin:eks-release-deployer",
+   "technique": "Cloud Account AdministratorAccess"
+  },
+  {
+   "id": "e28",
+   "from": "entry:internet",
+   "to": "wl:edge/deployment/edge-gateway",
+   "cut": "expose:ing/edge/public-api-ingress",
+   "technique": "Internet Ingress / LoadBalancer Exposure"
+  },
+  {
+   "id": "e26",
+   "from": "wl:observability/daemonset/fluent-bit-collector",
+   "to": "node:eks-worker-prod-2",
+   "cut": "harden:observability/fluent-bit-collector:hostPath:/run/containerd/containerd.sock",
+   "technique": "Container Runtime Socket Escape"
+  },
+  {
+   "id": "e4",
+   "from": "node:eks-worker-prod-2",
+   "to": "tz:node-root",
+   "cut": "node-iso:eks-worker-prod-2",
+   "technique": "Underlying Host Root Compromise"
+  },
+  {
+   "id": "e15",
+   "from": "wl:platform-ci/deployment/ci-runner",
+   "to": "sa:platform-ci/ci-runner-sa",
+   "cut": "automount:platform-ci/deployment/ci-runner",
+   "technique": "Mounted ServiceAccount Token"
+  },
+  {
+   "id": "e37",
+   "from": "sa:platform-ci/ci-runner-sa",
+   "to": "role:ci-token-minter@platform-ci",
+   "cut": "rb:platform-ci/ci-runner-mint-tokens",
+   "technique": "RBAC Role Binding"
+  },
+  {
+   "id": "e36",
+   "from": "role:ci-token-minter@platform-ci",
+   "to": "sa:platform-ci/release-deployer-sa",
+   "cut": "rule:Role/platform-ci/ci-token-minter:token-request",
+   "technique": "ServiceAccount TokenRequest Minting"
+  },
+  {
+   "id": "e24",
+   "from": "wl:observability/daemonset/fluent-bit-collector",
+   "to": "node:eks-worker-prod-1",
+   "cut": "harden:observability/fluent-bit-collector:hostPath:/run/containerd/containerd.sock",
+   "technique": "Container Runtime Socket Escape"
+  },
+  {
+   "id": "e18",
+   "from": "node:eks-worker-prod-1",
+   "to": "wl:platform-ci/deployment/release-deployer",
+   "cut": "node-pod:eks-worker-prod-1:wl:platform-ci/deployment/release-deployer",
+   "technique": "Node Compromise to Co-Located Workload"
+  },
+  {
+   "id": "e10",
+   "from": "wl:edge/deployment/edge-gateway",
+   "to": "secret:edge/gateway-legacy-token",
+   "cut": "mount-secret:edge/edge-gateway:gateway-legacy-token",
+   "technique": "Workload Secret Mount / Env Exposure"
+  },
+  {
+   "id": "e5",
+   "from": "secret:edge/gateway-legacy-token",
+   "to": "sa:edge/debug-relay-sa",
+   "cut": "secret-sa-token:edge/gateway-legacy-token",
+   "technique": "ServiceAccount Token Secret Extraction"
+  },
+  {
+   "id": "e34",
+   "from": "sa:edge/debug-relay-sa",
+   "to": "clusterrole:pod-diagnostics-exec@platform-ci",
+   "cut": "rb:platform-ci/edge-can-exec-ci",
+   "technique": "RBAC Role Binding"
+  }
+ ],
+ "livePaths": [
+  [
+   "e12",
+   "e29",
+   "e6",
+   "e7"
+  ],
+  [
+   "e27",
+   "e12",
+   "e29",
+   "e6",
+   "e7"
+  ],
+  [
+   "e9",
+   "e33",
+   "e32",
+   "e17",
+   "e43",
+   "e39"
+  ],
+  [
+   "e9",
+   "e33",
+   "e32",
+   "e17",
+   "e43",
+   "e40"
+  ],
+  [
+   "e9",
+   "e33",
+   "e32",
+   "e17",
+   "e30",
+   "e8"
+  ],
+  [
+   "e28",
+   "e9",
+   "e33",
+   "e32",
+   "e17",
+   "e43",
+   "e39"
+  ],
+  [
+   "e28",
+   "e9",
+   "e33",
+   "e32",
+   "e17",
+   "e43",
+   "e40"
+  ],
+  [
+   "e26",
+   "e4"
+  ],
+  [
+   "e17",
+   "e43",
+   "e39"
+  ],
+  [
+   "e17",
+   "e43",
+   "e40"
+  ],
+  [
+   "e17",
+   "e30",
+   "e8"
+  ],
+  [
+   "e15",
+   "e37",
+   "e36",
+   "e43",
+   "e39"
+  ],
+  [
+   "e24",
+   "e18",
+   "e17",
+   "e43",
+   "e39"
+  ],
+  [
+   "e15",
+   "e37",
+   "e36",
+   "e43",
+   "e40"
+  ],
+  [
+   "e24",
+   "e18",
+   "e17",
+   "e43",
+   "e40"
+  ],
+  [
+   "e15",
+   "e37",
+   "e36",
+   "e30",
+   "e8"
+  ],
+  [
+   "e24",
+   "e18",
+   "e17",
+   "e30",
+   "e8"
+  ]
+ ],
+ "story": {
+  "nodes": [
+   "entry:internet",
+   "wl:edge/deployment/edge-gateway",
+   "sa:edge/edge-gateway-sa",
+   "clusterrole:pod-diagnostics-exec@platform-ci",
+   "wl:platform-ci/deployment/release-deployer",
+   "sa:platform-ci/release-deployer-sa",
+   "clusterrole:release-rbac-operator@*",
+   "tz:cluster-admin"
+  ],
+  "edges": [
+   "e28",
+   "e9",
+   "e33",
+   "e32",
+   "e17",
+   "e43",
+   "e39"
+  ],
+  "hops": 7,
+  "target": "cluster-admin"
+ },
+ "decoy": {
+  "cutId": "automount:edge/deployment/edge-gateway",
+  "title": "Disable automountServiceAccountToken on edge/edge-gateway",
+  "edges": [
+   "e9"
+  ],
+  "pathsAfter": 17,
+  "exposureAfter": 71.4,
+  "grade": "F",
+  "detourCount": 5,
+  "detourNodes": [
+   "entry:internet",
+   "wl:edge/deployment/edge-gateway",
+   "secret:edge/gateway-legacy-token",
+   "sa:edge/debug-relay-sa",
+   "clusterrole:pod-diagnostics-exec@platform-ci",
+   "wl:platform-ci/deployment/release-deployer",
+   "sa:platform-ci/release-deployer-sa",
+   "clusterrole:release-rbac-operator@*",
+   "tz:cluster-admin"
+  ],
+  "detourEdges": [
+   "e28",
+   "e10",
+   "e5",
+   "e34",
+   "e32",
+   "e17",
+   "e43",
+   "e39"
+  ],
+  "newNodes": [
+   "secret:edge/gateway-legacy-token",
+   "sa:edge/debug-relay-sa"
+  ],
+  "livePaths": [
+   [
+    "e12",
+    "e29",
+    "e6",
+    "e7"
+   ],
+   [
+    "e27",
+    "e12",
+    "e29",
+    "e6",
+    "e7"
+   ],
+   [
+    "e10",
+    "e5",
+    "e34",
+    "e32",
+    "e17",
+    "e43",
+    "e39"
+   ],
+   [
+    "e10",
+    "e5",
+    "e34",
+    "e32",
+    "e17",
+    "e43",
+    "e40"
+   ],
+   [
+    "e10",
+    "e5",
+    "e34",
+    "e32",
+    "e17",
+    "e30",
+    "e8"
+   ],
+   [
+    "e28",
+    "e10",
+    "e5",
+    "e34",
+    "e32",
+    "e17",
+    "e43",
+    "e39"
+   ],
+   [
+    "e28",
+    "e10",
+    "e5",
+    "e34",
+    "e32",
+    "e17",
+    "e43",
+    "e40"
+   ],
+   [
+    "e26",
+    "e4"
+   ],
+   [
+    "e17",
+    "e43",
+    "e39"
+   ],
+   [
+    "e17",
+    "e43",
+    "e40"
+   ],
+   [
+    "e17",
+    "e30",
+    "e8"
+   ],
+   [
+    "e15",
+    "e37",
+    "e36",
+    "e43",
+    "e39"
+   ],
+   [
+    "e24",
+    "e18",
+    "e17",
+    "e43",
+    "e39"
+   ],
+   [
+    "e15",
+    "e37",
+    "e36",
+    "e43",
+    "e40"
+   ],
+   [
+    "e24",
+    "e18",
+    "e17",
+    "e43",
+    "e40"
+   ],
+   [
+    "e15",
+    "e37",
+    "e36",
+    "e30",
+    "e8"
+   ],
+   [
+    "e24",
+    "e18",
+    "e17",
+    "e30",
+    "e8"
+   ]
+  ]
+ },
+ "plan": [
+  {
+   "cutId": "crb:release-deployer-rbac-binding",
+   "title": "Remove or narrow ClusterRoleBinding/release-deployer-rbac-binding",
+   "file": "acme-prod-eks.yaml:382",
+   "edges": [
+    "e43"
+   ],
+   "pathsAfter": 7,
+   "exposureAfter": 71.4,
+   "grade": "F",
+   "livePaths": [
+    [
+     "e12",
+     "e29",
+     "e6",
+     "e7"
+    ],
+    [
+     "e27",
+     "e12",
+     "e29",
+     "e6",
+     "e7"
+    ],
+    [
+     "e9",
+     "e33",
+     "e32",
+     "e17",
+     "e30",
+     "e8"
+    ],
+    [
+     "e26",
+     "e4"
+    ],
+    [
+     "e17",
+     "e30",
+     "e8"
+    ],
+    [
+     "e15",
+     "e37",
+     "e36",
+     "e30",
+     "e8"
+    ],
+    [
+     "e24",
+     "e18",
+     "e17",
+     "e30",
+     "e8"
+    ]
+   ]
+  },
+  {
+   "cutId": "cloud-admin:eks-release-deployer",
+   "title": "Replace admin privileges on eks-release-deployer with scoped policy",
+   "file": "acme-prod-eks.yaml:448",
+   "edges": [
+    "e8"
+   ],
+   "pathsAfter": 4,
+   "exposureAfter": 28.6,
+   "grade": "F",
+   "livePaths": [
+    [
+     "e12",
+     "e29",
+     "e6",
+     "e7"
+    ],
+    [
+     "e27",
+     "e12",
+     "e29",
+     "e6",
+     "e7"
+    ],
+    [
+     "e26",
+     "e4"
+    ],
+    [
+     "e26",
+     "e13",
+     "e12",
+     "e29",
+     "e6",
+     "e7"
+    ]
+   ]
+  },
+  {
+   "cutId": "cloud-esc:eks-platform-infra:iam:attachrolepolicy",
+   "title": "Strip iam:AttachRolePolicy from Cloud IAM role eks-platform-infra",
+   "file": "acme-prod-eks.yaml:436",
+   "edges": [
+    "e7"
+   ],
+   "pathsAfter": 1,
+   "exposureAfter": 14.3,
+   "grade": "D",
+   "livePaths": [
+    [
+     "e26",
+     "e4"
+    ]
+   ]
+  },
+  {
+   "cutId": "harden:observability/fluent-bit-collector:hostPath:/run/containerd/containerd.sock",
+   "title": "Remove hostPath mount \"/run/containerd/containerd.sock\" from observability/fluent-bit-collector",
+   "file": "acme-prod-eks.yaml:291",
+   "edges": [
+    "e26",
+    "e24"
+   ],
+   "pathsAfter": 0,
+   "exposureAfter": 0,
+   "grade": "A",
+   "livePaths": []
+  }
+ ]
+}

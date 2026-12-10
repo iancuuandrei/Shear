@@ -1,0 +1,12 @@
+{
+  "__kubecutFixture": true,
+  "provider": "github",
+  "targetId": "acme-corp",
+  "endpointKey": "repo-payments-api-wf-deploy.yml",
+  "status": 200,
+  "body": {
+    "name": "deploy.yml",
+    "encoding": "utf8",
+    "content": "name: Deploy Payments\non:\n  pull_request_target:\n    types: [opened, synchronize]\npermissions:\n  id-token: write\n  contents: write\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n        with:\n          ref: ${{ github.event.pull_request.head.sha }}\n      - uses: aws-actions/configure-aws-credentials@v4\n        with:\n          role-to-assume: arn:aws:iam::111122223333:role/github-deploy-role\n          aws-region: us-east-1\n      - run: npm ci && npm run deploy\n"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "__kubecutFixture": true,
+  "provider": "azure",
+  "targetId": "sub-prod-001",
+  "endpointKey": "msgraph-users",
+  "status": 200,
+  "body": {
+    "value": [
+      {
+        "id": "entra-u-001",
+        "displayName": "Alex Ops",
+        "userPrincipalName": "alex.ops@acme.io",
+        "mail": "alex.ops@acme.io",
+        "accountEnabled": true,
+        "mfaEnrolled": false,
+        "phishingResistantMfa": false,
+        "isSuperAdmin": false
+      }
+    ]
+  }
+}

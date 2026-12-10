@@ -1,0 +1,24 @@
+{
+  "name": "shear-demo-video",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Remotion source for the Shear hackathon demo video. Every figure is read from benchmarks/results and the shear CLI.",
+  "scripts": {
+    "data": "node scripts/extract-data.mjs",
+    "studio": "remotion studio",
+    "still": "remotion still ShearDemo",
+    "render": "remotion render ShearDemo ../out/shear-demo.mp4 --codec h264 --crf 16",
+    "deck": "node scripts/deck.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/google-fonts": "4.0.548",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}

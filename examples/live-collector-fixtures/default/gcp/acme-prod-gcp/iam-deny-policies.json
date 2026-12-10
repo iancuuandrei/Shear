@@ -1,0 +1,24 @@
+{
+  "__kubecutFixture": true,
+  "provider": "gcp",
+  "targetId": "acme-prod-gcp",
+  "endpointKey": "iam-deny-policies",
+  "status": 200,
+  "body": {
+    "policies": [
+      {
+        "uid": "deny-sa-key-creation-001",
+        "displayName": "DenyServiceAccountKeyCreation",
+        "rules": [
+          {
+            "denyRule": {
+              "deniedPrincipals": ["principalSet://goog/public:all"],
+              "exceptionPrincipals": ["principal://iam.googleapis.com/projects/acme-prod-gcp/serviceAccounts/breakglass@acme-prod-gcp.iam.gserviceaccount.com"],
+              "deniedPermissions": ["iam.googleapis.com/serviceAccountKeys.create"]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "generatedAt": "2026-12-01T22:50:05.701Z",
+  "methodology": "apples-to-apples-v2-offline-fair-security-only",
+  "totalWallSeconds": 132.39,
+  "environment": {
+    "node": "v25.9.0",
+    "platform": "win32-x64",
+    "kevCatalogSize": 1810,
+    "epssScoresLoaded": 414463
+  },
+  "protocols": {
+    "f1CveAlertReductionAndReachability": {
+      "realSnapshotSummary": {
+        "imagesScanned": 45,
+        "imagesFailed": 0,
+        "totalPackages": 35756,
+        "totalTrivyFindings": 2681,
+        "totalGrypeMatches": 10745,
+        "totalCompressedKb": 10060.4,
+        "elapsedSeconds": 3.8
+      },
+      "comparators": [
+        {
+          "policy": "Raw Aqua Trivy v0.77.0 (All CVEs)",
+          "real18ImageRawTrivyAlerts": 2681,
+          "real18ImagePrioritized": 2681,
+          "real18ImageAlertReductionPct": 0,
+          "labeled60Pairs": {
+            "total": 60,
+            "correct": 20,
+            "accuracyPct": 33.3,
+            "precisionPct": 33.3,
+            "recallPct": 100,
+            "f1Pct": 50,
+            "tp": 20,
+            "tn": 0,
+            "fp": 40,
+            "fn": 0
+          }
+        },
+        {
+          "policy": "Flat CVSS >= 7.0 (High + Critical)",
+          "real18ImageRawTrivyAlerts": 2681,
+          "real18ImagePrioritized": 1191,
+          "real18ImageAlertReductionPct": 55.6,
+          "labeled60Pairs": {
+            "total": 60,
+            "correct": 20,
+            "accuracyPct": 33.3,
+            "precisionPct": 33.3,
+            "recallPct": 100,
+            "f1Pct": 50,
+            "tp": 20,
+            "tn": 0,
+            "fp": 40,
+            "fn": 0
+          }
+        },
+        {
+          "policy": "Flat CVSS >= 9.0 (Critical Only)",
+          "real18ImageRawTrivyAlerts": 2681,
+          "real18ImagePrioritized": 135,
+          "real18ImageAlertReductionPct": 95,
+          "labeled60Pairs": {
+            "total": 60,
+            "correct": 28,
+            "accuracyPct": 46.7,
+            "precisionPct": 36.4,
+            "recallPct": 80,
+            "f1Pct": 50,
+            "tp": 16,
+            "tn": 12,
+            "fp": 28,
+            "fn": 4
+          }
+        },
+        {
+          "policy": "Flat Fixable + Critical (Trivy --ignore-unfixed / Kubescape --only-fixable)",
+          "real18ImageRawTrivyAlerts": 2681,
+          "real18ImagePrioritized": 128,
+          "real18ImageAlertReductionPct": 95.2,
+          "labeled60Pairs": {
+            "total": 60,
+            "correct": 20,
+            "accuracyPct": 33.3,
+            "precisionPct": 22.2,
+            "recallPct": 40,
+            "f1Pct": 28.6,
+            "tp": 8,
+            "tn": 12,
+            "fp": 28,
+            "fn": 12
+          }
+        },
+        {
+          "policy": "Flat CISA KEV-Only (Kubescape --fail-on-kev)",
+          "real18ImageRawTrivyAlerts": 2681,
+          "real18ImagePrioritized": 2,
+          "real18ImageAlertReductionPct": 99.9,
+          "labeled60Pairs": {
+            "total": 60,
+            "correct": 38,
+            "accuracyPct": 63.3,
+            "precisionPct": 47.1,
+            "recallPct": 80,
+            "f1Pct": 59.3,
+            "tp": 16,
+            "tn": 22,
+            "fp": 18,
+            "fn": 4
+          }
+        },
+        {
+          "policy": "Flat EPSS >= 0.10 (Kubescape --epss-threshold 0.10)",
+          "real18ImageRawTrivyAlerts": 2681,
+          "real18ImagePrioritized": 13,
+          "real18ImageAlertReductionPct": 99.5,
+          "labeled60Pairs": {
+            "total": 60,
+            "correct": 38,
+            "accuracyPct": 63.3,
+            "precisionPct": 47.4,
+            "recallPct": 90,
+            "f1Pct": 62.1,
+            "tp": 18,
+            "tn": 20,
+            "fp": 20,
+            "fn": 2
+          }
+        },
+        {
+          "policy": "Flat EPSS >= 0.50 (Kubescape --epss-threshold 0.50)",
+          "real18ImageRawTrivyAlerts": 2681,
+          "real18ImagePrioritized": 7,
+          "real18ImageAlertReductionPct": 99.7,
+          "labeled60Pairs": {
+            "total": 60,
+            "correct": 37,
+            "accuracyPct": 61.7,
+            "precisionPct": 45.2,
+            "recallPct": 70,
+            "f1Pct": 54.9,
+            "tp": 14,
+            "tn": 23,
+            "fp": 17,
+            "fn": 6
+          }
+        },
+        {
+          "policy": "KubeCut v2 Graph Reachability (4-Gate SBOM + VEX + Exposure + Tier Zero)",
+          "real18ImageRawTrivyAlerts": 2681,
+          "real18ImagePrioritized": 54,
+          "real18ImageAlertReductionPct": 98,
+          "labeled60Pairs": {
+            "total": 60,
+            "correct": 60,
+            "accuracyPct": 100,
+            "precisionPct": 100,
+            "recallPct": 100,
+            "f1Pct": 100,
+            "tp": 20,
+            "tn": 40,
+            "fp": 0,
+            "fn": 0
+          },
+          "real18ImageQueryMs": 2.976
+        }
+      ]
+    },
+    "f2ZeroDayVirtualPatching": {
+      "totalUnpatchableScenarios": 12,
+      "tools": {
+        "kubecutV2MvccVirtualPatch": {
+          "solvedToZero": 12,
+          "successPct": 100,
+          "catchesDiamondDetours": true
+        },
+        "trivyIgnoreUnfixed": {
+          "solvedToZero": 0,
+          "successPct": 0,
+          "note": "Suppresses or cannot remediate CVEs with FixedVersion=\"\""
+        },
+        "grypeOnlyFixed": {
+          "solvedToZero": 0,
+          "successPct": 0,
+          "note": "Suppresses or cannot remediate CVEs with empty fix.versions"
+        },
+        "kubescapeOnlyFixable": {
+          "solvedToZero": 0,
+          "successPct": 0,
+          "note": "No static counterfactual architectural virtual-patch solver"
+        },
+        "naiveSingleCutHeuristic": {
+          "solvedToZero": 7,
+          "successPct": 58.3,
+          "catchesDiamondDetours": false
+        }
+      }
+    },
+    "f3CicdSupplyChain": {
+      "f3aWorkflowOnlyHomeTurf": {
+        "totalWorkflows": 30,
+        "tools": {
+          "kubecutV2": {
+            "total": 30,
+            "correct": 29,
+            "accuracyPct": 96.7,
+            "precisionPct": 100,
+            "recallPct": 95,
+            "f1Pct": 97.4,
+            "tp": 19,
+            "tn": 10,
+            "fp": 0,
+            "fn": 1,
+            "cliColdMs": 385.9
+          },
+          "zizmorV1_33High": {
+            "total": 30,
+            "correct": 27,
+            "accuracyPct": 90,
+            "precisionPct": 94.7,
+            "recallPct": 90,
+            "f1Pct": 92.3,
+            "tp": 18,
+            "tn": 9,
+            "fp": 1,
+            "fn": 2,
+            "cliColdMs": 1065.4
+          },
+          "zizmorV1_33Regular": {
+            "total": 30,
+            "correct": 25,
+            "accuracyPct": 83.3,
+            "precisionPct": 82.6,
+            "recallPct": 95,
+            "f1Pct": 88.4,
+            "tp": 19,
+            "tn": 6,
+            "fp": 4,
+            "fn": 1,
+            "cliColdMs": 219.6
+          },
+          "actionlintV1_7": {
+            "total": 30,
+            "correct": 20,
+            "accuracyPct": 66.7,
+            "precisionPct": 100,
+            "recallPct": 50,
+            "f1Pct": 66.7,
+            "tp": 10,
+            "tn": 10,
+            "fp": 0,
+            "fn": 10,
+            "cliColdMs": 771.8
+          }
+        }
+      },
+      "f3bCrossPlaneSupplyChain20": {
+        "note": "Workflow-only linters (zizmor, actionlint) do not model AWS OIDC trust policies, ArgoCD AppProject, Flux ServiceAccounts, or K8s RBAC graphs.",
+        "kubecutV2": {
+          "total": 20,
+          "correct": 20,
+          "accuracyPct": 100,
+          "precisionPct": 100,
+          "recallPct": 100,
+          "f1Pct": 100,
+          "tp": 10,
+          "tn": 10,
+          "fp": 0,
+          "fn": 0
+        },
+        "zizmorCrossPlaneSupport": false,
+        "actionlintCrossPlaneSupport": false
+      }
+    },
+    "f5PipelineColdLatency": {
+      "imagesBenchmarked": 45,
+      "totalPackages": 35756,
+      "trivyOfflineSbomScanMs": 6205.5,
+      "grypeOfflineSbomScanMs": 120419.2,
+      "kubecutV2ColdCliGraphAuditMs": 678.4,
+      "combinedTrivyPlusKubecutMs": 6883.9,
+      "kubecutOverheadOverTrivyPct": 10.9,
+      "combinedGrypePlusKubecutMs": 121097.6,
+      "kubecutOverheadOverGrypePct": 0.6
+    }
+  }
+}

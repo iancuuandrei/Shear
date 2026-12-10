@@ -1,0 +1,6 @@
+{
+  "sha": "watch-e03",
+  "author": "feature-dev@acme.io",
+  "timestamp": "2026-03-01T10:30:00Z",
+  "message": "Enable SA token automount on public-api (live Tier-Zero takeover M*=0)"
+}

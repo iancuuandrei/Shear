@@ -1,0 +1,1468 @@
+{
+  "generatedAt": "2026-12-01T21:10:53.216Z",
+  "generatorVersions": {
+    "syft": "Application:   syft | Version:       1.57.2",
+    "trivy": "Version: 0.77.0",
+    "grype": "Application:         grype | Version:             0.122.1"
+  },
+  "databaseTimestamps": {
+    "trivyDbUpdatedAt": "2026-12-01T19:01:25.410722442Z",
+    "trivyDbVersion": 2,
+    "grypeDbBuilt": "2026-12-01T06:28:10Z",
+    "grypeDbSchema": "v6.1.10"
+  },
+  "summary": {
+    "imagesScanned": 45,
+    "imagesFailed": 0,
+    "totalPackages": 35756,
+    "totalTrivyFindings": 2681,
+    "totalGrypeMatches": 10745,
+    "totalCompressedKb": 10060.4,
+    "elapsedSeconds": 3.8
+  },
+  "snapshots": [
+    {
+      "slug": "boa-frontend",
+      "stack": "bank-of-anthos",
+      "workloadHint": "frontend",
+      "image": "us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/frontend:v0.6.11@sha256:5746f018f3d85475e25b8283bf8fb476e2501196bbe71e3ce144527e7280e7ae",
+      "resolvedDigest": "sha256:5746f018f3d85475e25b8283bf8fb476e2501196bbe71e3ce144527e7280e7ae",
+      "packages": 1220,
+      "files": {
+        "cyclonedx": "boa-frontend.cdx.json.gz",
+        "trivy": "boa-frontend.trivy.json.gz",
+        "grype": "boa-frontend.grype.json.gz",
+        "spdx": "boa-frontend.spdx.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 133948,
+        "trivy": 99114,
+        "grype": 217673,
+        "spdx": 214186
+      },
+      "cdxSha256": "c8abeebd0c697b52",
+      "trivy": {
+        "findings": 85,
+        "uniqueCves": 85,
+        "highCrit": 16,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 566,
+        "uniqueCves": 233,
+        "highCrit": 183,
+        "kevHits": []
+      }
+    },
+    {
+      "slug": "boa-userservice",
+      "stack": "bank-of-anthos",
+      "workloadHint": "userservice",
+      "image": "us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/userservice:v0.6.11@sha256:4fcd6638b5ba9ac29096e83ea04f4ff280d1c66874908c7e1156337cad459dc0",
+      "resolvedDigest": "sha256:4fcd6638b5ba9ac29096e83ea04f4ff280d1c66874908c7e1156337cad459dc0",
+      "packages": 1306,
+      "files": {
+        "cyclonedx": "boa-userservice.cdx.json.gz",
+        "trivy": "boa-userservice.trivy.json.gz",
+        "grype": "boa-userservice.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 144557,
+        "trivy": 101002,
+        "grype": 217679
+      },
+      "cdxSha256": "20984edb2a7f0176",
+      "trivy": {
+        "findings": 85,
+        "uniqueCves": 85,
+        "highCrit": 16,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 566,
+        "uniqueCves": 233,
+        "highCrit": 183,
+        "kevHits": []
+      }
+    },
+    {
+      "slug": "boa-balancereader",
+      "stack": "bank-of-anthos",
+      "workloadHint": "balancereader",
+      "image": "us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/balancereader:v0.6.11@sha256:42a51d724d0537a5214b653d63c00fd60eb9d8ee0df3f396716c9e47262ae1ee",
+      "resolvedDigest": "sha256:42a51d724d0537a5214b653d63c00fd60eb9d8ee0df3f396716c9e47262ae1ee",
+      "packages": 1929,
+      "files": {
+        "cyclonedx": "boa-balancereader.cdx.json.gz",
+        "trivy": "boa-balancereader.trivy.json.gz",
+        "grype": "boa-balancereader.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 157060,
+        "trivy": 29048,
+        "grype": 147260
+      },
+      "cdxSha256": "d9311e42c96aa7fc",
+      "trivy": {
+        "findings": 26,
+        "uniqueCves": 26,
+        "highCrit": 20,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 301,
+        "uniqueCves": 242,
+        "highCrit": 138,
+        "kevHits": [
+          "CVE-2025-27363",
+          "CVE-2026-111497"
+        ]
+      }
+    },
+    {
+      "slug": "boa-ledgerwriter",
+      "stack": "bank-of-anthos",
+      "workloadHint": "ledgerwriter",
+      "image": "us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/ledgerwriter:v0.6.11@sha256:b66efed587c295788369459898e7ae5a5e15150c3fcd782170c19a8c4b31059d",
+      "resolvedDigest": "sha256:b66efed587c295788369459898e7ae5a5e15150c3fcd782170c19a8c4b31059d",
+      "packages": 1939,
+      "files": {
+        "cyclonedx": "boa-ledgerwriter.cdx.json.gz",
+        "trivy": "boa-ledgerwriter.trivy.json.gz",
+        "grype": "boa-ledgerwriter.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 158192,
+        "trivy": 29334,
+        "grype": 147900
+      },
+      "cdxSha256": "9d9d4e498263b588",
+      "trivy": {
+        "findings": 26,
+        "uniqueCves": 26,
+        "highCrit": 20,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 301,
+        "uniqueCves": 242,
+        "highCrit": 138,
+        "kevHits": [
+          "CVE-2025-27363",
+          "CVE-2026-111497"
+        ]
+      }
+    },
+    {
+      "slug": "boa-accounts-db",
+      "stack": "bank-of-anthos",
+      "workloadHint": "accounts-db",
+      "image": "us-central1-docker.pkg.dev/bank-of-anthos-ci/bank-of-anthos/accounts-db:v0.6.11@sha256:e86d6533bcd05bf9e4d7d495bf03b0a5ca571f526f3a419572b6df2c7913d588",
+      "resolvedDigest": "sha256:e86d6533bcd05bf9e4d7d495bf03b0a5ca571f526f3a419572b6df2c7913d588",
+      "packages": 871,
+      "files": {
+        "cyclonedx": "boa-accounts-db.cdx.json.gz",
+        "trivy": "boa-accounts-db.trivy.json.gz",
+        "grype": "boa-accounts-db.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 68100,
+        "trivy": 40406,
+        "grype": 93201
+      },
+      "cdxSha256": "73796335831f8673",
+      "trivy": {
+        "findings": 83,
+        "uniqueCves": 83,
+        "highCrit": 38,
+        "kevHits": [
+          "CVE-2026-125350"
+        ]
+      },
+      "grype": {
+        "matches": 228,
+        "uniqueCves": 190,
+        "highCrit": 141,
+        "kevHits": [
+          "CVE-2026-125350"
+        ]
+      }
+    },
+    {
+      "slug": "ob-frontend",
+      "stack": "online-boutique",
+      "workloadHint": "frontend",
+      "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/frontend:v0.10.7",
+      "resolvedDigest": "sha256:e1cbd4561d3c9d27497dc0e8b1c12da194c4bf2ea82648f58bf38f073698f483",
+      "packages": 75,
+      "files": {
+        "cyclonedx": "ob-frontend.cdx.json.gz",
+        "trivy": "ob-frontend.trivy.json.gz",
+        "grype": "ob-frontend.grype.json.gz",
+        "spdx": "ob-frontend.spdx.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 9818,
+        "trivy": 16224,
+        "grype": 11135,
+        "spdx": 10879
+      },
+      "cdxSha256": "9e2cd594e684e14c",
+      "trivy": {
+        "findings": 28,
+        "uniqueCves": 22,
+        "highCrit": 6,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 28,
+        "uniqueCves": 22,
+        "highCrit": 19,
+        "kevHits": []
+      }
+    },
+    {
+      "slug": "ob-checkoutservice",
+      "stack": "online-boutique",
+      "workloadHint": "checkoutservice",
+      "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/checkoutservice:v0.10.7",
+      "resolvedDigest": "sha256:f0e72ff7b438dd2e8776fb142d5132cfa5ba02c523466f1491270c576412d33f",
+      "packages": 69,
+      "files": {
+        "cyclonedx": "ob-checkoutservice.cdx.json.gz",
+        "trivy": "ob-checkoutservice.trivy.json.gz",
+        "grype": "ob-checkoutservice.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 8981,
+        "trivy": 15827,
+        "grype": 11141
+      },
+      "cdxSha256": "83f64fb565408602",
+      "trivy": {
+        "findings": 28,
+        "uniqueCves": 22,
+        "highCrit": 6,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 28,
+        "uniqueCves": 22,
+        "highCrit": 19,
+        "kevHits": []
+      }
+    },
+    {
+      "slug": "ob-adservice",
+      "stack": "online-boutique",
+      "workloadHint": "adservice",
+      "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/adservice:v0.10.7",
+      "resolvedDigest": "sha256:7b26b5ea1a6472ca62b3c20c6f6ac12dd1fbcf18ba596a2c174982bcccdfc0c8",
+      "packages": 1351,
+      "files": {
+        "cyclonedx": "ob-adservice.cdx.json.gz",
+        "trivy": "ob-adservice.trivy.json.gz",
+        "grype": "ob-adservice.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 111856,
+        "trivy": 33608,
+        "grype": 72823
+      },
+      "cdxSha256": "0e49be7d1594f648",
+      "trivy": {
+        "findings": 31,
+        "uniqueCves": 31,
+        "highCrit": 11,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 206,
+        "uniqueCves": 120,
+        "highCrit": 98,
+        "kevHits": [
+          "CVE-2026-111497"
+        ]
+      }
+    },
+    {
+      "slug": "ob-currencyservice",
+      "stack": "online-boutique",
+      "workloadHint": "currencyservice",
+      "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/currencyservice:v0.10.7",
+      "resolvedDigest": "sha256:c581681bbf9abec8563e520aac3f3dbe3e7498853b6eb263193bc80c87e42f74",
+      "packages": 952,
+      "files": {
+        "cyclonedx": "ob-currencyservice.cdx.json.gz",
+        "trivy": "ob-currencyservice.trivy.json.gz",
+        "grype": "ob-currencyservice.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 99959,
+        "trivy": 58324,
+        "grype": 84627
+      },
+      "cdxSha256": "c27c590950ed5f9b",
+      "trivy": {
+        "findings": 73,
+        "uniqueCves": 70,
+        "highCrit": 36,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 163,
+        "uniqueCves": 120,
+        "highCrit": 88,
+        "kevHits": [
+          "CVE-2026-111497"
+        ]
+      }
+    },
+    {
+      "slug": "ob-paymentservice",
+      "stack": "online-boutique",
+      "workloadHint": "paymentservice",
+      "image": "us-central1-docker.pkg.dev/online-boutique-ci/microservices-demo/paymentservice:v0.10.7",
+      "resolvedDigest": "sha256:e1ff27c553f7e0c31f4a10f1950ec0ee34cd41d77dd819b1fcfa139273891602",
+      "packages": 878,
+      "files": {
+        "cyclonedx": "ob-paymentservice.cdx.json.gz",
+        "trivy": "ob-paymentservice.trivy.json.gz",
+        "grype": "ob-paymentservice.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 90674,
+        "trivy": 56504,
+        "grype": 84551
+      },
+      "cdxSha256": "9b0608275de44e0b",
+      "trivy": {
+        "findings": 73,
+        "uniqueCves": 70,
+        "highCrit": 36,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 163,
+        "uniqueCves": 119,
+        "highCrit": 87,
+        "kevHits": [
+          "CVE-2026-111497"
+        ]
+      }
+    },
+    {
+      "slug": "ob-redis-alpine",
+      "stack": "online-boutique",
+      "workloadHint": "redis-cart",
+      "image": "redis:alpine",
+      "resolvedDigest": "sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483",
+      "packages": 714,
+      "files": {
+        "cyclonedx": "ob-redis-alpine.cdx.json.gz",
+        "trivy": "ob-redis-alpine.trivy.json.gz",
+        "grype": "ob-redis-alpine.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 50831,
+        "trivy": 2565,
+        "grype": 14650
+      },
+      "cdxSha256": "075bf0faece7a7d6",
+      "trivy": {
+        "findings": 1,
+        "uniqueCves": 1,
+        "highCrit": 0,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 28,
+        "uniqueCves": 14,
+        "highCrit": 18,
+        "kevHits": []
+      }
+    },
+    {
+      "slug": "juice-shop",
+      "stack": "juice-shop",
+      "workloadHint": "juice-shop",
+      "image": "bkimminich/juice-shop:v17.1.1",
+      "resolvedDigest": "sha256:9e437b456e444ff001d1663e4f6f05c796fe02f1058dd2651d6791a15b43dfeb",
+      "packages": 2436,
+      "files": {
+        "cyclonedx": "juice-shop.cdx.json.gz",
+        "trivy": "juice-shop.trivy.json.gz",
+        "grype": "juice-shop.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 241877,
+        "trivy": 246357,
+        "grype": 235650
+      },
+      "cdxSha256": "e11074180b00b72c",
+      "trivy": {
+        "findings": 325,
+        "uniqueCves": 282,
+        "highCrit": 174,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 546,
+        "uniqueCves": 331,
+        "highCrit": 331,
+        "kevHits": [
+          "CVE-2026-111497"
+        ]
+      }
+    },
+    {
+      "slug": "ingress-nginx-v1.11.0",
+      "stack": "cncf-production",
+      "workloadHint": "ingress-nginx-controller",
+      "image": "registry.k8s.io/ingress-nginx/controller:v1.11.0",
+      "resolvedDigest": "sha256:a886e56d532d1388c77c8340261149d974370edca1093af4c97a96fb1467cb39",
+      "packages": 1245,
+      "files": {
+        "cyclonedx": "ingress-nginx-v1.11.0.cdx.json.gz",
+        "trivy": "ingress-nginx-v1.11.0.trivy.json.gz",
+        "grype": "ingress-nginx-v1.11.0.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 112455,
+        "trivy": 96657,
+        "grype": 175518
+      },
+      "cdxSha256": "47380d48b95a38cf",
+      "trivy": {
+        "findings": 153,
+        "uniqueCves": 145,
+        "highCrit": 60,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 535,
+        "uniqueCves": 250,
+        "highCrit": 305,
+        "kevHits": [
+          "CVE-2026-111497"
+        ]
+      }
+    },
+    {
+      "slug": "argocd-v2.12.0",
+      "stack": "cncf-production",
+      "workloadHint": "argocd-application-controller",
+      "image": "quay.io/argoproj/argocd:v2.12.0",
+      "resolvedDigest": "sha256:3eb03fb533e5152ef3b4b57e6d8a5294963a3afe1cf5a6ee0459bce93fd309f7",
+      "packages": 1096,
+      "files": {
+        "cyclonedx": "argocd-v2.12.0.cdx.json.gz",
+        "trivy": "argocd-v2.12.0.trivy.json.gz",
+        "grype": "argocd-v2.12.0.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 112097,
+        "trivy": 323243,
+        "grype": 521404
+      },
+      "cdxSha256": "eb3927ae12c9d847",
+      "trivy": {
+        "findings": 530,
+        "uniqueCves": 317,
+        "highCrit": 175,
+        "kevHits": [
+          "CVE-2025-48384"
+        ]
+      },
+      "grype": {
+        "matches": 1410,
+        "uniqueCves": 642,
+        "highCrit": 312,
+        "kevHits": [
+          "CVE-2025-48384",
+          "CVE-2026-111497"
+        ]
+      }
+    },
+    {
+      "slug": "flux-helm-controller",
+      "stack": "cncf-production",
+      "workloadHint": "helm-controller",
+      "image": "ghcr.io/fluxcd/helm-controller:v1.7.2",
+      "resolvedDigest": "sha256:cc944eff709767f9a4d22de6b52dfa330f872962465868ed7787320b056b84f8",
+      "packages": 430,
+      "files": {
+        "cyclonedx": "flux-helm-controller.cdx.json.gz",
+        "trivy": "flux-helm-controller.trivy.json.gz",
+        "grype": "flux-helm-controller.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 49522,
+        "trivy": 18361,
+        "grype": 17121
+      },
+      "cdxSha256": "a148d757b4ab8ef6",
+      "trivy": {
+        "findings": 5,
+        "uniqueCves": 5,
+        "highCrit": 1,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 31,
+        "uniqueCves": 17,
+        "highCrit": 20,
+        "kevHits": []
+      }
+    },
+    {
+      "slug": "istio-bookinfo-productpage",
+      "stack": "cncf-production",
+      "workloadHint": "productpage-v1",
+      "image": "docker.io/istio/examples-bookinfo-productpage-v1:1.20.3",
+      "resolvedDigest": "sha256:1e339866b782d22b063539d19c87b4682291c889e67c3d4abdea947bef917958",
+      "packages": 716,
+      "files": {
+        "cyclonedx": "istio-bookinfo-productpage.cdx.json.gz",
+        "trivy": "istio-bookinfo-productpage.trivy.json.gz",
+        "grype": "istio-bookinfo-productpage.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 76986,
+        "trivy": 97839,
+        "grype": 287360
+      },
+      "cdxSha256": "78a6f8cc80c15d7e",
+      "trivy": {
+        "findings": 126,
+        "uniqueCves": 126,
+        "highCrit": 25,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 673,
+        "uniqueCves": 353,
+        "highCrit": 226,
+        "kevHits": []
+      }
+    },
+    {
+      "slug": "fluent-bit-1.5",
+      "stack": "cncf-production",
+      "workloadHint": "fluent-bit",
+      "image": "fluent/fluent-bit:1.5",
+      "resolvedDigest": "sha256:41448b59d60226f8a7c7d613b0e72505e8463591dc7e4a1f224db0e660f89728",
+      "packages": 32,
+      "files": {
+        "cyclonedx": "fluent-bit-1.5.cdx.json.gz",
+        "trivy": "fluent-bit-1.5.trivy.json.gz",
+        "grype": "fluent-bit-1.5.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 3861,
+        "trivy": 28663,
+        "grype": 85358
+      },
+      "cdxSha256": "d04f5a086095a364",
+      "trivy": {
+        "findings": 33,
+        "uniqueCves": 33,
+        "highCrit": 11,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 167,
+        "uniqueCves": 107,
+        "highCrit": 87,
+        "kevHits": []
+      }
+    },
+    {
+      "slug": "cloudnative-pg-1.27.4",
+      "stack": "cncf-production",
+      "workloadHint": "cnpg-controller-manager",
+      "image": "ghcr.io/cloudnative-pg/cloudnative-pg:1.27.4",
+      "resolvedDigest": "sha256:e817c165bd1f6edc69a9d75e34d2f39d4e44c4c8b891b2cd74016ca048608e85",
+      "packages": 203,
+      "files": {
+        "cyclonedx": "cloudnative-pg-1.27.4.cdx.json.gz",
+        "trivy": "cloudnative-pg-1.27.4.trivy.json.gz",
+        "grype": "cloudnative-pg-1.27.4.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 18221,
+        "trivy": 46227,
+        "grype": 33950
+      },
+      "cdxSha256": "ab033e7cbc447250",
+      "trivy": {
+        "findings": 73,
+        "uniqueCves": 65,
+        "highCrit": 40,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 140,
+        "uniqueCves": 62,
+        "highCrit": 94,
+        "kevHits": []
+      }
+    },
+    {
+      "slug": "otel-checkout",
+      "stack": "otel-demo",
+      "workloadHint": "otel-checkout",
+      "image": "ghcr.io/open-telemetry/demo:3.1.0-checkout",
+      "resolvedDigest": "sha256:d4448ff541290fc57cca71d4bfd35d522959edf62a8bb55158467583f9fad4e2",
+      "packages": 103,
+      "files": {
+        "cyclonedx": "otel-checkout.cdx.json.gz",
+        "trivy": "otel-checkout.trivy.json.gz",
+        "grype": "otel-checkout.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 13188,
+        "trivy": 24711,
+        "grype": 14798
+      },
+      "cdxSha256": "93bebad61b8209b4",
+      "trivy": {
+        "findings": 48,
+        "uniqueCves": 26,
+        "highCrit": 11,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 53,
+        "uniqueCves": 24,
+        "highCrit": 36,
+        "kevHits": []
+      }
+    },
+    {
+      "slug": "otel-frontend-proxy",
+      "stack": "otel-demo",
+      "workloadHint": "otel-frontend-proxy",
+      "image": "ghcr.io/open-telemetry/demo:3.1.0-frontend-proxy",
+      "resolvedDigest": "sha256:fd4da88bfeaadd9437a4ee00f708e129a9eedb9c48874cea8e94b034983280a1",
+      "packages": 494,
+      "files": {
+        "cyclonedx": "otel-frontend-proxy.cdx.json.gz",
+        "trivy": "otel-frontend-proxy.trivy.json.gz",
+        "grype": "otel-frontend-proxy.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 47790,
+        "trivy": 26707,
+        "grype": 161306
+      },
+      "cdxSha256": "fed2ac65cb242c16",
+      "trivy": {
+        "findings": 19,
+        "uniqueCves": 19,
+        "highCrit": 2,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 375,
+        "uniqueCves": 206,
+        "highCrit": 53,
+        "kevHits": []
+      }
+    },
+    {
+      "slug": "otel-frontend",
+      "stack": "otel-demo",
+      "workloadHint": "otel-frontend",
+      "image": "ghcr.io/open-telemetry/demo:3.1.0-frontend",
+      "resolvedDigest": "sha256:28358db4620686eda30dfabfc770b9ff0db73819ebac0895064271b446110289",
+      "packages": 918,
+      "files": {
+        "cyclonedx": "otel-frontend.cdx.json.gz",
+        "trivy": "otel-frontend.trivy.json.gz",
+        "grype": "otel-frontend.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 94200,
+        "trivy": 43120,
+        "grype": 88698
+      },
+      "cdxSha256": "dc11aa3323cd17d5",
+      "trivy": {
+        "findings": 39,
+        "uniqueCves": 39,
+        "highCrit": 13,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 163,
+        "uniqueCves": 118,
+        "highCrit": 54,
+        "kevHits": [
+          "CVE-2026-111497"
+        ]
+      }
+    },
+    {
+      "slug": "otel-product-catalog",
+      "stack": "otel-demo",
+      "workloadHint": "otel-product-catalog",
+      "image": "ghcr.io/open-telemetry/demo:3.1.0-product-catalog",
+      "resolvedDigest": "sha256:7578cbf65fa4f0fc68e077e4f299ecccaa31d9778d407e41ab5973d247fd4b8e",
+      "packages": 108,
+      "files": {
+        "cyclonedx": "otel-product-catalog.cdx.json.gz",
+        "trivy": "otel-product-catalog.trivy.json.gz",
+        "grype": "otel-product-catalog.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 13518,
+        "trivy": 24515,
+        "grype": 13688
+      },
+      "cdxSha256": "d9bac57a5c1816e6",
+      "trivy": {
+        "findings": 47,
+        "uniqueCves": 25,
+        "highCrit": 11,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 51,
+        "uniqueCves": 22,
+        "highCrit": 35,
+        "kevHits": []
+      }
+    },
+    {
+      "slug": "otel-recommendation",
+      "stack": "otel-demo",
+      "workloadHint": "otel-recommendation",
+      "image": "ghcr.io/open-telemetry/demo:3.1.0-recommendation",
+      "resolvedDigest": "sha256:9dd7d7c320d2794a87c78cf534892519dace661a9022eb2cad5de1b75d994c18",
+      "packages": 1050,
+      "files": {
+        "cyclonedx": "otel-recommendation.cdx.json.gz",
+        "trivy": "otel-recommendation.trivy.json.gz",
+        "grype": "otel-recommendation.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 87438,
+        "trivy": 8908,
+        "grype": 50178
+      },
+      "cdxSha256": "85db62111d263783",
+      "trivy": {
+        "findings": 6,
+        "uniqueCves": 6,
+        "highCrit": 2,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 97,
+        "uniqueCves": 69,
+        "highCrit": 44,
+        "kevHits": []
+      }
+    },
+    {
+      "slug": "otel-ad",
+      "stack": "otel-demo",
+      "workloadHint": "otel-ad",
+      "image": "ghcr.io/open-telemetry/demo:3.1.0-ad",
+      "resolvedDigest": "sha256:dfd7a4697116d7f961f2c6e8be1bd187f2af7555d6d4138c016097921d7c7ed0",
+      "packages": 1017,
+      "files": {
+        "cyclonedx": "otel-ad.cdx.json.gz",
+        "trivy": "otel-ad.trivy.json.gz",
+        "grype": "otel-ad.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 95671,
+        "trivy": 85980,
+        "grype": 290749
+      },
+      "cdxSha256": "fc81d67c453dcd5c",
+      "trivy": {
+        "findings": 91,
+        "uniqueCves": 87,
+        "highCrit": 13,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 688,
+        "uniqueCves": 365,
+        "highCrit": 80,
+        "kevHits": [
+          "CVE-2026-111497"
+        ]
+      }
+    },
+    {
+      "slug": "otel-payment",
+      "stack": "otel-demo",
+      "workloadHint": "otel-payment",
+      "image": "ghcr.io/open-telemetry/demo:3.1.0-payment",
+      "resolvedDigest": "sha256:10d6bd20d8a00abe7705d553ab23a4f35e29b2816ab021049e63e89d07cc9192",
+      "packages": 626,
+      "files": {
+        "cyclonedx": "otel-payment.cdx.json.gz",
+        "trivy": "otel-payment.trivy.json.gz",
+        "grype": "otel-payment.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 58626,
+        "trivy": 25216,
+        "grype": 87165
+      },
+      "cdxSha256": "326d4d9388185c99",
+      "trivy": {
+        "findings": 23,
+        "uniqueCves": 16,
+        "highCrit": 5,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 156,
+        "uniqueCves": 126,
+        "highCrit": 56,
+        "kevHits": [
+          "CVE-2026-111497"
+        ]
+      }
+    },
+    {
+      "slug": "otel-email",
+      "stack": "otel-demo",
+      "workloadHint": "otel-email",
+      "image": "ghcr.io/open-telemetry/demo:3.1.0-email",
+      "resolvedDigest": "sha256:bd7754c1e0986f892b86ed6ab9067a372640d342ff8eee2074bedb61c649ce71",
+      "packages": 450,
+      "files": {
+        "cyclonedx": "otel-email.cdx.json.gz",
+        "trivy": "otel-email.trivy.json.gz",
+        "grype": "otel-email.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 52440,
+        "trivy": 32980,
+        "grype": 64070
+      },
+      "cdxSha256": "54a031d9613100a2",
+      "trivy": {
+        "findings": 36,
+        "uniqueCves": 36,
+        "highCrit": 11,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 132,
+        "uniqueCves": 79,
+        "highCrit": 79,
+        "kevHits": [
+          "CVE-2026-97229"
+        ]
+      }
+    },
+    {
+      "slug": "otel-fraud-detection",
+      "stack": "otel-demo",
+      "workloadHint": "otel-fraud-detection",
+      "image": "ghcr.io/open-telemetry/demo:3.1.0-fraud-detection",
+      "resolvedDigest": "sha256:a07ee694304b23e3e4e1ca9bdaa7a02e3eb30d1805d87dfe95e7ea31cd3aa703",
+      "packages": 261,
+      "files": {
+        "cyclonedx": "otel-fraud-detection.cdx.json.gz",
+        "trivy": "otel-fraud-detection.trivy.json.gz",
+        "grype": "otel-fraud-detection.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 30863,
+        "trivy": 18756,
+        "grype": 114229
+      },
+      "cdxSha256": "9ab10c75a14b5254",
+      "trivy": {
+        "findings": 20,
+        "uniqueCves": 20,
+        "highCrit": 8,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 291,
+        "uniqueCves": 213,
+        "highCrit": 81,
+        "kevHits": [
+          "CVE-2026-111497"
+        ]
+      }
+    },
+    {
+      "slug": "otel-quote",
+      "stack": "otel-demo",
+      "workloadHint": "otel-quote",
+      "image": "ghcr.io/open-telemetry/demo:3.1.0-quote",
+      "resolvedDigest": "sha256:e0b1ab3784fdbf0112521d3c5c733643f1cefa4eef5f592f845977465400181e",
+      "packages": 393,
+      "files": {
+        "cyclonedx": "otel-quote.cdx.json.gz",
+        "trivy": "otel-quote.trivy.json.gz",
+        "grype": "otel-quote.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 40803,
+        "trivy": 31003,
+        "grype": 68938
+      },
+      "cdxSha256": "1568d42bdfab3ac3",
+      "trivy": {
+        "findings": 58,
+        "uniqueCves": 58,
+        "highCrit": 11,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 209,
+        "uniqueCves": 122,
+        "highCrit": 136,
+        "kevHits": [
+          "CVE-2026-109618",
+          "CVE-2026-109619",
+          "CVE-2026-111497"
+        ]
+      }
+    },
+    {
+      "slug": "otel-cart",
+      "stack": "otel-demo",
+      "workloadHint": "otel-cart",
+      "image": "ghcr.io/open-telemetry/demo:3.1.0-cart",
+      "resolvedDigest": "sha256:17c881cf29af5032e47d3dbd677afb132cbde66aad6355c7c2af8a6dbfc80581",
+      "packages": 156,
+      "files": {
+        "cyclonedx": "otel-cart.cdx.json.gz",
+        "trivy": "otel-cart.trivy.json.gz",
+        "grype": "otel-cart.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 17456,
+        "trivy": 18243,
+        "grype": 36536
+      },
+      "cdxSha256": "30831a21d598114c",
+      "trivy": {
+        "findings": 29,
+        "uniqueCves": 24,
+        "highCrit": 9,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 82,
+        "uniqueCves": 49,
+        "highCrit": 48,
+        "kevHits": []
+      }
+    },
+    {
+      "slug": "otel-shipping",
+      "stack": "otel-demo",
+      "workloadHint": "otel-shipping",
+      "image": "ghcr.io/open-telemetry/demo:3.1.0-shipping",
+      "resolvedDigest": "sha256:7130dba0e77e90575b3f04fa8be39182cffe05f39df586a6620e9d221ee31e77",
+      "packages": 60,
+      "files": {
+        "cyclonedx": "otel-shipping.cdx.json.gz",
+        "trivy": "otel-shipping.trivy.json.gz",
+        "grype": "otel-shipping.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 7491,
+        "trivy": 5725,
+        "grype": 56337
+      },
+      "cdxSha256": "f762292480c12baf",
+      "trivy": {
+        "findings": 9,
+        "uniqueCves": 9,
+        "highCrit": 1,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 111,
+        "uniqueCves": 66,
+        "highCrit": 32,
+        "kevHits": []
+      }
+    },
+    {
+      "slug": "otel-collector-contrib",
+      "stack": "cncf-observability",
+      "workloadHint": "otel-collector",
+      "image": "ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib:0.166.0",
+      "resolvedDigest": "sha256:3e18fe04181de50bdd72e23ad4a4d6214b54351e63d496f1c58127cc4541ad7f",
+      "packages": 1096,
+      "files": {
+        "cyclonedx": "otel-collector-contrib.cdx.json.gz",
+        "trivy": "otel-collector-contrib.trivy.json.gz",
+        "grype": "otel-collector-contrib.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 131704,
+        "trivy": 70031,
+        "grype": 2249
+      },
+      "cdxSha256": "80eef5478c3496db",
+      "trivy": {
+        "findings": 0,
+        "uniqueCves": 0,
+        "highCrit": 0,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 0,
+        "uniqueCves": 0,
+        "highCrit": 0,
+        "kevHits": []
+      }
+    },
+    {
+      "slug": "otel-flagd",
+      "stack": "cncf-observability",
+      "workloadHint": "flagd",
+      "image": "ghcr.io/open-feature/flagd:v0.19.0",
+      "resolvedDigest": "sha256:ff8a3331927805db001af431d27580a404e3dbcdcc1b94426984c46f7564d808",
+      "packages": 218,
+      "files": {
+        "cyclonedx": "otel-flagd.cdx.json.gz",
+        "trivy": "otel-flagd.trivy.json.gz",
+        "grype": "otel-flagd.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 27565,
+        "trivy": 22286,
+        "grype": 9583
+      },
+      "cdxSha256": "135afb8f5a8894aa",
+      "trivy": {
+        "findings": 19,
+        "uniqueCves": 19,
+        "highCrit": 5,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 19,
+        "uniqueCves": 19,
+        "highCrit": 13,
+        "kevHits": []
+      }
+    },
+    {
+      "slug": "prometheus-3.16",
+      "stack": "cncf-observability",
+      "workloadHint": "prometheus-server",
+      "image": "quay.io/prometheus/prometheus:v3.16.0",
+      "resolvedDigest": "sha256:9332054523223e2ddc18d8101799d54a4a8d823b030c53216f063a6c117773cd",
+      "packages": 446,
+      "files": {
+        "cyclonedx": "prometheus-3.16.cdx.json.gz",
+        "trivy": "prometheus-3.16.trivy.json.gz",
+        "grype": "prometheus-3.16.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 38997,
+        "trivy": 27816,
+        "grype": 5723
+      },
+      "cdxSha256": "011f004095ecb129",
+      "trivy": {
+        "findings": 7,
+        "uniqueCves": 7,
+        "highCrit": 2,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 11,
+        "uniqueCves": 7,
+        "highCrit": 5,
+        "kevHits": []
+      }
+    },
+    {
+      "slug": "jaeger-2.23",
+      "stack": "cncf-observability",
+      "workloadHint": "jaeger-collector",
+      "image": "quay.io/jaegertracing/jaeger:2.23.0",
+      "resolvedDigest": "sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e",
+      "packages": 430,
+      "files": {
+        "cyclonedx": "jaeger-2.23.cdx.json.gz",
+        "trivy": "jaeger-2.23.trivy.json.gz",
+        "grype": "jaeger-2.23.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 51381,
+        "trivy": 29896,
+        "grype": 33185
+      },
+      "cdxSha256": "2a1dedb66189f7a3",
+      "trivy": {
+        "findings": 10,
+        "uniqueCves": 10,
+        "highCrit": 3,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 63,
+        "uniqueCves": 35,
+        "highCrit": 32,
+        "kevHits": [
+          "CVE-2026-111497"
+        ]
+      }
+    },
+    {
+      "slug": "valkey-9.2-alpine",
+      "stack": "cncf-data",
+      "workloadHint": "valkey-cart",
+      "image": "ghcr.io/valkey-io/valkey:9.2.1-alpine3.24",
+      "resolvedDigest": "sha256:3ad5a213cb1bc2fd4a113c89b6248a88655a6bf1dda69519d04e03cd3e3d2742",
+      "packages": 716,
+      "files": {
+        "cyclonedx": "valkey-9.2-alpine.cdx.json.gz",
+        "trivy": "valkey-9.2-alpine.trivy.json.gz",
+        "grype": "valkey-9.2-alpine.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 51072,
+        "trivy": 5525,
+        "grype": 10847
+      },
+      "cdxSha256": "b840d9e3911b4554",
+      "trivy": {
+        "findings": 4,
+        "uniqueCves": 4,
+        "highCrit": 1,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 25,
+        "uniqueCves": 9,
+        "highCrit": 16,
+        "kevHits": []
+      }
+    },
+    {
+      "slug": "postgres-19",
+      "stack": "cncf-data",
+      "workloadHint": "postgres-primary",
+      "image": "docker.io/library/postgres:19.0-alpine",
+      "resolvedDigest": "sha256:cac45fb483caee3668946088a1c0532db89d5285c28dbfeac889b4068296e06f",
+      "packages": 889,
+      "files": {
+        "cyclonedx": "postgres-19.cdx.json.gz",
+        "trivy": "postgres-19.trivy.json.gz",
+        "grype": "postgres-19.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 71003,
+        "trivy": 37893,
+        "grype": 38576
+      },
+      "cdxSha256": "e7df16246011e077",
+      "trivy": {
+        "findings": 75,
+        "uniqueCves": 75,
+        "highCrit": 33,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 91,
+        "uniqueCves": 82,
+        "highCrit": 52,
+        "kevHits": []
+      }
+    },
+    {
+      "slug": "istio-pilot",
+      "stack": "service-mesh",
+      "workloadHint": "istiod",
+      "image": "docker.io/istio/pilot:1.31.4",
+      "resolvedDigest": "sha256:4adbb158444f033f11d6814b9c85ff3d13a7f5714cf27cbc64461e4d7d876ddf",
+      "packages": 840,
+      "files": {
+        "cyclonedx": "istio-pilot.cdx.json.gz",
+        "trivy": "istio-pilot.trivy.json.gz",
+        "grype": "istio-pilot.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 85781,
+        "trivy": 37141,
+        "grype": 146576
+      },
+      "cdxSha256": "5505d774c8b431f4",
+      "trivy": {
+        "findings": 16,
+        "uniqueCves": 16,
+        "highCrit": 5,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 376,
+        "uniqueCves": 217,
+        "highCrit": 69,
+        "kevHits": []
+      }
+    },
+    {
+      "slug": "istio-proxyv2",
+      "stack": "service-mesh",
+      "workloadHint": "istio-proxy",
+      "image": "docker.io/istio/proxyv2:1.31.4",
+      "resolvedDigest": "sha256:04f0f4a8d494f17ae6c67ee400194f646f90460a220811acaaedafb0c332dd1d",
+      "packages": 777,
+      "files": {
+        "cyclonedx": "istio-proxyv2.cdx.json.gz",
+        "trivy": "istio-proxyv2.trivy.json.gz",
+        "grype": "istio-proxyv2.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 78089,
+        "trivy": 32730,
+        "grype": 146554
+      },
+      "cdxSha256": "4ae92a5dc195c4c4",
+      "trivy": {
+        "findings": 16,
+        "uniqueCves": 16,
+        "highCrit": 5,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 376,
+        "uniqueCves": 217,
+        "highCrit": 69,
+        "kevHits": []
+      }
+    },
+    {
+      "slug": "grafana-13.3",
+      "stack": "cncf-observability",
+      "workloadHint": "grafana",
+      "image": "docker.io/grafana/grafana:13.3.2",
+      "resolvedDigest": "sha256:81556409ba48b2b922e0adb69a2511337d8ba7578f11962eefa6149a2d815101",
+      "packages": 2741,
+      "files": {
+        "cyclonedx": "grafana-13.3.cdx.json.gz",
+        "trivy": "grafana-13.3.trivy.json.gz",
+        "grype": "grafana-13.3.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 205100,
+        "trivy": 98566,
+        "grype": 31421
+      },
+      "cdxSha256": "842d98920f1a3a45",
+      "trivy": {
+        "findings": 39,
+        "uniqueCves": 24,
+        "highCrit": 11,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 95,
+        "uniqueCves": 37,
+        "highCrit": 47,
+        "kevHits": []
+      }
+    },
+    {
+      "slug": "cilium-agent",
+      "stack": "service-mesh",
+      "workloadHint": "cilium-agent",
+      "image": "quay.io/cilium/cilium:v1.19.11",
+      "resolvedDigest": "sha256:645cc6f3bca651f48255c08aa235581ff39129c158c4d12af5f656e19995ca63",
+      "packages": 1409,
+      "files": {
+        "cyclonedx": "cilium-agent.cdx.json.gz",
+        "trivy": "cilium-agent.trivy.json.gz",
+        "grype": "cilium-agent.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 97489,
+        "trivy": 57898,
+        "grype": 111505
+      },
+      "cdxSha256": "7d4acce21109fdcf",
+      "trivy": {
+        "findings": 24,
+        "uniqueCves": 24,
+        "highCrit": 2,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 251,
+        "uniqueCves": 143,
+        "highCrit": 47,
+        "kevHits": []
+      }
+    },
+    {
+      "slug": "envoy-proxy",
+      "stack": "service-mesh",
+      "workloadHint": "envoy-gateway",
+      "image": "docker.io/envoyproxy/envoy:v1.39.6",
+      "resolvedDigest": "sha256:1fde8efee875e4e4f6a39a90fe49d9338e1caacce5762034ef9fb4bbb9ad6aed",
+      "packages": 488,
+      "files": {
+        "cyclonedx": "envoy-proxy.cdx.json.gz",
+        "trivy": "envoy-proxy.trivy.json.gz",
+        "grype": "envoy-proxy.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 46936,
+        "trivy": 15820,
+        "grype": 140726
+      },
+      "cdxSha256": "b0b0ec6c917d69cf",
+      "trivy": {
+        "findings": 6,
+        "uniqueCves": 6,
+        "highCrit": 1,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 311,
+        "uniqueCves": 191,
+        "highCrit": 51,
+        "kevHits": []
+      }
+    },
+    {
+      "slug": "coredns",
+      "stack": "cncf-production",
+      "workloadHint": "coredns",
+      "image": "registry.k8s.io/coredns/coredns:v1.14.7",
+      "resolvedDigest": "sha256:7efd3c635b03efd68c4e8398fc45f0d993d0e9ab016f72c1cefb0fd6d01aa286",
+      "packages": 212,
+      "files": {
+        "cyclonedx": "coredns.cdx.json.gz",
+        "trivy": "coredns.trivy.json.gz",
+        "grype": "coredns.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 27468,
+        "trivy": 37176,
+        "grype": 16406
+      },
+      "cdxSha256": "fb71e44b56079b90",
+      "trivy": {
+        "findings": 53,
+        "uniqueCves": 48,
+        "highCrit": 23,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 36,
+        "uniqueCves": 31,
+        "highCrit": 27,
+        "kevHits": []
+      }
+    },
+    {
+      "slug": "kyverno",
+      "stack": "cncf-production",
+      "workloadHint": "kyverno-admission-controller",
+      "image": "ghcr.io/kyverno/kyverno:v1.20.0",
+      "resolvedDigest": "sha256:9de49c5416ea536f00a205527197ac048abdf32c5a75d633cd9afff8928f359d",
+      "packages": 939,
+      "files": {
+        "cyclonedx": "kyverno.cdx.json.gz",
+        "trivy": "kyverno.trivy.json.gz",
+        "grype": "kyverno.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 80246,
+        "trivy": 24179,
+        "grype": 6600
+      },
+      "cdxSha256": "419ac2b7852785f9",
+      "trivy": {
+        "findings": 6,
+        "uniqueCves": 6,
+        "highCrit": 2,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 7,
+        "uniqueCves": 7,
+        "highCrit": 2,
+        "kevHits": []
+      }
+    },
+    {
+      "slug": "cert-manager-controller",
+      "stack": "cncf-production",
+      "workloadHint": "cert-manager-controller",
+      "image": "quay.io/jetstack/cert-manager-controller:v1.20.5",
+      "resolvedDigest": "sha256:62df7490e10bc668edc34d4083a5439b4b684073eb78ddadf58cf35e655d8298",
+      "packages": 193,
+      "files": {
+        "cyclonedx": "cert-manager-controller.cdx.json.gz",
+        "trivy": "cert-manager-controller.trivy.json.gz",
+        "grype": "cert-manager-controller.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 24756,
+        "trivy": 14523,
+        "grype": 5328
+      },
+      "cdxSha256": "457a69f9fce804ce",
+      "trivy": {
+        "findings": 4,
+        "uniqueCves": 3,
+        "highCrit": 0,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 5,
+        "uniqueCves": 4,
+        "highCrit": 0,
+        "kevHits": []
+      }
+    },
+    {
+      "slug": "ingress-nginx-v1.11.5",
+      "stack": "cncf-production",
+      "workloadHint": "ingress-nginx-controller-patched",
+      "image": "registry.k8s.io/ingress-nginx/controller:v1.11.5",
+      "resolvedDigest": "sha256:a1cbad75b0a7098bf9325132794dddf9eef917e8a7fe246749a4cea7ff6f01eb",
+      "packages": 1264,
+      "files": {
+        "cyclonedx": "ingress-nginx-v1.11.5.cdx.json.gz",
+        "trivy": "ingress-nginx-v1.11.5.trivy.json.gz",
+        "grype": "ingress-nginx-v1.11.5.grype.json.gz"
+      },
+      "bytesGz": {
+        "cyclonedx": 114370,
+        "trivy": 123152,
+        "grype": 205611
+      },
+      "cdxSha256": "0171c78ef0742ccf",
+      "trivy": {
+        "findings": 193,
+        "uniqueCves": 186,
+        "highCrit": 72,
+        "kevHits": []
+      },
+      "grype": {
+        "matches": 591,
+        "uniqueCves": 275,
+        "highCrit": 341,
+        "kevHits": [
+          "CVE-2026-111497"
+        ]
+      }
+    }
+  ],
+  "failures": []
+}

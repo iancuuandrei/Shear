@@ -1,0 +1,44 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&family=Hanken+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:#111214;color:#f4f4f0;font:15px/1.5 Geist,sans-serif}
+nav{display:flex;align-items:center;gap:28px;height:64px;padding:0 56px;border-bottom:1px solid #24272d}
+.logo{font:700 19px 'Hanken Grotesk';letter-spacing:-.03em;display:flex;gap:8px;align-items:center}
+.logo i{width:20px;height:20px;border-radius:50% 0 50% 50%;background:#f4f4f0;display:block}
+nav a{color:#828692;font-size:14px}nav .sp{flex:1}
+.btn{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:7px;font-weight:600;font-size:14px;border:1px solid #33363e}
+.pri{background:#f4f4f0;color:#111214;border-color:#f4f4f0}
+header{padding:48px 56px 28px;display:flex;justify-content:space-between;align-items:flex-end}
+h1{font:700 60px/1.02 'Hanken Grotesk';letter-spacing:-.04em;max-width:760px}
+.wrap{display:grid;grid-template-columns:1fr 340px;gap:28px;margin:0 56px}
+table{width:100%;border-collapse:collapse;font:14px Geist}
+th{font-weight:500;color:#828692;text-align:left;padding:10px 12px;border-bottom:1px solid #33363e;font-size:13px}
+td{padding:13px 12px;border-bottom:1px solid #24272d;font-weight:500}
+td.m{font-family:'Geist Mono'}
+.cl td{color:#5c606a}.cl .s{color:#4cc38a}
+.dt td{background:rgba(229,163,64,.08)}.dt .s{color:#e5a340}
+.s{font-weight:600}
+.pass{border:1px solid #33363e;border-radius:12px;background:#16181b;padding:22px}
+.pass small{color:#828692;font-size:13px}
+.pass h3{font:700 22px/1.2 'Hanken Grotesk';margin:6px 0 10px}
+.pass code{font:12px 'Geist Mono';color:#828692}
+.pass .big{font:700 44px 'Hanken Grotesk';margin-top:26px;border-top:1px dashed #33363e;padding-top:18px}
+.pass .big span{color:#828692;font-size:20px}
+</style></head><body>
+<nav><span class="logo"><i></i>Shear</span><a>How it works</a><a>Proof</a><a>Docs</a><span class="sp"></span><a>GitHub</a><span class="btn pri">Open the demo</span></nav>
+<header><h1>Seventeen ways in. Four changes close them all.</h1><div><span class="btn pri">Open the live demo</span> <span class="btn">View on GitHub</span></div></header>
+<div class="wrap">
+<table><tr><th>From</th><th>To</th><th>Steps</th><th>Via</th><th>Status</th></tr>
+<tr><td>Internet</td><td>cluster-admin</td><td class="m">7</td><td>edge-gateway</td><td class="s">Open</td></tr>
+<tr class="dt"><td>edge-gateway</td><td>cluster-admin</td><td class="m">7</td><td>gateway-legacy-token</td><td class="s">Detour</td></tr>
+<tr><td>checkout-api</td><td>cloud-admin</td><td class="m">4</td><td>eks-platform-infra</td><td class="s">Open</td></tr>
+<tr class="cl"><td>release-deployer</td><td>cluster-admin</td><td class="m">3</td><td>release-rbac-operator</td><td class="s">Closed</td></tr>
+<tr><td>ci-runner</td><td>cluster-admin</td><td class="m">5</td><td>ci-token-minter</td><td class="s">Open</td></tr>
+<tr class="cl"><td>fluent-bit-collector</td><td>node-root</td><td class="m">2</td><td>eks-worker-prod-2</td><td class="s">Closed</td></tr>
+<tr><td>Internet</td><td>cloud-admin</td><td class="m">5</td><td>checkout-api</td><td class="s">Open</td></tr>
+</table>
+<div class="pass"><small>Fix 2 of 4</small><h3>Replace admin privileges on eks-release-deployer</h3><code>acme-prod-eks.yaml:448</code><div class="big">28.6% <span>from 71.4%</span></div></div>
+</div>
+</body></html>

@@ -1,0 +1,17 @@
+{
+  "__kubecutFixture": true,
+  "provider": "aws",
+  "targetId": "111122223333",
+  "endpointKey": "org-scp-p-scp-deny-iam-esc",
+  "status": 200,
+  "body": {
+    "Policy": {
+      "PolicySummary": {
+        "Id": "p-scp-deny-iam-esc",
+        "Name": "DenyIamEscalationSCP",
+        "Type": "SERVICE_CONTROL_POLICY"
+      },
+      "Content": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"DenyIamSelfEscalation\",\"Effect\":\"Deny\",\"Action\":[\"iam:AttachRolePolicy\",\"iam:PutRolePolicy\",\"organizations:*\"],\"Resource\":\"*\"}]}"
+    }
+  }
+}

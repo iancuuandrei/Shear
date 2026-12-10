@@ -1,0 +1,24 @@
+{
+  "__kubecutFixture": true,
+  "provider": "aws",
+  "targetId": "111122223333",
+  "endpointKey": "eks-cluster-acme-prod-eks",
+  "status": 200,
+  "body": {
+    "cluster": {
+      "name": "acme-prod-eks",
+      "version": "1.31",
+      "roleArn": "arn:aws:iam::111122223333:role/eks-control-plane-role",
+      "resourcesVpcConfig": {
+        "endpointPublicAccess": true,
+        "endpointPrivateAccess": true,
+        "publicAccessCidrs": ["0.0.0.0/0"]
+      },
+      "identity": {
+        "oidc": {
+          "issuer": "https://oidc.eks.us-east-1.amazonaws.com/id/EXAMPLED539D4633E53DE1B716D3041E"
+        }
+      }
+    }
+  }
+}

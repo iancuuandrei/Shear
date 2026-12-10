@@ -1,0 +1,17 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+.relate/
+*.tmp.rl
+coverage/
+.bench-tools/
+.bench-cache/
+
+
+# Demo video renders and raw captures
+video/out/
+.demo-capture/
+
+# npm publish staging (scripts/stage-npm.mjs)
+.npm-stage/

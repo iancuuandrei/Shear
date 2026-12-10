@@ -1,0 +1,17 @@
+{
+  "__kubecutFixture": true,
+  "provider": "k8s",
+  "targetId": "prod-eks",
+  "endpointKey": "services",
+  "status": 200,
+  "body": {
+    "apiVersion": "v1",
+    "kind": "ServiceList",
+    "items": [
+      {
+        "metadata": { "name": "public-api-lb", "namespace": "prod" },
+        "spec": { "type": "LoadBalancer", "selector": { "app": "public-api" } }
+      }
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+{"time":"2026-12-01T18:40:12.401Z","rule":"Read sensitive file untrusted","priority":"Warning","output_fields":{"k8s.ns.name":"prod","k8s.pod.name":"legacy-admin-pod-1a2b","fd.name":"/var/run/secrets/kubernetes.io/serviceaccount/token","proc.cmdline":"curl https://kubernetes.default.svc/api/v1/secrets"}}
+{"time":"2026-12-01T18:40:19.882Z","rule":"Launch Privileged Container","priority":"Critical","output_fields":{"k8s.ns.name":"ops","k8s.pod.name":"debug-priv-daemon-9x1z","container.privileged":true,"proc.cmdline":"nsenter --target 1 --mount"}}

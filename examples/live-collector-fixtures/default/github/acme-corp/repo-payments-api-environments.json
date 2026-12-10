@@ -1,0 +1,15 @@
+{
+  "__kubecutFixture": true,
+  "provider": "github",
+  "targetId": "acme-corp",
+  "endpointKey": "repo-payments-api-environments",
+  "status": 200,
+  "body": {
+    "environments": [
+      {
+        "name": "production",
+        "protection_rules": [{ "type": "required_reviewers" }]
+      }
+    ]
+  }
+}

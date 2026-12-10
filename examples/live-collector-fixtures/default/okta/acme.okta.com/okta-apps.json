@@ -1,0 +1,27 @@
+{
+  "__kubecutFixture": true,
+  "provider": "okta",
+  "targetId": "acme.okta.com",
+  "endpointKey": "okta-apps",
+  "status": 200,
+  "body": [
+    {
+      "id": "0oa-aws-sso",
+      "label": "Amazon Web Services SSO",
+      "appKind": "aws-sso",
+      "assignedGroupIds": ["00g-k8s-admins"],
+      "targetRoles": ["arn:aws:iam::111122223333:role/eks-api-role"],
+      "requiresMfa": false,
+      "requiresPhishingResistantMfa": false
+    },
+    {
+      "id": "0oa-k8s-oidc",
+      "label": "Prod EKS OIDC",
+      "appKind": "k8s-oidc",
+      "assignedGroupIds": ["00g-k8s-admins"],
+      "targetK8sGroup": "okta-k8s-admins",
+      "requiresMfa": false,
+      "requiresPhishingResistantMfa": false
+    }
+  ]
+}

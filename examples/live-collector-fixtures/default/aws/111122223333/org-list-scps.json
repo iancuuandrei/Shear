@@ -1,0 +1,16 @@
+{
+  "__kubecutFixture": true,
+  "provider": "aws",
+  "targetId": "111122223333",
+  "endpointKey": "org-list-scps",
+  "status": 200,
+  "body": {
+    "Policies": [
+      {
+        "Id": "p-scp-deny-iam-esc",
+        "Name": "DenyIamEscalationSCP",
+        "Type": "SERVICE_CONTROL_POLICY"
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "shear",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero-server multi-cloud, Kubernetes, enterprise IdP, call-graph CVE, service mesh/eBPF, and temporal attack-path engine powered by Relate by Neo4j",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=@shear/core && npm run build --workspace=@shear/cli && npm run build --workspace=@shear/web",
+    "build:core": "npm run build --workspace=@shear/core",
+    "build:cli": "npm run build --workspace=@shear/cli",
+    "build:web": "npm run build --workspace=@shear/web",
+    "dev:web": "npm run dev --workspace=@shear/web",
+    "test": "npm run test --workspace=@shear/core && npm run test --workspace=@shear/cli",
+    "benchmark": "node packages/cli/dist/index.js benchmark",
+    "benchmark:full": "node scripts/run-full-benchmarks.mjs",
+    "benchmark:enterprise": "node scripts/install-enterprise-scanners.mjs && node scripts/run-enterprise-head-to-head.mjs",
+    "fetch:corpora": "node scripts/fetch-corpora.mjs && node scripts/fetch-extra-corpora.mjs && node scripts/fetch-production-corpora.mjs && node scripts/fetch-enterprise-extras.mjs",
+    "fetch:corpora:v2": "node scripts/fetch-v2-corpora.mjs",
+    "benchmark:v2:setup": "node scripts/fetch-v2-corpora.mjs && node scripts/install-v2-enterprise-tools.mjs && node scripts/generate-sbom-snapshots.mjs",
+    "benchmark:v2": "node scripts/run-v2-benchmarks.mjs",
+    "benchmark:enterprise:v2": "node scripts/run-v2-head-to-head.mjs",
+    "fetch:corpora:v3": "node scripts/fetch-v3-corpora.mjs",
+    "fetch:conformance": "node scripts/fetch-conformance-corpora.mjs",
+    "conformance:live": "node scripts/run-live-conformance.mjs",
+    "generate:sboms:v3": "node scripts/generate-v3-sbom-snapshots.mjs",
+    "benchmark:v3": "node scripts/run-v3-benchmarks.mjs",
+    "benchmark:enterprise:v3": "node scripts/run-v3-head-to-head.mjs",
+    "generate:stores": "node packages/cli/dist/index.js generate-stores",
+    "generate:visuals": "node scripts/generate-visuals.mjs",
+    "generate:site-story": "node scripts/build-site-story.mjs",
+    "stage:npm": "node scripts/stage-npm.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,231 @@
+{
+  "k8s206": {
+    "total": 206,
+    "tools": [
+      {
+        "key": "shear",
+        "name": "Shear",
+        "acc": 97.1,
+        "correct": 200,
+        "fp": 1,
+        "fn": 5
+      },
+      {
+        "key": "trivy",
+        "name": "Trivy",
+        "acc": 89.3,
+        "correct": 184,
+        "fp": 11,
+        "fn": 11
+      },
+      {
+        "key": "kubescape",
+        "name": "Kubescape",
+        "acc": 83,
+        "correct": 171,
+        "fp": 7,
+        "fn": 28
+      },
+      {
+        "key": "kubelinter",
+        "name": "KubeLinter",
+        "acc": 83,
+        "correct": 171,
+        "fp": 3,
+        "fn": 32
+      },
+      {
+        "key": "polaris",
+        "name": "Polaris",
+        "acc": 78.6,
+        "correct": 162,
+        "fp": 1,
+        "fn": 43
+      }
+    ]
+  },
+  "hyperscale": {
+    "manifests": 5479,
+    "shearMs": 397.5,
+    "trivyMs": 38438.7,
+    "kubescapeMs": 22282.1,
+    "polarisMs": 814.2
+  },
+  "zeroDay": {
+    "total": 12,
+    "shear": 12,
+    "trivy": 0,
+    "grype": 0,
+    "kubescape": 0,
+    "cves": [
+      "CVE-2025-1974",
+      "CVE-2024-21626",
+      "CVE-2021-44228",
+      "CVE-2022-0185",
+      "CVE-2025-24813",
+      "CVE-2025-55182",
+      "CVE-2024-23897",
+      "CVE-2022-22965"
+    ]
+  },
+  "funnel": {
+    "trivy": 2681,
+    "grype": 10745,
+    "cluster": 2,
+    "callGraph": 1,
+    "reductionVsGrypePct": 99.99,
+    "reductionVsTrivyPct": 99.96,
+    "images": 45,
+    "recallPct": 100
+  },
+  "protocols": [
+    {
+      "key": "f4a",
+      "name": "Multi-cloud Terraform",
+      "cases": 60,
+      "shear": 60,
+      "rival": 38,
+      "rivalName": "Trivy",
+      "rivalKey": "trivy",
+      "speedup": 187.5
+    },
+    {
+      "key": "f7a",
+      "name": "Istio and Cilium L7",
+      "cases": 24,
+      "shear": 24,
+      "rival": 12,
+      "rivalName": "Trivy",
+      "rivalKey": "trivy"
+    },
+    {
+      "key": "f3a",
+      "name": "GitHub Actions",
+      "cases": 30,
+      "shear": 29,
+      "rival": 27,
+      "rivalName": "zizmor",
+      "rivalKey": "zizmor"
+    },
+    {
+      "key": "f9",
+      "name": "Okta, Entra, SCP guardrails",
+      "cases": 24,
+      "shear": 23,
+      "rival": 13,
+      "rivalName": "Flat IAM",
+      "rivalKey": "flat"
+    }
+  ],
+  "zeroDowntime": {
+    "topologies": 12,
+    "shearRpsKeptPct": 100,
+    "naiveRpsKeptPct": 0
+  },
+  "scale": {
+    "nodes": 250365,
+    "bfsMs": 1.949,
+    "rlMb": 157.96,
+    "clusters": 1000,
+    "assets": 10000000,
+    "fedKb": 368,
+    "fedNativeMs": 1.801,
+    "fedWasmMs": 5.744,
+    "clustersBefore": 630,
+    "clustersAfter": 0,
+    "fedCuts": 3,
+    "parityTiers": 9,
+    "parityDiffs": 0
+  },
+  "scanners": [
+    "Trivy v0.77.0",
+    "Kubescape v4.0.21",
+    "Grype v0.122.1",
+    "zizmor v1.33.1",
+    "KubeLinter v0.8.3",
+    "Polaris v10.2.7"
+  ],
+  "relate": {
+    "storeKb": 156,
+    "cypher": "MATCH (tz:TierZero) MATCH p = ANY SHORTEST (tz)<-[:ATTACK]-{1,14}(e:Asset {isEntryPoint: true}) WHERE e.id <> tz.id RETURN e.name AS entry, tz.name AS target, length(p) AS hops ORDER BY hops",
+    "cypherRows": 17,
+    "cypherMs": 5.9578,
+    "whatIfMs": 5.144,
+    "whatIfBefore": 17,
+    "whatIfAfter": 17,
+    "wasmRatio": [
+      0.88,
+      2.41
+    ]
+  },
+  "gate": {
+    "title": "PR #412 accidentally adds pods/exec for \"quick debugging\"",
+    "added": [
+      "apiVersion: rbac.authorization.k8s.io/v1",
+      "kind: Role",
+      "metadata: { name: api-debug-helper, namespace: prod }",
+      "rules:",
+      "  - apiGroups: [\"\"]",
+      "    resources: [\"pods/exec\"]",
+      "    verbs: [\"create\"]",
+      "apiVersion: rbac.authorization.k8s.io/v1",
+      "kind: RoleBinding",
+      "metadata: { name: api-debug-binding, namespace: prod }",
+      "subjects: [{ kind: ServiceAccount, name: api-sa, namespace: prod }]",
+      "roleRef: { apiGroup: rbac.authorization.k8s.io, kind: Role, name: api-debug-helper }"
+    ],
+    "verdict": "FAIL",
+    "before": 50,
+    "after": 100,
+    "introduced": 2,
+    "path": [
+      {
+        "name": "Internet",
+        "kind": "Internet"
+      },
+      {
+        "name": "public-api",
+        "kind": "Deployment"
+      },
+      {
+        "name": "api-sa",
+        "kind": "ServiceAccount"
+      },
+      {
+        "name": "api-debug-helper",
+        "kind": "Role"
+      },
+      {
+        "name": "release-bot",
+        "kind": "Deployment"
+      },
+      {
+        "name": "release-sa",
+        "kind": "ServiceAccount"
+      },
+      {
+        "name": "cluster-admin",
+        "kind": "ClusterRole"
+      },
+      {
+        "name": "cluster-admin",
+        "kind": "ClusterAdmin"
+      }
+    ]
+  },
+  "terminal": {
+    "cmd": "npx -y shear-cli summary stores/acme-prod-eks.rl",
+    "lines": [
+      "acme-prod-eks  [F] Critical Exposure",
+      "Exposure : [##############------] 71.4% (5/7 footholds -> Tier Zero)",
+      "Risk     : 7 toxic · 17 paths (17 CRIT, 0 HIGH) · Targets: cloud-admin, cluster-admin, cluster-secrets, node-root",
+      "Engine   : 33 nodes, 43 edges · Relate 22.39 ms",
+      "MITRE    : T1528 (Mounted ServiceAccount Token) x21 | T1078 (RBAC Role Binding) x18 | T1550.001 (Kubernetes-to-Cloud Workload Identity (IRSA / WI)) x6"
+    ]
+  },
+  "conformance": {
+    "cyclonus": "243/243",
+    "aws": "49/49",
+    "gcp": "6/6"
+  }
+}

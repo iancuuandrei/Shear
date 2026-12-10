@@ -1,0 +1,35 @@
+{
+  "__kubecutFixture": true,
+  "provider": "k8s",
+  "targetId": "prod-eks",
+  "endpointKey": "deployments",
+  "status": 200,
+  "body": {
+    "apiVersion": "apps/v1",
+    "kind": "DeploymentList",
+    "items": [
+      {
+        "metadata": {
+          "name": "public-api",
+          "namespace": "prod",
+          "labels": { "app": "public-api" }
+        },
+        "spec": {
+          "template": {
+            "metadata": { "labels": { "app": "public-api" } },
+            "spec": {
+              "serviceAccountName": "api-sa",
+              "automountServiceAccountToken": true,
+              "containers": [
+                {
+                  "name": "api",
+                  "image": "ghcr.io/acme-corp/payments-api:2.4.1"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

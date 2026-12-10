@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "scope": "supplied-kubernetes-rbac",
+  "forbidden": [
+    {
+      "serviceAccount": {
+        "namespace": "operations",
+        "name": "release-bot"
+      },
+      "namespace": "payments",
+      "apiGroup": "",
+      "resource": "secrets",
+      "verb": "update",
+      "name": "stripe-api-key"
+    }
+  ],
+  "required": [
+    {
+      "serviceAccount": {
+        "namespace": "operations",
+        "name": "release-bot"
+      },
+      "namespace": "payments",
+      "apiGroup": "",
+      "resource": "configmaps",
+      "verb": "update",
+      "name": "release-info"
+    },
+    {
+      "serviceAccount": {
+        "namespace": "operations",
+        "name": "release-bot"
+      },
+      "namespace": "payments",
+      "apiGroup": "",
+      "resource": "secrets",
+      "verb": "get",
+      "name": "stripe-api-key"
+    },
+    {
+      "serviceAccount": {
+        "namespace": "operations",
+        "name": "release-bot"
+      },
+      "namespace": "payments",
+      "apiGroup": "",
+      "resource": "pods/exec",
+      "verb": "create",
+      "name": "billing-api-0"
+    },
+    {
+      "serviceAccount": {
+        "namespace": "operations",
+        "name": "release-bot"
+      },
+      "nonResourceURL": "/metrics",
+      "verb": "get"
+    },
+    {
+      "serviceAccount": {
+        "namespace": "payments",
+        "name": "auditor"
+      },
+      "namespace": "payments",
+      "apiGroup": "",
+      "resource": "configmaps",
+      "verb": "get",
+      "name": "release-info"
+    }
+  ]
+}
