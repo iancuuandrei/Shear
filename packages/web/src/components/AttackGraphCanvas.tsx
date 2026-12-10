@@ -147,8 +147,9 @@ const MAX_ZOOM = 2.2;
 const SAFE_TOP = 56;
 const SAFE_BOTTOM = 40;
 
-type EdgeState = 'live' | 'revealed' | 'cut' | 'neutral';
-type NodeState = 'live' | 'revealed' | 'neutral' | 'secured';
+/** closed: was on a path before any cut, no longer is. It keeps its full shape so a secured graph still reads. */
+type EdgeState = 'live' | 'revealed' | 'cut' | 'closed' | 'neutral';
+type NodeState = 'live' | 'revealed' | 'closed' | 'neutral' | 'secured';
 
 interface View {
   x: number;
@@ -309,12 +310,14 @@ export const AttackGraphCanvas: React.FC<AttackGraphCanvasProps> = ({
       if (cutSet.has(e.cutId)) return 'cut';
       if (detourEdges.has(e.id)) return 'revealed';
       if (liveEdges.has(e.id)) return 'live';
+      if (baseEdges.has(e.id)) return 'closed';
       return 'neutral';
     };
     const nodeState = (n: GraphNode): NodeState => {
       if (n.tierZero || n.label === 'CrownJewel') return liveNodes.has(n.id) ? 'live' : 'secured';
       if (detourNodes.has(n.id)) return 'revealed';
       if (liveNodes.has(n.id)) return 'live';
+      if (baseNodes.has(n.id)) return 'closed';
       return 'neutral';
     };
 
@@ -551,7 +554,7 @@ export const AttackGraphCanvas: React.FC<AttackGraphCanvasProps> = ({
   }, [model, planSet]);
 
   const edgeOrder = (s: EdgeState, focused: boolean) =>
-    (s === 'neutral' ? 0 : s === 'cut' ? 1 : s === 'live' ? 2 : 3) + (focused ? 10 : 0);
+    ({ neutral: 0, closed: 1, cut: 2, live: 3, revealed: 4 } as const)[s] + (focused ? 10 : 0);
   const sortedEdges = useMemo(
     () =>
       [...model.visibleEdges].sort(
@@ -705,7 +708,7 @@ export const AttackGraphCanvas: React.FC<AttackGraphCanvasProps> = ({
       >
         <svg role="img" aria-label="Attack graph, entry points on the left, Tier Zero on the right">
           <defs>
-            {(['live', 'focus', 'neutral', 'cut', 'warn'] as const).map((k) => (
+            {(['live', 'focus', 'neutral', 'closed', 'cut', 'warn'] as const).map((k) => (
               <marker
                 key={k}
                 id={`kc-arrow-${k}`}
@@ -754,8 +757,10 @@ export const AttackGraphCanvas: React.FC<AttackGraphCanvasProps> = ({
                       ? inFocus
                         ? 'focus'
                         : 'live'
-                      : 'neutral';
-              const clickable = edge.remediable && state !== 'neutral';
+                      : state === 'closed'
+                        ? 'closed'
+                        : 'neutral';
+              const clickable = edge.remediable && state !== 'neutral' && state !== 'closed';
               return (
                 <g
                   key={edge.id}
@@ -782,7 +787,7 @@ export const AttackGraphCanvas: React.FC<AttackGraphCanvasProps> = ({
                 const e = model.visibleEdges.find((x) => x.id === s.edgeId);
                 if (!g || !e) return null;
                 const st = model.edgeState(e);
-                if (st === 'cut' || st === 'neutral') return null;
+                if (st === 'cut' || st === 'neutral' || st === 'closed') return null;
                 return (
                   <path
                     key={`flow-${s.edgeId}`}
@@ -893,7 +898,7 @@ export const AttackGraphCanvas: React.FC<AttackGraphCanvasProps> = ({
                 const label =
                   st === 'cut'
                     ? `Cut. Click to restore`
-                    : hoveredEdge.remediable && st !== 'neutral'
+                    : hoveredEdge.remediable && st !== 'neutral' && st !== 'closed'
                       ? `${hoveredEdge.technique}. Click to cut`
                       : hoveredEdge.technique;
                 const text = truncate(label, 52);

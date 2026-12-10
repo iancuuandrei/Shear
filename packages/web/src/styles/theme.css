@@ -819,6 +819,17 @@ kbd {
   opacity: 0.4;
 }
 
+/* Closed: it was on a path, a cut ended it. Full strength, so the secured graph still reads. */
+.g-node[data-state='closed'] .g-card {
+  stroke: var(--strong);
+}
+
+/* A crown jewel nothing reaches any more. */
+.g-node[data-state='secured'] .g-card {
+  stroke: var(--signal-safe);
+  stroke-width: 1.5;
+}
+
 .g-node[data-onfocus='true'] .g-card {
   stroke: var(--ink-2);
 }
@@ -880,10 +891,15 @@ kbd {
   stroke-width: 1.5;
 }
 
+.g-edge[data-state='closed'] .g-line {
+  stroke: var(--muted);
+  stroke-width: 1.3;
+}
+
 .g-edge[data-state='cut'] .g-line {
   stroke: var(--signal-safe);
-  stroke-width: 1.3;
-  stroke-dasharray: 4 4;
+  stroke-width: 1.8;
+  stroke-dasharray: 5 4;
 }
 
 .g-edge[data-focus='true'][data-state='live'] .g-line {
@@ -933,6 +949,10 @@ kbd {
 
 .g-arrow-neutral {
   fill: var(--strong);
+}
+
+.g-arrow-closed {
+  fill: var(--muted);
 }
 
 .g-arrow-cut {
