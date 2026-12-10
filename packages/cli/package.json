@@ -32,8 +32,8 @@
   },
   "type": "module",
   "bin": {
-    "shear": "./dist/index.js",
-    "kubecut": "./dist/index.js"
+    "shear": "dist/index.js",
+    "kubecut": "dist/index.js"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
