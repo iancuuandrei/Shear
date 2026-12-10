@@ -801,17 +801,105 @@ const Proof: React.FC = () => (
   </section>
 );
 
+const ENTRY = '"$PWD/packages/cli/dist/index.js"';
+const CLIENTS = [
+  { id: 'claude', name: 'Claude Code', cmd: `claude mcp add --scope user shear -- node ${ENTRY} mcp`, note: 'Adds Shear to Claude Code for every project.' },
+  { id: 'cursor', name: 'Cursor', cmd: 'node packages/cli/dist/index.js init-mcp --client cursor', note: 'Prints the server entry. Paste it into ~/.cursor/mcp.json to use it in every project.' },
+  { id: 'codex', name: 'Codex', cmd: `codex mcp add shear -- node ${ENTRY} mcp`, note: 'Adds Shear to Codex for every project.' },
+] as const;
+
+const ASKS = [
+  { q: 'Is this manifest safe to commit?', tool: 'audit_inline_yaml' },
+  { q: 'Does this pull request open a new path to cluster-admin?', tool: 'check_manifest_diff' },
+  { q: 'Give me the fewest changes that close every path.', tool: 'generate_remediation_plan' },
+  { q: 'What could an attacker reach from this pod?', tool: 'blast_radius' },
+  { q: 'There is no patch for this CVE yet. What can we change?', tool: 'simulate_zero_day_virtual_patch' },
+];
+
+const CopyLine: React.FC<{ cmd: string }> = ({ cmd }) => {
+  const [done, setDone] = useState(false);
+  return (
+    <div className="cmd">
+      <code className="mono">{cmd}</code>
+      <button
+        type="button"
+        className="icon-btn"
+        aria-label="Copy"
+        onClick={async () => {
+          await copyToClipboard(cmd);
+          setDone(true);
+          setTimeout(() => setDone(false), 1400);
+        }}
+      >
+        {done ? <Check size={15} /> : <Copy size={15} />}
+      </button>
+    </div>
+  );
+};
+
+const Agents: React.FC = () => {
+  const [client, setClient] = useState<(typeof CLIENTS)[number]['id']>('claude');
+  const current = CLIENTS.find((c) => c.id === client)!;
+  return (
+    <section className="section" id="agents">
+      <div className="wrap">
+        <div className="section-head">
+          <h2 className="h2">Your coding agent can run it too.</h2>
+          <p className="lede">Shear ships an MCP server with 29 tools. Connect it once, then ask in plain words. It works on a saved cluster or on YAML the agent just wrote.</p>
+        </div>
+        <div className="agents">
+          <div className="agent-setup">
+            <div className="modes" role="tablist" aria-label="Agent">
+              {CLIENTS.map((c) => (
+                <button key={c.id} type="button" role="tab" aria-selected={client === c.id} onClick={() => setClient(c.id)}>
+                  {c.name}
+                </button>
+              ))}
+            </div>
+            <ol className="setup-steps">
+              <li>
+                <span>Get the code</span>
+                <CopyLine cmd={`git clone ${REPO}.git && cd Shear`} />
+              </li>
+              <li>
+                <span>Build it</span>
+                <CopyLine cmd="npm ci && npm run build:core && npm run build:cli" />
+              </li>
+              <li>
+                <span>Connect {current.name}, from the same folder</span>
+                <CopyLine cmd={current.cmd} />
+              </li>
+            </ol>
+            <p className="small-print">
+              {current.note} To work on a saved cluster, end the command with <span className="mono">mcp cluster.rl</span>.
+            </p>
+          </div>
+          <ul className="asks" aria-label="What you can ask">
+            {ASKS.map((x) => (
+              <li key={x.tool}>
+                <span className="q">{x.q}</span>
+                <span className="mono t">{x.tool}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+};
+
 const RUNS = [
-  { where: 'On every pull request', cmd: 'shear diff base.yaml head.yaml --fail-on-new', what: 'Fails the PR that opens a new path to Tier Zero.' },
-  { where: 'In your coding agent', cmd: 'shear mcp', what: 'An MCP server for Claude Code, Cursor and Codex.' },
-  { where: 'In one file', cmd: 'shear scan ./k8s --out cluster.rl', what: 'A portable graph you can query with Cypher. No database server.' },
+  { where: 'On every pull request', cmd: 'diff base.yaml head.yaml --fail-on-new', what: 'Fails the PR that opens a new path to Tier Zero, with exit code 1.' },
+  { where: 'As a scorecard', cmd: 'summary cluster.rl --format json', what: 'Grade, exposure and top fixes as JSON, for dashboards and scripts.' },
+  { where: 'In one file', cmd: 'scan ./k8s --out cluster.rl', what: 'A portable graph you can query with Cypher. No database server.' },
 ];
 
 const Runs: React.FC = () => (
   <section className="section" id="runs">
     <div className="wrap">
       <div className="section-head">
-        <h2 className="h2">Then put it where you already work.</h2>
+        <h2 className="h2">And in your pipeline.</h2>
+        <p className="lede">The same engine as a CLI. From the clone above, run it as <span className="mono" style={{ whiteSpace: 'nowrap' }}>node packages/cli/dist/index.js</span>.</p>
       </div>
       <ul className="runs">
         {RUNS.map((r) => (
@@ -906,6 +994,7 @@ export const Landing: React.FC = () => {
         <How />
         <ZeroDays />
         <Proof />
+        <Agents />
         <Runs />
         <Close />
       </main>

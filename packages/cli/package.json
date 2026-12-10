@@ -1,6 +1,35 @@
 {
   "name": "@shear/cli",
   "version": "1.0.0",
+  "description": "Shear CLI and MCP server: find every attack path to Tier Zero in Kubernetes and cloud IAM, and the fewest changes that close them. 29 MCP tools for coding agents.",
+  "keywords": [
+    "kubernetes",
+    "security",
+    "attack-path",
+    "mcp",
+    "mcp-server",
+    "cli",
+    "iam",
+    "rbac",
+    "relate",
+    "neo4j"
+  ],
+  "license": "MIT",
+  "homepage": "https://iancuuandrei.github.io/Shear/",
+  "bugs": {
+    "url": "https://github.com/iancuuandrei/Shear/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iancuuandrei/Shear.git",
+    "directory": "packages/cli"
+  },
   "type": "module",
   "bin": {
     "shear": "./dist/index.js",
@@ -8,10 +37,11 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
   },
   "dependencies": {
-    "@shear/core": "*",
+    "@shear/core": "^1.0.0",
     "@modelcontextprotocol/sdk": "^1.12.0",
     "@relate/relate": "^1.5.0",
     "yaml": "^2.7.0",
@@ -20,5 +50,10 @@
   "devDependencies": {
     "@types/node": "^22.15.0",
     "typescript": "^5.8.2"
-  }
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.test.*",
+    "!dist/**/*.map"
+  ]
 }

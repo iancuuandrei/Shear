@@ -1644,10 +1644,12 @@ a.inline {
 
 .cmd code {
   flex: 1;
+  min-width: 0;
   font-size: 12.5px;
   line-height: 1.6;
   color: var(--ink);
-  word-break: break-all;
+  overflow-wrap: anywhere;
+  word-break: normal;
 }
 
 .paste {
@@ -1894,5 +1896,85 @@ a.inline {
   }
   .report-figures .num {
     font-size: 30px;
+  }
+}
+
+/* Agents */
+.agents {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.agent-setup {
+  display: grid;
+  gap: 16px;
+}
+
+.agent-setup > .modes {
+  justify-self: start;
+}
+
+.setup-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  counter-reset: step;
+}
+
+.setup-steps li {
+  display: grid;
+  gap: 6px;
+  counter-increment: step;
+}
+
+.setup-steps li > span {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.setup-steps li > span::before {
+  content: counter(step) '  ';
+  color: var(--muted);
+  font-family: var(--font-display);
+}
+
+.asks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.asks li {
+  display: grid;
+  gap: 4px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.asks .q {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.asks .t {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+@media (max-width: 980px) {
+  .agent-setup > .modes {
+    justify-self: stretch;
+  }
+  .agents {
+    grid-template-columns: 1fr;
+    gap: 32px;
   }
 }

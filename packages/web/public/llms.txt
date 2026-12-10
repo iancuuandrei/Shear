@@ -1,0 +1,54 @@
+# Shear
+
+> Shear finds every attack path to Tier Zero (cluster-admin, node-root, cloud-admin, cluster-secrets, cloud-data) across Kubernetes, Terraform, cloud IAM, identity providers and CI, and computes the fewest changes that close them all. It runs locally on Relate by Neo4j: an embedded .rl file in the CLI, WebAssembly in the browser. No servers, no API keys, nothing uploaded.
+
+Coding agents should use the MCP server (29 tools) or the CLI. The web page at this address is a visual tool for people.
+
+## Connect an agent (MCP)
+
+Requires Node.js 20+.
+
+```
+git clone https://github.com/iancuuandrei/Shear.git && cd Shear
+npm ci && npm run build:core && npm run build:cli
+```
+
+Then, from that folder:
+
+- Claude Code: `claude mcp add --scope user shear -- node "$PWD/packages/cli/dist/index.js" mcp`
+- Codex: `codex mcp add shear -- node "$PWD/packages/cli/dist/index.js" mcp`
+- Cursor: `node packages/cli/dist/index.js init-mcp --client cursor` prints the entry for `~/.cursor/mcp.json`
+
+Append a store path (`mcp cluster.rl`) to enable the tools that need a saved cluster. Create one with `node packages/cli/dist/index.js scan ./k8s --out cluster.rl`.
+
+## MCP tools that need no saved cluster
+
+- `audit_inline_yaml`: audit Kubernetes YAML/JSON, Terraform or IAM given inline; returns grade, exposure, every path and the fixes
+- `check_manifest_diff`: compare a base and a proposed manifest; verdict PASS or FAIL if a new path to Tier Zero appears
+- `audit_multicloud_iac`: Terraform HCL2 plus Kubernetes plus GitHub Actions across AWS, GCP and Azure
+- `audit_cicd_supply_chain`: GitHub Actions, Argo CD / Flux and cloud OIDC trust policies
+- `audit_mesh_l7_policies`: Istio and Cilium L7 posture
+- `audit_idp_sso_graph`: Okta / Entra ID with AWS SCP, permission boundaries and GCP deny policies
+- `audit_callgraph_reachability`: function-level CVE reachability with OpenVEX output
+- `rbac_repair`, `verify_rbac_repair`: certified minimum-cost Kubernetes RBAC repair and its independent check
+
+## MCP tools on a saved cluster
+
+`cluster_summary`, `find_attack_paths`, `analyze_choke_points`, `simulate_remediation`, `explain_choke_point`, `blast_radius`, `search_assets`, `run_cypher` (read-only Cypher 25), `generate_remediation_plan`, `simulate_zero_day_virtual_patch`, `temporal_history`, `temporal_bisect`, and more. The server lists all 29 with their schemas on connect.
+
+## CLI
+
+Run as `node packages/cli/dist/index.js <command>`. Exit codes: 0 pass, 1 error or a new path (`--fail-on-new`), 2 policy gate breached.
+
+- `scan <paths | -> --audit --format json|sarif` audit files or stdin
+- `summary <file.rl> --format json` grade, exposure, top fixes
+- `diff <base> <head> --fail-on-new` pull request gate
+- `fix <file.rl> --out remediation.sh` ordered fix script
+- `explain <file.rl> <cutId> --format markdown` one fix in depth
+
+## Links
+
+- Repository: https://github.com/iancuuandrei/Shear
+- Agent guide: https://github.com/iancuuandrei/Shear/blob/main/AGENTS.md
+- MCP and CI docs: https://github.com/iancuuandrei/Shear/blob/main/docs/mcp-and-agents.md
+- Benchmarks: https://github.com/iancuuandrei/Shear/blob/main/docs/benchmarks.md
