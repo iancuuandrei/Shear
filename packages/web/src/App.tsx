@@ -37,6 +37,7 @@ import {
   PRESET_CLUSTERS,
 } from '@shear/core';
 import { RelateWorkerClient } from './worker/client.js';
+import { takeHandoff } from './utils/handoff.js';
 import {
   AttackGraphCanvas,
   DEFAULT_GRAPH_FILTERS,
@@ -273,8 +274,21 @@ export const App: React.FC = () => {
 
     void (async () => {
       try {
-        const loaded = await client.loadPreset(DEMO_DATASET);
-        resetLoadedState(loaded);
+        // Files or a sample chosen on the landing page open here directly.
+        const handoff = takeHandoff();
+        if (handoff?.inputs?.length) {
+          const loaded = await client.loadCustom(handoff.name, handoff.inputs);
+          setSelectedDataset('custom');
+          setUploadedInputs(handoff.inputs);
+          resetLoadedState(loaded);
+        } else if (handoff?.preset) {
+          const loaded = await client.loadPreset(handoff.preset);
+          setSelectedDataset(handoff.preset);
+          resetLoadedState(loaded);
+        } else {
+          const loaded = await client.loadPreset(DEMO_DATASET);
+          resetLoadedState(loaded);
+        }
         setLoadingMsg('');
       } catch (err) {
         setErrorMsg(err instanceof Error ? err.message : String(err));

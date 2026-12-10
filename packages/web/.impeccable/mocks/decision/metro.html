@@ -1,0 +1,39 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&family=Hanken+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:#111214;color:#f4f4f0;font:15px/1.5 Geist,sans-serif;position:relative}
+nav{display:flex;align-items:center;gap:28px;height:64px;padding:0 56px;border-bottom:1px solid #24272d}
+.logo{font:700 19px 'Hanken Grotesk';letter-spacing:-.03em;display:flex;gap:8px;align-items:center}
+.logo i{width:20px;height:20px;border-radius:50% 0 50% 50%;background:#f4f4f0;display:block}
+nav a{color:#828692;font-size:14px}nav .sp{flex:1}
+.btn{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:7px;font-weight:600;font-size:14px;border:1px solid #33363e}
+.pri{background:#f4f4f0;color:#111214;border-color:#f4f4f0}
+svg{position:absolute;left:0;top:64px}
+.legend{position:absolute;left:56px;top:110px;width:470px;padding:28px;border:1px solid #33363e;border-radius:12px;background:#16181b}
+h1{font:700 48px/1.03 'Hanken Grotesk';letter-spacing:-.04em}
+.legend p{color:#b5b8c1;margin:12px 0 20px}
+.st{font:600 13px Geist;fill:#f4f4f0}.st2{font:12px Geist;fill:#828692}
+.changes{position:absolute;left:56px;right:56px;bottom:36px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #24272d;padding-top:14px;gap:24px;font-size:13px;color:#b5b8c1}
+.changes b{display:block;font:700 26px 'Hanken Grotesk';color:#f4f4f0}
+</style></head><body>
+<nav><span class="logo"><i></i>Shear</span><a>How it works</a><a>Proof</a><a>Docs</a><span class="sp"></span><a>GitHub</a><span class="btn pri">Open the demo</span></nav>
+<svg width="1440" height="700" viewBox="0 0 1440 700">
+<g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M600 160 H900 L980 240 H1300" stroke="#33363e"/>
+<path d="M600 520 H820 L900 440 H1300" stroke="#33363e"/>
+<path d="M600 380 H760 L840 300 H1300" stroke="#33363e"/>
+<path d="M560 340 H700 L780 260 H980 L1060 340 H1300" stroke="#f26b6b"/>
+</g>
+<g fill="#111214" stroke="#f4f4f0" stroke-width="3">
+<circle cx="560" cy="340" r="9"/><circle cx="700" cy="340" r="9"/><circle cx="880" cy="260" r="9"/><circle cx="980" cy="260" r="9"/><circle cx="1150" cy="340" r="9"/><circle cx="1300" cy="340" r="13" stroke="#f26b6b"/>
+<circle cx="1300" cy="240" r="11"/><circle cx="1300" cy="300" r="11"/><circle cx="1300" cy="440" r="11"/>
+</g>
+<g fill="#4cc38a"><circle cx="760" cy="520" r="9"/><circle cx="1020" cy="160" r="9"/></g>
+<text class="st" x="540" y="372">Internet</text><text class="st" x="680" y="372">edge-gateway</text><text class="st" x="850" y="240">pod-diagnostics</text><text class="st" x="1120" y="372">release-rbac</text>
+<text class="st" x="1325" y="345">cluster-admin</text><text class="st2" x="1325" y="245">cloud-admin</text><text class="st2" x="1325" y="305">node-root</text><text class="st2" x="1325" y="445">cluster-secrets</text>
+</svg>
+<div class="legend"><h1>Every way in, on one map.</h1><p>17 routes reach your crown jewels. Shear finds the four changes that close every line.</p><span class="btn pri">Open the live demo</span> <span class="btn">View on GitHub</span></div>
+<div class="changes"><div><b>71.4%</b>Remove ClusterRoleBinding release-deployer</div><div><b>28.6%</b>Scope admin on eks-release-deployer</div><div><b>14.3%</b>Strip iam:AttachRolePolicy</div><div><b style="color:#4cc38a">0%</b>Remove containerd.sock mount</div></div>
+</body></html>

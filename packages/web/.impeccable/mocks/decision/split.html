@@ -1,0 +1,41 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&family=Hanken+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:#111214;color:#f4f4f0;font:15px/1.5 Geist,sans-serif}
+nav{display:flex;align-items:center;gap:28px;height:64px;padding:0 56px;border-bottom:1px solid #24272d}
+.logo{font:700 19px 'Hanken Grotesk';letter-spacing:-.03em;display:flex;gap:8px;align-items:center}
+.logo i{width:20px;height:20px;border-radius:50% 0 50% 50%;background:#f4f4f0;display:block}
+nav a{color:#828692;font-size:14px}nav .sp{flex:1}
+.btn{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:7px;font-weight:600;font-size:14px;border:1px solid #33363e}
+.pri{background:#f4f4f0;color:#111214;border-color:#f4f4f0}
+header{padding:56px 56px 32px}
+h1{font:700 64px/1.02 'Hanken Grotesk';letter-spacing:-.04em;max-width:900px}
+header p{color:#b5b8c1;font-size:19px;margin:16px 0 24px;max-width:640px}
+.split{display:grid;grid-template-columns:1fr 1fr;margin:0 56px;border-top:1px solid #24272d}
+.col{padding:24px 0 0;height:360px;overflow:hidden;position:relative}
+.col+.col{border-left:1px solid #24272d;padding-left:40px}
+.lab{font-size:13px;color:#828692;margin-bottom:12px;display:flex;justify-content:space-between;padding-right:40px}
+.lab b{font:700 30px 'Hanken Grotesk';color:#f4f4f0}
+.row{height:9px;border-radius:2px;background:#24272d;margin:0 40px 7px 0}
+.col:first-child:after{content:'';position:absolute;inset:auto 0 0 0;height:160px;background:linear-gradient(transparent,#111214)}
+.path{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.n{display:flex;align-items:center;gap:10px;width:260px;height:38px;padding:0 10px;border:1px solid #33363e;border-radius:8px;background:#16181b;font-weight:600;font-size:13px}
+.n:nth-child(2){margin-left:40px}.n:nth-child(3){margin-left:80px}.n:nth-child(4){margin-left:120px}.n:nth-child(5){margin-left:160px;border-color:#f26b6b}
+.n s{width:18px;height:18px;border-radius:5px;background:#1d2024}
+.tl{position:absolute;left:56px;right:56px;bottom:40px;display:flex;align-items:center;gap:0}
+.tl span{flex:1;font-size:13px;color:#828692;border-top:2px solid #33363e;padding-top:8px}
+.tl span:first-child{border-color:#f4f4f0;color:#f4f4f0}
+.tl em{font:700 34px 'Hanken Grotesk';font-style:normal;margin-left:40px}
+</style></head><body>
+<nav><span class="logo"><i></i>Shear</span><a>How it works</a><a>Proof</a><a>Docs</a><span class="sp"></span><a>GitHub</a><span class="btn pri">Open the demo</span></nav>
+<header><h1>Scanners count findings. Attackers follow paths.</h1><p>Shear joins your Kubernetes, cloud IAM and CI config into one graph and proves the fewest fixes that close every path.</p><span class="btn pri">Open the live demo</span> <span class="btn">View on GitHub</span></header>
+<div class="split">
+<div class="col"><div class="lab">What a scanner reports <b>10,745</b></div>
+<div class="row"></div><div class="row" style="width:80%"></div><div class="row"></div><div class="row" style="width:70%"></div><div class="row"></div><div class="row" style="width:85%"></div><div class="row"></div><div class="row" style="width:60%"></div><div class="row"></div><div class="row" style="width:90%"></div><div class="row"></div><div class="row" style="width:75%"></div><div class="row"></div><div class="row"></div><div class="row" style="width:65%"></div></div>
+<div class="col"><div class="lab">What an attacker can do <b style="color:#f26b6b">1 path, 7 steps</b></div>
+<div class="path"><div class="n"><s></s>Internet</div><div class="n"><s></s>edge-gateway</div><div class="n"><s></s>pod-diagnostics-exec</div><div class="n"><s></s>release-deployer</div><div class="n"><s></s>cluster-admin</div></div></div>
+</div>
+<div class="tl"><span>The path</span><span>The obvious fix</span><span>The plan</span><span>Zero</span><em>71.4%</em></div>
+</body></html>

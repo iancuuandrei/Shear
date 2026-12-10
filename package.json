@@ -28,7 +28,8 @@
     "benchmark:v3": "node scripts/run-v3-benchmarks.mjs",
     "benchmark:enterprise:v3": "node scripts/run-v3-head-to-head.mjs",
     "generate:stores": "node packages/cli/dist/index.js generate-stores",
-    "generate:visuals": "node scripts/generate-visuals.mjs"
+    "generate:visuals": "node scripts/generate-visuals.mjs",
+    "generate:site-story": "node scripts/build-site-story.mjs"
   },
   "engines": {
     "node": ">=20.0.0"
