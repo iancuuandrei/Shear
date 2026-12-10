@@ -91,7 +91,7 @@ Attack paths are a graph problem. A breach is a walk across relationships betwee
 
 <img src="docs/assets/deck/07-relate.png" alt="All of it runs on one 156 KB Relate file: one Cypher query finds all 17 paths, each fix is tested in a transaction and rolled back, and the same file runs in a terminal, in CI, in a coding agent over MCP and in a browser tab." width="100%">
 
-- **Mode: single file** (`.rl`, via `@relate/relate@1.5.0`) for the CLI, CI, the watch daemon and the MCP server, **plus in memory** (`@relate/relate-wasm@1.5.0` in a Web Worker) for the browser.
+- **Mode:** **single file** (`.rl`, via `@relate/relate@1.5.0`) for the CLI, CI, the watch daemon and the MCP server, **plus in memory** (`@relate/relate-wasm@1.5.0` in a Web Worker) for the browser.
 - **Why this mode:**
   - **A cluster's attack graph becomes an artifact.** One `.rl` file (108 to 156 KB per cluster) can be committed next to the manifests, passed between CI jobs, attached to a pull request, or handed to a coding agent over MCP. The [5 stores in this repo](#where-the-data-lives) are exactly that.
   - **Private config never leaves the machine.** In the browser the same engine and the same Cypher queries run in memory inside the tab, within 0.88x to 2.41x of native speed, with 0 result differences across 9 scale tiers.
