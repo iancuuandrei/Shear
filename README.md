@@ -1,9 +1,6 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-banner-dark.png">
-  <img src="docs/assets/hero-banner-light.png" alt="Shear: see every path to full takeover and close them all with zero downtime. Powered by Relate by Neo4j." width="100%">
-</picture>
+<img src="docs/assets/deck/01-cover.png" alt="Shear: every path to takeover, closed with the fewest changes. iancuuandrei.github.io/Shear and npx -y shear-cli mcp. Built on Relate by Neo4j." width="100%">
 
 <br>
 
@@ -21,11 +18,15 @@
 
 Your scanner tells you about 118 problems. An attacker needs one path. Shear shows you that path, and the 4 changes that end it.
 
+<img src="docs/assets/deck/02-noise.png" alt="Scanners bury you in warnings: Trivy 2,681, Grype 10,745 on 45 real container images. Shear keeps the 1 an attacker can actually reach." width="100%">
+
 ---
 
 ## Run it in 2 minutes
 
 No build, no database server, no API keys. Node.js 20+ is all you need.
+
+<img src="docs/assets/deck/09-try.png" alt="Try it now, nothing to install: the live site audits a sample cluster in the browser, and npx -y shear-cli summary prints the same verdict in a terminal." width="100%">
 
 **In the browser:** open **[iancuuandrei.github.io/Shear](https://iancuuandrei.github.io/Shear/)**. Relate runs as WebAssembly in the tab, audits a sample cluster in under a second, and lets you drop your own Kubernetes, Terraform or IAM files. Nothing is uploaded.
 
@@ -58,24 +59,25 @@ Cloud breaches are chains of small permissions. A public pod can exec into a CI 
 
 Here is one of the 17 chains in the committed sample cluster, `stores/acme-prod-eks.rl`:
 
-```
-Internet → edge-gateway (Deployment) → edge-gateway-sa (ServiceAccount)
-  → pod-diagnostics-exec (ClusterRole, pods/exec) → release-deployer (Deployment)
-  → release-deployer-sa (ServiceAccount) → release-rbac-operator (ClusterRole) → cluster-admin
-```
+<img src="docs/assets/deck/03-path.png" alt="7 steps from the internet to full control of the cluster: Internet, edge-gateway, edge-gateway-sa, pod-diagnostics-exec, release-deployer, release-deployer-sa, release-rbac-operator, cluster-admin." width="100%">
 
-Most teams fix the first thing they see: stop mounting the service-account token on the internet-facing pod. Shear proves that changes nothing. Every path survives through a legacy token Secret, and 5 detours appear. The real fix is 4 changes, three of them nowhere near the internet:
+Most teams fix the first thing they see: stop mounting the service-account token on the internet-facing pod. Shear proves that changes nothing. Every path survives through a legacy token Secret, and 5 detours appear:
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/attack-graph-cut-dark.png">
-  <img src="docs/assets/attack-graph-cut-light.png" alt="Flat scanners dump 118 warnings. Shear proves the 4 verified changes that drop takeover exposure from 71.4% to 0.0%." width="100%">
-</picture>
+<img src="docs/assets/deck/05-obvious-fix.png" alt="The obvious fix closes nothing: with the token mount switched off, the attacker takes a detour through an old key. Still 17 routes." width="100%">
+
+The real fix is 4 changes, three of them nowhere near the internet:
+
+<img src="docs/assets/deck/06-four-changes.png" alt="Shear finds the 4 changes that close every route, each with its file and line. Exposure goes from 71.4% to 0%." width="100%">
 
 ### What Shear does
+
+<img src="docs/assets/deck/04-three-things.png" alt="Shear does three things: finds every path to takeover, gives you the fewest changes that close them, stops new paths before they merge." width="100%">
 
 1. **Finds every path to takeover.** Kubernetes RBAC, workloads, secrets and nodes, plus AWS, GCP and Azure IAM, joined into one attack graph. Shear walks it from every entry point to five crown jewels: `cluster-admin`, `node-root`, `cloud-admin`, `cluster-secrets` and `cloud-data`.
 2. **Gives you the fewest changes that close them all, with zero downtime.** A minimum cut over the graph, every step verified by replaying it inside a Relate transaction and rolling back. Detours are caught before you ship the fix, and with live traffic data Shear picks cuts that no real request depends on. Output is a dry-run script, YAML, SARIF or Markdown, each change pointing at its file and line.
 3. **Stops new paths before they merge.** `shear diff --fail-on-new` fails the pull request that opens a new route to Tier Zero. The same check runs inside Claude Code, Cursor and Codex through 29 MCP tools, so an agent can ask "is this manifest safe to commit?" before it writes the commit.
+
+<img src="docs/assets/deck/08-gate.png" alt="PR #412 adds pods/exec for quick debugging: shear diff blocks it with 2 new paths to cluster-admin, exposure 50% to 100%. A coding agent asks if the manifest is safe to commit and gets the same answer over MCP." width="100%">
 
 ### Who it is for
 
@@ -86,6 +88,8 @@ Platform and security engineers who run Kubernetes on a cloud provider, and the 
 ## How it uses Relate
 
 Attack paths are a graph problem. A breach is a walk across relationships between things that live in different files and different systems. Relate makes that graph cheap enough to build on every commit, small enough to commit to git, and private enough to run in a browser tab.
+
+<img src="docs/assets/deck/07-relate.png" alt="All of it runs on one 156 KB Relate file: one Cypher query finds all 17 paths, each fix is tested in a transaction and rolled back, and the same file runs in a terminal, in CI, in a coding agent over MCP and in a browser tab." width="100%">
 
 - **Mode: single file** (`.rl`, via `@relate/relate@1.5.0`) for the CLI, CI, the watch daemon and the MCP server, **plus in memory** (`@relate/relate-wasm@1.5.0` in a Web Worker) for the browser.
 - **Why this mode:**
@@ -108,13 +112,13 @@ Attack paths are a graph problem. A breach is a walk across relationships betwee
 | MCP | 29 tools that let a coding agent read the attack graph and gate its own changes |
 | Full-text index | `search_assets` finds any workload, role or identity by name across the graph |
 
+<details>
+<summary>The full architecture and the core Cypher 25 queries</summary>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture-dark.png">
   <img src="docs/assets/architecture-light.png" alt="Shear architecture on Relate 1.5.0: dual-plane graph, bitemporal history and hierarchical federation" width="100%">
 </picture>
-
-<details>
-<summary>The core Cypher 25 queries</summary>
 
 Every path to Tier Zero, reverse-anchored on the crown jewels:
 
@@ -267,10 +271,17 @@ Every number here is reproducible offline from this repo with no API keys.
 - **Noise:** 10,745 vulnerability matches on 45 real container images reduced to the 1 that is reachable.
 - **Speed:** 250,365 assets in one file, shortest paths in 1.95 ms. 1,000 clusters and 10M assets in a 368 KB store.
 
+<img src="docs/assets/deck/10-proof.png" alt="Measured, not claimed: 298/298 third-party conformance, 97.1% accuracy on 206 Kubernetes files with 6 mistakes against 22 for Trivy and 35 for Kubescape, 12/12 unpatched zero-days closed against 0/12, every path across 250,365 assets in 1.95 ms." width="100%">
+
+<details>
+<summary>The full head-to-head matrix</summary>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/benchmark-accuracy-matrix-dark.png">
   <img src="docs/assets/benchmark-accuracy-matrix-light.png" alt="Shear head-to-head accuracy across identity guardrails, multi-cloud Terraform, Kubernetes, service mesh, GitHub Actions, CVE reachability and unpatched zero-days." width="100%">
 </picture>
+
+</details>
 
 All 23 suites, 9 head-to-head protocols and the method behind each are in [docs/benchmarks.md](docs/benchmarks.md). Reproduce them:
 
@@ -278,6 +289,8 @@ All 23 suites, 9 head-to-head protocols and the method behind each are in [docs/
 npm run benchmark:full && npm run benchmark:v2 && npm run benchmark:v3
 npm run benchmark:enterprise && npm run benchmark:enterprise:v2 && npm run benchmark:enterprise:v3
 ```
+
+The slides in this README are rendered from the CLI and these results, by the same Remotion scenes as the demo video: `cd video/remotion && npm ci && npm run data && npm run deck`.
 
 ---
 
