@@ -6,20 +6,14 @@ Coding agents should use the MCP server (29 tools) or the CLI. The web page at t
 
 ## Connect an agent (MCP)
 
-Requires Node.js 20+.
+Published on npm as `shear-cli`. Requires Node.js 20+.
 
-```
-git clone https://github.com/iancuuandrei/Shear.git && cd Shear
-npm ci && npm run build:core && npm run build:cli
-```
+- Claude Code: `claude mcp add --scope user shear -- npx -y shear-cli mcp` (on Windows: `... -- cmd /c npx -y shear-cli mcp`)
+- Codex: `codex mcp add shear -- npx -y shear-cli mcp`
+- Cursor: add `"shear": { "command": "npx", "args": ["-y", "shear-cli", "mcp"] }` under `mcpServers` in `~/.cursor/mcp.json`
+- Any MCP client: command `npx`, args `["-y", "shear-cli", "mcp"]`, stdio transport
 
-Then, from that folder:
-
-- Claude Code: `claude mcp add --scope user shear -- node "$PWD/packages/cli/dist/index.js" mcp`
-- Codex: `codex mcp add shear -- node "$PWD/packages/cli/dist/index.js" mcp`
-- Cursor: `node packages/cli/dist/index.js init-mcp --client cursor` prints the entry for `~/.cursor/mcp.json`
-
-Append a store path (`mcp cluster.rl`) to enable the tools that need a saved cluster. Create one with `node packages/cli/dist/index.js scan ./k8s --out cluster.rl`.
+Append a store path (`mcp cluster.rl`) to enable the tools that need a saved cluster. Create one with `npx shear-cli scan ./k8s --out cluster.rl`.
 
 ## MCP tools that need no saved cluster
 
@@ -38,7 +32,7 @@ Append a store path (`mcp cluster.rl`) to enable the tools that need a saved clu
 
 ## CLI
 
-Run as `node packages/cli/dist/index.js <command>`. Exit codes: 0 pass, 1 error or a new path (`--fail-on-new`), 2 policy gate breached.
+Run as `npx shear-cli <command>`, or install with `npm i -g shear-cli` and run `shear <command>`. Exit codes: 0 pass, 1 error or a new path (`--fail-on-new`), 2 policy gate breached.
 
 - `scan <paths | -> --audit --format json|sarif` audit files or stdin
 - `summary <file.rl> --format json` grade, exposure, top fixes
@@ -49,6 +43,7 @@ Run as `node packages/cli/dist/index.js <command>`. Exit codes: 0 pass, 1 error 
 ## Links
 
 - Repository: https://github.com/iancuuandrei/Shear
+- npm: https://www.npmjs.com/package/shear-cli
 - Agent guide: https://github.com/iancuuandrei/Shear/blob/main/AGENTS.md
 - MCP and CI docs: https://github.com/iancuuandrei/Shear/blob/main/docs/mcp-and-agents.md
 - Benchmarks: https://github.com/iancuuandrei/Shear/blob/main/docs/benchmarks.md

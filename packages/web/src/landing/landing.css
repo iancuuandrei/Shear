@@ -1916,30 +1916,14 @@ a.inline {
   justify-self: start;
 }
 
-.setup-steps {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.setup-one {
   display: grid;
-  gap: 14px;
-  counter-reset: step;
+  gap: 8px;
 }
 
-.setup-steps li {
-  display: grid;
-  gap: 6px;
-  counter-increment: step;
-}
-
-.setup-steps li > span {
+.setup-one > span {
   font-size: 14px;
   font-weight: 600;
-}
-
-.setup-steps li > span::before {
-  content: counter(step) '  ';
-  color: var(--muted);
-  font-family: var(--font-display);
 }
 
 .asks {

@@ -22,19 +22,16 @@
 
 ## Use it from your coding agent
 
-Shear ships an MCP server with 29 tools. Connect it once and ask your agent things like "is this manifest safe to commit?" (`audit_inline_yaml`), "does this PR open a new path to cluster-admin?" (`check_manifest_diff`) or "give me the fewest changes that close every path" (`generate_remediation_plan`). Requires Node.js 20+.
+Shear ships an MCP server with 29 tools, published on npm as [`shear-cli`](https://www.npmjs.com/package/shear-cli). Connect it once and ask your agent things like "is this manifest safe to commit?" (`audit_inline_yaml`), "does this PR open a new path to cluster-admin?" (`check_manifest_diff`) or "give me the fewest changes that close every path" (`generate_remediation_plan`). Requires Node.js 20+.
 
 ```bash
-git clone https://github.com/iancuuandrei/Shear.git && cd Shear
-npm ci && npm run build:core && npm run build:cli
-
-# then, from the same folder, one of:
-claude mcp add --scope user shear -- node "$PWD/packages/cli/dist/index.js" mcp
-codex mcp add shear -- node "$PWD/packages/cli/dist/index.js" mcp
-node packages/cli/dist/index.js init-mcp --client cursor   # prints the entry for ~/.cursor/mcp.json
+claude mcp add --scope user shear -- npx -y shear-cli mcp   # Claude Code (on Windows: ... -- cmd /c npx -y shear-cli mcp)
+codex mcp add shear -- npx -y shear-cli mcp                 # Codex
 ```
 
-Append a store (`mcp cluster.rl`) to unlock the tools that need a saved cluster. Agents that only have a shell can call the CLI directly: `scan`, `summary`, `diff` and `fix` print JSON with `--format json` and exit `2` when a policy gate is breached. Full tool list: [AGENTS.md](AGENTS.md) and [llms.txt](https://iancuuandrei.github.io/Shear/llms.txt).
+Cursor: add `"shear": { "command": "npx", "args": ["-y", "shear-cli", "mcp"] }` under `mcpServers` in `~/.cursor/mcp.json`.
+
+Append a store (`mcp cluster.rl`) to unlock the tools that need a saved cluster. Agents that only have a shell can call the CLI directly: `npx shear-cli scan ./k8s --audit --format json`, `summary`, `diff` and `fix` print JSON and exit `2` when a policy gate is breached. Full tool list: [AGENTS.md](AGENTS.md) and [llms.txt](https://iancuuandrei.github.io/Shear/llms.txt).
 
 ---
 

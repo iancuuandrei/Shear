@@ -801,11 +801,28 @@ const Proof: React.FC = () => (
   </section>
 );
 
-const ENTRY = '"$PWD/packages/cli/dist/index.js"';
 const CLIENTS = [
-  { id: 'claude', name: 'Claude Code', cmd: `claude mcp add --scope user shear -- node ${ENTRY} mcp`, note: 'Adds Shear to Claude Code for every project.' },
-  { id: 'cursor', name: 'Cursor', cmd: 'node packages/cli/dist/index.js init-mcp --client cursor', note: 'Prints the server entry. Paste it into ~/.cursor/mcp.json to use it in every project.' },
-  { id: 'codex', name: 'Codex', cmd: `codex mcp add shear -- node ${ENTRY} mcp`, note: 'Adds Shear to Codex for every project.' },
+  {
+    id: 'claude',
+    name: 'Claude Code',
+    how: 'Run once in a terminal',
+    cmd: 'claude mcp add --scope user shear -- npx -y shear-cli mcp',
+    note: 'Adds Shear to Claude Code for every project. On Windows, put cmd /c before npx.',
+  },
+  {
+    id: 'cursor',
+    name: 'Cursor',
+    how: 'Add under mcpServers in ~/.cursor/mcp.json',
+    cmd: '"shear": { "command": "npx", "args": ["-y", "shear-cli", "mcp"] }',
+    note: 'Cursor picks it up in every project after a restart.',
+  },
+  {
+    id: 'codex',
+    name: 'Codex',
+    how: 'Run once in a terminal',
+    cmd: 'codex mcp add shear -- npx -y shear-cli mcp',
+    note: 'Adds Shear to Codex for every project.',
+  },
 ] as const;
 
 const ASKS = [
@@ -845,7 +862,7 @@ const Agents: React.FC = () => {
       <div className="wrap">
         <div className="section-head">
           <h2 className="h2">Your coding agent can run it too.</h2>
-          <p className="lede">Shear ships an MCP server with 29 tools. Connect it once, then ask in plain words. It works on a saved cluster or on YAML the agent just wrote.</p>
+          <p className="lede">Shear ships an MCP server with 29 tools, one line to connect. Then ask in plain words. It works on a saved cluster or on YAML the agent just wrote.</p>
         </div>
         <div className="agents">
           <div className="agent-setup">
@@ -856,22 +873,12 @@ const Agents: React.FC = () => {
                 </button>
               ))}
             </div>
-            <ol className="setup-steps">
-              <li>
-                <span>Get the code</span>
-                <CopyLine cmd={`git clone ${REPO}.git && cd Shear`} />
-              </li>
-              <li>
-                <span>Build it</span>
-                <CopyLine cmd="npm ci && npm run build:core && npm run build:cli" />
-              </li>
-              <li>
-                <span>Connect {current.name}, from the same folder</span>
-                <CopyLine cmd={current.cmd} />
-              </li>
-            </ol>
+            <div className="setup-one">
+              <span>{current.how}</span>
+              <CopyLine cmd={current.cmd} />
+            </div>
             <p className="small-print">
-              {current.note} To work on a saved cluster, end the command with <span className="mono">mcp cluster.rl</span>.
+              {current.note} Needs Node.js 20 or later. To work on a saved cluster, add its <span className="mono">.rl</span> file after <span className="mono">mcp</span>.
             </p>
           </div>
           <ul className="asks" aria-label="What you can ask">
@@ -889,9 +896,9 @@ const Agents: React.FC = () => {
 };
 
 const RUNS = [
-  { where: 'On every pull request', cmd: 'diff base.yaml head.yaml --fail-on-new', what: 'Fails the PR that opens a new path to Tier Zero, with exit code 1.' },
-  { where: 'As a scorecard', cmd: 'summary cluster.rl --format json', what: 'Grade, exposure and top fixes as JSON, for dashboards and scripts.' },
-  { where: 'In one file', cmd: 'scan ./k8s --out cluster.rl', what: 'A portable graph you can query with Cypher. No database server.' },
+  { where: 'On every pull request', cmd: 'shear diff base.yaml head.yaml --fail-on-new', what: 'Fails the PR that opens a new path to Tier Zero, with exit code 1.' },
+  { where: 'As a scorecard', cmd: 'shear summary cluster.rl --format json', what: 'Grade, exposure and top fixes as JSON, for dashboards and scripts.' },
+  { where: 'In one file', cmd: 'shear scan ./k8s --out cluster.rl', what: 'A portable graph you can query with Cypher. No database server.' },
 ];
 
 const Runs: React.FC = () => (
@@ -899,7 +906,7 @@ const Runs: React.FC = () => (
     <div className="wrap">
       <div className="section-head">
         <h2 className="h2">And in your pipeline.</h2>
-        <p className="lede">The same engine as a CLI. From the clone above, run it as <span className="mono" style={{ whiteSpace: 'nowrap' }}>node packages/cli/dist/index.js</span>.</p>
+        <p className="lede">The same engine as a CLI. Run any command with <span className="mono" style={{ whiteSpace: 'nowrap' }}>npx shear-cli</span>, or install it once with <span className="mono" style={{ whiteSpace: 'nowrap' }}>npm i -g shear-cli</span>.</p>
       </div>
       <ul className="runs">
         {RUNS.map((r) => (
