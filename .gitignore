@@ -12,3 +12,6 @@ coverage/
 # Demo video renders and raw captures
 video/out/
 .demo-capture/
+
+# npm publish staging (scripts/stage-npm.mjs)
+.npm-stage/

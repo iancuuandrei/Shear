@@ -7,7 +7,9 @@
 
 <br>
 
-**[Live Browser Demo](https://iancuuandrei.github.io/Shear/?demo=1)** &ensp;·&ensp;
+**[Try it in your browser](https://iancuuandrei.github.io/Shear/)** &ensp;·&ensp;
+**[Guided demo](https://iancuuandrei.github.io/Shear/?demo=1)** &ensp;·&ensp;
+**[Use it from your agent](#use-it-from-your-coding-agent)** &ensp;·&ensp;
 **[Use Case](#use-case)** &ensp;·&ensp;
 **[Benchmarks](#benchmarks)** &ensp;·&ensp;
 **[How It Uses Relate](#how-it-uses-relate)** &ensp;·&ensp;
@@ -15,6 +17,21 @@
 **[Docs &amp; Data](#where-the-data-lives)**
 
 </div>
+
+---
+
+## Use it from your coding agent
+
+Shear ships an MCP server with 29 tools, published on npm as [`shear-cli`](https://www.npmjs.com/package/shear-cli). Connect it once and ask your agent things like "is this manifest safe to commit?" (`audit_inline_yaml`), "does this PR open a new path to cluster-admin?" (`check_manifest_diff`) or "give me the fewest changes that close every path" (`generate_remediation_plan`). Requires Node.js 20+.
+
+```bash
+claude mcp add --scope user shear -- npx -y shear-cli mcp   # Claude Code (on Windows: ... -- cmd /c npx -y shear-cli mcp)
+codex mcp add shear -- npx -y shear-cli mcp                 # Codex
+```
+
+Cursor: add `"shear": { "command": "npx", "args": ["-y", "shear-cli", "mcp"] }` under `mcpServers` in `~/.cursor/mcp.json`.
+
+Append a store (`mcp cluster.rl`) to unlock the tools that need a saved cluster. Agents that only have a shell can call the CLI directly: `npx shear-cli scan ./k8s --audit --format json`, `summary`, `diff` and `fix` print JSON and exit `2` when a policy gate is breached. Full tool list: [AGENTS.md](AGENTS.md) and [llms.txt](https://iancuuandrei.github.io/Shear/llms.txt).
 
 ---
 
@@ -162,7 +179,7 @@ npm run dev:web
 | Surface | Entry point | Purpose |
 |---|---|---|
 | **CLI &amp; Watch** | `shear collect \| watch \| scan \| admit-check \| callgraph-audit \| zero-day \| bisect \| federate \| fix \| rbac-repair \| source-repair \| capabilities` | Live polling, CI/CD gates, SARIF, OpenVEX, certified protected RBAC &amp; Kustomize repair, capability contract &amp; remediation scripts |
-| **Browser WASM** | **[Live Demo](https://iancuuandrei.github.io/Shear/?demo=1)** or `npm run dev:web` | Zero-upload drag-and-drop analysis, interactive cuts &amp; Cypher console |
+| **Browser WASM** | **[Try it](https://iancuuandrei.github.io/Shear/)**, **[guided demo](https://iancuuandrei.github.io/Shear/?demo=1)** or `npm run dev:web` | Zero-upload drag-and-drop analysis, interactive cuts &amp; Cypher console |
 | **MCP Server** | `shear mcp [store.rl]` / `shear init-mcp` | 29 structured tools for AI coding agents |
 | **TypeScript SDK** | `import { auditManifests } from '@shear/core'` | Pure-TS (`0` `node:*` imports) graph engine for custom tooling |
 
