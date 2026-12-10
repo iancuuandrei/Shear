@@ -5,6 +5,7 @@ import { Hook } from './scenes/Hook';
 import { Noise } from './scenes/Noise';
 import { Graph } from './scenes/Graph';
 import { End } from './scenes/Closing';
+import { THUMB, Thumbnail } from './scenes/Thumbnail';
 import { Gate, Pillars, Proof, Relate, Try } from './scenes/Story';
 
 // One story, in the README's order: the hook, the noise, the three things, the graph (chapters 1 and 2),
@@ -45,6 +46,8 @@ export const ShearDemo: React.FC = () => (
 export const Root: React.FC = () => (
   <>
     <Composition id="ShearDemo" component={ShearDemo} durationInFrames={starts.total} fps={FPS} width={W} height={H} />
+    <Composition id="devpost-thumbnail" component={Thumbnail} durationInFrames={1} fps={FPS} width={THUMB.w} height={THUMB.h} />
+    <Composition id="deck-cover" component={End} durationInFrames={Math.round(7 * FPS)} fps={FPS} width={W} height={760} />
     {SCENES.map((sc) => (
       <Composition key={sc.id} id={`scene-${sc.id}`} component={sc.C} durationInFrames={Math.round(sc.sec * FPS)} fps={FPS} width={W} height={H} defaultProps={{}}
       />

@@ -1,4 +1,5 @@
 import React from 'react';
+import { getInputProps } from 'remotion';
 import { Abs, Corner, Headline, Icon, In, Label, Mark, Scene, Source, ToolBadge, useF } from '../components';
 import { C, display, fmt, mono, p, sans } from '../theme';
 import { Title } from './Bench';
@@ -231,9 +232,12 @@ export const Scale: React.FC = () => {
 const LOGOS = ['kubernetes', 'aws', 'gcp', 'azure', 'okta', 'github', 'terraform', 'istio', 'cilium', 'argo', 'mcp'];
 export const End: React.FC = () => {
   const f = useF();
+  // Deck mode: the same end card laid out as a wide README banner (1920x760).
+  const deck = Boolean(getInputProps().deck);
+  const Y = deck ? { top: 110, label: 572, logos: 628 } : { top: 220, label: 852, logos: 910 };
   return (
     <Scene fadeOut={1} tempo={TEMPO}>
-      <Abs x={0} y={220} w={1920} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <Abs x={0} y={Y.top} w={1920} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
         <In at={0} dy={14}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 30 }}>
             <Mark size={128} />
@@ -256,12 +260,12 @@ export const End: React.FC = () => {
           <div style={{ marginTop: 16, fontFamily: mono, fontSize: 22, color: C.muted }}>github.com/iancuuandrei/Shear · open source, MIT</div>
         </In>
       </Abs>
-      <Abs x={0} y={852} w={1920} style={{ display: 'flex', justifyContent: 'center' }}>
+      <Abs x={0} y={Y.label} w={1920} style={{ display: 'flex', justifyContent: 'center' }}>
         <In at={48} dy={6}>
           <Label size={19}>The same graph also covers identity, Terraform, CI/CD, service mesh, CVE reachability and history</Label>
         </In>
       </Abs>
-      <Abs x={0} y={910} w={1920} style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 34 }}>
+      <Abs x={0} y={Y.logos} w={1920} style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 34 }}>
         <In at={52} dy={8}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14, paddingRight: 34, borderRight: `1px solid ${C.strong}` }}>
             <Icon name="relate" size={34} />

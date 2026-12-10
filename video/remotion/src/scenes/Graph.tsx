@@ -204,7 +204,7 @@ export const Graph: React.FC = () => {
           const a = Math.min(appear(pos[e.from] ? graph.nodes.find((n) => n.id === e.from)!.col : 0), 1);
           return (
             <g key={e.id} opacity={a}>
-              <path d={d} fill="none" stroke={C.strong} strokeWidth={1.6} opacity={detour ? 0.0 + 0.9 * on : 0.9} />
+              <path d={d} fill="none" stroke={f >= T.plan && !detour ? C.muted : C.strong} strokeWidth={1.6} opacity={detour ? 0.0 + 0.9 * on : 0.9} />
               {on > 0.01 && (
                 <path
                   d={d}
@@ -229,8 +229,11 @@ export const Graph: React.FC = () => {
           const detour = !START.n.has(n.id);
           const tz = n.col === 5;
           const hot = detour ? C.warn : C.danger;
-          const stroke = on > 0.01 ? mix(C.strong, hot, on) : C.strong;
-          const fade = detour ? 0.25 + 0.75 * on : 0.4 + 0.6 * on;
+          // Closed: it was on a path and a cut ended it. It stays at full strength so the secured graph reads.
+          const closed = START.n.has(n.id) && f >= T.plan;
+          const secured = tz && closed && on < 0.01;
+          const stroke = on > 0.01 ? mix(C.strong, hot, on) : secured ? C.safe : closed ? C.muted : C.strong;
+          const fade = detour ? 0.25 + 0.75 * on : closed ? 1 : 0.4 + 0.6 * on;
           const a = appear(n.col);
           return (
             <g key={n.id} opacity={a * fade} transform={`translate(0 ${(1 - a) * 12})`}>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { useCurrentFrame } from 'remotion';
+import { getInputProps, useCurrentFrame } from 'remotion';
 import { Abs, Corner, Headline, In, Label, Scene, Source, ToolBadge } from '../components';
 import { C, display, fmt, lerp, p } from '../theme';
 import n from '../data/numbers.json';
@@ -81,7 +81,7 @@ export const Noise: React.FC = () => {
             <rect width={DOT} height={DOT} rx={1} fill={C.muted} />
           </pattern>
         </defs>
-        <g opacity={1 - collapse * 0.86}>
+        <g opacity={1 - collapse * (getInputProps().deck ? 0.5 : 0.86)}>
           <rect x={GX} y={GY} width={COLS * PITCH} height={full * PITCH} fill="url(#dots)" />
           <rect x={GX} y={GY + full * PITCH} width={rest * PITCH} height={PITCH} fill="url(#dots)" />
           {/* Trivy's share, brighter, so both counts read on one wall. */}
