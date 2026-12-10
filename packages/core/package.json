@@ -1,33 +1,6 @@
 {
   "name": "@shear/core",
   "version": "1.0.0",
-  "description": "Shear engine: compiles Kubernetes, cloud IAM, identity and CI config into an attack graph and proves the fewest changes that close every path to Tier Zero.",
-  "keywords": [
-    "kubernetes",
-    "security",
-    "attack-path",
-    "iam",
-    "rbac",
-    "graph",
-    "relate",
-    "neo4j"
-  ],
-  "license": "MIT",
-  "homepage": "https://iancuuandrei.github.io/Shear/",
-  "bugs": {
-    "url": "https://github.com/iancuuandrei/Shear/issues"
-  },
-  "engines": {
-    "node": ">=20"
-  },
-  "publishConfig": {
-    "access": "public"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/iancuuandrei/Shear.git",
-    "directory": "packages/core"
-  },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -39,8 +12,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "vitest run",
-    "prepublishOnly": "npm run build"
+    "test": "vitest run"
   },
   "dependencies": {
     "yaml": "^2.7.0"
@@ -48,10 +20,5 @@
   "devDependencies": {
     "typescript": "^5.8.2",
     "vitest": "^3.1.1"
-  },
-  "files": [
-    "dist",
-    "!dist/**/*.test.*",
-    "!dist/**/*.map"
-  ]
+  }
 }
