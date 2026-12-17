@@ -253,44 +253,32 @@ Everything below feeds the same attack graph, so it shows up in the same paths, 
 - **Multi-cloud Terraform.** HCL2, plan and state for AWS, GCP and Azure, parsed in pure TypeScript. `shear scan infra.tf`
 - **CI/CD and GitOps.** GitHub Actions, Argo CD, Flux and cloud OIDC trust policies, where a workflow can become a cloud admin. `audit_cicd_supply_chain`
 - **Service mesh.** Istio and Cilium L7 policies, including access to the cloud metadata endpoint. `audit_mesh_l7_policies`
-- **CVE reachability.** Seven layers from image to function call: 10,745 Grype matches on 45 real images down to the 1 that an attacker can reach. `shear callgraph-audit`
-- **Unpatched zero-days.** 12 of 12 real CVEs with no patch closed by changing the graph around them, where Trivy, Grype and Kubescape have nothing to suggest. `shear zero-day`
-- **Zero-downtime fixes.** Live Hubble, Tetragon and Falco data so every cut avoids traffic that real requests use. `shear fix --zero-downtime`
-- **Time.** Continuous drift watch into a history ledger, and `shear bisect` to the exact commit that opened a path in O(log T). `shear watch`, `shear bisect`
-- **Scale.** 250,365 assets with path queries in 1.95 ms; 1,000 clusters federated into one minimum cut. `shear federate`
-- **Certified RBAC repair.** A patched RBAC or Kustomize manifest that removes the forbidden access, keeps the declared service working, and ships a proof you can replay. `shear rbac-repair`, [details](docs/protected-repair.md)
+- **CVE reachability.** Models software supply chain and static call-graph reachability from image SBOMs and scanner outputs; Shear does not ship a standalone CVE database and consumes Trivy/Grype scan results. `shear callgraph-audit`
+- **Unpatched zero-days.** Simulates topology-level virtual-patch cuts around unpatched CVEs (12/12 independently BFS-verified zero residual on authored scenarios; external scanners do not perform topology patching). `shear zero-day`
+- **Traffic-aware remediation.** Integrates Hubble, Tetragon and Falco telemetry to avoid disrupting verified live traffic while reporting residual exposure separately from preserved RPS. `shear fix --zero-downtime`
+- **Time.** Continuous drift watch into a history ledger, and `shear bisect` to attribute the commit that opened an attack path. `shear watch`, `shear bisect`
+- **Scale.** Single-file Relate graphs and folded hierarchical federation summaries for large multi-cluster topologies. `shear federate`
+- **Protected RBAC repair.** Generates a patched RBAC or Kustomize manifest that removes forbidden access while preserving declared required operations, with a replayable verification receipt. `shear rbac-repair`, [details](docs/protected-repair.md)
 
 ---
 
-## Proof
+## Proof & Revised Benchmark Methodology
 
-Every number here is reproducible offline from this repo with no API keys.
+Following a full independent integrity audit and duplicate-input reconstruction, earlier overstated headline claims (such as `298/298` conformance, `97.1%` vs `89.3%` on 206 Kubernetes files, and hardcoded `0/12` scanner remediation scores) have been corrected and replaced with equivalent-condition, label-blind evaluations. See **[docs/benchmarks.md](docs/benchmarks.md)** for the complete revised methodology, results, and limitations.
 
-- **Third-party conformance: 298 of 298.** [`mattfenwick/cyclonus`](https://github.com/mattfenwick/cyclonus) NetworkPolicy truth tables 243/243 and [`DataDog/pathfinding.cloud`](https://github.com/DataDog/pathfinding.cloud) privilege escalation 55/55, plus 57 real production files from `kubernetes/k8s.io`.
-- **Head to head on 206 Kubernetes files:** Shear 97.1% accuracy, Trivy 89.3%, Kubescape 83%, KubeLinter 83%, Polaris 78.6%. Against 8 pinned scanners in total.
-- **Noise:** 10,745 vulnerability matches on 45 real container images reduced to the 1 that is reachable.
-- **Speed:** 250,365 assets in one file, shortest paths in 1.95 ms. 1,000 clusters and 10M assets in a 368 KB store.
+- **Deduplicated external Kubernetes (`253` canonical unique manifests across BadPods, Checkov K8s, Trivy K8s, Kubescape Rego):** On identical opaque YAML inputs with zero Shear-only context wrapping, **Shear (`88.1%`) and security-configured Trivy (`88.1%`) tied in overall accuracy** (exact McNemar `p = 1.00`, 16 vs. 16 discordant pairs). Shear achieved higher precision (**`98.3%` vs. `91.6%`**), while Trivy achieved higher recall (**`93.5%` vs. `86.4%`**, driven by standalone unbound `Role`/`ClusterRole` manifests). Against out-of-the-box Trivy (`trivy-default-hc`, `79.8%` accuracy, `82.2%` precision), Shear reduced false positives substantially, though overall accuracy gaps narrowed and lost statistical significance once BadPods was excluded (`76.0%` vs. `72.0%`, `p = 0.522`). See **[docs/DEDUPLICATED_COMPARISON.md](docs/DEDUPLICATED_COMPARISON.md)** and **[docs/DUPLICATE_AUDIT.md](docs/DUPLICATE_AUDIT.md)**.
+- **Multi-resource cluster attack paths (`S11`, `26` unscoped clusters, internal):** Shear scored **`100.0%`** (`MCC 1.000`) versus `trivy-default-hc` (`73.1%`), `trivy-security` (`61.5%`), `polaris-security` (`46.2%`), and `kubescape-security` / `kube-linter-security` (`42.3%`), with **`30/30`** Native/WASM parity.
+- **Equivalent-work latency (`128` BadPods manifests, median of 3 rotating repeats):** Compiled Go single-resource linters **KubeLinter (`132.2 ms`)** and **Polaris (`238.5 ms`)** are faster than `shear-cli` (**`930.0 ms`**), while `shear-cli` is **5.0× faster than Trivy config (`4,636.6 ms`)** and **10.0× faster than Kubescape (`9,318.2 ms`)**.
+- **Real SBOM corpus (`50` CycloneDX SBOMs):** Trivy (`50/50`, `2,845` image-CVEs, `188.9 ms` median) and Grype (`50/50`, `6,639` image-CVEs, `4,818.6 ms` median) perform standalone CVE database matching (`12.4%` mean Jaccard overlap); Shear ingests SBOM + scanner outputs (`11.36 ms` median) for reachability rather than competing as a standalone CVE database.
+- **Strict Cyclonus NetworkPolicy conformance:** Under stricter evidence criteria that do not treat `UNVERIFIED` as allowed, **`163 of 243`** decisions were confirmed (`51/51` denies as `DISRUPTIVE`, `112/192` allows as `VERIFIED`, `0` false denials) and **`80 of 243`** were classified as `UNVERIFIED`.
+- **Mathematical verification of remediation & graph analytics:** Independent brute-force $2^k$ verification of the `F7b` traffic-safe optimizer confirmed **`12/12` feasibility detection and `12/12` optimal partial solutions** (`50%` exposure reduction, `0` disrupted RPS) across the 12 originally infeasible scenarios (where dormant workloads lack telemetry, yielding `0/12` complete remediation), alongside **`12/12` complete `0%`-residual remediation** on 12 matched feasible synthetic controls. Independent brute-force BFS verification confirmed **`16/16` per-pair zero-detour bridges** (`12/16` vs. original `F7c` fixture expectations) and **`16/16` exact security margins**, plus fresh **`9/9` BFS, `9/9` Cut, and `4/4` applicable SBOM CVE Native/WASM parity** (`S22d`).
 
-<img src="docs/assets/deck/10-proof.png" alt="Measured, not claimed: 298/298 third-party conformance, 97.1% accuracy on 206 Kubernetes files with 6 mistakes against 22 for Trivy and 35 for Kubescape, 12/12 unpatched zero-days closed against 0/12, every path across 250,365 assets in 1.95 ms." width="100%">
-
-<details>
-<summary>The full head-to-head matrix</summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/benchmark-accuracy-matrix-dark.png">
-  <img src="docs/assets/benchmark-accuracy-matrix-light.png" alt="Shear head-to-head accuracy across identity guardrails, multi-cloud Terraform, Kubernetes, service mesh, GitHub Actions, CVE reachability and unpatched zero-days." width="100%">
-</picture>
-
-</details>
-
-All 23 suites, 9 head-to-head protocols and the method behind each are in [docs/benchmarks.md](docs/benchmarks.md). Reproduce them:
-
-```bash
-npm run benchmark:full && npm run benchmark:v2 && npm run benchmark:v3
-npm run benchmark:enterprise && npm run benchmark:enterprise:v2 && npm run benchmark:enterprise:v3
-```
-
-The slides in this README are rendered from the CLI and these results, by the same Remotion scenes as the demo video: `cd video/remotion && npm ci && npm run data && npm run deck`.
+All detailed reports, raw CSV/JSON tables, and known limitations are published in:
+- **[Benchmarks overview & methodology](docs/benchmarks.md)**
+- **[Deduplicated Shear vs. Trivy sensitivity comparison](docs/DEDUPLICATED_COMPARISON.md)**
+- **[Duplicate-input & hash-salting audit](docs/DUPLICATE_AUDIT.md)**
+- **[Full 6-tool reconstructed comparison](docs/BENCHMARK_COMPARISON.md)**
+- **[Integrity audit](docs/BENCHMARK_AUDIT.md)** · **[Unsupported historical claims](docs/BENCHMARK_UNSUPPORTED_CLAIMS.md)** · **[Limitations](docs/BENCHMARK_LIMITATIONS.md)** · **[Independent scoring methodology](docs/BENCHMARK_METHODOLOGY.md)**
 
 ---
 

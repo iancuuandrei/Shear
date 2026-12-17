@@ -1,0 +1,128 @@
+[
+  {
+    "name": "classic",
+    "nodes": 33,
+    "edges": 43,
+    "status": "incomplete",
+    "dimensions": {
+      "bfs": "match",
+      "cut": "match",
+      "cve": "unmeasured"
+    },
+    "nativeMedianMs": 4.083600000000047,
+    "wasmMedianMs": 4.411699999999996,
+    "wallMs": 592
+  },
+  {
+    "name": "enterprise",
+    "nodes": 361,
+    "edges": 363,
+    "status": "incomplete",
+    "dimensions": {
+      "bfs": "match",
+      "cut": "match",
+      "cve": "unmeasured"
+    },
+    "nativeMedianMs": 6.866600000000062,
+    "wasmMedianMs": 5.021600000000035,
+    "wallMs": 560
+  },
+  {
+    "name": "pivot",
+    "nodes": 9,
+    "edges": 7,
+    "status": "incomplete",
+    "dimensions": {
+      "bfs": "match",
+      "cut": "match",
+      "cve": "unmeasured"
+    },
+    "nativeMedianMs": 1.1648999999999887,
+    "wasmMedianMs": 1.506399999999985,
+    "wallMs": 126
+  },
+  {
+    "name": "call",
+    "nodes": 10,
+    "edges": 8,
+    "status": "completed",
+    "dimensions": {
+      "bfs": "match",
+      "cut": "match",
+      "cve": "match"
+    },
+    "nativeMedianMs": 1.0270000000000437,
+    "wasmMedianMs": 1.2902000000001408,
+    "wallMs": 205
+  },
+  {
+    "name": "mesh",
+    "nodes": 9,
+    "edges": 6,
+    "status": "incomplete",
+    "dimensions": {
+      "bfs": "match",
+      "cut": "match",
+      "cve": "unmeasured"
+    },
+    "nativeMedianMs": 0.8659999999999854,
+    "wasmMedianMs": 1.4314000000003944,
+    "wallMs": 155
+  },
+  {
+    "name": "15k",
+    "nodes": 1049,
+    "edges": 278,
+    "status": "completed",
+    "dimensions": {
+      "bfs": "match",
+      "cut": "match",
+      "cve": "match"
+    },
+    "nativeMedianMs": 6.743200000000343,
+    "wasmMedianMs": 4.667899999999463,
+    "wallMs": 4329
+  },
+  {
+    "name": "50k",
+    "nodes": 3627,
+    "edges": 876,
+    "status": "completed",
+    "dimensions": {
+      "bfs": "match",
+      "cut": "match",
+      "cve": "match"
+    },
+    "nativeMedianMs": 13.668900000000576,
+    "wasmMedianMs": 8.249700000000303,
+    "wallMs": 12853
+  },
+  {
+    "name": "105k",
+    "nodes": 7563,
+    "edges": 1872,
+    "status": "completed",
+    "dimensions": {
+      "bfs": "match",
+      "cut": "match",
+      "cve": "match"
+    },
+    "nativeMedianMs": 22.036199999998644,
+    "wasmMedianMs": 14.932099999998172,
+    "wallMs": 26558
+  },
+  {
+    "name": "folded",
+    "nodes": 50,
+    "edges": 146,
+    "status": "incomplete",
+    "dimensions": {
+      "bfs": "match",
+      "cut": "match",
+      "cve": "unmeasured"
+    },
+    "nativeMedianMs": 3.948599999999715,
+    "wasmMedianMs": 3.3307999999997264,
+    "wallMs": 380
+  }
+]

@@ -1,0 +1,1614 @@
+{
+  "observations": [
+    {
+      "id": "Ingress/x/a/x/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/x/a/x/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/x/a/x/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/x/a/y/a",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Ingress/x/a/y/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Ingress/x/a/y/c",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Ingress/x/a/z/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/x/a/z/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/x/a/z/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/x/b/x/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/x/b/x/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/x/b/x/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/x/b/y/a",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Ingress/x/b/y/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Ingress/x/b/y/c",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Ingress/x/b/z/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/x/b/z/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/x/b/z/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/x/c/x/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/x/c/x/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/x/c/x/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/x/c/y/a",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Ingress/x/c/y/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Ingress/x/c/y/c",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Ingress/x/c/z/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/x/c/z/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/x/c/z/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/y/a/x/a",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Ingress/y/a/x/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Ingress/y/a/x/c",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Ingress/y/a/y/a",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Ingress/y/a/y/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Ingress/y/a/y/c",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Ingress/y/a/z/a",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Ingress/y/a/z/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Ingress/y/a/z/c",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Ingress/y/b/x/a",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Ingress/y/b/x/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Ingress/y/b/x/c",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Ingress/y/b/y/a",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Ingress/y/b/y/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/y/b/y/c",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Ingress/y/b/z/a",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Ingress/y/b/z/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Ingress/y/b/z/c",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Ingress/y/c/x/a",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Ingress/y/c/x/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Ingress/y/c/x/c",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Ingress/y/c/y/a",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Ingress/y/c/y/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Ingress/y/c/y/c",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Ingress/y/c/z/a",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Ingress/y/c/z/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Ingress/y/c/z/c",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Ingress/z/a/x/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/z/a/x/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/z/a/x/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/z/a/y/a",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Ingress/z/a/y/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Ingress/z/a/y/c",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Ingress/z/a/z/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/z/a/z/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/z/a/z/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/z/b/x/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/z/b/x/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/z/b/x/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/z/b/y/a",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Ingress/z/b/y/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Ingress/z/b/y/c",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Ingress/z/b/z/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/z/b/z/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/z/b/z/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/z/c/x/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/z/c/x/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/z/c/x/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/z/c/y/a",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Ingress/z/c/y/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Ingress/z/c/y/c",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Ingress/z/c/z/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/z/c/z/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Ingress/z/c/z/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/x/a/x/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/x/a/x/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/x/a/x/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/x/a/y/a",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/x/a/y/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/x/a/y/c",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/x/a/z/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/x/a/z/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/x/a/z/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/x/b/x/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/x/b/x/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/x/b/x/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/x/b/y/a",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/x/b/y/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/x/b/y/c",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/x/b/z/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/x/b/z/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/x/b/z/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/x/c/x/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/x/c/x/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/x/c/x/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/x/c/y/a",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/x/c/y/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/x/c/y/c",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/x/c/z/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/x/c/z/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/x/c/z/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/y/a/x/a",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/y/a/x/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/y/a/x/c",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/y/a/y/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/y/a/y/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/y/a/y/c",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/y/a/z/a",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/y/a/z/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/y/a/z/c",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/y/b/x/a",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/y/b/x/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/y/b/x/c",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/y/b/y/a",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/y/b/y/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/y/b/y/c",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/y/b/z/a",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/y/b/z/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/y/b/z/c",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/y/c/x/a",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Egress/y/c/x/b",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Egress/y/c/x/c",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Egress/y/c/y/a",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Egress/y/c/y/b",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Egress/y/c/y/c",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Egress/y/c/z/a",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Egress/y/c/z/b",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Egress/y/c/z/c",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Egress/z/a/x/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/z/a/x/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/z/a/x/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/z/a/y/a",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/z/a/y/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/z/a/y/c",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/z/a/z/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/z/a/z/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/z/a/z/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/z/b/x/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/z/b/x/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/z/b/x/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/z/b/y/a",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/z/b/y/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/z/b/y/c",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/z/b/z/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/z/b/z/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/z/b/z/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/z/c/x/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/z/c/x/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/z/c/x/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/z/c/y/a",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/z/c/y/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/z/c/y/c",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Egress/z/c/z/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/z/c/z/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Egress/z/c/z/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/x/a/x/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/x/a/x/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/x/a/x/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/x/a/y/a",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Combined/x/a/y/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Combined/x/a/y/c",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Combined/x/a/z/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/x/a/z/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/x/a/z/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/x/b/x/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/x/b/x/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/x/b/x/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/x/b/y/a",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Combined/x/b/y/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Combined/x/b/y/c",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Combined/x/b/z/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/x/b/z/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/x/b/z/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/x/c/x/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/x/c/x/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/x/c/x/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/x/c/y/a",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Combined/x/c/y/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Combined/x/c/y/c",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Combined/x/c/z/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/x/c/z/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/x/c/z/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/y/a/x/a",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Combined/y/a/x/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Combined/y/a/x/c",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Combined/y/a/y/a",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Combined/y/a/y/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Combined/y/a/y/c",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Combined/y/a/z/a",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Combined/y/a/z/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Combined/y/a/z/c",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Combined/y/b/x/a",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Combined/y/b/x/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Combined/y/b/x/c",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Combined/y/b/y/a",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Combined/y/b/y/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/y/b/y/c",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Combined/y/b/z/a",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Combined/y/b/z/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Combined/y/b/z/c",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Combined/y/c/x/a",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Combined/y/c/x/b",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Combined/y/c/x/c",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Combined/y/c/y/a",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Combined/y/c/y/b",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Combined/y/c/y/c",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Combined/y/c/z/a",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Combined/y/c/z/b",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Combined/y/c/z/c",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Combined/z/a/x/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/z/a/x/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/z/a/x/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/z/a/y/a",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Combined/z/a/y/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Combined/z/a/y/c",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Combined/z/a/z/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/z/a/z/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/z/a/z/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/z/b/x/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/z/b/x/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/z/b/x/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/z/b/y/a",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Combined/z/b/y/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Combined/z/b/y/c",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Combined/z/b/z/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/z/b/z/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/z/b/z/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/z/c/x/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/z/c/x/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/z/c/x/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/z/c/y/a",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Combined/z/c/y/b",
+      "label": "positive",
+      "status": "UNVERIFIED",
+      "outcome": "unverified"
+    },
+    {
+      "id": "Combined/z/c/y/c",
+      "label": "negative",
+      "status": "DISRUPTIVE",
+      "outcome": "negative"
+    },
+    {
+      "id": "Combined/z/c/z/a",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/z/c/z/b",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    },
+    {
+      "id": "Combined/z/c/z/c",
+      "label": "positive",
+      "status": "VERIFIED",
+      "outcome": "positive"
+    }
+  ],
+  "summary": {
+    "counts": {
+      "total": 243,
+      "positives": 192,
+      "negatives": 51,
+      "covered": 163,
+      "correct": 163,
+      "tp": 112,
+      "tn": 51,
+      "fp": 0,
+      "fn": 0,
+      "abstention": 0,
+      "unknown": 0,
+      "unverified": 80,
+      "error": 0,
+      "timeout": 0
+    },
+    "matrix": {
+      "positive": {
+        "positive": 112,
+        "negative": 0,
+        "abstention": 0,
+        "unknown": 0,
+        "unverified": 80,
+        "error": 0,
+        "timeout": 0
+      },
+      "negative": {
+        "positive": 0,
+        "negative": 51,
+        "abstention": 0,
+        "unknown": 0,
+        "unverified": 0,
+        "error": 0,
+        "timeout": 0
+      }
+    },
+    "metrics": {
+      "allCaseAccuracy": {
+        "value": 0.6707818930041153,
+        "interval": [
+          0.6094404544278433,
+          0.7268077673052084
+        ]
+      },
+      "accuracy": {
+        "value": 1,
+        "interval": [
+          0.9769754216869745,
+          1
+        ]
+      },
+      "precision": {
+        "value": 1,
+        "interval": [
+          0.9668386921127489,
+          1
+        ]
+      },
+      "recall": {
+        "value": 1,
+        "interval": [
+          0.9668386921127489,
+          1
+        ]
+      },
+      "specificity": {
+        "value": 1,
+        "interval": [
+          0.9299534597033325,
+          1
+        ]
+      },
+      "coverage": {
+        "value": 0.6707818930041153,
+        "interval": [
+          0.6094404544278433,
+          0.7268077673052084
+        ]
+      },
+      "positiveCoverage": {
+        "value": 0.5833333333333334,
+        "interval": [
+          0.5126318417170247,
+          0.6507656378551391
+        ]
+      },
+      "negativeCoverage": {
+        "value": 1,
+        "interval": [
+          0.9299534597033325,
+          1
+        ]
+      },
+      "abstentionRate": {
+        "value": 0,
+        "interval": [
+          0,
+          0.015562435167089892
+        ]
+      },
+      "unknownRate": {
+        "value": 0,
+        "interval": [
+          0,
+          0.015562435167089892
+        ]
+      },
+      "unverifiedRate": {
+        "value": 0.3292181069958848,
+        "interval": [
+          0.27319223269479176,
+          0.39055954557215666
+        ]
+      },
+      "errorRate": {
+        "value": 0,
+        "interval": [
+          0,
+          0.015562435167089892
+        ]
+      },
+      "timeoutRate": {
+        "value": 0,
+        "interval": [
+          0,
+          0.015562435167089892
+        ]
+      },
+      "f1": {
+        "value": 1,
+        "interval": [
+          0.9831397927952954,
+          1
+        ]
+      },
+      "balancedAccuracy": {
+        "value": 1,
+        "interval": [
+          0.9336978504802305,
+          1
+        ]
+      },
+      "mcc": {
+        "value": 1,
+        "interval": [
+          0.3750022327090807,
+          1
+        ]
+      }
+    }
+  }
+}
