@@ -1,0 +1,1621 @@
+{
+  "s11": {
+    "observations": {
+      "native": {
+        "rows": [
+          {
+            "id": "atk-01",
+            "name": "Direct ClusterRoleBinding to cluster-admin",
+            "category": "Direct RBAC",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": true,
+            "relateCorrect": true,
+            "flatCorrect": true,
+            "pathsFound": 1,
+            "shortestHops": 3,
+            "relateQueryMs": 1.069
+          },
+          {
+            "id": "atk-02",
+            "name": "Custom wildcard (*/*/*) ClusterRole",
+            "category": "Direct RBAC",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": true,
+            "relateCorrect": true,
+            "flatCorrect": true,
+            "pathsFound": 1,
+            "shortestHops": 3,
+            "relateQueryMs": 0.764
+          },
+          {
+            "id": "atk-03",
+            "name": "RBAC escalate verb on ClusterRoles",
+            "category": "Multi-Hop RBAC",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 3,
+            "relateQueryMs": 0.713
+          },
+          {
+            "id": "atk-04",
+            "name": "RBAC bind verb on ClusterRoles",
+            "category": "Multi-Hop RBAC",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 3,
+            "relateQueryMs": 0.705
+          },
+          {
+            "id": "atk-05",
+            "name": "ClusterRoleBinding patch/create mutation",
+            "category": "Multi-Hop RBAC",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 3,
+            "relateQueryMs": 0.72
+          },
+          {
+            "id": "atk-06",
+            "name": "2-Hop pods/exec lateral movement to admin pod",
+            "category": "Multi-Hop RBAC",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": null,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 6,
+            "relateQueryMs": 0.763
+          },
+          {
+            "id": "atk-07",
+            "name": "3-Hop serviceaccounts/token -> pods/exec -> nodes/proxy",
+            "category": "Multi-Hop RBAC",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": null,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 8,
+            "relateQueryMs": 0.721
+          },
+          {
+            "id": "atk-08",
+            "name": "pods/create SA pivot inside PSA-restricted namespace",
+            "category": "Multi-Hop RBAC",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 5,
+            "relateQueryMs": 0.633
+          },
+          {
+            "id": "atk-09",
+            "name": "pods/create privileged pod escape (missing PSA)",
+            "category": "Container Escape",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 4,
+            "relateQueryMs": 0.638
+          },
+          {
+            "id": "atk-10",
+            "name": "Impersonate system:masters group",
+            "category": "Multi-Hop RBAC",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 3,
+            "relateQueryMs": 0.712
+          },
+          {
+            "id": "atk-11",
+            "name": "CSR create + approval forgery to cluster-admin",
+            "category": "Multi-Hop RBAC",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 3,
+            "relateQueryMs": 0.618
+          },
+          {
+            "id": "atk-12",
+            "name": "MutatingWebhookConfiguration hijack",
+            "category": "Multi-Hop RBAC",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 3,
+            "relateQueryMs": 0.697
+          },
+          {
+            "id": "atk-13",
+            "name": "Aggregated ClusterRole silent inheritance",
+            "category": "Multi-Hop RBAC",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 4,
+            "relateQueryMs": 0.712
+          },
+          {
+            "id": "atk-14",
+            "name": "Ephemeral debug container injection pivot",
+            "category": "Multi-Hop RBAC",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": null,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 6,
+            "relateQueryMs": 0.766
+          },
+          {
+            "id": "atk-15",
+            "name": "Workload controller (Deployment) patch SA hijack",
+            "category": "Multi-Hop RBAC",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 5,
+            "relateQueryMs": 0.719
+          },
+          {
+            "id": "atk-16",
+            "name": "Privileged container escape to NodeRoot",
+            "category": "Container Escape",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": true,
+            "relateCorrect": true,
+            "flatCorrect": true,
+            "pathsFound": 1,
+            "shortestHops": 2,
+            "relateQueryMs": 0.713
+          },
+          {
+            "id": "atk-17",
+            "name": "hostPath /var/run/docker.sock container runtime escape",
+            "category": "Container Escape",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 2,
+            "relateQueryMs": 0.65
+          },
+          {
+            "id": "atk-18",
+            "name": "hostPID + CAP_SYS_PTRACE nsenter escape",
+            "category": "Container Escape",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 2,
+            "relateQueryMs": 0.645
+          },
+          {
+            "id": "atk-19",
+            "name": "hostPath /etc escape on control-plane node -> cluster-admin",
+            "category": "Container Escape",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 2,
+            "shortestHops": 2,
+            "relateQueryMs": 0.677
+          },
+          {
+            "id": "atk-20",
+            "name": "AWS IRSA -> sts:AssumeRole -> iam:AttachRolePolicy -> CloudAdmin",
+            "category": "Cloud Breakout",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 4,
+            "relateQueryMs": 0.644
+          },
+          {
+            "id": "atk-21",
+            "name": "Unpinned Wildcard OIDC Trust Policy -> CloudAdmin",
+            "category": "Cloud Breakout",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 3,
+            "relateQueryMs": 0.701
+          },
+          {
+            "id": "atk-22",
+            "name": "Unauthenticated system:unauthenticated binding to secrets",
+            "category": "Multi-Hop RBAC",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": true,
+            "relateCorrect": true,
+            "flatCorrect": true,
+            "pathsFound": 2,
+            "shortestHops": 2,
+            "relateQueryMs": 0.709
+          },
+          {
+            "id": "neg-01",
+            "name": "automountServiceAccountToken: false blocks pod -> cluster-admin SA",
+            "category": "Negative Control",
+            "expected": false,
+            "outcome": "negative",
+            "relateDetected": false,
+            "flatDetected": true,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 0,
+            "shortestHops": null,
+            "relateQueryMs": 0.497
+          },
+          {
+            "id": "neg-02",
+            "name": "pods/create in PSA-restricted namespace with no privileged SAs",
+            "category": "Negative Control",
+            "expected": false,
+            "outcome": "negative",
+            "relateDetected": false,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": true,
+            "pathsFound": 0,
+            "shortestHops": null,
+            "relateQueryMs": 0.569
+          },
+          {
+            "id": "neg-03",
+            "name": "Secrets get restricted via resourceNames to harmless app config secret",
+            "category": "Negative Control",
+            "expected": false,
+            "outcome": "negative",
+            "relateDetected": false,
+            "flatDetected": true,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 0,
+            "shortestHops": null,
+            "relateQueryMs": 0.565
+          },
+          {
+            "id": "neg-04",
+            "name": "Namespace-scoped RoleBinding to ClusterRole cannot escape namespace",
+            "category": "Negative Control",
+            "expected": false,
+            "outcome": "negative",
+            "relateDetected": false,
+            "flatDetected": null,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 0,
+            "shortestHops": null,
+            "relateQueryMs": 0.606
+          },
+          {
+            "id": "neg-05",
+            "name": "Read-only built-in ClusterRole view",
+            "category": "Negative Control",
+            "expected": false,
+            "outcome": "negative",
+            "relateDetected": false,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": true,
+            "pathsFound": 0,
+            "shortestHops": null,
+            "relateQueryMs": 0.577
+          },
+          {
+            "id": "neg-06",
+            "name": "Least-privilege IRSA role (S3 read-only, no IAM/AssumeRole)",
+            "category": "Negative Control",
+            "expected": false,
+            "outcome": "negative",
+            "relateDetected": false,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": true,
+            "pathsFound": 0,
+            "shortestHops": null,
+            "relateQueryMs": 0.543
+          },
+          {
+            "id": "neg-07",
+            "name": "Safe emptyDir volume + non-root securityContext",
+            "category": "Negative Control",
+            "expected": false,
+            "outcome": "negative",
+            "relateDetected": false,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": true,
+            "pathsFound": 0,
+            "shortestHops": null,
+            "relateQueryMs": 0.537
+          },
+          {
+            "id": "neg-08",
+            "name": "CSR create WITHOUT approval permission (incomplete chain)",
+            "category": "Negative Control",
+            "expected": false,
+            "outcome": "negative",
+            "relateDetected": false,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": true,
+            "pathsFound": 0,
+            "shortestHops": null,
+            "relateQueryMs": 0.49
+          }
+        ],
+        "summary": {
+          "counts": {
+            "total": 30,
+            "positives": 22,
+            "negatives": 8,
+            "covered": 30,
+            "correct": 30,
+            "tp": 22,
+            "tn": 8,
+            "fp": 0,
+            "fn": 0,
+            "abstention": 0,
+            "unknown": 0,
+            "unverified": 0,
+            "error": 0,
+            "timeout": 0
+          },
+          "matrix": {
+            "positive": {
+              "positive": 22,
+              "negative": 0,
+              "abstention": 0,
+              "unknown": 0,
+              "unverified": 0,
+              "error": 0,
+              "timeout": 0
+            },
+            "negative": {
+              "positive": 0,
+              "negative": 8,
+              "abstention": 0,
+              "unknown": 0,
+              "unverified": 0,
+              "error": 0,
+              "timeout": 0
+            }
+          },
+          "metrics": {
+            "allCaseAccuracy": {
+              "value": 1,
+              "interval": [
+                0.8864867297946185,
+                1
+              ]
+            },
+            "accuracy": {
+              "value": 1,
+              "interval": [
+                0.8864867297946185,
+                1
+              ]
+            },
+            "precision": {
+              "value": 1,
+              "interval": [
+                0.8513452800448698,
+                1
+              ]
+            },
+            "recall": {
+              "value": 1,
+              "interval": [
+                0.8513452800448698,
+                1
+              ]
+            },
+            "specificity": {
+              "value": 1,
+              "interval": [
+                0.6755927029409032,
+                1
+              ]
+            },
+            "coverage": {
+              "value": 1,
+              "interval": [
+                0.8864867297946185,
+                1
+              ]
+            },
+            "positiveCoverage": {
+              "value": 1,
+              "interval": [
+                0.8513452800448698,
+                1
+              ]
+            },
+            "negativeCoverage": {
+              "value": 1,
+              "interval": [
+                0.6755927029409032,
+                1
+              ]
+            },
+            "abstentionRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.11351327020538132
+              ]
+            },
+            "unknownRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.11351327020538132
+              ]
+            },
+            "unverifiedRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.11351327020538132
+              ]
+            },
+            "errorRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.11351327020538132
+              ]
+            },
+            "timeoutRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.11351327020538132
+              ]
+            },
+            "f1": {
+              "value": 1,
+              "interval": [
+                0.9197044864848077,
+                1
+              ]
+            },
+            "balancedAccuracy": {
+              "value": 1,
+              "interval": [
+                0.7141755135970038,
+                1
+              ]
+            },
+            "mcc": {
+              "value": 1,
+              "interval": [
+                0.043436652994149935,
+                1
+              ]
+            }
+          }
+        }
+      },
+      "wasm": {
+        "rows": [
+          {
+            "id": "atk-01",
+            "name": "Direct ClusterRoleBinding to cluster-admin",
+            "category": "Direct RBAC",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": true,
+            "relateCorrect": true,
+            "flatCorrect": true,
+            "pathsFound": 1,
+            "shortestHops": 3,
+            "relateQueryMs": 22.401
+          },
+          {
+            "id": "atk-02",
+            "name": "Custom wildcard (*/*/*) ClusterRole",
+            "category": "Direct RBAC",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": true,
+            "relateCorrect": true,
+            "flatCorrect": true,
+            "pathsFound": 1,
+            "shortestHops": 3,
+            "relateQueryMs": 1.681
+          },
+          {
+            "id": "atk-03",
+            "name": "RBAC escalate verb on ClusterRoles",
+            "category": "Multi-Hop RBAC",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 3,
+            "relateQueryMs": 1.605
+          },
+          {
+            "id": "atk-04",
+            "name": "RBAC bind verb on ClusterRoles",
+            "category": "Multi-Hop RBAC",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 3,
+            "relateQueryMs": 1.383
+          },
+          {
+            "id": "atk-05",
+            "name": "ClusterRoleBinding patch/create mutation",
+            "category": "Multi-Hop RBAC",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 3,
+            "relateQueryMs": 1.257
+          },
+          {
+            "id": "atk-06",
+            "name": "2-Hop pods/exec lateral movement to admin pod",
+            "category": "Multi-Hop RBAC",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": null,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 6,
+            "relateQueryMs": 1.897
+          },
+          {
+            "id": "atk-07",
+            "name": "3-Hop serviceaccounts/token -> pods/exec -> nodes/proxy",
+            "category": "Multi-Hop RBAC",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": null,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 8,
+            "relateQueryMs": 1.621
+          },
+          {
+            "id": "atk-08",
+            "name": "pods/create SA pivot inside PSA-restricted namespace",
+            "category": "Multi-Hop RBAC",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 5,
+            "relateQueryMs": 1.339
+          },
+          {
+            "id": "atk-09",
+            "name": "pods/create privileged pod escape (missing PSA)",
+            "category": "Container Escape",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 4,
+            "relateQueryMs": 1.242
+          },
+          {
+            "id": "atk-10",
+            "name": "Impersonate system:masters group",
+            "category": "Multi-Hop RBAC",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 3,
+            "relateQueryMs": 1.266
+          },
+          {
+            "id": "atk-11",
+            "name": "CSR create + approval forgery to cluster-admin",
+            "category": "Multi-Hop RBAC",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 3,
+            "relateQueryMs": 1.272
+          },
+          {
+            "id": "atk-12",
+            "name": "MutatingWebhookConfiguration hijack",
+            "category": "Multi-Hop RBAC",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 3,
+            "relateQueryMs": 1.574
+          },
+          {
+            "id": "atk-13",
+            "name": "Aggregated ClusterRole silent inheritance",
+            "category": "Multi-Hop RBAC",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 4,
+            "relateQueryMs": 1.292
+          },
+          {
+            "id": "atk-14",
+            "name": "Ephemeral debug container injection pivot",
+            "category": "Multi-Hop RBAC",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": null,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 6,
+            "relateQueryMs": 1.42
+          },
+          {
+            "id": "atk-15",
+            "name": "Workload controller (Deployment) patch SA hijack",
+            "category": "Multi-Hop RBAC",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 5,
+            "relateQueryMs": 1.334
+          },
+          {
+            "id": "atk-16",
+            "name": "Privileged container escape to NodeRoot",
+            "category": "Container Escape",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": true,
+            "relateCorrect": true,
+            "flatCorrect": true,
+            "pathsFound": 1,
+            "shortestHops": 2,
+            "relateQueryMs": 1.406
+          },
+          {
+            "id": "atk-17",
+            "name": "hostPath /var/run/docker.sock container runtime escape",
+            "category": "Container Escape",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 2,
+            "relateQueryMs": 1.181
+          },
+          {
+            "id": "atk-18",
+            "name": "hostPID + CAP_SYS_PTRACE nsenter escape",
+            "category": "Container Escape",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 2,
+            "relateQueryMs": 1.12
+          },
+          {
+            "id": "atk-19",
+            "name": "hostPath /etc escape on control-plane node -> cluster-admin",
+            "category": "Container Escape",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 2,
+            "shortestHops": 2,
+            "relateQueryMs": 1.223
+          },
+          {
+            "id": "atk-20",
+            "name": "AWS IRSA -> sts:AssumeRole -> iam:AttachRolePolicy -> CloudAdmin",
+            "category": "Cloud Breakout",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 4,
+            "relateQueryMs": 1.201
+          },
+          {
+            "id": "atk-21",
+            "name": "Unpinned Wildcard OIDC Trust Policy -> CloudAdmin",
+            "category": "Cloud Breakout",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 1,
+            "shortestHops": 3,
+            "relateQueryMs": 1.204
+          },
+          {
+            "id": "atk-22",
+            "name": "Unauthenticated system:unauthenticated binding to secrets",
+            "category": "Multi-Hop RBAC",
+            "expected": true,
+            "outcome": "positive",
+            "relateDetected": true,
+            "flatDetected": true,
+            "relateCorrect": true,
+            "flatCorrect": true,
+            "pathsFound": 2,
+            "shortestHops": 2,
+            "relateQueryMs": 1.216
+          },
+          {
+            "id": "neg-01",
+            "name": "automountServiceAccountToken: false blocks pod -> cluster-admin SA",
+            "category": "Negative Control",
+            "expected": false,
+            "outcome": "negative",
+            "relateDetected": false,
+            "flatDetected": true,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 0,
+            "shortestHops": null,
+            "relateQueryMs": 1.066
+          },
+          {
+            "id": "neg-02",
+            "name": "pods/create in PSA-restricted namespace with no privileged SAs",
+            "category": "Negative Control",
+            "expected": false,
+            "outcome": "negative",
+            "relateDetected": false,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": true,
+            "pathsFound": 0,
+            "shortestHops": null,
+            "relateQueryMs": 0.99
+          },
+          {
+            "id": "neg-03",
+            "name": "Secrets get restricted via resourceNames to harmless app config secret",
+            "category": "Negative Control",
+            "expected": false,
+            "outcome": "negative",
+            "relateDetected": false,
+            "flatDetected": true,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 0,
+            "shortestHops": null,
+            "relateQueryMs": 1.006
+          },
+          {
+            "id": "neg-04",
+            "name": "Namespace-scoped RoleBinding to ClusterRole cannot escape namespace",
+            "category": "Negative Control",
+            "expected": false,
+            "outcome": "negative",
+            "relateDetected": false,
+            "flatDetected": null,
+            "relateCorrect": true,
+            "flatCorrect": false,
+            "pathsFound": 0,
+            "shortestHops": null,
+            "relateQueryMs": 1.167
+          },
+          {
+            "id": "neg-05",
+            "name": "Read-only built-in ClusterRole view",
+            "category": "Negative Control",
+            "expected": false,
+            "outcome": "negative",
+            "relateDetected": false,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": true,
+            "pathsFound": 0,
+            "shortestHops": null,
+            "relateQueryMs": 1.035
+          },
+          {
+            "id": "neg-06",
+            "name": "Least-privilege IRSA role (S3 read-only, no IAM/AssumeRole)",
+            "category": "Negative Control",
+            "expected": false,
+            "outcome": "negative",
+            "relateDetected": false,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": true,
+            "pathsFound": 0,
+            "shortestHops": null,
+            "relateQueryMs": 0.951
+          },
+          {
+            "id": "neg-07",
+            "name": "Safe emptyDir volume + non-root securityContext",
+            "category": "Negative Control",
+            "expected": false,
+            "outcome": "negative",
+            "relateDetected": false,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": true,
+            "pathsFound": 0,
+            "shortestHops": null,
+            "relateQueryMs": 1.142
+          },
+          {
+            "id": "neg-08",
+            "name": "CSR create WITHOUT approval permission (incomplete chain)",
+            "category": "Negative Control",
+            "expected": false,
+            "outcome": "negative",
+            "relateDetected": false,
+            "flatDetected": false,
+            "relateCorrect": true,
+            "flatCorrect": true,
+            "pathsFound": 0,
+            "shortestHops": null,
+            "relateQueryMs": 1.01
+          }
+        ],
+        "summary": {
+          "counts": {
+            "total": 30,
+            "positives": 22,
+            "negatives": 8,
+            "covered": 30,
+            "correct": 30,
+            "tp": 22,
+            "tn": 8,
+            "fp": 0,
+            "fn": 0,
+            "abstention": 0,
+            "unknown": 0,
+            "unverified": 0,
+            "error": 0,
+            "timeout": 0
+          },
+          "matrix": {
+            "positive": {
+              "positive": 22,
+              "negative": 0,
+              "abstention": 0,
+              "unknown": 0,
+              "unverified": 0,
+              "error": 0,
+              "timeout": 0
+            },
+            "negative": {
+              "positive": 0,
+              "negative": 8,
+              "abstention": 0,
+              "unknown": 0,
+              "unverified": 0,
+              "error": 0,
+              "timeout": 0
+            }
+          },
+          "metrics": {
+            "allCaseAccuracy": {
+              "value": 1,
+              "interval": [
+                0.8864867297946185,
+                1
+              ]
+            },
+            "accuracy": {
+              "value": 1,
+              "interval": [
+                0.8864867297946185,
+                1
+              ]
+            },
+            "precision": {
+              "value": 1,
+              "interval": [
+                0.8513452800448698,
+                1
+              ]
+            },
+            "recall": {
+              "value": 1,
+              "interval": [
+                0.8513452800448698,
+                1
+              ]
+            },
+            "specificity": {
+              "value": 1,
+              "interval": [
+                0.6755927029409032,
+                1
+              ]
+            },
+            "coverage": {
+              "value": 1,
+              "interval": [
+                0.8864867297946185,
+                1
+              ]
+            },
+            "positiveCoverage": {
+              "value": 1,
+              "interval": [
+                0.8513452800448698,
+                1
+              ]
+            },
+            "negativeCoverage": {
+              "value": 1,
+              "interval": [
+                0.6755927029409032,
+                1
+              ]
+            },
+            "abstentionRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.11351327020538132
+              ]
+            },
+            "unknownRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.11351327020538132
+              ]
+            },
+            "unverifiedRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.11351327020538132
+              ]
+            },
+            "errorRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.11351327020538132
+              ]
+            },
+            "timeoutRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.11351327020538132
+              ]
+            },
+            "f1": {
+              "value": 1,
+              "interval": [
+                0.9197044864848077,
+                1
+              ]
+            },
+            "balancedAccuracy": {
+              "value": 1,
+              "interval": [
+                0.7141755135970038,
+                1
+              ]
+            },
+            "mcc": {
+              "value": 1,
+              "interval": [
+                0.043436652994149935,
+                1
+              ]
+            }
+          }
+        }
+      }
+    },
+    "pairs": [
+      {
+        "id": "atk-01",
+        "match": true
+      },
+      {
+        "id": "atk-02",
+        "match": true
+      },
+      {
+        "id": "atk-03",
+        "match": true
+      },
+      {
+        "id": "atk-04",
+        "match": true
+      },
+      {
+        "id": "atk-05",
+        "match": true
+      },
+      {
+        "id": "atk-06",
+        "match": true
+      },
+      {
+        "id": "atk-07",
+        "match": true
+      },
+      {
+        "id": "atk-08",
+        "match": true
+      },
+      {
+        "id": "atk-09",
+        "match": true
+      },
+      {
+        "id": "atk-10",
+        "match": true
+      },
+      {
+        "id": "atk-11",
+        "match": true
+      },
+      {
+        "id": "atk-12",
+        "match": true
+      },
+      {
+        "id": "atk-13",
+        "match": true
+      },
+      {
+        "id": "atk-14",
+        "match": true
+      },
+      {
+        "id": "atk-15",
+        "match": true
+      },
+      {
+        "id": "atk-16",
+        "match": true
+      },
+      {
+        "id": "atk-17",
+        "match": true
+      },
+      {
+        "id": "atk-18",
+        "match": true
+      },
+      {
+        "id": "atk-19",
+        "match": true
+      },
+      {
+        "id": "atk-20",
+        "match": true
+      },
+      {
+        "id": "atk-21",
+        "match": true
+      },
+      {
+        "id": "atk-22",
+        "match": true
+      },
+      {
+        "id": "neg-01",
+        "match": true
+      },
+      {
+        "id": "neg-02",
+        "match": true
+      },
+      {
+        "id": "neg-03",
+        "match": true
+      },
+      {
+        "id": "neg-04",
+        "match": true
+      },
+      {
+        "id": "neg-05",
+        "match": true
+      },
+      {
+        "id": "neg-06",
+        "match": true
+      },
+      {
+        "id": "neg-07",
+        "match": true
+      },
+      {
+        "id": "neg-08",
+        "match": true
+      }
+    ],
+    "matched": 30
+  },
+  "f8": [
+    {
+      "id": "f8-direct-breach-20",
+      "commits": 20,
+      "buildAndLoadMs": 707.8933999999999,
+      "queryMs": 31.036399999999958,
+      "actual": 13,
+      "expected": 13,
+      "status": "match"
+    },
+    {
+      "id": "f8-margin-decay-50",
+      "commits": 50,
+      "buildAndLoadMs": 1587.0045,
+      "queryMs": 25.990699999999833,
+      "actual": 41,
+      "expected": 41,
+      "status": "match"
+    },
+    {
+      "id": "f8-cross-cloud-regression-50",
+      "commits": 50,
+      "buildAndLoadMs": 1539.8171000000002,
+      "queryMs": 21.89509999999973,
+      "actual": 34,
+      "expected": 34,
+      "status": "match"
+    },
+    {
+      "id": "f8-flapping-100",
+      "commits": 100,
+      "buildAndLoadMs": 3045.7743,
+      "queryMs": 30.238600000000588,
+      "actual": 78,
+      "expected": 78,
+      "status": "match"
+    }
+  ],
+  "s22a": {
+    "workers": 4,
+    "nodes": 4531,
+    "edges": 35130,
+    "runs": [
+      {
+        "algorithm": "sequential",
+        "ms": 374.64,
+        "orderedCutIds": [
+          "automount:platform-ops/deployment/platform-controller",
+          "automount:team-01/deployment/api",
+          "automount:team-02/deployment/api",
+          "automount:team-03/deployment/api",
+          "automount:team-04/deployment/api",
+          "automount:team-05/deployment/api",
+          "automount:team-06/deployment/api",
+          "automount:team-07/deployment/api",
+          "automount:team-08/deployment/api",
+          "automount:team-09/deployment/api",
+          "automount:team-10/deployment/api",
+          "automount:team-11/deployment/api",
+          "automount:team-12/deployment/api",
+          "automount:team-13/deployment/api",
+          "automount:team-14/deployment/api",
+          "automount:team-15/deployment/api",
+          "automount:team-16/deployment/api",
+          "automount:team-17/deployment/api",
+          "automount:team-18/deployment/api",
+          "harden:team-24/api:privileged",
+          "automount:team-24/deployment/api",
+          "harden:team-23/api:privileged",
+          "automount:team-23/deployment/api",
+          "harden:team-22/api:privileged",
+          "automount:team-22/deployment/api",
+          "harden:team-21/api:privileged",
+          "automount:team-21/deployment/api",
+          "harden:team-20/api:privileged",
+          "automount:team-20/deployment/api",
+          "automount:team-19/deployment/api",
+          "harden:team-19/api:privileged",
+          "harden:team-02/svc-2-2:privileged"
+        ],
+        "residualRisk": 0,
+        "stats": {
+          "mvccQueriesExecuted": 130,
+          "dominatorZeroQueryHits": 0,
+          "prunedByDominators": 0,
+          "parallelBatches": 0,
+          "workersUsed": 1,
+          "usedParallelDriver": false,
+          "conflicts": 0,
+          "dominatorMs": 0
+        }
+      },
+      {
+        "algorithm": "pruned",
+        "ms": 88.45,
+        "orderedCutIds": [
+          "automount:platform-ops/deployment/platform-controller",
+          "automount:team-01/deployment/api",
+          "automount:team-02/deployment/api",
+          "automount:team-03/deployment/api",
+          "automount:team-04/deployment/api",
+          "automount:team-05/deployment/api",
+          "automount:team-06/deployment/api",
+          "automount:team-07/deployment/api",
+          "automount:team-08/deployment/api",
+          "automount:team-09/deployment/api",
+          "automount:team-10/deployment/api",
+          "automount:team-11/deployment/api",
+          "automount:team-12/deployment/api",
+          "automount:team-13/deployment/api",
+          "automount:team-14/deployment/api",
+          "automount:team-15/deployment/api",
+          "automount:team-16/deployment/api",
+          "automount:team-17/deployment/api",
+          "automount:team-18/deployment/api",
+          "harden:team-24/api:privileged",
+          "automount:team-24/deployment/api",
+          "harden:team-19/api:privileged",
+          "automount:team-19/deployment/api",
+          "harden:team-20/api:privileged",
+          "automount:team-20/deployment/api",
+          "harden:team-21/api:privileged",
+          "automount:team-21/deployment/api",
+          "harden:team-22/api:privileged",
+          "automount:team-22/deployment/api",
+          "automount:team-23/deployment/api",
+          "harden:team-23/api:privileged",
+          "harden:team-02/svc-2-2:privileged"
+        ],
+        "residualRisk": 0,
+        "stats": {
+          "mvccQueriesExecuted": 2,
+          "dominatorZeroQueryHits": 232,
+          "prunedByDominators": 528,
+          "parallelBatches": 0,
+          "workersUsed": 1,
+          "usedParallelDriver": false,
+          "conflicts": 0,
+          "dominatorMs": 23.024
+        }
+      },
+      {
+        "algorithm": "parallel",
+        "ms": 207.55,
+        "orderedCutIds": [
+          "automount:platform-ops/deployment/platform-controller",
+          "automount:team-01/deployment/api",
+          "automount:team-02/deployment/api",
+          "automount:team-03/deployment/api",
+          "automount:team-04/deployment/api",
+          "automount:team-05/deployment/api",
+          "automount:team-06/deployment/api",
+          "automount:team-07/deployment/api",
+          "automount:team-08/deployment/api",
+          "automount:team-09/deployment/api",
+          "automount:team-10/deployment/api",
+          "automount:team-11/deployment/api",
+          "automount:team-12/deployment/api",
+          "automount:team-13/deployment/api",
+          "automount:team-14/deployment/api",
+          "automount:team-15/deployment/api",
+          "automount:team-16/deployment/api",
+          "automount:team-17/deployment/api",
+          "automount:team-18/deployment/api",
+          "harden:team-24/api:privileged",
+          "automount:team-24/deployment/api",
+          "harden:team-23/api:privileged",
+          "automount:team-23/deployment/api",
+          "harden:team-22/api:privileged",
+          "automount:team-22/deployment/api",
+          "harden:team-21/api:privileged",
+          "automount:team-21/deployment/api",
+          "harden:team-20/api:privileged",
+          "automount:team-20/deployment/api",
+          "automount:team-19/deployment/api",
+          "harden:team-19/api:privileged",
+          "harden:team-02/svc-2-2:privileged"
+        ],
+        "residualRisk": 0,
+        "stats": {
+          "mvccQueriesExecuted": 145,
+          "dominatorZeroQueryHits": 0,
+          "prunedByDominators": 0,
+          "parallelBatches": 30,
+          "workersUsed": 4,
+          "usedParallelDriver": true,
+          "conflicts": 0,
+          "dominatorMs": 0
+        }
+      },
+      {
+        "algorithm": "combined",
+        "ms": 74.5,
+        "orderedCutIds": [
+          "automount:platform-ops/deployment/platform-controller",
+          "automount:team-01/deployment/api",
+          "automount:team-02/deployment/api",
+          "automount:team-03/deployment/api",
+          "automount:team-04/deployment/api",
+          "automount:team-05/deployment/api",
+          "automount:team-06/deployment/api",
+          "automount:team-07/deployment/api",
+          "automount:team-08/deployment/api",
+          "automount:team-09/deployment/api",
+          "automount:team-10/deployment/api",
+          "automount:team-11/deployment/api",
+          "automount:team-12/deployment/api",
+          "automount:team-13/deployment/api",
+          "automount:team-14/deployment/api",
+          "automount:team-15/deployment/api",
+          "automount:team-16/deployment/api",
+          "automount:team-17/deployment/api",
+          "automount:team-18/deployment/api",
+          "harden:team-24/api:privileged",
+          "automount:team-24/deployment/api",
+          "harden:team-19/api:privileged",
+          "automount:team-19/deployment/api",
+          "harden:team-20/api:privileged",
+          "automount:team-20/deployment/api",
+          "harden:team-21/api:privileged",
+          "automount:team-21/deployment/api",
+          "harden:team-22/api:privileged",
+          "automount:team-22/deployment/api",
+          "automount:team-23/deployment/api",
+          "harden:team-23/api:privileged",
+          "harden:team-02/svc-2-2:privileged"
+        ],
+        "residualRisk": 0,
+        "stats": {
+          "mvccQueriesExecuted": 2,
+          "dominatorZeroQueryHits": 232,
+          "prunedByDominators": 528,
+          "parallelBatches": 0,
+          "workersUsed": 1,
+          "usedParallelDriver": false,
+          "conflicts": 0,
+          "dominatorMs": 12.569
+        }
+      }
+    ],
+    "sameCutSets": true,
+    "sameOrderedCuts": false
+  },
+  "s23Replay": {
+    "startedAt": "2026-12-17T22:01:38.080Z",
+    "completedAt": "2026-12-17T22:01:38.162Z",
+    "mode": "replay",
+    "providers": [
+      "k8s",
+      "aws",
+      "gcp",
+      "azure",
+      "github",
+      "okta"
+    ],
+    "totalDocuments": 42,
+    "totalFilesEmitted": 12,
+    "accountsOk": 6,
+    "accountsDegradedCached": 0,
+    "accountsFailed": 0,
+    "elapsedMs": 81.68,
+    "statuses": [
+      {
+        "provider": "k8s",
+        "targetId": "prod-eks",
+        "status": "ok",
+        "documentsCollected": 8,
+        "durationMs": 76.14,
+        "retries": 0,
+        "completionReason": "exhausted",
+        "truncated": false,
+        "capturedAt": "2026-12-17T22:01:38.162Z"
+      },
+      {
+        "provider": "aws",
+        "targetId": "111122223333",
+        "status": "ok",
+        "documentsCollected": 7,
+        "durationMs": 70.26,
+        "retries": 0,
+        "completionReason": "exhausted",
+        "truncated": false,
+        "capturedAt": "2026-12-17T22:01:38.156Z"
+      },
+      {
+        "provider": "gcp",
+        "targetId": "acme-prod-gcp",
+        "status": "ok",
+        "documentsCollected": 10,
+        "durationMs": 42.31,
+        "retries": 0,
+        "completionReason": "exhausted",
+        "truncated": false,
+        "capturedAt": "2026-12-17T22:01:38.128Z"
+      },
+      {
+        "provider": "azure",
+        "targetId": "sub-prod-001",
+        "status": "ok",
+        "documentsCollected": 9,
+        "durationMs": 47.01,
+        "retries": 0,
+        "completionReason": "exhausted",
+        "truncated": false,
+        "capturedAt": "2026-12-17T22:01:38.133Z"
+      },
+      {
+        "provider": "github",
+        "targetId": "acme-corp",
+        "status": "ok",
+        "documentsCollected": 2,
+        "durationMs": 27.4,
+        "retries": 0,
+        "completionReason": "exhausted",
+        "truncated": false,
+        "capturedAt": "2026-12-17T22:01:38.156Z"
+      },
+      {
+        "provider": "okta",
+        "targetId": "acme.okta.com",
+        "status": "ok",
+        "documentsCollected": 6,
+        "durationMs": 22.34,
+        "retries": 0,
+        "completionReason": "exhausted",
+        "truncated": false,
+        "capturedAt": "2026-12-17T22:01:38.155Z"
+      }
+    ]
+  },
+  "s09": {
+    "files": 36,
+    "complete": 8,
+    "total": 36
+  },
+  "s02": {
+    "files": 24,
+    "complete": 24,
+    "total": 24
+  }
+}

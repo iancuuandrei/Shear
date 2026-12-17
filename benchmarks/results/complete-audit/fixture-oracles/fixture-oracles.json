@@ -1,0 +1,216 @@
+{
+  "generatedAt": "2026-12-17T23:36:55.721Z",
+  "s14": [
+    {
+      "id": "zd-01-ingress-nightmare",
+      "initialPairs": 2,
+      "remediableCuts": 4,
+      "oracleMinCuts": 1,
+      "authoredExpectedMinCuts": 1,
+      "authoredMatchesOracle": true,
+      "shearPlanCuts": 1,
+      "shearResidualPairs": 0,
+      "shearOptimal": true
+    },
+    {
+      "id": "zd-02-ingress-nightmare-diamond",
+      "initialPairs": 3,
+      "remediableCuts": 6,
+      "oracleMinCuts": 1,
+      "authoredExpectedMinCuts": 1,
+      "authoredMatchesOracle": true,
+      "shearPlanCuts": 1,
+      "shearResidualPairs": 0,
+      "shearOptimal": true
+    },
+    {
+      "id": "zd-03-runc-leaky-vessels",
+      "initialPairs": 1,
+      "remediableCuts": 1,
+      "oracleMinCuts": 1,
+      "authoredExpectedMinCuts": 1,
+      "authoredMatchesOracle": true,
+      "shearPlanCuts": 1,
+      "shearResidualPairs": 0,
+      "shearOptimal": true
+    },
+    {
+      "id": "zd-04-runc-diamond-socket",
+      "initialPairs": 1,
+      "remediableCuts": 2,
+      "oracleMinCuts": 2,
+      "authoredExpectedMinCuts": 2,
+      "authoredMatchesOracle": true,
+      "shearPlanCuts": 2,
+      "shearResidualPairs": 0,
+      "shearOptimal": true
+    },
+    {
+      "id": "zd-05-log4shell-irsa",
+      "initialPairs": 2,
+      "remediableCuts": 4,
+      "oracleMinCuts": 1,
+      "authoredExpectedMinCuts": 1,
+      "authoredMatchesOracle": true,
+      "shearPlanCuts": 1,
+      "shearResidualPairs": 0,
+      "shearOptimal": true
+    },
+    {
+      "id": "zd-06-log4shell-dual-tz",
+      "initialPairs": 4,
+      "remediableCuts": 5,
+      "oracleMinCuts": 1,
+      "authoredExpectedMinCuts": 1,
+      "authoredMatchesOracle": true,
+      "shearPlanCuts": 1,
+      "shearResidualPairs": 0,
+      "shearOptimal": true
+    },
+    {
+      "id": "zd-07-kernel-fsconfig",
+      "initialPairs": 1,
+      "remediableCuts": 1,
+      "oracleMinCuts": 1,
+      "authoredExpectedMinCuts": 1,
+      "authoredMatchesOracle": true,
+      "shearPlanCuts": 1,
+      "shearResidualPairs": 0,
+      "shearOptimal": true
+    },
+    {
+      "id": "zd-08-tomcat-rce",
+      "initialPairs": 2,
+      "remediableCuts": 4,
+      "oracleMinCuts": 1,
+      "authoredExpectedMinCuts": 1,
+      "authoredMatchesOracle": true,
+      "shearPlanCuts": 1,
+      "shearResidualPairs": 0,
+      "shearOptimal": true
+    },
+    {
+      "id": "zd-09-tomcat-diamond",
+      "initialPairs": 4,
+      "remediableCuts": 5,
+      "oracleMinCuts": 1,
+      "authoredExpectedMinCuts": 1,
+      "authoredMatchesOracle": true,
+      "shearPlanCuts": 1,
+      "shearResidualPairs": 0,
+      "shearOptimal": true
+    },
+    {
+      "id": "zd-10-react-rsc-rce",
+      "initialPairs": 2,
+      "remediableCuts": 4,
+      "oracleMinCuts": 1,
+      "authoredExpectedMinCuts": 1,
+      "authoredMatchesOracle": true,
+      "shearPlanCuts": 1,
+      "shearResidualPairs": 0,
+      "shearOptimal": true
+    },
+    {
+      "id": "zd-11-jenkins-cli-rce",
+      "initialPairs": 4,
+      "remediableCuts": 5,
+      "oracleMinCuts": 1,
+      "authoredExpectedMinCuts": 1,
+      "authoredMatchesOracle": true,
+      "shearPlanCuts": 1,
+      "shearResidualPairs": 0,
+      "shearOptimal": true
+    },
+    {
+      "id": "zd-12-spring4shell-rce",
+      "initialPairs": 2,
+      "remediableCuts": 4,
+      "oracleMinCuts": 1,
+      "authoredExpectedMinCuts": 1,
+      "authoredMatchesOracle": true,
+      "shearPlanCuts": 1,
+      "shearResidualPairs": 0,
+      "shearOptimal": true
+    }
+  ],
+  "f8": [
+    {
+      "id": "f8-direct-breach-20",
+      "faultClass": "direct-breach",
+      "commits": 20,
+      "modes": "snapshot",
+      "authoredGuiltySeq": 13,
+      "oracleFirstNewPairSeq": 13,
+      "oracleFirstExposedSeq": 13,
+      "cleanToExposedTransitions": "13",
+      "headExposed": true,
+      "oracleLastTransitionSeq": 13,
+      "authoredMatchesOracle": true,
+      "authoredMatchesFirstNewPair": true,
+      "pairsAtGuilty": 2,
+      "pairsAtParent": 0
+    },
+    {
+      "id": "f8-margin-decay-50",
+      "faultClass": "margin-decay",
+      "commits": 50,
+      "modes": "snapshot",
+      "authoredGuiltySeq": 41,
+      "oracleFirstNewPairSeq": 41,
+      "oracleFirstExposedSeq": 41,
+      "cleanToExposedTransitions": "41",
+      "headExposed": true,
+      "oracleLastTransitionSeq": 41,
+      "authoredMatchesOracle": true,
+      "authoredMatchesFirstNewPair": true,
+      "pairsAtGuilty": 2,
+      "pairsAtParent": 0
+    },
+    {
+      "id": "f8-cross-cloud-regression-50",
+      "faultClass": "cross-cloud-regression",
+      "commits": 50,
+      "modes": "snapshot",
+      "authoredGuiltySeq": 34,
+      "oracleFirstNewPairSeq": 34,
+      "oracleFirstExposedSeq": 34,
+      "cleanToExposedTransitions": "34",
+      "headExposed": true,
+      "oracleLastTransitionSeq": 34,
+      "authoredMatchesOracle": true,
+      "authoredMatchesFirstNewPair": true,
+      "pairsAtGuilty": 2,
+      "pairsAtParent": 0
+    },
+    {
+      "id": "f8-flapping-100",
+      "faultClass": "flapping-partial-fix",
+      "commits": 100,
+      "modes": "snapshot",
+      "authoredGuiltySeq": 78,
+      "oracleFirstNewPairSeq": 22,
+      "oracleFirstExposedSeq": 22,
+      "cleanToExposedTransitions": "22;78",
+      "headExposed": true,
+      "oracleLastTransitionSeq": 78,
+      "authoredMatchesOracle": true,
+      "authoredMatchesFirstNewPair": false,
+      "pairsAtGuilty": 2,
+      "pairsAtParent": 0
+    }
+  ],
+  "s14Summary": {
+    "cases": 12,
+    "authoredMatchesOracle": 12,
+    "shearOptimal": 12,
+    "oracleMinCutDistribution": {
+      "1": 11,
+      "2": 1
+    }
+  },
+  "f8Summary": {
+    "timelines": 4,
+    "authoredMatchesOracle": 4
+  }
+}

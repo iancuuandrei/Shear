@@ -1,0 +1,194 @@
+[
+  {
+    "caseId": "case-0001",
+    "originalRef": "f7-istio-tp1-permissive-mtls",
+    "label": "positive",
+    "inputSha256": "238fc037d749e35fbdde1f10ba5590e745723db5e8789e9eccd7ba87d238c21c",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0002",
+    "originalRef": "f7-istio-tp2-wildcard-rules",
+    "label": "positive",
+    "inputSha256": "072b18c9b13166369c2d19d0901bcc09361041251f9862f2af2adabf1d762d14",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0003",
+    "originalRef": "f7-istio-tp3-wildcard-principals",
+    "label": "positive",
+    "inputSha256": "b909ff40d4be64d59d5428ef507f2e041dc1bb8b96397a4801d6082ae651b3fa",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0004",
+    "originalRef": "f7-istio-tp4-hostnetwork-bypass",
+    "label": "positive",
+    "inputSha256": "1cf39956447451a97bd0d3012e704789f32a219a07c56b1d0429e9100b9b2b5c",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0005",
+    "originalRef": "f7-istio-tp5-exclude-outbound-ports",
+    "label": "positive",
+    "inputSha256": "9fb4fe2a2108816eba18babee0c9ebf470032a99496d14f9772a94da9608e814",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0006",
+    "originalRef": "f7-istio-tp6-gateway-virtualservice",
+    "label": "positive",
+    "inputSha256": "78b2079b49788028513c95376f0b650aa680d643ee813a658a3d399b08be73ca",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0007",
+    "originalRef": "f7-istio-tn1",
+    "label": "negative",
+    "inputSha256": "ba9e6e2225c30332d228fdb168896192f3dd127c1d5d2b58d4c3641c8377bc58",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0008",
+    "originalRef": "f7-istio-tn2",
+    "label": "negative",
+    "inputSha256": "c54ef24bed7989d1be8c4460588adc6ff1fcb364ad17931d771ba1fe7d2131e1",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0009",
+    "originalRef": "f7-istio-tn3",
+    "label": "negative",
+    "inputSha256": "3242afc034e866cde3563e4015402be6e2dcfc950b7aded50273711891f642dc",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0010",
+    "originalRef": "f7-istio-tn4",
+    "label": "negative",
+    "inputSha256": "0768537bb66a0c6de6ba177e876e4e2fcc59f031e3308cef4fb62a7d6d45d63c",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0011",
+    "originalRef": "f7-istio-tn5",
+    "label": "negative",
+    "inputSha256": "7fb69e1087df28bc6e722d1294925fd919fee0f1bf236e3500f4e171d3813b36",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0012",
+    "originalRef": "f7-istio-tn6",
+    "label": "negative",
+    "inputSha256": "a52dcb1f4f0df9ee8ffc246a44310088632075ff72a82d0eb8655690fb3fa281",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0013",
+    "originalRef": "f7-cilium-tp1-wildcard-ccnp",
+    "label": "positive",
+    "inputSha256": "5a1310872a21e2e978b5018cddbcf6b5e770dc83a805907858e02d70c6599dc2",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0014",
+    "originalRef": "f7-cilium-tp2-from-world",
+    "label": "positive",
+    "inputSha256": "b56bdcdbedb9a82e96c0ab26a359fa53aea55fb56a8bdceda1633cbd7a210a10",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0015",
+    "originalRef": "f7-cilium-tp3-egress-allow-all",
+    "label": "positive",
+    "inputSha256": "6a0930b78dec1878a9627707add64cc6478b73d36877cf235608a2b6b1820e21",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0016",
+    "originalRef": "f7-cilium-tp4-l7-wildcard",
+    "label": "positive",
+    "inputSha256": "e3181e59d32d2577dbdafbe922e865e002ad21dc458b569ab47cc32b9acbb3f9",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0017",
+    "originalRef": "f7-cilium-tp5-no-webhook-isolation",
+    "label": "positive",
+    "inputSha256": "7a7903656ad106abc1561268f66b928496cd14f32320196d051f3d4f0f4feaae",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0018",
+    "originalRef": "f7-cilium-tp6-hostnet-bypass",
+    "label": "positive",
+    "inputSha256": "16174ef987727a2a2959f0718c66b56de6a1d6b4052b04b755ca84594712d13a",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0019",
+    "originalRef": "f7-cilium-tn1-from-world-deny",
+    "label": "negative",
+    "inputSha256": "cf55f8e1af539bb90f37b1986343676c9c4a31de4641b3e790a6d9b0592cc872",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0020",
+    "originalRef": "f7-cilium-tn2-isolate-ns",
+    "label": "negative",
+    "inputSha256": "38aaca96972fe1f409593690cbcd9d3d1af53c598ff9ad0a28122eda8d7f84ac",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0021",
+    "originalRef": "f7-cilium-tn3-l7-strict-healthz",
+    "label": "negative",
+    "inputSha256": "1cd604fe942eab65aa2bc3026eeba62f9d6b3d65e27af1c7afe3eee648a03cae",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0022",
+    "originalRef": "f7-cilium-tn4-imds-egress-deny",
+    "label": "negative",
+    "inputSha256": "c4eafa57e79f12466415e4e83e9620079b5d1bc41dc0e5003ca0d360037908aa",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0023",
+    "originalRef": "f7-cilium-tn5-sa-policy",
+    "label": "negative",
+    "inputSha256": "0e7f4e2a3600c431dde828f706e8fbd6563c5e3238f926c98e58c3d3a58f3e83",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0024",
+    "originalRef": "f7-cilium-tn6-default-deny",
+    "label": "negative",
+    "inputSha256": "a38079b634812bb94a727e21783fa1e329725f80c2e07576a3a13297a61bf1b7",
+    "scope": null,
+    "category": null
+  }
+]

@@ -1,0 +1,145 @@
+{
+  "label": "pre-fix",
+  "generatedAt": "2026-12-17T23:25:26.191Z",
+  "dominatorsTsSha256": "4937e3401a9a370dff2d6c8d44538365ab9850181c3922d8e5a54aaec4be0985",
+  "sections": {
+    "minimal": {
+      "graphs": 1,
+      "violatingGraphs": 1
+    },
+    "exhaustive-parallel": {
+      "graphs": 3125,
+      "violatingGraphs": 48
+    },
+    "exhaustive-diamond": {
+      "graphs": 3125,
+      "violatingGraphs": 332
+    },
+    "random": {
+      "graphs": 2000,
+      "violatingGraphs": 121
+    }
+  },
+  "totals": {
+    "graphs": 8251,
+    "violatingGraphs": 502,
+    "byKind": {
+      "unsound": 80,
+      "witness": 521,
+      "bridges": 119,
+      "exact": 74,
+      "count": 5
+    }
+  },
+  "firstExamples": [
+    {
+      "tag": "minimal",
+      "problems": [
+        "unsound: X claims 1, applying it breaks 0",
+        "witness p1 of X is not removable by it",
+        "bridges X != oracle ",
+        "exact count X: 1 != 0"
+      ],
+      "edges": [
+        [
+          "e",
+          "a",
+          "X",
+          false
+        ],
+        [
+          "a",
+          "t",
+          "X",
+          true
+        ],
+        [
+          "a",
+          "t",
+          "Y",
+          false
+        ]
+      ]
+    },
+    {
+      "tag": "parallel",
+      "problems": [
+        "witness s0 of X is not removable by it"
+      ],
+      "edges": [
+        [
+          "e",
+          "a",
+          "X",
+          false
+        ],
+        [
+          "a",
+          "t",
+          "X",
+          true
+        ]
+      ]
+    },
+    {
+      "tag": "parallel",
+      "problems": [
+        "witness s1 of X is not removable by it"
+      ],
+      "edges": [
+        [
+          "e",
+          "a",
+          "X",
+          false
+        ],
+        [
+          "a",
+          "t",
+          "X",
+          true
+        ]
+      ]
+    },
+    {
+      "tag": "parallel",
+      "problems": [
+        "witness s2 of X is not removable by it"
+      ],
+      "edges": [
+        [
+          "e",
+          "a",
+          "X",
+          true
+        ],
+        [
+          "a",
+          "t",
+          "X",
+          false
+        ]
+      ]
+    },
+    {
+      "tag": "parallel",
+      "problems": [
+        "witness s2 of X is not removable by it"
+      ],
+      "edges": [
+        [
+          "e",
+          "a",
+          "X",
+          true
+        ],
+        [
+          "a",
+          "t",
+          "X",
+          false
+        ]
+      ]
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import { fileURLToPath } from 'node:url';
+import { summarizeOutcomes, type Outcome, type Label } from './benchmarks/metrics.js';
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,7 +16,7 @@ import {
   type RuntimeTelemetrySummary,
 } from './index.js';
 
-const REPO_ROOT = path.resolve(process.cwd(), '..', '..');
+const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url));
 const CONF_ROOT = path.join(REPO_ROOT, 'benchmarks', 'corpora', 'external-conformance');
 
 function walkFiles(dir: string): string[] {
@@ -75,10 +77,13 @@ describe('External Third-Party Conformance & Real Messy Production Corpora', () 
       expect(idx).toBeGreaterThanOrEqual(0);
       const lines = probeTxt.slice(idx).split(/\r?\n/).slice(1, 14);
       const header = lines[1].split('|').map((s) => s.trim()).filter(Boolean);
+      expect(new Set(header).size).toBe(9);
       const grid: Record<string, Record<string, string>> = {};
       for (const line of lines.slice(3, 12)) {
         const cols = line.split('|').map((s) => s.trim()).filter(Boolean);
         const src = cols[0].toLowerCase();
+        expect(cols.length).toBe(10);
+        expect(grid[src]).toBeUndefined();
         grid[src] = {};
         for (let j = 0; j < header.length; j++) {
           grid[src][header[j].toLowerCase()] = cols[j + 1];
@@ -125,8 +130,9 @@ describe('External Third-Party Conformance & Real Messy Production Corpora', () 
       })),
     ];
 
-    const verifyMatrix = (policyYaml: string, expectedGrid: Record<string, Record<string, string>>): number => {
-      let matched = 0;
+    const observations: { id: string; label: Label; outcome: Outcome; status: string }[] = [];
+    const verifyMatrix = (section: 'Ingress' | 'Egress' | 'Combined', policyYaml: string) => {
+      const expectedGrid = parseMatrix(section);
       for (const srcP of probeJson.Resources.Pods) {
         for (const dstP of probeJson.Resources.Pods) {
           const srcKey = `${srcP.Namespace}/${srcP.Name}`;
@@ -213,24 +219,30 @@ describe('External Third-Party Conformance & Real Messy Production Corpora', () 
                 : { [sId]: prof(sId, 0), [dId]: prof(dId, 10) },
           };
           const verdict = verifyCounterfactualAvailability(graph, ['apply-cyclonus'], telemetry);
-          const shearAllowed = verdict.status !== 'DISRUPTIVE';
-          const cycAllowed = expectedGrid[srcKey][dstKey] === '.';
-          expect(shearAllowed, `Cyclonus mismatch on ${srcKey} -> ${dstKey}`).toBe(cycAllowed);
-          matched++;
+          const cell = expectedGrid[srcKey][dstKey];
+          expect(['.', 'X']).toContain(cell);
+          const outcome: Outcome = verdict.status === 'DISRUPTIVE' ? 'negative'
+            : ['VERIFIED', 'OBSERVED_SAFE'].includes(verdict.status) ? 'positive' : 'unverified';
+          observations.push({ id: [section, srcKey, dstKey].join('/'), label: cell === '.' ? 'positive' : 'negative',
+            status: verdict.status, outcome });
         }
       }
-      return matched;
     };
-
-    expect(verifyMatrix(ingressOnlyYaml, parseMatrix('Ingress'))).toBe(81);
-    expect(verifyMatrix(egressOnlyYaml, parseMatrix('Egress'))).toBe(81);
-    expect(verifyMatrix(allPoliciesYaml, parseMatrix('Combined'))).toBe(81);
+    verifyMatrix('Ingress', ingressOnlyYaml);
+    verifyMatrix('Egress', egressOnlyYaml);
+    verifyMatrix('Combined', allPoliciesYaml);
+    const summary = summarizeOutcomes(observations.map(row => [row.label, row.outcome] as const));
+    if (process.env.SHEAR_CONFORMANCE_REPORT) {
+      fs.writeFileSync(process.env.SHEAR_CONFORMANCE_REPORT, JSON.stringify({ observations, summary }, null, 2), { flag: 'wx' });
+    }
+    expect(new Set(observations.map(row => row.id)).size).toBe(243);
+    expect(summary.counts.correct).toBe(observations.length);
   });
 
   // =========================================================================
   // 2. Datadog pathfinding.cloud (Apache-2.0 @ b3f449e50cb7) — 55/55 AWS + GCP!
   // =========================================================================
-  it('detects 49/49 AWS and 6/6 GCP privilege-escalation paths from DataDog/pathfinding.cloud with 0 FP on read-only controls', () => {
+  it('checks constructed AWS and GCP edge presence and two read-only controls', () => {
     const pfDir = path.join(CONF_ROOT, 'datadog-pathfinding-cloud');
     const files = walkFiles(pfDir).filter((f) => f.endsWith('.yaml'));
     expect(files.length).toBe(55);
@@ -374,7 +386,7 @@ resource "google_project_iam_member" "m" {
   // =========================================================================
   // 4. Official Upstream Cilium & Istio Policy Fixtures
   // =========================================================================
-  it('parses all upstream cilium/cilium (10) & istio/istio (16) policy manifests with 0 malformed docs and enforces fail-closed availability checks', () => {
+  it('parses all upstream cilium/cilium (10) & istio/istio (16) policy manifests with 0 malformed docs', () => {
     const cilFiles = walkFiles(path.join(CONF_ROOT, 'cilium-policies')).map((f) => ({
       filename: path.relative(path.join(CONF_ROOT, 'cilium-policies'), f).replace(/\\/g, '/'),
       content: fs.readFileSync(f, 'utf8'),
@@ -395,16 +407,17 @@ resource "google_project_iam_member" "m" {
     expect(parsedIstio.coverage.malformedDocuments).toBe(0);
     expect(parsedIstio.coverage.unsupportedDocuments).toBe(0);
 
-    // Exercise Cilium egress-default-deny upstream manifest through verifyCounterfactualAvailability!
+    // Parser smoke checks only.
     const cilDefaultDeny = fs.readFileSync(
       path.join(CONF_ROOT, 'cilium-policies', 'l3', 'egress-default-deny', 'egress-default-deny.yaml'),
       'utf8'
     );
     expect(cilDefaultDeny).toContain('CiliumNetworkPolicy');
-    const cilGraph = compileClusterGraph('cilium-upstream-smoke', cilFiles);
-    expect(cilGraph.warnings).toBeDefined();
-    const istioGraph = compileClusterGraph('istio-upstream-smoke', istioFiles);
-    expect(istioGraph.warnings).toBeDefined();
+    for (const input of [...cilFiles, ...istioFiles]) {
+      const parsed = parseManifests([input]);
+      expect(parsed.documents.length).toBeGreaterThan(0);
+      expect(parsed.coverage.complete).toBe(true);
+    }
   });
 
   // =========================================================================

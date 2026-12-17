@@ -1,0 +1,2 @@
+id,origin,inference,cases,caseManifestSha256,source,revision,labelSource,selection,snapshotSha256
+"S05-trivy-k8s","external","descriptive",16,"823b82c0c03fdbb639af8dd10ec02828c396456e89bb1fe2e27f0b570540b453","aquasecurity/trivy-checks K8s tests (benchmarks/corpora/trivy-k8s)","pinned-in-SOURCES.json","Upstream Trivy good=negative / bad=positive YAML fixtures","All 16 unpacked fixtures across 8 check files","7af142abee91c8901d5f07c5527dc3c168eabcd1034ab539654e76eafc346a8a"

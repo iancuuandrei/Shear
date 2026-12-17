@@ -1,0 +1,365 @@
+{
+  "generatedAt": "2026-12-17T23:37:00.058Z",
+  "sets": [
+    {
+      "benchmark": "C-Cyclonus",
+      "variant": "original contract",
+      "official": true,
+      "n": 243,
+      "decided": 163,
+      "tp": 112,
+      "tn": 51,
+      "fp": 0,
+      "fn": 0,
+      "nondecided": 80,
+      "coverage": 0.6707818930041153,
+      "abstentionRate": 0.3292181069958848,
+      "allCaseAccuracy": 0.6707818930041153,
+      "conditionalAccuracy": 1,
+      "precision": 1,
+      "recall": 1,
+      "recallAllCase": 0.5833333333333334,
+      "specificity": 1,
+      "specificityAllCase": 1,
+      "f1": 1,
+      "balancedAccuracy": 1,
+      "mcc": 1,
+      "allCaseAccuracyWilson": [
+        0.6094404158092157,
+        0.7268077995208053
+      ],
+      "conditionalAccuracyWilson": [
+        0.9769753941622268,
+        1
+      ],
+      "allCaseAccuracyClopperPearson": [
+        0.6078228404087724,
+        0.7295139882644694
+      ]
+    },
+    {
+      "benchmark": "C-Cyclonus",
+      "variant": "policy-consistent coverage (diagnostic)",
+      "official": false,
+      "n": 243,
+      "decided": 220,
+      "tp": 169,
+      "tn": 51,
+      "fp": 0,
+      "fn": 0,
+      "nondecided": 23,
+      "coverage": 0.9053497942386831,
+      "abstentionRate": 0.09465020576131687,
+      "allCaseAccuracy": 0.9053497942386831,
+      "conditionalAccuracy": 1,
+      "precision": 1,
+      "recall": 1,
+      "recallAllCase": 0.8802083333333334,
+      "specificity": 1,
+      "specificityAllCase": 1,
+      "f1": 1,
+      "balancedAccuracy": 1,
+      "mcc": 1,
+      "allCaseAccuracyWilson": [
+        0.8619826230151685,
+        0.9361004904789777
+      ],
+      "conditionalAccuracyWilson": [
+        0.9828384837776678,
+        1
+      ],
+      "allCaseAccuracyClopperPearson": [
+        0.8613659885156939,
+        0.9390502490176664
+      ]
+    },
+    {
+      "benchmark": "S19/F6a",
+      "variant": "original contract",
+      "official": true,
+      "n": 40,
+      "decided": 24,
+      "tp": 20,
+      "tn": 4,
+      "fp": 0,
+      "fn": 0,
+      "nondecided": 16,
+      "coverage": 0.6,
+      "abstentionRate": 0.4,
+      "allCaseAccuracy": 0.6,
+      "conditionalAccuracy": 1,
+      "precision": 1,
+      "recall": 1,
+      "recallAllCase": 1,
+      "specificity": 1,
+      "specificityAllCase": 0.2,
+      "f1": 1,
+      "balancedAccuracy": 1,
+      "mcc": 1,
+      "allCaseAccuracyWilson": [
+        0.4459589364833203,
+        0.7365167432514417
+      ],
+      "conditionalAccuracyWilson": [
+        0.8620237951332409,
+        1
+      ],
+      "allCaseAccuracyClopperPearson": [
+        0.43326705219329587,
+        0.7513500134122564
+      ]
+    },
+    {
+      "benchmark": "S19/F6a",
+      "variant": "attested source inventory (diagnostic contract)",
+      "official": false,
+      "n": 40,
+      "decided": 40,
+      "tp": 20,
+      "tn": 20,
+      "fp": 0,
+      "fn": 0,
+      "nondecided": 0,
+      "coverage": 1,
+      "abstentionRate": 0,
+      "allCaseAccuracy": 1,
+      "conditionalAccuracy": 1,
+      "precision": 1,
+      "recall": 1,
+      "recallAllCase": 1,
+      "specificity": 1,
+      "specificityAllCase": 1,
+      "f1": 1,
+      "balancedAccuracy": 1,
+      "mcc": 1,
+      "allCaseAccuracyWilson": [
+        0.9123783986738101,
+        1
+      ],
+      "conditionalAccuracyWilson": [
+        0.9123783986738101,
+        1
+      ],
+      "allCaseAccuracyClopperPearson": [
+        0.9119026971211905,
+        1
+      ]
+    },
+    {
+      "benchmark": "S20/F7a",
+      "variant": "original (confounded) fixtures, shear-path",
+      "official": false,
+      "n": 24,
+      "decided": 24,
+      "tp": 12,
+      "tn": 12,
+      "fp": 0,
+      "fn": 0,
+      "nondecided": 0,
+      "coverage": 1,
+      "abstentionRate": 0,
+      "allCaseAccuracy": 1,
+      "conditionalAccuracy": 1,
+      "precision": 1,
+      "recall": 1,
+      "recallAllCase": 1,
+      "specificity": 1,
+      "specificityAllCase": 1,
+      "f1": 1,
+      "balancedAccuracy": 1,
+      "mcc": 1,
+      "allCaseAccuracyWilson": [
+        0.8620237951332409,
+        1
+      ],
+      "conditionalAccuracyWilson": [
+        0.8620237951332409,
+        1
+      ],
+      "allCaseAccuracyClopperPearson": [
+        0.8575264022774571,
+        1
+      ]
+    },
+    {
+      "benchmark": "S20/F7a",
+      "variant": "deconfounded, any Tier-Zero path rule",
+      "official": true,
+      "n": 24,
+      "decided": 24,
+      "tp": 12,
+      "tn": 0,
+      "fp": 12,
+      "fn": 0,
+      "nondecided": 0,
+      "coverage": 1,
+      "abstentionRate": 0,
+      "allCaseAccuracy": 0.5,
+      "conditionalAccuracy": 0.5,
+      "precision": 0.5,
+      "recall": 1,
+      "recallAllCase": 1,
+      "specificity": 0,
+      "specificityAllCase": 0,
+      "f1": 0.6666666666666666,
+      "balancedAccuracy": 0.5,
+      "mcc": null,
+      "allCaseAccuracyWilson": [
+        0.31427425806665943,
+        0.6857257419333406
+      ],
+      "conditionalAccuracyWilson": [
+        0.31427425806665943,
+        0.6857257419333406
+      ],
+      "allCaseAccuracyClopperPearson": [
+        0.2912417798361834,
+        0.7087582201637874
+      ]
+    },
+    {
+      "benchmark": "S20/F7a",
+      "variant": "deconfounded, internet-entry rule",
+      "official": false,
+      "n": 24,
+      "decided": 24,
+      "tp": 10,
+      "tn": 9,
+      "fp": 3,
+      "fn": 2,
+      "nondecided": 0,
+      "coverage": 1,
+      "abstentionRate": 0,
+      "allCaseAccuracy": 0.7916666666666666,
+      "conditionalAccuracy": 0.7916666666666666,
+      "precision": 0.7692307692307693,
+      "recall": 0.8333333333333334,
+      "recallAllCase": 0.8333333333333334,
+      "specificity": 0.75,
+      "specificityAllCase": 0.75,
+      "f1": 0.8,
+      "balancedAccuracy": 0.7916666666666667,
+      "mcc": 0.5853694070049635,
+      "allCaseAccuracyWilson": [
+        0.5952954672964644,
+        0.9075517465312594
+      ],
+      "conditionalAccuracyWilson": [
+        0.5952954672964644,
+        0.9075517465312594
+      ],
+      "allCaseAccuracyClopperPearson": [
+        0.5784871563627156,
+        0.9286813828019447
+      ]
+    },
+    {
+      "benchmark": "S20/F7a",
+      "variant": "deconfounded, internet-entry rule, undisputed labels only",
+      "official": false,
+      "n": 22,
+      "decided": 22,
+      "tp": 10,
+      "tn": 9,
+      "fp": 2,
+      "fn": 1,
+      "nondecided": 0,
+      "coverage": 1,
+      "abstentionRate": 0,
+      "allCaseAccuracy": 0.8636363636363636,
+      "conditionalAccuracy": 0.8636363636363636,
+      "precision": 0.8333333333333334,
+      "recall": 0.9090909090909091,
+      "recallAllCase": 0.9090909090909091,
+      "specificity": 0.8181818181818182,
+      "specificityAllCase": 0.8181818181818182,
+      "f1": 0.8695652173913043,
+      "balancedAccuracy": 0.8636363636363636,
+      "mcc": 0.7302967433402214,
+      "allCaseAccuracyWilson": [
+        0.6666501281479444,
+        0.9525099628973768
+      ],
+      "conditionalAccuracyWilson": [
+        0.6666501281479444,
+        0.9525099628973768
+      ],
+      "allCaseAccuracyClopperPearson": [
+        0.6508779027425784,
+        0.9709441488712534
+      ]
+    },
+    {
+      "benchmark": "S23/F9",
+      "variant": "authored labels",
+      "official": true,
+      "n": 24,
+      "decided": 24,
+      "tp": 12,
+      "tn": 11,
+      "fp": 1,
+      "fn": 0,
+      "nondecided": 0,
+      "coverage": 1,
+      "abstentionRate": 0,
+      "allCaseAccuracy": 0.9583333333333334,
+      "conditionalAccuracy": 0.9583333333333334,
+      "precision": 0.9230769230769231,
+      "recall": 1,
+      "recallAllCase": 1,
+      "specificity": 0.9166666666666666,
+      "specificityAllCase": 0.9166666666666666,
+      "f1": 0.9600000000000001,
+      "balancedAccuracy": 0.9583333333333333,
+      "mcc": 0.9198662110077999,
+      "allCaseAccuracyWilson": [
+        0.7975819350292714,
+        0.992606543842866
+      ],
+      "conditionalAccuracyWilson": [
+        0.7975819350292714,
+        0.992606543842866
+      ],
+      "allCaseAccuracyClopperPearson": [
+        0.7887983165430024,
+        0.9989456475545302
+      ]
+    },
+    {
+      "benchmark": "S23/F9",
+      "variant": "disputed GCP label re-read as positive (sensitivity bound)",
+      "official": false,
+      "n": 24,
+      "decided": 24,
+      "tp": 13,
+      "tn": 11,
+      "fp": 0,
+      "fn": 0,
+      "nondecided": 0,
+      "coverage": 1,
+      "abstentionRate": 0,
+      "allCaseAccuracy": 1,
+      "conditionalAccuracy": 1,
+      "precision": 1,
+      "recall": 1,
+      "recallAllCase": 1,
+      "specificity": 1,
+      "specificityAllCase": 1,
+      "f1": 1,
+      "balancedAccuracy": 1,
+      "mcc": 1,
+      "allCaseAccuracyWilson": [
+        0.8620237951332409,
+        1
+      ],
+      "conditionalAccuracyWilson": [
+        0.8620237951332409,
+        1
+      ],
+      "allCaseAccuracyClopperPearson": [
+        0.8575264022774571,
+        1
+      ]
+    }
+  ]
+}

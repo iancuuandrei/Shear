@@ -1,0 +1,636 @@
+{
+  "generatedAt": "2026-12-17T23:36:56.301Z",
+  "summary": [
+    {
+      "dataset": "S11 graph accuracy (30)",
+      "n": 30,
+      "positives": 22,
+      "negatives": 8,
+      "exactDistinctInputs": 30,
+      "effectiveDistinctAt095": 30,
+      "nearDuplicatePairsAt090": 0,
+      "sameLabelNearDuplicatesAt090": 0,
+      "crossLabelMinimalPairsAt090": 0,
+      "caseIdsSpellingLabel": 8,
+      "casesWhoseInputsContainLabelWords": 3,
+      "perfectSingleTokenSeparators": 0,
+      "labelSpellingSeparators": 0,
+      "bestSingleTokenAccuracy": 0.8,
+      "bestSingleToken": "prod",
+      "bestSingleTokenRule": "present=>negative"
+    },
+    {
+      "dataset": "S15/F3b CI/CD cross-plane (20)",
+      "n": 20,
+      "positives": 10,
+      "negatives": 10,
+      "exactDistinctInputs": 20,
+      "effectiveDistinctAt095": 20,
+      "nearDuplicatePairsAt090": 0,
+      "sameLabelNearDuplicatesAt090": 0,
+      "crossLabelMinimalPairsAt090": 0,
+      "caseIdsSpellingLabel": 20,
+      "casesWhoseInputsContainLabelWords": 3,
+      "perfectSingleTokenSeparators": 0,
+      "labelSpellingSeparators": 0,
+      "bestSingleTokenAccuracy": 0.75,
+      "bestSingleToken": "write",
+      "bestSingleTokenRule": "present=>positive"
+    },
+    {
+      "dataset": "S18/F4b multi-cloud pivots (24)",
+      "n": 24,
+      "positives": 16,
+      "negatives": 8,
+      "exactDistinctInputs": 24,
+      "effectiveDistinctAt095": 24,
+      "nearDuplicatePairsAt090": 0,
+      "sameLabelNearDuplicatesAt090": 0,
+      "crossLabelMinimalPairsAt090": 0,
+      "caseIdsSpellingLabel": 8,
+      "casesWhoseInputsContainLabelWords": 4,
+      "perfectSingleTokenSeparators": 0,
+      "labelSpellingSeparators": 0,
+      "bestSingleTokenAccuracy": 0.75,
+      "bestSingleToken": "roles/logging.logwriter",
+      "bestSingleTokenRule": "present=>negative"
+    },
+    {
+      "dataset": "S19/F6a call graph (40)",
+      "n": 40,
+      "positives": 20,
+      "negatives": 20,
+      "exactDistinctInputs": 40,
+      "effectiveDistinctAt095": 40,
+      "nearDuplicatePairsAt090": 0,
+      "sameLabelNearDuplicatesAt090": 0,
+      "crossLabelMinimalPairsAt090": 0,
+      "caseIdsSpellingLabel": 40,
+      "casesWhoseInputsContainLabelWords": 40,
+      "perfectSingleTokenSeparators": 0,
+      "labelSpellingSeparators": 0,
+      "bestSingleTokenAccuracy": 0.625,
+      "bestSingleToken": "/healthz",
+      "bestSingleTokenRule": "present=>negative"
+    },
+    {
+      "dataset": "S20/F7a mesh L7 (24)",
+      "n": 24,
+      "positives": 12,
+      "negatives": 12,
+      "exactDistinctInputs": 24,
+      "effectiveDistinctAt095": 24,
+      "nearDuplicatePairsAt090": 0,
+      "sameLabelNearDuplicatesAt090": 0,
+      "crossLabelMinimalPairsAt090": 0,
+      "caseIdsSpellingLabel": 24,
+      "casesWhoseInputsContainLabelWords": 24,
+      "perfectSingleTokenSeparators": 13,
+      "labelSpellingSeparators": 0,
+      "bestSingleTokenAccuracy": 1,
+      "bestSingleToken": "rbac.authorization.k8s.io/v1",
+      "bestSingleTokenRule": "present=>positive"
+    },
+    {
+      "dataset": "S23/F9 IdP guardrails (24)",
+      "n": 24,
+      "positives": 12,
+      "negatives": 12,
+      "exactDistinctInputs": 24,
+      "effectiveDistinctAt095": 24,
+      "nearDuplicatePairsAt090": 0,
+      "sameLabelNearDuplicatesAt090": 0,
+      "crossLabelMinimalPairsAt090": 0,
+      "caseIdsSpellingLabel": 24,
+      "casesWhoseInputsContainLabelWords": 5,
+      "perfectSingleTokenSeparators": 0,
+      "labelSpellingSeparators": 0,
+      "bestSingleTokenAccuracy": 0.6667,
+      "bestSingleToken": "active",
+      "bestSingleTokenRule": "present=>positive"
+    },
+    {
+      "dataset": "S01 BadPods (128)",
+      "n": 128,
+      "positives": 112,
+      "negatives": 16,
+      "exactDistinctInputs": 128,
+      "effectiveDistinctAt095": 128,
+      "nearDuplicatePairsAt090": 0,
+      "sameLabelNearDuplicatesAt090": 0,
+      "crossLabelMinimalPairsAt090": 0,
+      "caseIdsSpellingLabel": 0,
+      "casesWhoseInputsContainLabelWords": 128,
+      "perfectSingleTokenSeparators": 0,
+      "labelSpellingSeparators": 0,
+      "bestSingleTokenAccuracy": 0.8906,
+      "bestSingleToken": "nothing-allowed-pod",
+      "bestSingleTokenRule": "present=>negative"
+    }
+  ],
+  "details": {
+    "S11 graph accuracy (30)": {
+      "separators": [],
+      "labelWordTokensByClass": {
+        "secure-ns": {
+          "pos": 1,
+          "neg": 0
+        },
+        "node-role.kubernetes.io/control-plane:": {
+          "pos": 1,
+          "neg": 0
+        },
+        "hardened": {
+          "pos": 0,
+          "neg": 1
+        }
+      },
+      "nearDuplicatePairs": []
+    },
+    "S15/F3b CI/CD cross-plane (20)": {
+      "separators": [],
+      "labelWordTokensByClass": {
+        "safe": {
+          "pos": 0,
+          "neg": 2
+        },
+        "tenant-safe": {
+          "pos": 0,
+          "neg": 1
+        },
+        "tenant-safe-reconciler": {
+          "pos": 0,
+          "neg": 1
+        },
+        "tenant-safe-rb": {
+          "pos": 0,
+          "neg": 1
+        },
+        "tenant-safe-repo": {
+          "pos": 0,
+          "neg": 1
+        },
+        "https://github.com/acme/tenant-safe": {
+          "pos": 0,
+          "neg": 1
+        },
+        "tenant-safe-sync": {
+          "pos": 0,
+          "neg": 1
+        }
+      },
+      "nearDuplicatePairs": []
+    },
+    "S18/F4b multi-cloud pivots (24)": {
+      "separators": [],
+      "labelWordTokensByClass": {
+        "hardened-aks": {
+          "pos": 0,
+          "neg": 1
+        },
+        "hardened-aks-app": {
+          "pos": 0,
+          "neg": 1
+        },
+        "hardened-aks-ing": {
+          "pos": 0,
+          "neg": 1
+        },
+        "hardened-aks.azure.example": {
+          "pos": 0,
+          "neg": 1
+        },
+        "hardened-aks-svc": {
+          "pos": 0,
+          "neg": 1
+        },
+        "hardened": {
+          "pos": 0,
+          "neg": 2
+        },
+        "aks-hardened": {
+          "pos": 0,
+          "neg": 1
+        },
+        "azurerm_kubernetes_cluster.hardened.id": {
+          "pos": 0,
+          "neg": 1
+        }
+      },
+      "nearDuplicatePairs": []
+    },
+    "S19/F6a call graph (40)": {
+      "separators": [],
+      "labelWordTokensByClass": {
+        "f6-js-tp1-vm2-sa": {
+          "pos": 1,
+          "neg": 0
+        },
+        "f6-js-tp1-vm2-admin-bind": {
+          "pos": 1,
+          "neg": 0
+        },
+        "f6-js-tp1-vm2": {
+          "pos": 1,
+          "neg": 0
+        },
+        "ghcr.io/acme/f6-js-tp1-vm2:1.0.0": {
+          "pos": 1,
+          "neg": 0
+        },
+        "f6-js-tp1-vm2-svc": {
+          "pos": 1,
+          "neg": 0
+        },
+        "f6-js-tp1-vm2-ing": {
+          "pos": 1,
+          "neg": 0
+        },
+        "f6-js-tp1-vm2.acme.example": {
+          "pos": 1,
+          "neg": 0
+        },
+        "f6-js-tp2-lodash-alias-sa": {
+          "pos": 1,
+          "neg": 0
+        },
+        "f6-js-tp2-lodash-alias-admin-bind": {
+          "pos": 1,
+          "neg": 0
+        },
+        "f6-js-tp2-lodash-alias": {
+          "pos": 1,
+          "neg": 0
+        },
+        "ghcr.io/acme/f6-js-tp2-lodash-alias:1.0.0": {
+          "pos": 1,
+          "neg": 0
+        },
+        "f6-js-tp2-lodash-alias-svc": {
+          "pos": 1,
+          "neg": 0
+        },
+        "f6-js-tp2-lodash-alias-ing": {
+          "pos": 1,
+          "neg": 0
+        },
+        "f6-js-tp2-lodash-alias.acme.example": {
+          "pos": 1,
+          "neg": 0
+        },
+        "f6-js-tp3-jwt-barrel-sa": {
+          "pos": 1,
+          "neg": 0
+        },
+        "f6-js-tp3-jwt-barrel-admin-bind": {
+          "pos": 1,
+          "neg": 0
+        },
+        "f6-js-tp3-jwt-barrel": {
+          "pos": 1,
+          "neg": 0
+        },
+        "ghcr.io/acme/f6-js-tp3-jwt-barrel:1.0.0": {
+          "pos": 1,
+          "neg": 0
+        },
+        "f6-js-tp3-jwt-barrel-svc": {
+          "pos": 1,
+          "neg": 0
+        },
+        "f6-js-tp3-jwt-barrel-ing": {
+          "pos": 1,
+          "neg": 0
+        },
+        "f6-js-tp3-jwt-barrel.acme.example": {
+          "pos": 1,
+          "neg": 0
+        },
+        "f6-js-tp4-axios-nextjs-sa": {
+          "pos": 1,
+          "neg": 0
+        },
+        "f6-js-tp4-axios-nextjs-admin-bind": {
+          "pos": 1,
+          "neg": 0
+        },
+        "f6-js-tp4-axios-nextjs": {
+          "pos": 1,
+          "neg": 0
+        },
+        "ghcr.io/acme/f6-js-tp4-axios-nextjs:1.0.0": {
+          "pos": 1,
+          "neg": 0
+        },
+        "f6-js-tp4-axios-nextjs-svc": {
+          "pos": 1,
+          "neg": 0
+        },
+        "f6-js-tp4-axios-nextjs-ing": {
+          "pos": 1,
+          "neg": 0
+        },
+        "f6-js-tp4-axios-nextjs.acme.example": {
+          "pos": 1,
+          "neg": 0
+        },
+        "f6-js-tp5-handlebars-sa": {
+          "pos": 1,
+          "neg": 0
+        },
+        "f6-js-tp5-handlebars-admin-bind": {
+          "pos": 1,
+          "neg": 0
+        },
+        "f6-js-tp5-handlebars": {
+          "pos": 1,
+          "neg": 0
+        },
+        "ghcr.io/acme/f6-js-tp5-handlebars:1.0.0": {
+          "pos": 1,
+          "neg": 0
+        },
+        "f6-js-tp5-handlebars-svc": {
+          "pos": 1,
+          "neg": 0
+        },
+        "f6-js-tp5-handlebars-ing": {
+          "pos": 1,
+          "neg": 0
+        },
+        "f6-js-tp5-handlebars.acme.example": {
+          "pos": 1,
+          "neg": 0
+        },
+        "f6-js-tn1-dead-code-sa": {
+          "pos": 0,
+          "neg": 1
+        },
+        "f6-js-tn1-dead-code-admin-bind": {
+          "pos": 0,
+          "neg": 1
+        },
+        "f6-js-tn1-dead-code": {
+          "pos": 0,
+          "neg": 1
+        },
+        "ghcr.io/acme/f6-js-tn1-dead-code:1.0.0": {
+          "pos": 0,
+          "neg": 1
+        },
+        "f6-js-tn1-dead-code-svc": {
+          "pos": 0,
+          "neg": 1
+        }
+      },
+      "nearDuplicatePairs": []
+    },
+    "S20/F7a mesh L7 (24)": {
+      "separators": [
+        {
+          "token": "rbac.authorization.k8s.io/v1",
+          "direction": "present<=>positive",
+          "labelSpelling": false
+        },
+        {
+          "token": "clusterrolebinding",
+          "direction": "present<=>positive",
+          "labelSpelling": false
+        },
+        {
+          "token": "subjects:",
+          "direction": "present<=>positive",
+          "labelSpelling": false
+        },
+        {
+          "token": "roleref:",
+          "direction": "present<=>positive",
+          "labelSpelling": false
+        },
+        {
+          "token": "apigroup:",
+          "direction": "present<=>positive",
+          "labelSpelling": false
+        },
+        {
+          "token": "rbac.authorization.k8s.io",
+          "direction": "present<=>positive",
+          "labelSpelling": false
+        },
+        {
+          "token": "clusterrole",
+          "direction": "present<=>positive",
+          "labelSpelling": false
+        },
+        {
+          "token": "cluster-admin",
+          "direction": "present<=>positive",
+          "labelSpelling": false
+        },
+        {
+          "token": "line:apiversion: rbac.authorization.k8s.io/v1",
+          "direction": "present<=>positive",
+          "labelSpelling": false
+        },
+        {
+          "token": "line:kind: clusterrolebinding",
+          "direction": "present<=>positive",
+          "labelSpelling": false
+        },
+        {
+          "token": "automountserviceaccounttoken:",
+          "direction": "present<=>negative",
+          "labelSpelling": false
+        },
+        {
+          "token": "false",
+          "direction": "present<=>negative",
+          "labelSpelling": false
+        },
+        {
+          "token": "line:automountserviceaccounttoken: false",
+          "direction": "present<=>negative",
+          "labelSpelling": false
+        }
+      ],
+      "labelWordTokensByClass": {
+        "mesh-tp1": {
+          "pos": 1,
+          "neg": 0
+        },
+        "cluster.local/ns/mesh-tp1/sa/gateway": {
+          "pos": 1,
+          "neg": 0
+        },
+        "mesh-tp2": {
+          "pos": 1,
+          "neg": 0
+        },
+        "mesh-tp3": {
+          "pos": 1,
+          "neg": 0
+        },
+        "mesh-tp4": {
+          "pos": 1,
+          "neg": 0
+        },
+        "mesh-tp5": {
+          "pos": 1,
+          "neg": 0
+        },
+        "mesh-tp6": {
+          "pos": 1,
+          "neg": 0
+        },
+        "mesh-tn1": {
+          "pos": 0,
+          "neg": 1
+        },
+        "mesh-tn2": {
+          "pos": 0,
+          "neg": 1
+        },
+        "mesh-tn3": {
+          "pos": 0,
+          "neg": 1
+        },
+        "mesh-tn4": {
+          "pos": 0,
+          "neg": 1
+        },
+        "mesh-tn5": {
+          "pos": 0,
+          "neg": 1
+        },
+        "mesh-tn6": {
+          "pos": 0,
+          "neg": 1
+        },
+        "cilium-tp1-sa": {
+          "pos": 1,
+          "neg": 0
+        },
+        "cil-tp1": {
+          "pos": 1,
+          "neg": 0
+        },
+        "cilium-tp1-admin": {
+          "pos": 1,
+          "neg": 0
+        },
+        "cilium-tp1": {
+          "pos": 1,
+          "neg": 0
+        },
+        "ghcr.io/acme/cilium-tp1:1.0": {
+          "pos": 1,
+          "neg": 0
+        },
+        "cilium-tp1-svc": {
+          "pos": 1,
+          "neg": 0
+        },
+        "cilium-tp1-ing": {
+          "pos": 1,
+          "neg": 0
+        },
+        "cilium-tp1.acme.example": {
+          "pos": 1,
+          "neg": 0
+        },
+        "cilium-tp2-sa": {
+          "pos": 1,
+          "neg": 0
+        },
+        "cil-tp2": {
+          "pos": 1,
+          "neg": 0
+        },
+        "cilium-tp2-admin": {
+          "pos": 1,
+          "neg": 0
+        },
+        "cilium-tp2": {
+          "pos": 1,
+          "neg": 0
+        },
+        "ghcr.io/acme/cilium-tp2:1.0": {
+          "pos": 1,
+          "neg": 0
+        },
+        "cilium-tp2-svc": {
+          "pos": 1,
+          "neg": 0
+        },
+        "cilium-tp2-ing": {
+          "pos": 1,
+          "neg": 0
+        },
+        "cilium-tp2.acme.example": {
+          "pos": 1,
+          "neg": 0
+        },
+        "cilium-tp3-sa": {
+          "pos": 1,
+          "neg": 0
+        },
+        "cil-tp3": {
+          "pos": 1,
+          "neg": 0
+        },
+        "cilium-tp3-admin": {
+          "pos": 1,
+          "neg": 0
+        },
+        "cilium-tp3": {
+          "pos": 1,
+          "neg": 0
+        },
+        "ghcr.io/acme/cilium-tp3:1.0": {
+          "pos": 1,
+          "neg": 0
+        },
+        "cilium-tp3-svc": {
+          "pos": 1,
+          "neg": 0
+        },
+        "cilium-tp3-ing": {
+          "pos": 1,
+          "neg": 0
+        },
+        "cilium-tp3.acme.example": {
+          "pos": 1,
+          "neg": 0
+        },
+        "cilium-tp4-sa": {
+          "pos": 1,
+          "neg": 0
+        },
+        "cil-tp4": {
+          "pos": 1,
+          "neg": 0
+        },
+        "cilium-tp4-admin": {
+          "pos": 1,
+          "neg": 0
+        }
+      },
+      "nearDuplicatePairs": []
+    },
+    "S23/F9 IdP guardrails (24)": {
+      "separators": [],
+      "labelWordTokensByClass": {},
+      "nearDuplicatePairs": []
+    },
+    "S01 BadPods (128)": {
+      "separators": [],
+      "labelWordTokensByClass": {
+        "k8s-control-plane": {
+          "pos": 1,
+          "neg": 0
+        }
+      },
+      "nearDuplicatePairs": []
+    }
+  }
+}

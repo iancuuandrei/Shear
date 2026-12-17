@@ -1,12 +1,12 @@
 # Shear
 
-> Shear finds every attack path to Tier Zero (cluster-admin, node-root, cloud-admin, cluster-secrets, cloud-data) across Kubernetes, Terraform, cloud IAM, identity providers and CI, and computes the fewest changes that close them all. It runs locally on Relate by Neo4j: an embedded .rl file in the CLI, WebAssembly in the browser. No servers, no API keys, nothing uploaded.
+> Shear reviews supplied permissions and verifies scoped Kubernetes RBAC repairs locally. A valid proof may certify infeasibility. Only an optimal candidate with checked bytes satisfies the strict repair gate.
 
-Coding agents should use the MCP server (29 tools) or the CLI. The web page at this address is a visual tool for people.
+Coding agents should use the MCP server (32 tools) or the CLI. The web page at this address is a visual tool for people.
 
 ## Connect an agent (MCP)
 
-Published on npm as `shear-cli`. Requires Node.js 20+.
+The source build includes the new review commands. Published npm versions can differ. Use Node.js 20+.
 
 - Claude Code: `claude mcp add --scope user shear -- npx -y shear-cli mcp` (on Windows: `... -- cmd /c npx -y shear-cli mcp`)
 - Codex: `codex mcp add shear -- npx -y shear-cli mcp`
@@ -26,9 +26,12 @@ Append a store path (`mcp cluster.rl`) to enable the tools that need a saved clu
 - `audit_callgraph_reachability`: function-level CVE reachability with OpenVEX output
 - `rbac_repair`, `verify_rbac_repair`: certified minimum-cost Kubernetes RBAC repair and its independent check
 
+- `compare_rbac_change` checks an independent proposal for added access and access regressions.
+- `rbac_review` and `verify_rbac_review` compare exact repairs and check a choice report against original inputs.
+
 ## MCP tools on a saved cluster
 
-`cluster_summary`, `find_attack_paths`, `analyze_choke_points`, `simulate_remediation`, `explain_choke_point`, `blast_radius`, `search_assets`, `run_cypher` (read-only Cypher 25), `generate_remediation_plan`, `simulate_zero_day_virtual_patch`, `temporal_history`, `temporal_bisect`, and more. The server lists all 29 with their schemas on connect.
+`cluster_summary`, `find_attack_paths`, `analyze_choke_points`, `simulate_remediation`, `explain_choke_point`, `blast_radius`, `search_assets`, `run_cypher` (read-only Cypher 25), `generate_remediation_plan`, `simulate_zero_day_virtual_patch`, `temporal_history`, `temporal_bisect`, and more. The server lists all 32 with their schemas on connect.
 
 ## CLI
 

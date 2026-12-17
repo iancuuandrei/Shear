@@ -1,0 +1,600 @@
+{
+  "generatedAt": "2026-12-17T23:37:54.082Z",
+  "node": "v25.9.0",
+  "scale": 1,
+  "runtimeMs": 26656,
+  "independence": "Oracles in benchmarks/independent/oracles/graph-oracles.mjs import nothing from @shear/core; @shear/core is only the system under test. Exceptions are declared per check (guards from extractLatentGuards are input data; F7b SUT plan uses core telemetry parsing).",
+  "finiteScope": "All results are agreement on finite generated instances (plus exhaustive enumeration of all 4,096 4-vertex digraphs for dominators). They are evidence, not a proof of correctness for all graphs.",
+  "properties": [
+    {
+      "id": "P01-reachability-pairs",
+      "sut": "computeExactUnboundedReachability / certifyZeroReachability",
+      "oracle": "BFS per entry over edges not removed by the cut set",
+      "instances": 400,
+      "passes": 400,
+      "failures": 0,
+      "verdict": "pass",
+      "failureClasses": {},
+      "counterexampleFiles": [],
+      "notes": [],
+      "proves": "Exact (entry,target) reachable-pair counts and zero-reachability certification agree with BFS on every tested instance, including permanent edges sharing a cutId.",
+      "doesNotProve": "Reachability on graphs outside the generator family (large, BLOCKED/POSSIBLE evidence states).",
+      "extra": {}
+    },
+    {
+      "id": "P02-certified-bridges-edge-level",
+      "sut": "computeAttackDominators().certifiedBridges",
+      "oracle": "brute force: remove ONE remediable edge of a cut, recompute all active pairs",
+      "instances": 400,
+      "passes": 400,
+      "failures": 0,
+      "verdict": "pass",
+      "failureClasses": {},
+      "counterexampleFiles": [],
+      "notes": [
+        "Definitional: whole-cut bridge set == single-edge bridge set on 360/400 graphs; they differ only when one cutId spans several edges that are jointly but not individually necessary. The engine implements the single-edge (edge-split post-dominator) definition."
+      ],
+      "proves": "certifiedBridges equals the set of cuts having a single remediable edge whose removal disconnects >=1 active pair, with exact dominatedPairCount.",
+      "doesNotProve": "Whole-cut (multi-edge) bridge semantics; only witnesses supplied as BFS-shortest paths were tested.",
+      "extra": {
+        "definitionalDifference": {
+          "instances": 400,
+          "cutLevelEqualsEdgeLevel": 360,
+          "examples": [
+            {
+              "seed": 3,
+              "cutLevel": [
+                "c2",
+                "c3",
+                "c6"
+              ],
+              "edgeLevel": [
+                "c3",
+                "c6"
+              ]
+            },
+            {
+              "seed": 71274,
+              "cutLevel": [
+                "c0",
+                "c1"
+              ],
+              "edgeLevel": [
+                "c1"
+              ]
+            },
+            {
+              "seed": 229654,
+              "cutLevel": [
+                "c0"
+              ],
+              "edgeLevel": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P03-exact-single-cut-pair-counts",
+      "sut": "computeAttackDominators().exactSingleCutPairCounts",
+      "oracle": "brute force: remove the WHOLE cut (all its removable edges), count broken active pairs",
+      "instances": 691,
+      "passes": 691,
+      "failures": 0,
+      "verdict": "pass",
+      "failureClasses": {},
+      "counterexampleFiles": [],
+      "notes": [],
+      "proves": "Every count the engine labels \"exact\" equals the brute-force whole-cut broken-pair count.",
+      "doesNotProve": "Cuts for which the engine declines to emit an exact count (absence is not checked).",
+      "extra": {}
+    },
+    {
+      "id": "P02-certified-bridges-edge-level-no-permanent-edges",
+      "sut": "computeAttackDominators().certifiedBridges",
+      "oracle": "brute force: remove ONE remediable edge of a cut, recompute all active pairs",
+      "instances": 400,
+      "passes": 400,
+      "failures": 0,
+      "verdict": "pass",
+      "failureClasses": {},
+      "counterexampleFiles": [],
+      "notes": [
+        "Definitional: whole-cut bridge set == single-edge bridge set on 351/400 graphs; they differ only when one cutId spans several edges that are jointly but not individually necessary. The engine implements the single-edge (edge-split post-dominator) definition."
+      ],
+      "proves": "certifiedBridges equals the set of cuts having a single remediable edge whose removal disconnects >=1 active pair, with exact dominatedPairCount.",
+      "doesNotProve": "Whole-cut (multi-edge) bridge semantics; only witnesses supplied as BFS-shortest paths were tested.",
+      "extra": {
+        "definitionalDifference": {
+          "instances": 400,
+          "cutLevelEqualsEdgeLevel": 351,
+          "examples": [
+            {
+              "seed": 3,
+              "cutLevel": [
+                "c2",
+                "c3",
+                "c6"
+              ],
+              "edgeLevel": [
+                "c3",
+                "c6"
+              ]
+            },
+            {
+              "seed": 71274,
+              "cutLevel": [
+                "c0",
+                "c1"
+              ],
+              "edgeLevel": [
+                "c1"
+              ]
+            },
+            {
+              "seed": 229654,
+              "cutLevel": [
+                "c0"
+              ],
+              "edgeLevel": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P03-exact-single-cut-pair-counts-no-permanent-edges",
+      "sut": "computeAttackDominators().exactSingleCutPairCounts",
+      "oracle": "brute force: remove the WHOLE cut (all its removable edges), count broken active pairs",
+      "instances": 755,
+      "passes": 755,
+      "failures": 0,
+      "verdict": "pass",
+      "failureClasses": {},
+      "counterexampleFiles": [],
+      "notes": [],
+      "proves": "Every count the engine labels \"exact\" equals the brute-force whole-cut broken-pair count.",
+      "doesNotProve": "Cuts for which the engine declines to emit an exact count (absence is not checked).",
+      "extra": {}
+    },
+    {
+      "id": "P02-certified-bridges-edge-level-stress-shared-permanent",
+      "sut": "computeAttackDominators().certifiedBridges",
+      "oracle": "brute force: remove ONE remediable edge of a cut, recompute all active pairs",
+      "instances": 600,
+      "passes": 600,
+      "failures": 0,
+      "verdict": "pass",
+      "failureClasses": {},
+      "counterexampleFiles": [],
+      "notes": [
+        "Definitional: whole-cut bridge set == single-edge bridge set on 552/600 graphs; they differ only when one cutId spans several edges that are jointly but not individually necessary. The engine implements the single-edge (edge-split post-dominator) definition."
+      ],
+      "proves": "certifiedBridges equals the set of cuts having a single remediable edge whose removal disconnects >=1 active pair, with exact dominatedPairCount.",
+      "doesNotProve": "Whole-cut (multi-edge) bridge semantics; only witnesses supplied as BFS-shortest paths were tested.",
+      "extra": {
+        "definitionalDifference": {
+          "instances": 600,
+          "cutLevelEqualsEdgeLevel": 552,
+          "examples": [
+            {
+              "seed": 47517,
+              "cutLevel": [
+                "c1",
+                "c6"
+              ],
+              "edgeLevel": []
+            },
+            {
+              "seed": 71274,
+              "cutLevel": [
+                "c0",
+                "c1"
+              ],
+              "edgeLevel": [
+                "c1"
+              ]
+            },
+            {
+              "seed": 261330,
+              "cutLevel": [
+                "c1"
+              ],
+              "edgeLevel": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "P03-exact-single-cut-pair-counts-stress-shared-permanent",
+      "sut": "computeAttackDominators().exactSingleCutPairCounts",
+      "oracle": "brute force: remove the WHOLE cut (all its removable edges), count broken active pairs",
+      "instances": 721,
+      "passes": 721,
+      "failures": 0,
+      "verdict": "pass",
+      "failureClasses": {},
+      "counterexampleFiles": [],
+      "notes": [],
+      "proves": "Every count the engine labels \"exact\" equals the brute-force whole-cut broken-pair count.",
+      "doesNotProve": "Cuts for which the engine declines to emit an exact count (absence is not checked).",
+      "extra": {}
+    },
+    {
+      "id": "P04-dominator-tree",
+      "sut": "computeDominatorTree (Lengauer–Tarjan)",
+      "oracle": "naive dominators: d dom v iff deleting d disconnects v from root; idom = strict dominator dominated by all others",
+      "instances": 4396,
+      "passes": 4396,
+      "failures": 0,
+      "verdict": "pass",
+      "failureClasses": {},
+      "counterexampleFiles": [],
+      "notes": [
+        "4096 exhaustive 4-vertex digraphs + 300 random 10-vertex digraphs."
+      ],
+      "proves": "Immediate dominators of every reachable vertex match the definition on random digraphs and on ALL 4,096 labelled digraphs with 4 vertices (root fixed).",
+      "doesNotProve": "Graphs with > 4 vertices are sampled, not exhausted.",
+      "extra": {}
+    },
+    {
+      "id": "P05-dinic-st-min-cut",
+      "sut": "computeWeightedDinicMinCut / computeMultiTerminalWeightedDinicMinCut",
+      "oracle": "independent BigInt Edmonds–Karp; exhaustive arc-subset enumeration on graphs with <= 14 finite arcs",
+      "instances": 400,
+      "passes": 400,
+      "failures": 0,
+      "verdict": "pass",
+      "failureClasses": {},
+      "counterexampleFiles": [],
+      "notes": [
+        "341 instances also cross-checked by exhaustive arc-subset enumeration (validates the Edmonds–Karp oracle itself)."
+      ],
+      "proves": "Max-flow value, unremediable (permanent-only path) flag and validity of the returned min-cut side match on all tested instances, including 1e-6 and 1e9 capacities.",
+      "doesNotProve": "The engine-side capacity graph builder (buildWeightedCapacityGraph) is replaced by an explicit test construction; cost-spec derivation is not exercised.",
+      "extra": {
+        "exactValueMismatches": 9,
+        "exactMismatchExamples": [
+          {
+            "seed": 23768,
+            "ek": 1000000000.000001,
+            "shear": 1000000000,
+            "absDiff": 9.5367431640625e-7
+          },
+          {
+            "seed": 942372,
+            "ek": 60000000.000001,
+            "shear": 60000000,
+            "absDiff": 9.98377799987793e-7
+          },
+          {
+            "seed": 1259132,
+            "ek": 1000000000.080001,
+            "shear": 1000000000.08,
+            "absDiff": 9.5367431640625e-7
+          }
+        ]
+      }
+    },
+    {
+      "id": "P06-exhaustive-brute-force-cut",
+      "sut": "exhaustiveBruteForceOptimalCut",
+      "oracle": "independent subset enumeration over BFS reachability (cost in 1e-6 fixed point)",
+      "instances": 300,
+      "passes": 300,
+      "failures": 0,
+      "verdict": "pass",
+      "failureClasses": {},
+      "counterexampleFiles": [],
+      "notes": [],
+      "proves": "Optimal cost matches; returned set is feasible and cost-minimal.",
+      "doesNotProve": "Instances with > 16 selectable cuts.",
+      "extra": {}
+    },
+    {
+      "id": "P07-certifying-optimizer",
+      "sut": "solveCertifyingOptimalCut",
+      "oracle": "independent subset enumeration (feasibility, partial optimum, minimum achievable residual)",
+      "instances": 300,
+      "passes": 300,
+      "failures": 0,
+      "verdict": "pass",
+      "failureClasses": {},
+      "counterexampleFiles": [],
+      "notes": [
+        "47 instances were infeasible-to-zero (permanent edges); 0 certificates not proven optimal."
+      ],
+      "proves": "When provenOptimal, cost equals the exhaustive optimum; selected cuts achieve the minimum achievable residual; infeasible-to-zero instances are reported as such (zeroResidualAchieved=false, remediationComplete=false) with exact minimumAchievableResidual.",
+      "doesNotProve": "Optimality on graphs larger than the enumerable range; timeout/node-limit paths (never triggered here).",
+      "extra": {}
+    },
+    {
+      "id": "P08-certificate-verification",
+      "sut": "verifyRemediationCertificate / verifySecurityCertificate",
+      "oracle": "oracle-constructed forgeries: dropped cut (infeasible), understated cost, suboptimal superset claimed optimal, graph tampered with a bypass edge",
+      "instances": 847,
+      "passes": 847,
+      "failures": 0,
+      "verdict": "pass",
+      "failureClasses": {},
+      "counterexampleFiles": [],
+      "notes": [
+        "Mutation tallies: {\"genuine\":171,\"droppedCut\":167,\"understatedCost\":167,\"suboptimalSuperset\":171,\"tamperedGraph\":171}"
+      ],
+      "proves": "Genuine certificates are accepted; every forgery class tested is rejected by both verifiers.",
+      "doesNotProve": "Adversarial forgeries beyond these four mutation classes; cryptographic strength of the digest.",
+      "extra": {}
+    },
+    {
+      "id": "P09-security-margin",
+      "sut": "analyzeSecurityMargin().clusterMargin",
+      "oracle": "exhaustive enumeration of guard subsets (smallest k regressed guards that open an entry->TierZero path)",
+      "instances": 300,
+      "passes": 300,
+      "failures": 0,
+      "verdict": "pass",
+      "failureClasses": {},
+      "counterexampleFiles": [],
+      "notes": [],
+      "proves": "M* equals the exhaustive minimum on every tested instance (0 when a live path exists, Infinity when no guard subset opens a path).",
+      "doesNotProve": "Correctness of extractLatentGuards (guards are supplied as input data here).",
+      "extra": {}
+    },
+    {
+      "id": "P10-anytime-held-karp",
+      "sut": "sequenceAnytimeRiskIntegral (exact mode, <= 12 steps)",
+      "oracle": "brute-force over all m! orders of sum_k d_k * R(applied before k), R = oracle residual pair count",
+      "instances": 150,
+      "passes": 150,
+      "failures": 0,
+      "verdict": "pass",
+      "failureClasses": {},
+      "counterexampleFiles": [],
+      "notes": [
+        "Heuristic regime (13 steps, additive model, algorithm=smith-greedy): optimal on 20/20, mean gap 0.0000%, max gap 0.0000% vs independent Held-Karp. Additive model => Smith's rule is provably optimal (no precedence), so a zero gap is expected."
+      ],
+      "proves": "optimalRiskHours equals the permutation optimum and the returned order attains it (exact subset-risk mode, m <= 7).",
+      "doesNotProve": "Surrogate (additive) mode correctness under inferred prerequisites; optimality of the >12-step Smith heuristic.",
+      "extra": {
+        "heuristicGap": {
+          "instances": 20,
+          "optimal": 20,
+          "maxGapPct": 0,
+          "meanGapPct": 0,
+          "algorithm": "smith-greedy"
+        }
+      }
+    },
+    {
+      "id": "P11-anytime-surrogate",
+      "sut": "sequenceAnytimeRiskIntegral (surrogate additive mode)",
+      "oracle": "brute force over m! orders with R(S) = total - sum(risk_i, i in S) (no inferred prerequisites: all steps positive)",
+      "instances": 150,
+      "passes": 150,
+      "failures": 0,
+      "verdict": "pass",
+      "failureClasses": {},
+      "counterexampleFiles": [],
+      "notes": [],
+      "proves": "Exact optimum under the additive surrogate model.",
+      "doesNotProve": "Whether the additive surrogate matches true graph risk.",
+      "extra": {}
+    },
+    {
+      "id": "P12-metamorphic",
+      "sut": "computeAttackDominators, solveCertifyingOptimalCut, analyzeSecurityMargin, computeExactUnboundedReachability",
+      "oracle": "invariance relations (no oracle answer needed)",
+      "instances": 381,
+      "passes": 381,
+      "failures": 0,
+      "verdict": "pass",
+      "failureClasses": {},
+      "counterexampleFiles": [],
+      "notes": [],
+      "proves": "Results are invariant under node relabelling + node/edge order shuffling and under adding a disconnected component; duplicating a bridge edge in parallel with a fresh cutId removes that bridge.",
+      "doesNotProve": "Invariance under transformations not tested (e.g. cutId renaming affects deterministic tie-breaks by design).",
+      "extra": {}
+    },
+    {
+      "id": "P13-determinism",
+      "sut": "solveCertifyingOptimalCut, computeAttackDominators, analyzeSecurityMargin, sequenceAnytimeRiskIntegral",
+      "oracle": "byte equality of two runs (timing fields removed)",
+      "instances": 100,
+      "passes": 100,
+      "failures": 0,
+      "verdict": "pass",
+      "failureClasses": {},
+      "counterexampleFiles": [],
+      "notes": [],
+      "proves": "Repeated calls on identical input produce identical outputs.",
+      "doesNotProve": "Determinism across Node versions, platforms or the WASM build.",
+      "extra": {}
+    },
+    {
+      "id": "P14-relate-cypher-reachability",
+      "sut": "RelateAttackAnalyzer.runAudit().paths (Cypher 25 over native Relate)",
+      "oracle": "BFS reachable (entry,target) pairs",
+      "instances": 60,
+      "passes": 60,
+      "failures": 0,
+      "verdict": "pass",
+      "failureClasses": {},
+      "counterexampleFiles": [],
+      "notes": [],
+      "proves": "The set of (entry,target) pairs returned by the Relate-backed audit equals BFS reachability (graphs within the hop bound).",
+      "doesNotProve": "Graphs whose shortest paths exceed the engine hop bound; WASM driver (see native-wasm-equivalence).",
+      "extra": {}
+    },
+    {
+      "id": "P15-cost-aware-planner",
+      "sut": "RelateAttackAnalyzer.runAudit({computeMinimalCut, objective}) -> runCostAwareMinimalCut / optimizer",
+      "oracle": "exhaustive subset enumeration (min-cost and unweighted objectives)",
+      "instances": 120,
+      "passes": 120,
+      "failures": 0,
+      "verdict": "pass",
+      "failureClasses": {},
+      "counterexampleFiles": [],
+      "notes": [
+        "Exact optimum reached: min-cost 57/60, unweighted 55/60. Plans containing at least one redundant cut (removable without increasing residual): 2/120."
+      ],
+      "proves": "Plans reach the minimum achievable residual (pass/fail). Cost optimality and inclusion-minimality are MEASURED (not asserted) against the exhaustive optimum: the default runAudit plan is the Safe-CELF greedy and does not claim proven optimality (planFeasibility carries no optimality flag); proven optimality is the job of solveCertifyingOptimalCut (P07).",
+      "doesNotProve": "That the greedy is optimal; plans on graphs beyond the enumerable range.",
+      "extra": {
+        "optimality": {
+          "optimal": {
+            "min-cost": 57,
+            "unweighted": 55
+          },
+          "total": {
+            "min-cost": 60,
+            "unweighted": 60
+          },
+          "redundantPlans": 2
+        },
+        "gaps": [
+          {
+            "seed": 71312,
+            "objective": "unweighted",
+            "cost": 3,
+            "optimum": 2
+          },
+          {
+            "seed": 158421,
+            "objective": "unweighted",
+            "cost": 3,
+            "optimum": 2
+          },
+          {
+            "seed": 213854,
+            "objective": "min-cost",
+            "cost": 22,
+            "optimum": 16
+          },
+          {
+            "seed": 253449,
+            "objective": "unweighted",
+            "cost": 3,
+            "optimum": 2
+          },
+          {
+            "seed": 253449,
+            "objective": "unweighted",
+            "redundantCuts": [
+              "c0"
+            ]
+          },
+          {
+            "seed": 332639,
+            "objective": "min-cost",
+            "cost": 14,
+            "optimum": 9
+          },
+          {
+            "seed": 332639,
+            "objective": "unweighted",
+            "cost": 4,
+            "optimum": 3
+          },
+          {
+            "seed": 388072,
+            "objective": "min-cost",
+            "cost": 20,
+            "optimum": 18
+          },
+          {
+            "seed": 388072,
+            "objective": "unweighted",
+            "cost": 4,
+            "optimum": 3
+          },
+          {
+            "seed": 388072,
+            "objective": "unweighted",
+            "redundantCuts": [
+              "c11"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "knownEngineDefects": [
+    {
+      "id": "DEF-DOM-01",
+      "component": "packages/core/src/engine/dominators.ts computeAttackDominators (certifiedBridges, exactSingleCutPairCounts)",
+      "description": "Edge-split post-dominance is tested over ALL edges carrying a cutId, including permanent (remediable=false) edges. A permanent edge can never be removed (isEdgeRemovedByCuts), so a cut whose only dominating edge is permanent is certified as a guaranteed zero-detour bridge and given an \"exact\" broken-pair count although applying it breaks nothing.",
+      "minimalReproduction": "benchmarks/results/complete-audit/math-post-fix/counterexamples/known-bridge-defect-minimal.json",
+      "reproduces": false,
+      "triggerCondition": "A cutId shared by a permanent and a remediable edge. Observed 0 times in 54 compiled graphs checked (F7 topologies, F9 scenarios, BadPods 128-file and CNCF 36-file compilations), so it is latent for the benchmarked inputs.",
+      "classification": "genuine engine defect (self-inconsistent with the engine's own reachability)"
+    }
+  ],
+  "nativeWasm": {
+    "scope": "Randomized generic graphs (6-11 nodes), identical Cypher on native and WASM Relate; full ordered result-set equality plus BFS oracle",
+    "instances": 40,
+    "dimensions": {
+      "reachablePairs": {
+        "executed": 40,
+        "nativeWasmMatch": 40,
+        "oracleMatch": 40,
+        "oracleChecked": 40,
+        "errors": 0,
+        "skipped": 0
+      },
+      "shortestHops": {
+        "executed": 40,
+        "nativeWasmMatch": 40,
+        "oracleMatch": 40,
+        "oracleChecked": 40,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outDegree": {
+        "executed": 40,
+        "nativeWasmMatch": 40,
+        "oracleMatch": 0,
+        "oracleChecked": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cutRemovedPairs": {
+        "executed": 40,
+        "nativeWasmMatch": 40,
+        "oracleMatch": 40,
+        "oracleChecked": 40,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "mismatches": [],
+    "doesNotProve": "Equivalence of Shear's full audit pipeline on WASM (only Cypher result sets are compared), equivalence on large graphs, or timing parity."
+  },
+  "f7b": {
+    "topologies": 12,
+    "strictFeasibleToZero": 0,
+    "lenientFeasibleToZero": 12,
+    "shearUsesOnlyIndependentlySafeCuts": 12,
+    "shearMatchesStrictOptimumResidual": 12,
+    "shearMinimalCardinality": 12,
+    "fixtureExpectedPlanReachesZero": 12,
+    "fixtureExpectedPlanUsesUnobservedCut": 12,
+    "meanStrictResidualPct": 50
+  },
+  "f7c": {
+    "total": 16,
+    "shearEqualsFixture": 12,
+    "shearEqualsEdgeLevelOracle": 16,
+    "shearEqualsCutLevelOracle": 16,
+    "fixtureEqualsMaximalOracle": 16,
+    "fixtureEqualsEdgeLevelOracle": 12,
+    "marginEqualsExhaustive": 16,
+    "marginEqualsFixture": 16
+  },
+  "f9": {
+    "checked": 9,
+    "shearEqualsExhaustive": 9,
+    "lowerBoundMet": 8
+  }
+}

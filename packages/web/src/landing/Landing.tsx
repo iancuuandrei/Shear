@@ -6,6 +6,7 @@ import type { RelateWorkerClient } from '../worker/client.js';
 import { BrandMonogram } from '../components/Brand.js';
 import { useAnimatedNumber, useTheme } from '../hooks.js';
 import { BENCHMARK_SNAPSHOTS as B } from '../data/benchmarkSnapshots.js';
+import HEADLINE_CLAIMS from '../../../../benchmarks/results/complete-audit/headline-claims.json';
 import { copyToClipboard, downloadTextFile, slugifyClusterName } from '../utils/exports.js';
 import { writeHandoff } from '../utils/handoff.js';
 import { STORY, StoryGraph } from './StoryGraph.js';
@@ -28,26 +29,7 @@ const FUNNEL = {
   images: F6.realImagesScanned,
 };
 
-const K8S = B.enterpriseV1.benchmarks.combined206StandardK8s;
-const ACCURACY = [
-  { name: 'Shear', pct: K8S.kubecut.accuracyPct },
-  { name: 'Trivy', pct: K8S.trivy.accuracyPct },
-  { name: 'Kubescape', pct: K8S.kubescape.accuracyPct },
-  { name: 'KubeLinter', pct: K8S.kubeLinter.accuracyPct },
-  { name: 'Polaris', pct: K8S.polaris.accuracyPct },
-];
-
-const SCALE = B.v3Latest.suite22ScaleAblationParity;
-const BIG = SCALE.ceiling250k22b;
-const FED = SCALE.hierarchicalFederation1000_22c;
-
 const ZD = B.v2Latest.suites.suite14ZeroDayVirtualPatch;
-const ZD_TOOLS = B.v2HeadToHead.protocols.f2ZeroDayVirtualPatching;
-const ZD_OTHER_BEST = Math.max(
-  ZD_TOOLS.tools.trivyIgnoreUnfixed.solvedToZero,
-  ZD_TOOLS.tools.grypeOnlyFixed.solvedToZero,
-  ZD_TOOLS.tools.kubescapeOnlyFixable.solvedToZero
-);
 
 const CVE_NAMES: Record<string, string> = {
   'CVE-2025-1974': 'IngressNightmare',
@@ -229,13 +211,13 @@ const Report: React.FC<{ result: Result | null; engine: Engine; busy: boolean; o
           </ol>
         </div>
       ) : (
-        <p className="report-ok">No entry point reaches cluster-admin, node root, cloud admin or cluster secrets.</p>
+        <p className="report-ok">No paths to Tier Zero were found in this model.</p>
       )}
 
       {plan.length > 0 && (
         <div className="report-block">
           <h3>
-            {plural(plan.length, 'change')} {plan.length === 1 ? 'closes' : 'close'} every path
+            Greedy plan · {plural(plan.length, 'change')} · {plan[plan.length - 1].pathsRemainingAfter} paths left in the model
           </h3>
           <ol className="report-fixes">
             {plan.slice(0, 3).map((s) => (
@@ -540,7 +522,7 @@ const AttackerColumn: React.FC<{ stage: Stage; k: number }> = ({ stage, k }) => 
       </>
     );
   }
-  const left = stage === 3 ? 0 : k > 0 ? STORY.plan[k - 1].pathsAfter : STORY.baseline.paths;
+  const left = stage === 3 ? STORY.plan[PLAN_LEN - 1].pathsAfter : k > 0 ? STORY.plan[k - 1].pathsAfter : STORY.baseline.paths;
   return (
     <>
       <div className="col-head">
@@ -566,8 +548,8 @@ const AttackerColumn: React.FC<{ stage: Stage; k: number }> = ({ stage, k }) => 
       </ol>
       <p className="col-foot">
         {stage === 3
-          ? 'Every path re-run after each change. Nothing reaches cluster-admin, node root, cloud admin or cluster secrets.'
-          : 'Each change was tested against every path before the next one was picked.'}
+          ? 'The sample shows the remaining paths after replaying the greedy plan.'
+          : 'The planner rechecks reachability after each change.'}
       </p>
     </>
   );
@@ -577,7 +559,7 @@ const Story: React.FC = () => {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const { stage, k, auto, setAuto, pick, running } = useStory(stageRef);
   const exposure =
-    stage === 0 ? STORY.baseline.exposure : stage === 1 ? STORY.decoy.exposureAfter : stage === 3 ? 0 : k > 0 ? STORY.plan[k - 1].exposureAfter : STORY.baseline.exposure;
+    stage === 0 ? STORY.baseline.exposure : stage === 1 ? STORY.decoy.exposureAfter : stage === 3 ? STORY.plan[PLAN_LEN - 1].exposureAfter : k > 0 ? STORY.plan[k - 1].exposureAfter : STORY.baseline.exposure;
   const grade =
     stage === 0
       ? STORY.baseline.grade
@@ -590,14 +572,13 @@ const Story: React.FC = () => {
             : STORY.baseline.grade;
   const shown = useAnimatedNumber(exposure, 900);
   const scannerCount = stage === 2 ? FUNNEL.reachable : stage === 3 ? FUNNEL.proven : FUNNEL.raw;
-  const shownCount = useAnimatedNumber(scannerCount, 1100);
 
   return (
     <section className="section" id="why">
       <div className="wrap">
         <div className="section-head">
           <h2 className="h2">Scanners count findings. Attackers follow paths.</h2>
-          <p className="lede">A finding is only dangerous if something can reach it. Here is the difference, on real data.</p>
+          <p className="lede">Compare two separate examples. The F6b benchmark tracks package findings. The sample cluster shows how a change can leave another route open.</p>
         </div>
       </div>
       <div className="wrap" ref={stageRef}>
@@ -635,14 +616,14 @@ const Story: React.FC = () => {
         <div className="split" data-stage={stage}>
           <div className="col scanner" aria-label="What a scanner reports">
             <div className="col-head">
-              <span>{stage >= 2 ? 'What Shear keeps' : 'What a scanner reports'}</span>
-              <span className="num big">{fmt(Math.round(shownCount))}</span>
+              <span>{stage >= 2 ? 'F6b · Mixed workload model' : 'F6b · Grype matches'}</span>
+              <span className="num big">{fmt(scannerCount)}</span>
             </div>
             <Wall stage={stage} />
             <p className="col-foot">
               {stage >= 2
-                ? `${plural(FUNNEL.reachable, 'finding')} reachable in the cluster, ${FUNNEL.proven} proven by the call graph.`
-                : `Grype on ${FUNNEL.images} real container images, offline.`}
+                ? `${FUNNEL.reachable} package findings across ${F6.coverageDenominators.totalWorkloads} workloads. The sole call-graph finding came from the synthetic reference. Only ${F6.coverageDenominators.mappedSourceWorkloads} workloads had source mappings.`
+                : `Grype scanned ${FUNNEL.images} real images offline. Shear’s model adds a synthetic reference workload.`}
             </p>
           </div>
           <div className="col attacker" aria-label="What an attacker can do" aria-live="polite">
@@ -701,7 +682,7 @@ const How: React.FC = () => (
         <li>
           <span className="step-n num">3</span>
           <h3>Cut</h3>
-          <p>Keeps the fewest changes that close everything, each pointing at a file and a line.</p>
+          <p>The greedy planner picks one change at a time and reports the paths left after each step.</p>
           <div className="mini mono">
             {STORY.plan.map((p) => (
               <span key={p.cutId}>{p.file}</span>
@@ -718,17 +699,17 @@ const ZeroDays: React.FC = () => (
     <div className="wrap">
       <div className="section-head">
         <h2 className="h2">
-          {ZD.totalScenarios} attacks with no patch yet. Shear closes all {ZD.solvedToZeroCount}. Scanners suggest a fix for {ZD_OTHER_BEST}.
+          Historical model reported zero exposure in {ZD.solvedToZeroCount} of {ZD.totalScenarios} simulated cases.
         </h2>
         <p className="lede">
-          When a vendor has not shipped a fix, a scanner has nothing to suggest. Shear changes what sits around the vulnerable workload, a binding, a mount, a role, until no path reaches Tier Zero.
+          Archived Suite 14 records modeled exposure after configuration changes. Scanner remediation outcomes are unavailable.
         </p>
       </div>
       <div className="zd" role="table" aria-label="Unpatched zero-day scenarios">
         <div className="zd-row zd-head" role="row">
           <span role="columnheader">Vulnerability</span>
           <span role="columnheader">Shear</span>
-          <span role="columnheader">Trivy, Grype, Kubescape</span>
+          <span role="columnheader">Scanner remediation</span>
         </div>
         {ZD.scenarios.map((r) => (
           <div key={r.id} className="zd-row" role="row">
@@ -741,15 +722,15 @@ const ZeroDays: React.FC = () => (
                 {r.hasDiamondDetour ? ' · with a detour' : ''}
               </small>
             </span>
-            <span role="cell" className="zd-yes">
-              <Check size={14} strokeWidth={3} />
+            <span role="cell" className={r.solvedToZero ? 'zd-yes' : 'zd-no'}>
+              {r.solvedToZero && <Check size={14} strokeWidth={3} />}
               <span>
-                Closed in {plural(r.virtualPatchSteps, 'change')}
+                {r.solvedToZero ? 'Closed' : `${r.residualExposurePct}% left`} after {plural(r.virtualPatchSteps, 'change')}
                 <small className="mono">{r.elapsedMs.toFixed(1)} ms</small>
               </span>
             </span>
             <span role="cell" className="zd-no">
-              No fix suggested
+              Unavailable
             </span>
           </div>
         ))}
@@ -759,43 +740,49 @@ const ZeroDays: React.FC = () => (
             {ZD.solvedToZeroCount} of {ZD.totalScenarios}
           </span>
           <span role="cell" className="num">
-            {ZD_OTHER_BEST} of {ZD.totalScenarios}
+            Unavailable
           </span>
         </div>
       </div>
       <p className="small-print source">
-        A one-change heuristic closes {ZD_TOOLS.tools.naiveSingleCutHeuristic.solvedToZero} of {ZD.totalScenarios} and misses every case with a detour. Trivy ran with ignore-unfixed, Grype with only-fixed, Kubescape with only-fixable, all offline. Source: benchmarks/results/v2-latest.json, suite 14.
+        Archived source is benchmarks/results/v2-latest.json, suite 14.
       </p>
     </div>
   </section>
 );
 
+// Every figure below comes from benchmarks/results/complete-audit/headline-claims.json, which is generated from
+// the evaluation evidence and checked against it by `npm run test:audit`.
+const claim = (id: string): string => HEADLINE_CLAIMS.claims.find((c) => c.id === id)?.display ?? '—';
+const PROOF_POINTS = [
+  { value: () => claim('pool-precision'), label: 'Precision on third-party Kubernetes manifests',
+    detail: () => `${claim('pool-fp')} on ${claim('pool-n').replace(' distinct', '')} distinct inputs. Accuracy ${claim('pool-accuracy')}, practically equivalent to Trivy's security profile (TOST, ±5 pp).` },
+  { value: () => claim('math-instances'), label: 'Instances checked against independent oracles',
+    detail: () => `Dominators, min-cut, certified optimal cuts, margins and sequencing, with 0 disagreements. Exhaustive over all ${claim('dominator-exhaustive')} four-vertex digraphs.` },
+  { value: () => claim('repair-subsets'), label: 'Edit subsets enumerated to verify repair optimality',
+    detail: () => `${claim('repair-contracts')} contracts, plus ${claim('k8s-apiserver')} authorization decisions matched against a real Kubernetes API server.` },
+  { value: () => claim('native-wasm-tiers'), label: 'Native and browser runtimes agree',
+    detail: () => `Identical Relate result sets on every applicable check, and ${claim('native-wasm-random')} on random graphs.` },
+] as const;
+
 const Proof: React.FC = () => (
   <section className="section" id="proof">
     <div className="wrap proof">
       <div className="section-head">
-        <h2 className="h2">Measured against the scanners you already run.</h2>
-        <p className="lede">Offline, on public corpora, with pinned versions of each tool.</p>
+        <h2 className="h2">Verified, not asserted</h2>
+        <p className="lede">Every number is recomputed from preserved observations and bound to its evidence by an automated test.</p>
       </div>
-      <figure className="bars">
-        <figcaption>Accuracy on {K8S.kubecut.total} Kubernetes files</figcaption>
-        {ACCURACY.map((x) => (
-          <div key={x.name} className="bar-row" data-us={x.name === 'Shear'}>
-            <span className="name">{x.name}</span>
-            <span className="track">
-              <i style={{ width: `${x.pct}%` }} />
-            </span>
-            <span className="num pct">{x.pct}%</span>
+      <div className="proof-grid">
+        {PROOF_POINTS.map((p) => (
+          <div className="proof-point" key={p.label}>
+            <div className="proof-value">{p.value()}</div>
+            <div className="proof-label">{p.label}</div>
+            <p className="small-print">{p.detail()}</p>
           </div>
         ))}
-      </figure>
-      <p className="scale-line">
-        Shortest paths across {fmt(BIG.totalNodes)} assets in <span className="mono">{BIG.bfsP50Ms.toFixed(2)} ms</span>. {fmt(FED.clusterCount)} clusters and{' '}
-        {fmt(FED.totalEffectiveAssets)} assets folded into a {FED.hierarchical2Level.rlSizeKb} KB file, searched in{' '}
-        <span className="mono">{FED.hierarchical2Level.wasmBfsP50Ms.toFixed(2)} ms</span> in the browser.
-      </p>
-      <a className="more" href={`${REPO}#benchmarks`}>
-        Every benchmark suite and how to rerun it <ArrowRight size={14} />
+      </div>
+      <a className="more" href={`${REPO}/blob/main/docs/benchmarks.md`}>
+        Methodology, sensitivity analyses and limitations <ArrowRight size={14} />
       </a>
     </div>
   </section>
@@ -828,7 +815,7 @@ const CLIENTS = [
 const ASKS = [
   { q: 'Is this manifest safe to commit?', tool: 'audit_inline_yaml' },
   { q: 'Does this pull request open a new path to cluster-admin?', tool: 'check_manifest_diff' },
-  { q: 'Give me the fewest changes that close every path.', tool: 'generate_remediation_plan' },
+  { q: 'Suggest changes and show which paths remain.', tool: 'generate_remediation_plan' },
   { q: 'What could an attacker reach from this pod?', tool: 'blast_radius' },
   { q: 'There is no patch for this CVE yet. What can we change?', tool: 'simulate_zero_day_virtual_patch' },
 ];
@@ -862,7 +849,7 @@ const Agents: React.FC = () => {
       <div className="wrap">
         <div className="section-head">
           <h2 className="h2">Your coding agent can run it too.</h2>
-          <p className="lede">Shear ships an MCP server with 29 tools, one line to connect. Then ask in plain words. It works on a saved cluster or on YAML the agent just wrote.</p>
+          <p className="lede">Shear exposes 32 MCP tools. Compare a proposed YAML change, review alternatives and replay a receipt from your editor.</p>
         </div>
         <div className="agents">
           <div className="agent-setup">
@@ -924,7 +911,7 @@ const Runs: React.FC = () => (
 const Close: React.FC = () => (
   <section className="section close">
     <div className="wrap">
-      <h2 className="h2">See every path to full takeover. Close them all.</h2>
+      <h2 className="h2">Watch the sample cluster change.</h2>
       <p className="lede">
         The guided demo walks the sample cluster from {STORY.baseline.paths} paths to zero in {plural(PLAN_LEN, 'change')}, in about a minute.
       </p>
@@ -962,7 +949,7 @@ export const Landing: React.FC = () => {
     return () => window.removeEventListener('scroll', on);
   }, []);
   useEffect(() => {
-    document.title = 'Shear · See every path to takeover in your cluster';
+    document.title = 'Shear · Trace access and test changes in your cluster';
   }, []);
 
   return (
@@ -980,6 +967,7 @@ export const Landing: React.FC = () => {
             <button type="button" className="icon-btn" onClick={toggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>
               {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
             </button>
+            <a className="cta small primary repair-link" href="#/repair">RBAC repair</a>
             <a className="cta small" href={DEMO}>
               <Play size={12} fill="currentColor" />
               Guided demo
@@ -990,10 +978,18 @@ export const Landing: React.FC = () => {
       <main>
         <header className="hero">
           <div className="wrap hero-copy">
-            <h1 className="display hero-title">See every path to takeover in your cluster.</h1>
-            <p className="lede">Drop your Kubernetes, Terraform or IAM files. Shear finds every route to cluster-admin and the fewest changes that close them.</p>
+            <h1 className="display hero-title">Trace access and test changes in your cluster.</h1>
+            <p className="lede">Drop Kubernetes, Terraform or IAM files to model who can reach sensitive resources. Review proposed changes and see which paths remain.</p>
           </div>
           <div className="wrap">
+            <aside className="repair-invite" aria-labelledby="repair-heading">
+              <div>
+                <h2 id="repair-heading">Keep required access when you change RBAC.</h2>
+                <p>Edit YAML and a JSON contract locally. Compare the candidate diff, see which edits appear in every
+                  minimum-cost solution and replay the certificate against your requirements. Nothing is deployed.</p>
+              </div>
+              <a className="cta primary" href="#/repair">Open protected repair <ArrowRight size={15} aria-hidden="true" /></a>
+            </aside>
             <Tool />
           </div>
         </header>

@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "quick": false,
+  "scope": "Synthetic RBAC differential checks in a single process",
+  "runtime": {
+    "node": "v25.9.0",
+    "platform": "win32",
+    "arch": "x64",
+    "explicitGc": true
+  },
+  "batchCount": 10,
+  "cyclesPerBatch": 18,
+  "inputSequenceSha256": "c5b36ea21e423dd1b6d77a8a1da1cbf6a61efdc6989333e0de0c836854d7bf88",
+  "maxRetainedCharsPerSlot": 1024,
+  "reviews": 1440,
+  "comparisons": 1637,
+  "mutationProbes": 360,
+  "statelessMs": 7851.43,
+  "sessionMs": 4648.42,
+  "outcomes": {
+    "optimal": 900,
+    "infeasible": 360,
+    "budget": 180,
+    "pass": 913,
+    "fail": 724,
+    "limitErrors": 180
+  },
+  "memoryBytes": {
+    "before": {
+      "heapUsed": 16543112,
+      "rss": 90505216,
+      "hits": 0,
+      "misses": 0,
+      "entries": 0,
+      "retainedChars": 0
+    },
+    "batches": [
+      {
+        "heapUsed": 19581488,
+        "rss": 162361344,
+        "hits": 414,
+        "misses": 180,
+        "entries": 2,
+        "retainedChars": 949
+      },
+      {
+        "heapUsed": 19421448,
+        "rss": 232042496,
+        "hits": 828,
+        "misses": 360,
+        "entries": 2,
+        "retainedChars": 949
+      },
+      {
+        "heapUsed": 19589848,
+        "rss": 233000960,
+        "hits": 1242,
+        "misses": 540,
+        "entries": 2,
+        "retainedChars": 949
+      },
+      {
+        "heapUsed": 19537984,
+        "rss": 234110976,
+        "hits": 1656,
+        "misses": 720,
+        "entries": 2,
+        "retainedChars": 949
+      },
+      {
+        "heapUsed": 19452000,
+        "rss": 236359680,
+        "hits": 2070,
+        "misses": 900,
+        "entries": 2,
+        "retainedChars": 949
+      },
+      {
+        "heapUsed": 18903992,
+        "rss": 234565632,
+        "hits": 2484,
+        "misses": 1080,
+        "entries": 2,
+        "retainedChars": 949
+      },
+      {
+        "heapUsed": 19052640,
+        "rss": 237723648,
+        "hits": 2898,
+        "misses": 1260,
+        "entries": 2,
+        "retainedChars": 949
+      },
+      {
+        "heapUsed": 18980544,
+        "rss": 238542848,
+        "hits": 3312,
+        "misses": 1440,
+        "entries": 2,
+        "retainedChars": 949
+      },
+      {
+        "heapUsed": 18848088,
+        "rss": 234930176,
+        "hits": 3726,
+        "misses": 1620,
+        "entries": 2,
+        "retainedChars": 949
+      },
+      {
+        "heapUsed": 18911120,
+        "rss": 236662784,
+        "hits": 4140,
+        "misses": 1800,
+        "entries": 2,
+        "retainedChars": 949
+      }
+    ],
+    "afterClear": {
+      "heapUsed": 18525328,
+      "rss": 236662784,
+      "hits": 0,
+      "misses": 0,
+      "entries": 0,
+      "retainedChars": 0
+    }
+  },
+  "elapsedMs": 13274.38
+}

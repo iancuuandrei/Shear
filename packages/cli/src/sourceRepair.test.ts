@@ -2,8 +2,10 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { setImmediate } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { parseAllDocuments } from 'yaml';
 import {
   renderKustomize,
   runKustomizeSourceRepair,
@@ -14,15 +16,18 @@ const root = fileURLToPath(new URL('../../../', import.meta.url));
 const cli = join(root, 'packages/cli/dist/index.js');
 const exampleRoot = join(root, 'examples/kustomize-repair');
 
-describe('Kustomize authored-source protected RBAC repair & MCP tools', () => {
+// Each integration case may launch kubectl several times for independent renders.
+describe('Kustomize authored-source protected RBAC repair & MCP tools', { timeout: 30_000 }, () => {
   let tmpDir: string;
 
   beforeEach(() => {
     tmpDir = mkdtempSync(join(tmpdir(), 'shear-kustomize-test-'));
   });
 
-  afterEach(() => {
+  afterEach(async () => {
     rmSync(tmpDir, { recursive: true, force: true });
+    // Let Vitest process worker messages between synchronous CLI invocations.
+    await setImmediate();
   });
 
   it('repairs a real Kustomize base+prod overlay via RFC 6902 patches without mutating base/ and verifies re-rendered bytes', () => {
@@ -43,6 +48,7 @@ describe('Kustomize authored-source protected RBAC repair & MCP tools', () => {
       'Role:billing-local-secrets:base/rbac.yaml',
     ]);
     expect(receipt.patches.length).toBe(2);
+    expect(receipt.patches.every((p) => p.operations.every((op) => op.op === 'remove'))).toBe(true);
     expect(receipt.verification).toEqual({
       rbacExactMatch: true,
       nonRbacUnchangedCount: 4,
@@ -76,6 +82,55 @@ describe('Kustomize authored-source protected RBAC repair & MCP tools', () => {
       overlayEdits: { ...serialized.overlayEdits, '../../base/rbac.yaml': '# pwned\n' },
     };
     expect(verifyKustomizeSourceRepair(overlayDir, contractFile, traversal).valid).toBe(false);
+  });
+
+  it('splits a shared ClusterRole once for two cells and rejects altered patch records or files', () => {
+    const source = join(tmpDir, 'source');
+    cpSync(exampleRoot, source, { recursive: true });
+    const overlay = join(source, 'overlays/prod');
+    const base = join(source, 'base/rbac.yaml');
+    const original = readFileSync(base, 'utf8').replace(
+      'resources: [configmaps, secrets]',
+      'resources: [configmaps, secrets, services]\n    resourceNames: [release-info, stripe-api-key]'
+    );
+    writeFileSync(base, original);
+    const contract = join(source, 'contract.json');
+    const spec = JSON.parse(readFileSync(contract, 'utf8'));
+    const secret = spec.forbidden[0];
+    spec.forbidden.push({ ...secret, resource: 'services' });
+    // Outside payments, only the shared ClusterRole grants the required reads.
+    for (const resource of ['secrets', 'services']) {
+      spec.required.push({ ...secret, namespace: 'staging', resource, verb: 'get' });
+    }
+    spec.editCosts = { 'remove-rule-cell': 1 };
+    writeFileSync(contract, JSON.stringify(spec));
+
+    const workspace = join(tmpDir, 'candidate');
+    const receipt = runKustomizeSourceRepair(overlay, contract, { patchedOverlayOut: workspace });
+    expect(receipt.rbacRepair.plan).toMatchObject({ status: 'optimal', cost: 3 });
+    const patch = receipt.patches.find((p) => p.target.kind === 'ClusterRole')!;
+    const common = { apiGroups: [''], resourceNames: ['release-info', 'stripe-api-key'] };
+    const rules = [
+      { ...common, resources: ['configmaps'], verbs: ['get', 'update'] },
+      { ...common, resources: ['secrets', 'services'], verbs: ['get'] },
+      { apiGroups: [''], resources: ['pods/exec'], verbs: ['create'] },
+      { nonResourceURLs: ['/metrics'], verbs: ['get'] },
+    ];
+    expect(patch.operations).toEqual([{ op: 'replace', path: '/rules', value: rules }]);
+    expect(readFileSync(join(workspace, 'base/rbac.yaml'), 'utf8')).toBe(original);
+    expect(readFileSync(base, 'utf8')).toBe(original);
+    const rendered = renderKustomize(join(workspace, receipt.overlayRelativePath));
+    const objects = parseAllDocuments(rendered).map((doc) => doc.toJS());
+    expect(objects.find((obj) => obj.kind === 'ClusterRole').rules).toEqual(rules);
+    expect(receipt.verification?.nonRbacUnchangedCount).toBe(4);
+    const serialized = JSON.parse(JSON.stringify(receipt));
+    expect(verifyKustomizeSourceRepair(overlay, contract, serialized, workspace)).toEqual({ valid: true, errors: [] });
+
+    const altered = structuredClone(serialized);
+    altered.patches.find((p: typeof patch) => p.patchPath === patch.patchPath).operations[0].value[1].verbs.push('update');
+    expect(verifyKustomizeSourceRepair(overlay, contract, altered).valid).toBe(false);
+    serialized.overlayEdits[patch.patchPath] += '\n# changed without changing the rendered output\n';
+    expect(verifyKustomizeSourceRepair(overlay, contract, serialized).valid).toBe(false);
   });
 
   it('handles Kustomize overlays with namespace overrides, remove-binding-subject, and infeasible contracts', () => {
@@ -220,11 +275,11 @@ subjects:
     const verdict = JSON.parse(
       execFileSync(
         process.execPath,
-        [cli, 'verify-source-repair', overlayDir, contractFile, receiptFile, patchedWorkspace],
+        [cli, 'verify-source-repair', overlayDir, contractFile, receiptFile, patchedWorkspace, '--require-optimal'],
         { encoding: 'utf8' }
       )
     );
-    expect(verdict).toMatchObject({ valid: true, status: 'optimal', hasCandidate: true });
+    expect(verdict).toMatchObject({ valid: true, status: 'optimal', hasCandidate: true, optimalCandidate: true });
 
     // Tamper with a generated patch file -> CLI verification must exit with code 2!
     const receipt = JSON.parse(readFileSync(receiptFile, 'utf8'));
@@ -283,7 +338,7 @@ subjects:
       .map((line) => JSON.parse(line));
 
     const tools = msgs.find((m) => m.id === 2)?.result?.tools ?? [];
-    expect(tools.length).toBe(29);
+    expect(tools.length).toBe(32);
     const names = new Set(tools.map((t: { name: string }) => t.name));
     expect(names.has('rbac_repair')).toBe(true);
     expect(names.has('verify_rbac_repair')).toBe(true);

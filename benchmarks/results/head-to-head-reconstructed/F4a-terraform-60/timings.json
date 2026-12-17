@@ -1,0 +1,31 @@
+{
+  "shear": {
+    "totalMs": 40.273300000000745,
+    "mode": "in-process-per-case"
+  },
+  "trivy-default-hc": {
+    "batchMs": 1465.6814000000013,
+    "exitCode": 0,
+    "trivyMatchedTargets": 20
+  },
+  "trivy-all-fails": {
+    "batchMs": 1465.6814000000013,
+    "exitCode": 0
+  },
+  "kubescape": {
+    "batchMs": null,
+    "note": "Capability gap: Terraform HCL unsupported"
+  },
+  "kube-linter": {
+    "batchMs": null,
+    "note": "Capability gap: Terraform HCL unsupported"
+  },
+  "polaris": {
+    "batchMs": null,
+    "note": "Capability gap: Terraform HCL unsupported"
+  },
+  "grype": {
+    "batchMs": null,
+    "note": "Capability gap: Terraform HCL unsupported"
+  }
+}

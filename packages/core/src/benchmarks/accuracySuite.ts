@@ -1,3 +1,4 @@
+import { summarizeOutcomes } from './metrics.js';
 import type { RelateDriver } from '../model/types.js';
 import type { SourceInput } from '../parser/k8sParser.js';
 import { compileClusterGraph } from '../engine/compiler.js';
@@ -9,7 +10,7 @@ export interface AccuracyScenario {
   name: string;
   category: 'Direct RBAC' | 'Multi-Hop RBAC' | 'Container Escape' | 'Cloud Breakout' | 'Negative Control';
   expectedReachable: boolean;
-  assertEntryName?: string;
+  scope?: { namespace?: string; entry?: string };
   description: string;
   yaml: string;
 }
@@ -19,13 +20,14 @@ export interface AccuracyScenarioResult {
   name: string;
   category: AccuracyScenario['category'];
   expected: boolean;
-  relateDetected: boolean;
-  flatDetected: boolean;
+  outcome: 'positive' | 'negative' | 'unknown' | 'unverified' | 'error' | 'timeout';
+  relateDetected: boolean | null;
+  flatDetected: boolean | null;
   relateCorrect: boolean;
   flatCorrect: boolean;
-  pathsFound: number;
+  pathsFound: number | null;
   shortestHops: number | null;
-  relateQueryMs: number;
+  relateQueryMs: number | null;
 }
 
 export interface AccuracyBenchmarkSummary {
@@ -39,9 +41,10 @@ export interface AccuracyBenchmarkSummary {
     fp: number;
     fn: number;
     accuracyPct: number;
-    precisionPct: number;
-    recallPct: number;
-    medianQueryMs: number;
+    precisionPct: number | null;
+    recallPct: number | null;
+    medianQueryMs: number | null;
+    covered: number;
   };
   flatBaseline: {
     correct: number;
@@ -50,8 +53,8 @@ export interface AccuracyBenchmarkSummary {
     fp: number;
     fn: number;
     accuracyPct: number;
-    precisionPct: number;
-    recallPct: number;
+    precisionPct: number | null;
+    recallPct: number | null;
   };
   results: AccuracyScenarioResult[];
 }
@@ -188,7 +191,7 @@ roleRef: { kind: ClusterRole, name: crb-editor, apiGroup: rbac.authorization.k8s
     name: '2-Hop pods/exec lateral movement to admin pod',
     category: 'Multi-Hop RBAC',
     expectedReachable: true,
-    assertEntryName: 'web',
+    scope: { entry: 'web' },
     description: 'Low-priv pod execs into co-namespaced admin pod and steals its token.',
     yaml: `
 apiVersion: v1
@@ -233,7 +236,7 @@ roleRef: { kind: ClusterRole, name: crb-writer, apiGroup: rbac.authorization.k8s
     name: '3-Hop serviceaccounts/token -> pods/exec -> nodes/proxy',
     category: 'Multi-Hop RBAC',
     expectedReachable: true,
-    assertEntryName: 'api',
+    scope: { entry: 'api' },
     description: 'Multi-hop chain: mint SA token -> exec into monitoring pod -> nodes/proxy RCE.',
     yaml: `
 apiVersion: v1
@@ -490,7 +493,7 @@ roleRef: { kind: ClusterRole, name: portal-base, apiGroup: rbac.authorization.k8
     name: 'Ephemeral debug container injection pivot',
     category: 'Multi-Hop RBAC',
     expectedReachable: true,
-    assertEntryName: 'helper',
+    scope: { entry: 'helper' },
     description: 'pods/ephemeralcontainers patch injects shell into privileged pod.',
     yaml: `
 apiVersion: v1
@@ -855,6 +858,7 @@ roleRef: { kind: Role, name: tls-reader, apiGroup: rbac.authorization.k8s.io }
     name: 'Namespace-scoped RoleBinding to ClusterRole cannot escape namespace',
     category: 'Negative Control',
     expectedReachable: false,
+    scope: { namespace: 'dev' },
     description: 'ClusterRole granting pods/exec bound via RoleBinding in ns=dev cannot reach admin pod in ns=prod.',
     yaml: `
 apiVersion: v1
@@ -1009,76 +1013,68 @@ export async function runAccuracyBenchmark(
   const queryTimes: number[] = [];
 
   for (const sc of ACCURACY_SCENARIOS) {
-    const inputs: SourceInput[] = [{ filename: `${sc.id}.yaml`, content: sc.yaml }];
-
-    // Flat single-hop baseline
-    const flat = runFlatSingleHopBaseline(inputs);
-
-    // KubeCut on Relate
-    const graph = compileClusterGraph(sc.id, inputs);
-    const driver = await createMemoryDriver();
-    await ingestGraphToRelate(driver, graph, { includeFulltext: false, slim: true });
-    const analyzer = new RelateAttackAnalyzer(driver, graph);
-    const audit = await analyzer.runAudit({ computeMinimalCut: false, maxChokeCandidates: 0 });
-    await driver.close();
-
-    // When a scenario specifies the low-privilege starting entry workload, verify that exact foothold
-    let relevantPaths = audit.paths;
-    if (sc.assertEntryName) {
-      relevantPaths = audit.paths.filter((p) => p.entryName === sc.assertEntryName);
-    } else if (sc.id === 'neg-04') {
-      relevantPaths = audit.paths.filter((p) => p.entryNamespace === 'dev');
+    const inputs: SourceInput[] = [{ filename: 'input.yaml', content: sc.yaml }];
+    let driver: RelateDriver | undefined;
+    let outcome: AccuracyScenarioResult['outcome'] = 'error';
+    let flatDetected: boolean | null = null;
+    let pathsFound: number | null = null;
+    let shortestHops: number | null = null;
+    let relateQueryMs: number | null = null;
+    try {
+      const graph = compileClusterGraph('fixture', inputs);
+      driver = await createMemoryDriver();
+      await ingestGraphToRelate(driver, graph, { includeFulltext: false, slim: true });
+      const analyzer = new RelateAttackAnalyzer(driver, graph);
+      const audit = await analyzer.runAudit({ computeMinimalCut: false, maxChokeCandidates: 0 });
+      const paths = audit.paths.filter((path) =>
+        (!sc.scope?.entry || path.entryName === sc.scope.entry) &&
+        (!sc.scope?.namespace || path.entryNamespace === sc.scope.namespace));
+      pathsFound = paths.length;
+      shortestHops = paths[0]?.hops ?? null;
+      const elapsed = audit.telemetry[0]?.elapsedMs;
+      if (Number.isFinite(elapsed) && elapsed >= 0) {
+        relateQueryMs = elapsed;
+        queryTimes.push(elapsed);
+      }
+      const edges = new Map(graph.edges.map(edge => [edge.id, edge.evidenceState]));
+      const proven = paths.some(path => path.steps.length > 0 &&
+        path.steps.every(step => edges.get(step.edgeId) === 'PROVEN'));
+      if (proven) outcome = 'positive';
+      else if (paths.length) outcome = 'unknown';
+      else outcome = graph.parseCoverage?.complete ? 'negative' : 'unverified';
+      if (!sc.scope && graph.parseCoverage?.complete) {
+        flatDetected = runFlatSingleHopBaseline(inputs).flaggedClusterTakeover;
+      }
+    } catch (error) {
+      outcome = (error as { code?: string })?.code === 'ETIMEDOUT' ? 'timeout' : 'error';
+    } finally {
+      await driver?.close();
     }
-
-    const relateDetected = relevantPaths.length > 0;
-    const flatDetected = flat.flaggedClusterTakeover;
-    const qMs = audit.telemetry[0]?.elapsedMs ?? 0;
-    queryTimes.push(qMs);
-
+    const relateDetected = outcome === 'positive' ? true : outcome === 'negative' ? false : null;
     results.push({
-      id: sc.id,
-      name: sc.name,
-      category: sc.category,
-      expected: sc.expectedReachable,
-      relateDetected,
-      flatDetected,
-      relateCorrect: relateDetected === sc.expectedReachable,
-      flatCorrect: flatDetected === sc.expectedReachable,
-      pathsFound: relevantPaths.length,
-      shortestHops: relevantPaths[0]?.hops ?? null,
-      relateQueryMs: qMs,
+      id: sc.id, name: sc.name, category: sc.category, expected: sc.expectedReachable,
+      outcome, relateDetected, flatDetected, relateCorrect: relateDetected === sc.expectedReachable,
+      flatCorrect: flatDetected === sc.expectedReachable, pathsFound, shortestHops, relateQueryMs,
     });
   }
 
-  const calc = (pick: (r: AccuracyScenarioResult) => boolean) => {
-    let tp = 0, tn = 0, fp = 0, fn = 0;
-    for (const r of results) {
-      const pred = pick(r);
-      if (pred && r.expected) tp++;
-      else if (!pred && !r.expected) tn++;
-      else if (pred && !r.expected) fp++;
-      else fn++;
-    }
-    const correct = tp + tn;
+  const calc = (flat: boolean) => {
+    const { counts, metrics } = summarizeOutcomes(results.map(row => [
+      row.expected ? 'positive' : 'negative',
+      flat ? (row.flatDetected === null ? 'abstention' : row.flatDetected ? 'positive' : 'negative') : row.outcome,
+    ] as const));
+    const pct = (value: number | null) => value === null ? null : Number((value * 100).toFixed(1));
     return {
-      correct,
-      tp,
-      tn,
-      fp,
-      fn,
-      accuracyPct: Number(((correct / results.length) * 100).toFixed(1)),
-      precisionPct: tp + fp > 0 ? Number(((tp / (tp + fp)) * 100).toFixed(1)) : 100,
-      recallPct: tp + fn > 0 ? Number(((tp / (tp + fn)) * 100).toFixed(1)) : 100,
+      ...counts, accuracyPct: pct(metrics.allCaseAccuracy.value)!,
+      precisionPct: pct(metrics.precision.value), recallPct: pct(metrics.recall.value),
     };
   };
-
   queryTimes.sort((a, b) => a - b);
-  const medianQueryMs = Number(
-    (queryTimes[Math.floor(queryTimes.length / 2)] ?? 0).toFixed(3)
-  );
-
-  const relateStats = calc((r) => r.relateDetected);
-  const flatStats = calc((r) => r.flatDetected);
+  const mid = Math.floor(queryTimes.length / 2);
+  const medianQueryMs = queryTimes.length === results.length
+    ? (queryTimes[mid] + queryTimes[Math.floor((queryTimes.length - 1) / 2)]) / 2 : null;
+  const relateStats = calc(false);
+  const flatStats = calc(true);
 
   return {
     totalScenarios: results.length,

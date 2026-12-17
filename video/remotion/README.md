@@ -1,5 +1,7 @@
 # Shear demo video (Remotion)
 
+> **Historical artifact.** This video was produced for the hackathon submission and quotes the benchmark figures recorded at that time (for example "298/298 conformance" and "12/12 vs 0/12"). Several were later corrected; see [docs/benchmarks.md](../../docs/benchmarks.md) for current, evidence-bound results.
+
 A 113-second, silent, 1920x1080 motion piece for the Relate by Neo4j hackathon submission. It tells the same story as the README and the site, in the same order: the path, the noise, the three things Shear does, the graph, how Relate makes it possible, the gate, try it, the proof. A chapter rail (1 Every path, 2 Fewest changes, 3 The gate) keeps the viewer oriented.
 
 No number on screen is typed by hand: `scripts/extract-data.mjs` reads them from `benchmarks/results/*.json` and from the `shear` CLI (`audit`, `explain`, `cypher`, `diff` and `capabilities` on the committed stores and PR fixtures), and writes `src/data/*.json`. `public/site-hero.png` is a capture of the live site.

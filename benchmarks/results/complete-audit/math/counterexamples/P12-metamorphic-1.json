@@ -1,0 +1,8 @@
+{
+  "seed": 419738,
+  "relation": "parallel-duplicate",
+  "cut": "c9",
+  "cutHasPermanentEdge": true,
+  "oracleStillBridge": false,
+  "rootCauseClass": "cutId-shared-with-permanent-edge"
+}

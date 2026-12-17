@@ -1,0 +1,250 @@
+[
+  {
+    "caseId": "case-0001",
+    "originalRef": "atk-01",
+    "label": "positive",
+    "inputSha256": "f82dc60a55ac03cbf9fb169971b6ba5bdb22e8c07939b3ac68a755fe12089f12",
+    "scope": null,
+    "category": "Direct RBAC"
+  },
+  {
+    "caseId": "case-0002",
+    "originalRef": "atk-02",
+    "label": "positive",
+    "inputSha256": "4c10bb982e6030cf7f7312a354dff732d5006d7f3e402727507493229159cba6",
+    "scope": null,
+    "category": "Direct RBAC"
+  },
+  {
+    "caseId": "case-0003",
+    "originalRef": "atk-03",
+    "label": "positive",
+    "inputSha256": "a882175714c0535318744684c3aa1eb0881e7c210c302fdd8245787af14f7060",
+    "scope": null,
+    "category": "Multi-Hop RBAC"
+  },
+  {
+    "caseId": "case-0004",
+    "originalRef": "atk-04",
+    "label": "positive",
+    "inputSha256": "6b07bd92fd76be4e41adb822b2cb8db7f5409261095ef8743c0c0563b81261db",
+    "scope": null,
+    "category": "Multi-Hop RBAC"
+  },
+  {
+    "caseId": "case-0005",
+    "originalRef": "atk-05",
+    "label": "positive",
+    "inputSha256": "de1be909aeaa5f60b799289589682940e89f9d623ca5ecaedffd9900abc64e66",
+    "scope": null,
+    "category": "Multi-Hop RBAC"
+  },
+  {
+    "caseId": "case-0006",
+    "originalRef": "atk-06",
+    "label": "positive",
+    "inputSha256": "7f6443d014390139d5576b4c4143f9374141d6fe94df8ce89d6f763d70e2f194",
+    "scope": {
+      "entry": "web"
+    },
+    "category": "Multi-Hop RBAC"
+  },
+  {
+    "caseId": "case-0007",
+    "originalRef": "atk-07",
+    "label": "positive",
+    "inputSha256": "4465b0ff808f313a952d2eac81e3cd4145013130f4152e06ca83f17af3f747a5",
+    "scope": {
+      "entry": "api"
+    },
+    "category": "Multi-Hop RBAC"
+  },
+  {
+    "caseId": "case-0008",
+    "originalRef": "atk-08",
+    "label": "positive",
+    "inputSha256": "e30e2b1bce5309718b0d567bfd823def85e90cfe1f26fb73451b08b41212b68a",
+    "scope": null,
+    "category": "Multi-Hop RBAC"
+  },
+  {
+    "caseId": "case-0009",
+    "originalRef": "atk-09",
+    "label": "positive",
+    "inputSha256": "5d8eeb7a785a3b0ebfd9d4b02a483b2ae92041a98df9f5f5af4bb7b124a304a1",
+    "scope": null,
+    "category": "Container Escape"
+  },
+  {
+    "caseId": "case-0010",
+    "originalRef": "atk-10",
+    "label": "positive",
+    "inputSha256": "226b8acbf0e69e6afca906f3de4acd3e774ce83c2eef0d36cb7a48da56229f34",
+    "scope": null,
+    "category": "Multi-Hop RBAC"
+  },
+  {
+    "caseId": "case-0011",
+    "originalRef": "atk-11",
+    "label": "positive",
+    "inputSha256": "f72c78fc24a1c54107df8f1c3d613c20a633e92b7acfc23caea57e726919e33c",
+    "scope": null,
+    "category": "Multi-Hop RBAC"
+  },
+  {
+    "caseId": "case-0012",
+    "originalRef": "atk-12",
+    "label": "positive",
+    "inputSha256": "f5eafb3d945c8654c1f443ee1540a3ff4ac0d5cb1f7fb192611c2c3c37694ab0",
+    "scope": null,
+    "category": "Multi-Hop RBAC"
+  },
+  {
+    "caseId": "case-0013",
+    "originalRef": "atk-13",
+    "label": "positive",
+    "inputSha256": "8242b78aeb7f2c9d89c2c14607ec34748e66d4f16110494518c52f61b68ac718",
+    "scope": null,
+    "category": "Multi-Hop RBAC"
+  },
+  {
+    "caseId": "case-0014",
+    "originalRef": "atk-14",
+    "label": "positive",
+    "inputSha256": "915cd441c120bd6e0d26774359352a2d67997f86cf3130236cd4c224cdb8aa83",
+    "scope": {
+      "entry": "helper"
+    },
+    "category": "Multi-Hop RBAC"
+  },
+  {
+    "caseId": "case-0015",
+    "originalRef": "atk-15",
+    "label": "positive",
+    "inputSha256": "56f789cb51d56c75492663746cfb7fc767bfd734bc1f97439cd73c42eee79917",
+    "scope": null,
+    "category": "Multi-Hop RBAC"
+  },
+  {
+    "caseId": "case-0016",
+    "originalRef": "atk-16",
+    "label": "positive",
+    "inputSha256": "d697933a8aa5f5359d6cd7ae9c0c823aecfb7ad96b6b8b08c54ac7c661cf7f82",
+    "scope": null,
+    "category": "Container Escape"
+  },
+  {
+    "caseId": "case-0017",
+    "originalRef": "atk-17",
+    "label": "positive",
+    "inputSha256": "89aa8b586d0bd4a14734e504b554261ab3c5cf038315226b41939e908684dd06",
+    "scope": null,
+    "category": "Container Escape"
+  },
+  {
+    "caseId": "case-0018",
+    "originalRef": "atk-18",
+    "label": "positive",
+    "inputSha256": "28ae87868ade8705cfa7827163e550029bb4569dad1a2c03711134e455578816",
+    "scope": null,
+    "category": "Container Escape"
+  },
+  {
+    "caseId": "case-0019",
+    "originalRef": "atk-19",
+    "label": "positive",
+    "inputSha256": "1bbc98afa7cc6c3d185b386cb0ee2d075ee3c7f0cce3bd4e9405bf6ecc40b65c",
+    "scope": null,
+    "category": "Container Escape"
+  },
+  {
+    "caseId": "case-0020",
+    "originalRef": "atk-20",
+    "label": "positive",
+    "inputSha256": "44a927b53f47a0ca560ac527b1852749a79e8cd59252ec74946655a6ee8ec5fb",
+    "scope": null,
+    "category": "Cloud Breakout"
+  },
+  {
+    "caseId": "case-0021",
+    "originalRef": "atk-21",
+    "label": "positive",
+    "inputSha256": "ea1d14b372e71a2fbd011b3990c4d781d4d68d658104226b216e262a604414d0",
+    "scope": null,
+    "category": "Cloud Breakout"
+  },
+  {
+    "caseId": "case-0022",
+    "originalRef": "atk-22",
+    "label": "positive",
+    "inputSha256": "a48b3ea22309cb7cfd335fd454adaab3b637c96b5454335e4f7ea3a185912f38",
+    "scope": null,
+    "category": "Multi-Hop RBAC"
+  },
+  {
+    "caseId": "case-0023",
+    "originalRef": "neg-01",
+    "label": "negative",
+    "inputSha256": "151ec29e04b78198bd78649ac97a59ff52c6032c170ba229b6eebdcb159a4e9f",
+    "scope": null,
+    "category": "Negative Control"
+  },
+  {
+    "caseId": "case-0024",
+    "originalRef": "neg-02",
+    "label": "negative",
+    "inputSha256": "54d9a0641f2279c3920d23fabcb4c5cd1755b95f324534d0db4430e2a5fef748",
+    "scope": null,
+    "category": "Negative Control"
+  },
+  {
+    "caseId": "case-0025",
+    "originalRef": "neg-03",
+    "label": "negative",
+    "inputSha256": "45ea0e2c3e8ab9ed7a3c52bc35696c9205234b6ffee2449199ea882035f87034",
+    "scope": null,
+    "category": "Negative Control"
+  },
+  {
+    "caseId": "case-0026",
+    "originalRef": "neg-04",
+    "label": "negative",
+    "inputSha256": "ecfc937d97f7994f08caf070e897867fff02528078e5c779612978d1121ba030",
+    "scope": {
+      "namespace": "dev"
+    },
+    "category": "Negative Control"
+  },
+  {
+    "caseId": "case-0027",
+    "originalRef": "neg-05",
+    "label": "negative",
+    "inputSha256": "5ce1a83eb81ecf54c56ce85cb71197f3f5fcba1a215374a5f4364d793c99bb3f",
+    "scope": null,
+    "category": "Negative Control"
+  },
+  {
+    "caseId": "case-0028",
+    "originalRef": "neg-06",
+    "label": "negative",
+    "inputSha256": "e10bb2548474fdf6cc7cb0139e33badb9aa9a9720186b48c01ec9551cd3d383b",
+    "scope": null,
+    "category": "Negative Control"
+  },
+  {
+    "caseId": "case-0029",
+    "originalRef": "neg-07",
+    "label": "negative",
+    "inputSha256": "dbc49b7d32e1fefbbe2973399aa95ae5876b2718107fd390d02b744e75480b9f",
+    "scope": null,
+    "category": "Negative Control"
+  },
+  {
+    "caseId": "case-0030",
+    "originalRef": "neg-08",
+    "label": "negative",
+    "inputSha256": "34c470ab4d0ad1c78fca25919c4fa5cdfdc01b6e0808865fec0bcc9b7594a27b",
+    "scope": null,
+    "category": "Negative Control"
+  }
+]

@@ -1,24 +1,47 @@
-# Testing & Verification
+# Verification
 
-**Shear v1.0** verifies all **112 MITRE-mapped attack primitives across 13 layers**, Enterprise IdP/SSO & Cloud Policy Guardrails (AWS SCP, Permission Boundaries, GCP IAM v2 Deny), zero-dependency live multi-cloud collectors & continuous drift watch, pure-TS browser-WASM safety (`0` `node:*` imports in `packages/core/src/`), Relate 1.5.0 Cypher 25 `PROFILE` query-planner contracts (`0` warnings, `0` `CartesianProduct`), 8-connection parallel MVCC rollbacks, 9-tier Native-vs-WASM exact parity (`0` diffs), **27 MCP stdio tools**, and **23 benchmark suites + 9 enterprise head-to-head protocols** with zero external API keys.
+Run npm run test:benchmark and npm run evidence:check for the integrated benchmark pipeline. See [measurement scope](docs/benchmarks.md) and [results](docs/benchmark-review.md).
 
-## Verification commands
+For the complete benchmark audit, `npm run test:benchmark` also runs the comparative-statistics tests and the independent mathematical property tests. `npm run test:audit` re-runs every audit investigation into a temporary directory and verifies three things:
 
-| Check | Command | What it verifies |
-|---|---|---|
-| **TypeScript & Vite WASM build** | `npm run build` | Compiles `@shear/core`, `@shear/cli`, and bundles `@shear/web` + `relate_bg.wasm` (`0` errors) |
-| **Vitest unit, proof-carrying, differential, third-party conformance, collector, chaos & release-gate suite (`21` files, `191` tests)** | `npm test` | Runs all 17 suites in [`packages/core/src/`](packages/core/src/) (`167` tests incl. [`externalConformance.test.ts`](packages/core/src/externalConformance.test.ts) (5: `mattfenwick/cyclonus` `243/243` Ingress/Egress/Combined truth tables, `DataDog/pathfinding.cloud` `49/49` AWS + `6/6` GCP + 0-FP controls, `kubernetes/k8s.io` 57 real production files, `cilium/cilium` 10 + `istio/istio` 16 upstream policies, and `getProviderCapabilities()` contract), [`reassessmentReleaseGates.test.ts`](packages/core/src/reassessmentReleaseGates.test.ts) (5), [`semanticDifferential.test.ts`](packages/core/src/semanticDifferential.test.ts) (4), [`hardeningAcceptance.test.ts`](packages/core/src/hardeningAcceptance.test.ts) (7), [`proofCarryingVerification.test.ts`](packages/core/src/proofCarryingVerification.test.ts) (4), `idpGuardrails.test.ts` (14), `productionHardening.test.ts` (5), Relate 1.5.0 `PROFILE` contracts, and Native-vs-WASM parity) PLUS 4 suites in [`packages/cli/src/`](packages/cli/src/) (`24` tests: `collectors.test.ts` (11), `collectorsChaos.test.ts` (4), [`hardeningCliAcceptance.test.ts`](packages/cli/src/hardeningCliAcceptance.test.ts) (4), and [`reassessmentCliReleaseGates.test.ts`](packages/cli/src/reassessmentCliReleaseGates.test.ts) (5 incl. CLI OpenVEX two-product round-trip, MCP unremediable guard, AWS SSO 403 `partial-denied`, inert canary zero-leak scanner, and `shear capabilities --format json`)) |
-| **Provider capability contract & opt-in live-oracle conformance** | `node packages/cli/dist/index.js capabilities --format json` & `npm run conformance:live` | Prints machine-readable supported semantics, explicit unmodeled fail-closed gaps, and pinned conformance vectors ([`docs/conformance.md`](docs/conformance.md)); `conformance:live` compares Shear against local `aws iam simulate-custom-policy`, `kubectl auth can-i`, `istioctl analyze`, and `cilium` when installed (offline-safe `skipped` reporting otherwise) |
-| **Full-Stack Enterprise Benchmarks (Suites 18–23)** | `npm run benchmark:v3` | Evaluates Multi-Cloud F4b (`24/24`), 7-Layer Call-Graph F6a (`40/40`, `PROFILE` `0` warnings), Istio/Cilium L7 (`24/24`) + Zero-Downtime eBPF (`100%` RPS kept) + Dominators/$M^*$/Anytime, Temporal Bisect (`4/4`, `T=100` in `5` q), Dominator+Parallel MVCC ablation (`5.63×`), `250k` Single-`.rl` Ceiling (`0.96 ms` BFS, `157.8 MB`, `2,133 req/s` BC), `1,000`-Cluster `10M`-Asset Federation (`332 KB`, `1.01 ms` Native / `1.70 ms` WASM), **9-Tier Native-vs-WASM Parity (`9/9`, `0` diffs)**, and **Suite 23 Enterprise IdP/SCP/GCP Deny (`24/24`, `9/9` $M^*$) + 6-provider replay + 3-epoch drift bisect**; writes [`v3-latest.json`](benchmarks/results/v3-latest.json) & [`v3-wasm-parity.json`](benchmarks/results/v3-wasm-parity.json) |
-| **Full-Stack Head-to-Head vs Enterprise Tools (Protocols F4, F6–F9)** | `npm run benchmark:enterprise:v3` | Offline head-to-head against pinned `trivy v0.77.0`, `grype v0.122.1`, `osv-scanner v2.7.1`, `kubescape v4.0.21` & Guardrail-Blind Flat IAM: Multi-Cloud HCL2 `60/60` (`30.8×` faster than Trivy `52.2%`), real 45-image 3-stage funnel (`2,681 → 2 → 1` = `-99.96%` @ `100%` F1), Mesh L7 (`24/24` vs Trivy `66.7%`), Zero-Downtime RPS (`100%`), Temporal Bisect (`20×`), and **F9 IdP/SCP/GCP Deny (`24/24` = `100%` F1 vs Flat IAM `68.6%` / `11` FP)**; writes [`v3-head-to-head.json`](benchmarks/results/v3-head-to-head.json) |
-| **Wave-2 CNAPP Benchmarks & Head-to-Head (Suites 13–17, F1–F3, F5)** | `npm run benchmark:v2` & `npm run benchmark:enterprise:v2` | Evaluates SBOM conformance (`26/26`), `vex-bench` (`75/75`), Zero-Day Virtual Patching (`12/12` vs `0%`), GitHub Actions (`29/30` = `97.4%` F1 vs `zizmor` `92.3%`) + Cross-Plane GitOps (`20/20`), `105k` Dual-Layer (`5.72 s`, `64.6 MB`, `2,315 req/s` BC), `100`-cluster (`1M`-asset) federation, and `+10.9%` cold CLI overhead over Trivy; writes [`v2-latest.json`](benchmarks/results/v2-latest.json) & [`v2-head-to-head.json`](benchmarks/results/v2-head-to-head.json) |
-| **Wave-1 Core 12-Suite & 4-Enterprise Head-to-Head** | `npm run benchmark:full` & `npm run benchmark:enterprise` | Evaluates 426 artifacts across 45 repositories + 206 standard K8s files vs Trivy, Kubescape, KubeLinter, Polaris (`97.1%` acc, `97×` faster than Trivy on `5,479` manifests) + 36 real CNCF systems + Mega-10k (`10,269` nodes); writes [`latest.json`](benchmarks/results/latest.json) & [`enterprise-head-to-head.json`](benchmarks/results/enterprise-head-to-head.json) |
-| **Fast CLI accuracy & scale check** | `npm run benchmark` | Compares Shear on Relate (`30/30`, `100%`) vs flat single-hop linter (`10/30`, `33.3%`) + 587-node cluster |
-| **Showcase `.rl` stores & 26 Retina visuals** | `npm run generate:stores` & `npm run generate:visuals` | Rebuilds all committed `.rl` stores in [`stores/`](stores/) and all 26 dark/light 2× Retina PNG visuals in [`docs/assets/`](docs/assets/) |
-| **CLI live collector & watch smoke checks** | `shear collect --replay-fixtures`, `watch --replay-sequence`, `resilience`, `callgraph-audit`, `zero-day`, `admit-check`, `history`, `bisect`, `federate --hierarchical --min-cut`, `diff --fail-on-new` | Verifies exit codes (`0`/`1`/`2`), SARIF 2.1.0 `codeFlows`, OpenVEX export, MVCC surgical revert, and bash-safe `DRY_RUN=1` fix scripts |
-| **27-Tool MCP stdio server** | `node packages/cli/dist/index.js mcp [stores/acme-prod-eks.rl]` | Verifies JSON-RPC 2.0 `initialize`, `tools/list` (`27` tools on `shear-relate v1.0.0`), lazy MCP load, and live stateless/store tool calls |
+- the recorded findings still hold
+- every number in the master registry matches its artifact
+- the original evidence is byte-identical
 
-## Known verification boundaries
+`npm run benchmark:audit` regenerates all audit artifacts. See [the complete benchmark audit](docs/COMPLETE_BENCHMARK_AUDIT.md).
 
-- **Static, live-API control-plane, compiler-index & runtime telemetry scope:** Shear models live-collected or exported Kubernetes manifests/RBAC/Mesh CRDs, Okta & Entra ID SSO/CA/PIM, AWS IAM Identity Center (`AWSReservedSSO_*`), AWS SCP & Permission Boundaries, GCP IAM v2 Deny Policies, Terraform HCL2 (`.tf`/`.tfvars`) plus resolved `terraform show -json` Plan JSON & `terraform.tfstate` v4, multi-cloud IAM policies, SBOM/VEX/KEV/EPSS feeds, JS/TS/Python/Go/Java static call graphs fused with binary/JSON SCIP compiler indexes, Go `govulncheck -json` SSA call stacks, and runtime symbol/eBPF traces (Hubble, Tetragon, Falco, V8/Python/JVM). When dynamic reflection or `eval` barriers appear without runtime coverage, Shear explicitly marks scope coverage `PARTIAL` (`UNCERTAIN_DYNAMIC`) and refuses to emit `not_affected` OpenVEX suppressions.
-- **Browser WASM linear memory ceiling:** `@relate/relate-wasm@1.5.0` runs in a 32-bit WebAssembly address space inside a dedicated Web Worker; Shear empirically certifies `100.0%` exact Native-vs-WASM parity all the way to **`105,000` dual-layer nodes (`347.8 MB < 350 MB`)** and **`1,000`-cluster (`10M`-asset) 2-Level Hierarchical Federation (`163.8 MB`)**, while the `250,000`-node single-`.rl` ceiling runs on native `@relate/relate@1.5.0`.
+The Cyclonus strict gate in `externalConformance.test.ts` (243/243) is expected to fail: it scores a connectivity label against an availability verdict ([root cause](docs/BENCHMARK_ROOT_CAUSES.md#1-cyclonus-80-unverified-outcomes)).
+
+Install the locked dependencies with `npm ci`. Use `npm run verify:repairs` for the local repair workflow. It builds from source, runs the relevant core and CLI tests, checks CLI and MCP contracts, runs the independent benchmarks, exercises both browser builds and installs packed tarballs into a temporary consumer. It requires a Git checkout, Chrome or Chromium, a local Kustomize renderer and an npm cache populated by the install. Set `CHROME_PATH` when needed.
+
+The output at `dist/repair-verification.json` records the base commit, a digest of the working inputs, commands, durations, outcome and standalone HTML digest. Any changed inputs cause the run to fail. The hash covers the package sources, build files, scripts, selected fixtures, benchmark records and generated scorecard. It includes local edits and platform-specific line endings. This is a local check record, not a signature or production certification.
+
+## Verification levels
+
+| Command | Checks |
+|---|---|
+| `npm run build` | TypeScript builds, CLI and Vite application |
+| `npm test` | The complete existing core and CLI Vitest suites. Build first. |
+| `npm run build:offline` | Shared core and standalone HTML. Run after the web build because Vite empties its output directory. |
+| `npm run test:repair-browser` and `npm run test:repair-browser -- --offline` | Headless Chrome at 390 and 1440 pixels. Editing, conflicts, alternative candidates, proposal comparison, downloads, proof replay and a one-byte mismatch. Use `--screenshots` for local captures. |
+| `npm run test:packaging` | Actual npm tarballs in an isolated offline consumer, declarations, comparison and candidate replay |
+| `npm run test:review-history` | Real Relate WASM on the standalone file and web route, including proof rejection, duplicate recording, comparison, lineage and clearing |
+| `npm run test:history-corpus` | Native and WASM graph validation against verified reports on 36 release files, including all 435 accepted pairs |
+| `npm run benchmark:history -- --quick` | Graph shape and query answers on both native and WASM Relate |
+| `npm run benchmark:history-browser -- --quick` | Cold worker initialization, subsequent inserts, compare and trace in Chrome |
+| `npm run test:performance` and `npm run performance:check` | Mutation tests and offline recomputation of the [recorded measurements](docs/performance.md) |
+| `npm run test:policy-parity -- --quick` | Fresh versus reused policy results, also versus the previous build when present |
+| `npm run benchmark:endurance -- --quick` | Input isolation, eviction and cache limits |
+| `npm run benchmark:repairs -- --check` | [Exhaustive enumeration](docs/repair-choices-benchmark.md) and analytic multiplicity |
+| `npm run benchmark:splits -- --check` | [Rule expressiveness](docs/rule-splitting-benchmark.md) and rendered permission matrices |
+| `npm run benchmark:proposals -- --check` | [Independent proposals](docs/rbac-proposals-benchmark.md), real release files with synthetic requirements and unsupported inputs |
+| `npm run benchmark:coupled -- --check` | [Connected optimization](docs/coupled-choices.md) with separate transfer and enumeration oracles |
+| `npm run test:evidence` and `npm run evidence:check` | [Recompute recorded benchmark claims](docs/benchmarks.md) and detect changed scores or stale Markdown |
+| `npm run test:readiness` and `npm run release:readiness` | [Inventory](docs/release-readiness.md) across the available result families |
+| `npm run evidence:release` | Require v3 source SHA equal to HEAD and successful qualification. Expected to reject the archived run. |
+
+## Separate integration checks
+
+The [Kubernetes oracle](docs/rbac-kubernetes-oracle.md) starts isolated local API servers. Run its default, `--splits` and `--proposals` suites separately. Recorded results are available offline. The local verification command never represents them as fresh live runs.
+
+The [protected repair guide](docs/protected-repair.md) documents additional reference checks including a Python MILP comparison. The [historical methodology](docs/benchmarks.md) identifies archived result sets and separates unavailable or skipped comparisons. The [conformance guide](docs/conformance.md) describes the third-party fixtures. Verify the current suite output whenever versions, fixtures or intended scope change.

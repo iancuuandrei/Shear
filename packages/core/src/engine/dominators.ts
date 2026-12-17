@@ -698,12 +698,18 @@ export function computeAttackDominators(
   for (let i = 0; i < numEdges; i++) {
     const e = liveEdges[i];
     edgeIdToIdx.set(e.id, i);
-    let list = cutToLiveEdgeIndices.get(e.cutId);
-    if (!list) {
-      list = [];
-      cutToLiveEdgeIndices.set(e.cutId, list);
+    // DEF-DOM-01: a cut may only be certified through edges that applying the cut actually removes.
+    // Permanent edges (remediable === false) and edges without a cutId survive every cut set
+    // (same predicate as isEdgeRemovedByCuts), so they must never witness edge-split dominance or
+    // count towards the per-target edge multiplicity used for exact single-cut pair counts.
+    if (e.remediable !== false && e.cutId) {
+      let list = cutToLiveEdgeIndices.get(e.cutId);
+      if (!list) {
+        list = [];
+        cutToLiveEdgeIndices.set(e.cutId, list);
+      }
+      list.push(i);
     }
-    list.push(i);
     const prev = cutSampleEdge.get(e.cutId);
     if (!prev || (!prev.remediable && e.remediable)) {
       cutSampleEdge.set(e.cutId, e);

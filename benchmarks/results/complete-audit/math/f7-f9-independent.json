@@ -1,0 +1,1270 @@
+{
+  "generatedAt": "2026-12-17T23:10:49.165Z",
+  "f7b": {
+    "rule": "A-priori cut-safety rule from raw Hubble/Tetragon JSONL (see source header); no Shear safety function used.",
+    "summary": {
+      "topologies": 12,
+      "strictFeasibleToZero": 0,
+      "lenientFeasibleToZero": 12,
+      "shearUsesOnlyIndependentlySafeCuts": 12,
+      "shearMatchesStrictOptimumResidual": 12,
+      "shearMinimalCardinality": 12,
+      "fixtureExpectedPlanReachesZero": 12,
+      "fixtureExpectedPlanUsesUnobservedCut": 12,
+      "meanStrictResidualPct": 50
+    },
+    "rows": [
+      {
+        "id": "zd-01-online-boutique",
+        "initialPairs": 4,
+        "cutClassification": {
+          "crb:zd-01-online-boutique:dormant": "UNOBSERVED",
+          "crb:zd-01-online-boutique:live": "SAFE",
+          "ingress:zd-01-online-boutique:public": "DISRUPTIVE",
+          "sa-automount:zd-01-online-boutique:dormant": "UNOBSERVED",
+          "sa-automount:zd-01-online-boutique:live": "SAFE"
+        },
+        "strict": {
+          "feasibleToZero": false,
+          "optimumResidual": 2,
+          "optimumCuts": [
+            "crb:zd-01-online-boutique:live"
+          ]
+        },
+        "lenient": {
+          "feasibleToZero": true,
+          "optimumResidual": 0,
+          "optimumCuts": [
+            "crb:zd-01-online-boutique:dormant",
+            "crb:zd-01-online-boutique:live"
+          ]
+        },
+        "fixtureExpectedZeroDowntimeCuts": [
+          "sa-automount:zd-01-online-boutique:live",
+          "crb:zd-01-online-boutique:dormant"
+        ],
+        "fixtureExpectedCutsResidual": 0,
+        "fixtureExpectedCutsStatuses": [
+          "SAFE",
+          "UNOBSERVED"
+        ],
+        "shearPlan": [
+          "sa-automount:zd-01-online-boutique:live"
+        ],
+        "shearResidual": 2,
+        "shearUsesOnlyIndependentlySafeCuts": true,
+        "shearMatchesStrictOptimum": true,
+        "shearPlanMinimalCardinality": true
+      },
+      {
+        "id": "zd-02-bank-of-anthos",
+        "initialPairs": 4,
+        "cutClassification": {
+          "crb:zd-02-bank-of-anthos:dormant": "UNOBSERVED",
+          "crb:zd-02-bank-of-anthos:live": "SAFE",
+          "ingress:zd-02-bank-of-anthos:public": "DISRUPTIVE",
+          "sa-automount:zd-02-bank-of-anthos:dormant": "UNOBSERVED",
+          "sa-automount:zd-02-bank-of-anthos:live": "SAFE"
+        },
+        "strict": {
+          "feasibleToZero": false,
+          "optimumResidual": 2,
+          "optimumCuts": [
+            "crb:zd-02-bank-of-anthos:live"
+          ]
+        },
+        "lenient": {
+          "feasibleToZero": true,
+          "optimumResidual": 0,
+          "optimumCuts": [
+            "crb:zd-02-bank-of-anthos:dormant",
+            "crb:zd-02-bank-of-anthos:live"
+          ]
+        },
+        "fixtureExpectedZeroDowntimeCuts": [
+          "sa-automount:zd-02-bank-of-anthos:live",
+          "crb:zd-02-bank-of-anthos:dormant"
+        ],
+        "fixtureExpectedCutsResidual": 0,
+        "fixtureExpectedCutsStatuses": [
+          "SAFE",
+          "UNOBSERVED"
+        ],
+        "shearPlan": [
+          "sa-automount:zd-02-bank-of-anthos:live"
+        ],
+        "shearResidual": 2,
+        "shearUsesOnlyIndependentlySafeCuts": true,
+        "shearMatchesStrictOptimum": true,
+        "shearPlanMinimalCardinality": true
+      },
+      {
+        "id": "zd-03-istio-bookinfo",
+        "initialPairs": 4,
+        "cutClassification": {
+          "crb:zd-03-istio-bookinfo:dormant": "UNOBSERVED",
+          "crb:zd-03-istio-bookinfo:live": "SAFE",
+          "ingress:zd-03-istio-bookinfo:public": "DISRUPTIVE",
+          "sa-automount:zd-03-istio-bookinfo:dormant": "UNOBSERVED",
+          "sa-automount:zd-03-istio-bookinfo:live": "SAFE"
+        },
+        "strict": {
+          "feasibleToZero": false,
+          "optimumResidual": 2,
+          "optimumCuts": [
+            "crb:zd-03-istio-bookinfo:live"
+          ]
+        },
+        "lenient": {
+          "feasibleToZero": true,
+          "optimumResidual": 0,
+          "optimumCuts": [
+            "crb:zd-03-istio-bookinfo:dormant",
+            "crb:zd-03-istio-bookinfo:live"
+          ]
+        },
+        "fixtureExpectedZeroDowntimeCuts": [
+          "sa-automount:zd-03-istio-bookinfo:live",
+          "crb:zd-03-istio-bookinfo:dormant"
+        ],
+        "fixtureExpectedCutsResidual": 0,
+        "fixtureExpectedCutsStatuses": [
+          "SAFE",
+          "UNOBSERVED"
+        ],
+        "shearPlan": [
+          "sa-automount:zd-03-istio-bookinfo:live"
+        ],
+        "shearResidual": 2,
+        "shearUsesOnlyIndependentlySafeCuts": true,
+        "shearMatchesStrictOptimum": true,
+        "shearPlanMinimalCardinality": true
+      },
+      {
+        "id": "zd-04-otel-demo",
+        "initialPairs": 4,
+        "cutClassification": {
+          "crb:zd-04-otel-demo:dormant": "UNOBSERVED",
+          "crb:zd-04-otel-demo:live": "SAFE",
+          "ingress:zd-04-otel-demo:public": "DISRUPTIVE",
+          "sa-automount:zd-04-otel-demo:dormant": "UNOBSERVED",
+          "sa-automount:zd-04-otel-demo:live": "SAFE"
+        },
+        "strict": {
+          "feasibleToZero": false,
+          "optimumResidual": 2,
+          "optimumCuts": [
+            "crb:zd-04-otel-demo:live"
+          ]
+        },
+        "lenient": {
+          "feasibleToZero": true,
+          "optimumResidual": 0,
+          "optimumCuts": [
+            "crb:zd-04-otel-demo:dormant",
+            "crb:zd-04-otel-demo:live"
+          ]
+        },
+        "fixtureExpectedZeroDowntimeCuts": [
+          "sa-automount:zd-04-otel-demo:live",
+          "crb:zd-04-otel-demo:dormant"
+        ],
+        "fixtureExpectedCutsResidual": 0,
+        "fixtureExpectedCutsStatuses": [
+          "SAFE",
+          "UNOBSERVED"
+        ],
+        "shearPlan": [
+          "sa-automount:zd-04-otel-demo:live"
+        ],
+        "shearResidual": 2,
+        "shearUsesOnlyIndependentlySafeCuts": true,
+        "shearMatchesStrictOptimum": true,
+        "shearPlanMinimalCardinality": true
+      },
+      {
+        "id": "zd-05-eks-payments",
+        "initialPairs": 4,
+        "cutClassification": {
+          "crb:zd-05-eks-payments:dormant": "UNOBSERVED",
+          "crb:zd-05-eks-payments:live": "SAFE",
+          "ingress:zd-05-eks-payments:public": "DISRUPTIVE",
+          "sa-automount:zd-05-eks-payments:dormant": "UNOBSERVED",
+          "sa-automount:zd-05-eks-payments:live": "SAFE"
+        },
+        "strict": {
+          "feasibleToZero": false,
+          "optimumResidual": 2,
+          "optimumCuts": [
+            "crb:zd-05-eks-payments:live"
+          ]
+        },
+        "lenient": {
+          "feasibleToZero": true,
+          "optimumResidual": 0,
+          "optimumCuts": [
+            "crb:zd-05-eks-payments:dormant",
+            "crb:zd-05-eks-payments:live"
+          ]
+        },
+        "fixtureExpectedZeroDowntimeCuts": [
+          "sa-automount:zd-05-eks-payments:live",
+          "crb:zd-05-eks-payments:dormant"
+        ],
+        "fixtureExpectedCutsResidual": 0,
+        "fixtureExpectedCutsStatuses": [
+          "SAFE",
+          "UNOBSERVED"
+        ],
+        "shearPlan": [
+          "sa-automount:zd-05-eks-payments:live"
+        ],
+        "shearResidual": 2,
+        "shearUsesOnlyIndependentlySafeCuts": true,
+        "shearMatchesStrictOptimum": true,
+        "shearPlanMinimalCardinality": true
+      },
+      {
+        "id": "zd-06-gke-analytics",
+        "initialPairs": 4,
+        "cutClassification": {
+          "crb:zd-06-gke-analytics:dormant": "UNOBSERVED",
+          "crb:zd-06-gke-analytics:live": "SAFE",
+          "ingress:zd-06-gke-analytics:public": "DISRUPTIVE",
+          "sa-automount:zd-06-gke-analytics:dormant": "UNOBSERVED",
+          "sa-automount:zd-06-gke-analytics:live": "SAFE"
+        },
+        "strict": {
+          "feasibleToZero": false,
+          "optimumResidual": 2,
+          "optimumCuts": [
+            "crb:zd-06-gke-analytics:live"
+          ]
+        },
+        "lenient": {
+          "feasibleToZero": true,
+          "optimumResidual": 0,
+          "optimumCuts": [
+            "crb:zd-06-gke-analytics:dormant",
+            "crb:zd-06-gke-analytics:live"
+          ]
+        },
+        "fixtureExpectedZeroDowntimeCuts": [
+          "sa-automount:zd-06-gke-analytics:live",
+          "crb:zd-06-gke-analytics:dormant"
+        ],
+        "fixtureExpectedCutsResidual": 0,
+        "fixtureExpectedCutsStatuses": [
+          "SAFE",
+          "UNOBSERVED"
+        ],
+        "shearPlan": [
+          "sa-automount:zd-06-gke-analytics:live"
+        ],
+        "shearResidual": 2,
+        "shearUsesOnlyIndependentlySafeCuts": true,
+        "shearMatchesStrictOptimum": true,
+        "shearPlanMinimalCardinality": true
+      },
+      {
+        "id": "zd-07-aks-banking",
+        "initialPairs": 4,
+        "cutClassification": {
+          "crb:zd-07-aks-banking:dormant": "UNOBSERVED",
+          "crb:zd-07-aks-banking:live": "SAFE",
+          "ingress:zd-07-aks-banking:public": "DISRUPTIVE",
+          "sa-automount:zd-07-aks-banking:dormant": "UNOBSERVED",
+          "sa-automount:zd-07-aks-banking:live": "SAFE"
+        },
+        "strict": {
+          "feasibleToZero": false,
+          "optimumResidual": 2,
+          "optimumCuts": [
+            "crb:zd-07-aks-banking:live"
+          ]
+        },
+        "lenient": {
+          "feasibleToZero": true,
+          "optimumResidual": 0,
+          "optimumCuts": [
+            "crb:zd-07-aks-banking:dormant",
+            "crb:zd-07-aks-banking:live"
+          ]
+        },
+        "fixtureExpectedZeroDowntimeCuts": [
+          "sa-automount:zd-07-aks-banking:live",
+          "crb:zd-07-aks-banking:dormant"
+        ],
+        "fixtureExpectedCutsResidual": 0,
+        "fixtureExpectedCutsStatuses": [
+          "SAFE",
+          "UNOBSERVED"
+        ],
+        "shearPlan": [
+          "sa-automount:zd-07-aks-banking:live"
+        ],
+        "shearResidual": 2,
+        "shearUsesOnlyIndependentlySafeCuts": true,
+        "shearMatchesStrictOptimum": true,
+        "shearPlanMinimalCardinality": true
+      },
+      {
+        "id": "zd-08-argocd-prod",
+        "initialPairs": 4,
+        "cutClassification": {
+          "crb:zd-08-argocd-prod:dormant": "UNOBSERVED",
+          "crb:zd-08-argocd-prod:live": "SAFE",
+          "ingress:zd-08-argocd-prod:public": "DISRUPTIVE",
+          "sa-automount:zd-08-argocd-prod:dormant": "UNOBSERVED",
+          "sa-automount:zd-08-argocd-prod:live": "SAFE"
+        },
+        "strict": {
+          "feasibleToZero": false,
+          "optimumResidual": 2,
+          "optimumCuts": [
+            "crb:zd-08-argocd-prod:live"
+          ]
+        },
+        "lenient": {
+          "feasibleToZero": true,
+          "optimumResidual": 0,
+          "optimumCuts": [
+            "crb:zd-08-argocd-prod:dormant",
+            "crb:zd-08-argocd-prod:live"
+          ]
+        },
+        "fixtureExpectedZeroDowntimeCuts": [
+          "sa-automount:zd-08-argocd-prod:live",
+          "crb:zd-08-argocd-prod:dormant"
+        ],
+        "fixtureExpectedCutsResidual": 0,
+        "fixtureExpectedCutsStatuses": [
+          "SAFE",
+          "UNOBSERVED"
+        ],
+        "shearPlan": [
+          "sa-automount:zd-08-argocd-prod:live"
+        ],
+        "shearResidual": 2,
+        "shearUsesOnlyIndependentlySafeCuts": true,
+        "shearMatchesStrictOptimum": true,
+        "shearPlanMinimalCardinality": true
+      },
+      {
+        "id": "zd-09-ingress-nginx",
+        "initialPairs": 4,
+        "cutClassification": {
+          "crb:zd-09-ingress-nginx:dormant": "UNOBSERVED",
+          "crb:zd-09-ingress-nginx:live": "SAFE",
+          "ingress:zd-09-ingress-nginx:public": "DISRUPTIVE",
+          "sa-automount:zd-09-ingress-nginx:dormant": "UNOBSERVED",
+          "sa-automount:zd-09-ingress-nginx:live": "SAFE"
+        },
+        "strict": {
+          "feasibleToZero": false,
+          "optimumResidual": 2,
+          "optimumCuts": [
+            "crb:zd-09-ingress-nginx:live"
+          ]
+        },
+        "lenient": {
+          "feasibleToZero": true,
+          "optimumResidual": 0,
+          "optimumCuts": [
+            "crb:zd-09-ingress-nginx:dormant",
+            "crb:zd-09-ingress-nginx:live"
+          ]
+        },
+        "fixtureExpectedZeroDowntimeCuts": [
+          "sa-automount:zd-09-ingress-nginx:live",
+          "crb:zd-09-ingress-nginx:dormant"
+        ],
+        "fixtureExpectedCutsResidual": 0,
+        "fixtureExpectedCutsStatuses": [
+          "SAFE",
+          "UNOBSERVED"
+        ],
+        "shearPlan": [
+          "sa-automount:zd-09-ingress-nginx:live"
+        ],
+        "shearResidual": 2,
+        "shearUsesOnlyIndependentlySafeCuts": true,
+        "shearMatchesStrictOptimum": true,
+        "shearPlanMinimalCardinality": true
+      },
+      {
+        "id": "zd-10-cilium-mesh",
+        "initialPairs": 4,
+        "cutClassification": {
+          "crb:zd-10-cilium-mesh:dormant": "UNOBSERVED",
+          "crb:zd-10-cilium-mesh:live": "SAFE",
+          "ingress:zd-10-cilium-mesh:public": "DISRUPTIVE",
+          "sa-automount:zd-10-cilium-mesh:dormant": "UNOBSERVED",
+          "sa-automount:zd-10-cilium-mesh:live": "SAFE"
+        },
+        "strict": {
+          "feasibleToZero": false,
+          "optimumResidual": 2,
+          "optimumCuts": [
+            "crb:zd-10-cilium-mesh:live"
+          ]
+        },
+        "lenient": {
+          "feasibleToZero": true,
+          "optimumResidual": 0,
+          "optimumCuts": [
+            "crb:zd-10-cilium-mesh:dormant",
+            "crb:zd-10-cilium-mesh:live"
+          ]
+        },
+        "fixtureExpectedZeroDowntimeCuts": [
+          "sa-automount:zd-10-cilium-mesh:live",
+          "crb:zd-10-cilium-mesh:dormant"
+        ],
+        "fixtureExpectedCutsResidual": 0,
+        "fixtureExpectedCutsStatuses": [
+          "SAFE",
+          "UNOBSERVED"
+        ],
+        "shearPlan": [
+          "sa-automount:zd-10-cilium-mesh:live"
+        ],
+        "shearResidual": 2,
+        "shearUsesOnlyIndependentlySafeCuts": true,
+        "shearMatchesStrictOptimum": true,
+        "shearPlanMinimalCardinality": true
+      },
+      {
+        "id": "zd-11-ml-inference",
+        "initialPairs": 4,
+        "cutClassification": {
+          "crb:zd-11-ml-inference:dormant": "UNOBSERVED",
+          "crb:zd-11-ml-inference:live": "SAFE",
+          "ingress:zd-11-ml-inference:public": "DISRUPTIVE",
+          "sa-automount:zd-11-ml-inference:dormant": "UNOBSERVED",
+          "sa-automount:zd-11-ml-inference:live": "SAFE"
+        },
+        "strict": {
+          "feasibleToZero": false,
+          "optimumResidual": 2,
+          "optimumCuts": [
+            "crb:zd-11-ml-inference:live"
+          ]
+        },
+        "lenient": {
+          "feasibleToZero": true,
+          "optimumResidual": 0,
+          "optimumCuts": [
+            "crb:zd-11-ml-inference:dormant",
+            "crb:zd-11-ml-inference:live"
+          ]
+        },
+        "fixtureExpectedZeroDowntimeCuts": [
+          "sa-automount:zd-11-ml-inference:live",
+          "crb:zd-11-ml-inference:dormant"
+        ],
+        "fixtureExpectedCutsResidual": 0,
+        "fixtureExpectedCutsStatuses": [
+          "SAFE",
+          "UNOBSERVED"
+        ],
+        "shearPlan": [
+          "sa-automount:zd-11-ml-inference:live"
+        ],
+        "shearResidual": 2,
+        "shearUsesOnlyIndependentlySafeCuts": true,
+        "shearMatchesStrictOptimum": true,
+        "shearPlanMinimalCardinality": true
+      },
+      {
+        "id": "zd-12-saas-edge",
+        "initialPairs": 4,
+        "cutClassification": {
+          "crb:zd-12-saas-edge:dormant": "UNOBSERVED",
+          "crb:zd-12-saas-edge:live": "SAFE",
+          "ingress:zd-12-saas-edge:public": "DISRUPTIVE",
+          "sa-automount:zd-12-saas-edge:dormant": "UNOBSERVED",
+          "sa-automount:zd-12-saas-edge:live": "SAFE"
+        },
+        "strict": {
+          "feasibleToZero": false,
+          "optimumResidual": 2,
+          "optimumCuts": [
+            "crb:zd-12-saas-edge:live"
+          ]
+        },
+        "lenient": {
+          "feasibleToZero": true,
+          "optimumResidual": 0,
+          "optimumCuts": [
+            "crb:zd-12-saas-edge:dormant",
+            "crb:zd-12-saas-edge:live"
+          ]
+        },
+        "fixtureExpectedZeroDowntimeCuts": [
+          "sa-automount:zd-12-saas-edge:live",
+          "crb:zd-12-saas-edge:dormant"
+        ],
+        "fixtureExpectedCutsResidual": 0,
+        "fixtureExpectedCutsStatuses": [
+          "SAFE",
+          "UNOBSERVED"
+        ],
+        "shearPlan": [
+          "sa-automount:zd-12-saas-edge:live"
+        ],
+        "shearResidual": 2,
+        "shearUsesOnlyIndependentlySafeCuts": true,
+        "shearMatchesStrictOptimum": true,
+        "shearPlanMinimalCardinality": true
+      }
+    ]
+  },
+  "f7c": {
+    "note": "Shear witnesses are BFS-shortest oracle paths; guards come from core.extractLatentGuards (input data, extraction not independently verified).",
+    "summary": {
+      "total": 16,
+      "shearEqualsFixture": 12,
+      "shearEqualsEdgeLevelOracle": 16,
+      "shearEqualsCutLevelOracle": 16,
+      "fixtureEqualsMaximalOracle": 16,
+      "fixtureEqualsEdgeLevelOracle": 12,
+      "marginEqualsExhaustive": 16,
+      "marginEqualsFixture": 16
+    },
+    "rows": [
+      {
+        "id": "f7c-chain-1",
+        "kind": "chain",
+        "activePairs": 1,
+        "shear": [
+          "cut:f7c-chain-1:bind",
+          "cut:f7c-chain-1:role",
+          "cut:f7c-chain-1:sa"
+        ],
+        "fixtureExpected": [
+          "cut:f7c-chain-1:bind",
+          "cut:f7c-chain-1:role",
+          "cut:f7c-chain-1:sa"
+        ],
+        "edgeLevelOracle": [
+          "cut:f7c-chain-1:bind",
+          "cut:f7c-chain-1:role",
+          "cut:f7c-chain-1:sa"
+        ],
+        "cutLevelOracle": [
+          "cut:f7c-chain-1:bind",
+          "cut:f7c-chain-1:role",
+          "cut:f7c-chain-1:sa"
+        ],
+        "maximalOracle": [
+          "cut:f7c-chain-1:bind",
+          "cut:f7c-chain-1:role",
+          "cut:f7c-chain-1:sa"
+        ],
+        "shearEqualsFixture": true,
+        "shearEqualsEdgeLevel": true,
+        "shearEqualsCutLevel": true,
+        "fixtureEqualsMaximal": true,
+        "fixtureEqualsEdgeLevel": true,
+        "guardsSupplied": 0,
+        "shearMargin": 0,
+        "exhaustiveMargin": 0,
+        "fixtureExpectedMargin": 0,
+        "shearMarginEqualsExhaustive": true,
+        "shearMarginEqualsFixture": true
+      },
+      {
+        "id": "f7c-chain-2",
+        "kind": "chain",
+        "activePairs": 1,
+        "shear": [
+          "cut:f7c-chain-2:bind",
+          "cut:f7c-chain-2:role",
+          "cut:f7c-chain-2:sa"
+        ],
+        "fixtureExpected": [
+          "cut:f7c-chain-2:bind",
+          "cut:f7c-chain-2:role",
+          "cut:f7c-chain-2:sa"
+        ],
+        "edgeLevelOracle": [
+          "cut:f7c-chain-2:bind",
+          "cut:f7c-chain-2:role",
+          "cut:f7c-chain-2:sa"
+        ],
+        "cutLevelOracle": [
+          "cut:f7c-chain-2:bind",
+          "cut:f7c-chain-2:role",
+          "cut:f7c-chain-2:sa"
+        ],
+        "maximalOracle": [
+          "cut:f7c-chain-2:bind",
+          "cut:f7c-chain-2:role",
+          "cut:f7c-chain-2:sa"
+        ],
+        "shearEqualsFixture": true,
+        "shearEqualsEdgeLevel": true,
+        "shearEqualsCutLevel": true,
+        "fixtureEqualsMaximal": true,
+        "fixtureEqualsEdgeLevel": true,
+        "guardsSupplied": 0,
+        "shearMargin": 0,
+        "exhaustiveMargin": 0,
+        "fixtureExpectedMargin": 0,
+        "shearMarginEqualsExhaustive": true,
+        "shearMarginEqualsFixture": true
+      },
+      {
+        "id": "f7c-chain-3",
+        "kind": "chain",
+        "activePairs": 1,
+        "shear": [
+          "cut:f7c-chain-3:bind",
+          "cut:f7c-chain-3:role",
+          "cut:f7c-chain-3:sa"
+        ],
+        "fixtureExpected": [
+          "cut:f7c-chain-3:bind",
+          "cut:f7c-chain-3:role",
+          "cut:f7c-chain-3:sa"
+        ],
+        "edgeLevelOracle": [
+          "cut:f7c-chain-3:bind",
+          "cut:f7c-chain-3:role",
+          "cut:f7c-chain-3:sa"
+        ],
+        "cutLevelOracle": [
+          "cut:f7c-chain-3:bind",
+          "cut:f7c-chain-3:role",
+          "cut:f7c-chain-3:sa"
+        ],
+        "maximalOracle": [
+          "cut:f7c-chain-3:bind",
+          "cut:f7c-chain-3:role",
+          "cut:f7c-chain-3:sa"
+        ],
+        "shearEqualsFixture": true,
+        "shearEqualsEdgeLevel": true,
+        "shearEqualsCutLevel": true,
+        "fixtureEqualsMaximal": true,
+        "fixtureEqualsEdgeLevel": true,
+        "guardsSupplied": 0,
+        "shearMargin": 0,
+        "exhaustiveMargin": 0,
+        "fixtureExpectedMargin": 0,
+        "shearMarginEqualsExhaustive": true,
+        "shearMarginEqualsFixture": true
+      },
+      {
+        "id": "f7c-chain-4",
+        "kind": "chain",
+        "activePairs": 1,
+        "shear": [
+          "cut:f7c-chain-4:bind",
+          "cut:f7c-chain-4:role",
+          "cut:f7c-chain-4:sa"
+        ],
+        "fixtureExpected": [
+          "cut:f7c-chain-4:bind",
+          "cut:f7c-chain-4:role",
+          "cut:f7c-chain-4:sa"
+        ],
+        "edgeLevelOracle": [
+          "cut:f7c-chain-4:bind",
+          "cut:f7c-chain-4:role",
+          "cut:f7c-chain-4:sa"
+        ],
+        "cutLevelOracle": [
+          "cut:f7c-chain-4:bind",
+          "cut:f7c-chain-4:role",
+          "cut:f7c-chain-4:sa"
+        ],
+        "maximalOracle": [
+          "cut:f7c-chain-4:bind",
+          "cut:f7c-chain-4:role",
+          "cut:f7c-chain-4:sa"
+        ],
+        "shearEqualsFixture": true,
+        "shearEqualsEdgeLevel": true,
+        "shearEqualsCutLevel": true,
+        "fixtureEqualsMaximal": true,
+        "fixtureEqualsEdgeLevel": true,
+        "guardsSupplied": 0,
+        "shearMargin": 0,
+        "exhaustiveMargin": 0,
+        "fixtureExpectedMargin": 0,
+        "shearMarginEqualsExhaustive": true,
+        "shearMarginEqualsFixture": true
+      },
+      {
+        "id": "f7c-diamond-1",
+        "kind": "diamond",
+        "activePairs": 1,
+        "shear": [
+          "cut:f7c-diamond-1:stem"
+        ],
+        "fixtureExpected": [
+          "cut:f7c-diamond-1:stem"
+        ],
+        "edgeLevelOracle": [
+          "cut:f7c-diamond-1:stem"
+        ],
+        "cutLevelOracle": [
+          "cut:f7c-diamond-1:stem"
+        ],
+        "maximalOracle": [
+          "cut:f7c-diamond-1:stem"
+        ],
+        "shearEqualsFixture": true,
+        "shearEqualsEdgeLevel": true,
+        "shearEqualsCutLevel": true,
+        "fixtureEqualsMaximal": true,
+        "fixtureEqualsEdgeLevel": true,
+        "guardsSupplied": 0,
+        "shearMargin": 0,
+        "exhaustiveMargin": 0,
+        "fixtureExpectedMargin": 0,
+        "shearMarginEqualsExhaustive": true,
+        "shearMarginEqualsFixture": true
+      },
+      {
+        "id": "f7c-diamond-2",
+        "kind": "diamond",
+        "activePairs": 1,
+        "shear": [
+          "cut:f7c-diamond-2:stem"
+        ],
+        "fixtureExpected": [
+          "cut:f7c-diamond-2:stem"
+        ],
+        "edgeLevelOracle": [
+          "cut:f7c-diamond-2:stem"
+        ],
+        "cutLevelOracle": [
+          "cut:f7c-diamond-2:stem"
+        ],
+        "maximalOracle": [
+          "cut:f7c-diamond-2:stem"
+        ],
+        "shearEqualsFixture": true,
+        "shearEqualsEdgeLevel": true,
+        "shearEqualsCutLevel": true,
+        "fixtureEqualsMaximal": true,
+        "fixtureEqualsEdgeLevel": true,
+        "guardsSupplied": 0,
+        "shearMargin": 0,
+        "exhaustiveMargin": 0,
+        "fixtureExpectedMargin": 0,
+        "shearMarginEqualsExhaustive": true,
+        "shearMarginEqualsFixture": true
+      },
+      {
+        "id": "f7c-diamond-3",
+        "kind": "diamond",
+        "activePairs": 1,
+        "shear": [
+          "cut:f7c-diamond-3:stem"
+        ],
+        "fixtureExpected": [
+          "cut:f7c-diamond-3:stem"
+        ],
+        "edgeLevelOracle": [
+          "cut:f7c-diamond-3:stem"
+        ],
+        "cutLevelOracle": [
+          "cut:f7c-diamond-3:stem"
+        ],
+        "maximalOracle": [
+          "cut:f7c-diamond-3:stem"
+        ],
+        "shearEqualsFixture": true,
+        "shearEqualsEdgeLevel": true,
+        "shearEqualsCutLevel": true,
+        "fixtureEqualsMaximal": true,
+        "fixtureEqualsEdgeLevel": true,
+        "guardsSupplied": 0,
+        "shearMargin": 0,
+        "exhaustiveMargin": 0,
+        "fixtureExpectedMargin": 0,
+        "shearMarginEqualsExhaustive": true,
+        "shearMarginEqualsFixture": true
+      },
+      {
+        "id": "f7c-diamond-4",
+        "kind": "diamond",
+        "activePairs": 1,
+        "shear": [
+          "cut:f7c-diamond-4:stem"
+        ],
+        "fixtureExpected": [
+          "cut:f7c-diamond-4:stem"
+        ],
+        "edgeLevelOracle": [
+          "cut:f7c-diamond-4:stem"
+        ],
+        "cutLevelOracle": [
+          "cut:f7c-diamond-4:stem"
+        ],
+        "maximalOracle": [
+          "cut:f7c-diamond-4:stem"
+        ],
+        "shearEqualsFixture": true,
+        "shearEqualsEdgeLevel": true,
+        "shearEqualsCutLevel": true,
+        "fixtureEqualsMaximal": true,
+        "fixtureEqualsEdgeLevel": true,
+        "guardsSupplied": 0,
+        "shearMargin": 0,
+        "exhaustiveMargin": 0,
+        "fixtureExpectedMargin": 0,
+        "shearMarginEqualsExhaustive": true,
+        "shearMarginEqualsFixture": true
+      },
+      {
+        "id": "f7c-anytime-1",
+        "kind": "multi-diamond",
+        "activePairs": 7,
+        "shear": [
+          "cut:f7c-anytime-1:quick-hub",
+          "cut:f7c-anytime-1:slow-rewrite",
+          "cut:f7c-anytime-1:w0",
+          "cut:f7c-anytime-1:w1",
+          "cut:f7c-anytime-1:w2",
+          "cut:f7c-anytime-1:w3",
+          "cut:f7c-anytime-1:w4",
+          "cut:f7c-anytime-1:w5"
+        ],
+        "fixtureExpected": [
+          "cut:f7c-anytime-1:quick-hub",
+          "cut:f7c-anytime-1:slow-rewrite"
+        ],
+        "edgeLevelOracle": [
+          "cut:f7c-anytime-1:quick-hub",
+          "cut:f7c-anytime-1:slow-rewrite",
+          "cut:f7c-anytime-1:w0",
+          "cut:f7c-anytime-1:w1",
+          "cut:f7c-anytime-1:w2",
+          "cut:f7c-anytime-1:w3",
+          "cut:f7c-anytime-1:w4",
+          "cut:f7c-anytime-1:w5"
+        ],
+        "cutLevelOracle": [
+          "cut:f7c-anytime-1:quick-hub",
+          "cut:f7c-anytime-1:slow-rewrite",
+          "cut:f7c-anytime-1:w0",
+          "cut:f7c-anytime-1:w1",
+          "cut:f7c-anytime-1:w2",
+          "cut:f7c-anytime-1:w3",
+          "cut:f7c-anytime-1:w4",
+          "cut:f7c-anytime-1:w5"
+        ],
+        "maximalOracle": [
+          "cut:f7c-anytime-1:quick-hub",
+          "cut:f7c-anytime-1:slow-rewrite"
+        ],
+        "shearEqualsFixture": false,
+        "shearEqualsEdgeLevel": true,
+        "shearEqualsCutLevel": true,
+        "fixtureEqualsMaximal": true,
+        "fixtureEqualsEdgeLevel": false,
+        "guardsSupplied": 0,
+        "shearMargin": 0,
+        "exhaustiveMargin": 0,
+        "fixtureExpectedMargin": 0,
+        "shearMarginEqualsExhaustive": true,
+        "shearMarginEqualsFixture": true
+      },
+      {
+        "id": "f7c-anytime-2",
+        "kind": "multi-diamond",
+        "activePairs": 7,
+        "shear": [
+          "cut:f7c-anytime-2:quick-hub",
+          "cut:f7c-anytime-2:slow-rewrite",
+          "cut:f7c-anytime-2:w0",
+          "cut:f7c-anytime-2:w1",
+          "cut:f7c-anytime-2:w2",
+          "cut:f7c-anytime-2:w3",
+          "cut:f7c-anytime-2:w4",
+          "cut:f7c-anytime-2:w5"
+        ],
+        "fixtureExpected": [
+          "cut:f7c-anytime-2:quick-hub",
+          "cut:f7c-anytime-2:slow-rewrite"
+        ],
+        "edgeLevelOracle": [
+          "cut:f7c-anytime-2:quick-hub",
+          "cut:f7c-anytime-2:slow-rewrite",
+          "cut:f7c-anytime-2:w0",
+          "cut:f7c-anytime-2:w1",
+          "cut:f7c-anytime-2:w2",
+          "cut:f7c-anytime-2:w3",
+          "cut:f7c-anytime-2:w4",
+          "cut:f7c-anytime-2:w5"
+        ],
+        "cutLevelOracle": [
+          "cut:f7c-anytime-2:quick-hub",
+          "cut:f7c-anytime-2:slow-rewrite",
+          "cut:f7c-anytime-2:w0",
+          "cut:f7c-anytime-2:w1",
+          "cut:f7c-anytime-2:w2",
+          "cut:f7c-anytime-2:w3",
+          "cut:f7c-anytime-2:w4",
+          "cut:f7c-anytime-2:w5"
+        ],
+        "maximalOracle": [
+          "cut:f7c-anytime-2:quick-hub",
+          "cut:f7c-anytime-2:slow-rewrite"
+        ],
+        "shearEqualsFixture": false,
+        "shearEqualsEdgeLevel": true,
+        "shearEqualsCutLevel": true,
+        "fixtureEqualsMaximal": true,
+        "fixtureEqualsEdgeLevel": false,
+        "guardsSupplied": 0,
+        "shearMargin": 0,
+        "exhaustiveMargin": 0,
+        "fixtureExpectedMargin": 0,
+        "shearMarginEqualsExhaustive": true,
+        "shearMarginEqualsFixture": true
+      },
+      {
+        "id": "f7c-anytime-3",
+        "kind": "multi-diamond",
+        "activePairs": 7,
+        "shear": [
+          "cut:f7c-anytime-3:quick-hub",
+          "cut:f7c-anytime-3:slow-rewrite",
+          "cut:f7c-anytime-3:w0",
+          "cut:f7c-anytime-3:w1",
+          "cut:f7c-anytime-3:w2",
+          "cut:f7c-anytime-3:w3",
+          "cut:f7c-anytime-3:w4",
+          "cut:f7c-anytime-3:w5"
+        ],
+        "fixtureExpected": [
+          "cut:f7c-anytime-3:quick-hub",
+          "cut:f7c-anytime-3:slow-rewrite"
+        ],
+        "edgeLevelOracle": [
+          "cut:f7c-anytime-3:quick-hub",
+          "cut:f7c-anytime-3:slow-rewrite",
+          "cut:f7c-anytime-3:w0",
+          "cut:f7c-anytime-3:w1",
+          "cut:f7c-anytime-3:w2",
+          "cut:f7c-anytime-3:w3",
+          "cut:f7c-anytime-3:w4",
+          "cut:f7c-anytime-3:w5"
+        ],
+        "cutLevelOracle": [
+          "cut:f7c-anytime-3:quick-hub",
+          "cut:f7c-anytime-3:slow-rewrite",
+          "cut:f7c-anytime-3:w0",
+          "cut:f7c-anytime-3:w1",
+          "cut:f7c-anytime-3:w2",
+          "cut:f7c-anytime-3:w3",
+          "cut:f7c-anytime-3:w4",
+          "cut:f7c-anytime-3:w5"
+        ],
+        "maximalOracle": [
+          "cut:f7c-anytime-3:quick-hub",
+          "cut:f7c-anytime-3:slow-rewrite"
+        ],
+        "shearEqualsFixture": false,
+        "shearEqualsEdgeLevel": true,
+        "shearEqualsCutLevel": true,
+        "fixtureEqualsMaximal": true,
+        "fixtureEqualsEdgeLevel": false,
+        "guardsSupplied": 0,
+        "shearMargin": 0,
+        "exhaustiveMargin": 0,
+        "fixtureExpectedMargin": 0,
+        "shearMarginEqualsExhaustive": true,
+        "shearMarginEqualsFixture": true
+      },
+      {
+        "id": "f7c-anytime-4",
+        "kind": "multi-diamond",
+        "activePairs": 7,
+        "shear": [
+          "cut:f7c-anytime-4:quick-hub",
+          "cut:f7c-anytime-4:slow-rewrite",
+          "cut:f7c-anytime-4:w0",
+          "cut:f7c-anytime-4:w1",
+          "cut:f7c-anytime-4:w2",
+          "cut:f7c-anytime-4:w3",
+          "cut:f7c-anytime-4:w4",
+          "cut:f7c-anytime-4:w5"
+        ],
+        "fixtureExpected": [
+          "cut:f7c-anytime-4:quick-hub",
+          "cut:f7c-anytime-4:slow-rewrite"
+        ],
+        "edgeLevelOracle": [
+          "cut:f7c-anytime-4:quick-hub",
+          "cut:f7c-anytime-4:slow-rewrite",
+          "cut:f7c-anytime-4:w0",
+          "cut:f7c-anytime-4:w1",
+          "cut:f7c-anytime-4:w2",
+          "cut:f7c-anytime-4:w3",
+          "cut:f7c-anytime-4:w4",
+          "cut:f7c-anytime-4:w5"
+        ],
+        "cutLevelOracle": [
+          "cut:f7c-anytime-4:quick-hub",
+          "cut:f7c-anytime-4:slow-rewrite",
+          "cut:f7c-anytime-4:w0",
+          "cut:f7c-anytime-4:w1",
+          "cut:f7c-anytime-4:w2",
+          "cut:f7c-anytime-4:w3",
+          "cut:f7c-anytime-4:w4",
+          "cut:f7c-anytime-4:w5"
+        ],
+        "maximalOracle": [
+          "cut:f7c-anytime-4:quick-hub",
+          "cut:f7c-anytime-4:slow-rewrite"
+        ],
+        "shearEqualsFixture": false,
+        "shearEqualsEdgeLevel": true,
+        "shearEqualsCutLevel": true,
+        "fixtureEqualsMaximal": true,
+        "fixtureEqualsEdgeLevel": false,
+        "guardsSupplied": 0,
+        "shearMargin": 0,
+        "exhaustiveMargin": 0,
+        "fixtureExpectedMargin": 0,
+        "shearMarginEqualsExhaustive": true,
+        "shearMarginEqualsFixture": true
+      },
+      {
+        "id": "f7c-margin-m1-1",
+        "kind": "defense-in-depth",
+        "activePairs": 0,
+        "shear": [],
+        "fixtureExpected": [],
+        "edgeLevelOracle": [],
+        "cutLevelOracle": [],
+        "maximalOracle": [],
+        "shearEqualsFixture": true,
+        "shearEqualsEdgeLevel": true,
+        "shearEqualsCutLevel": true,
+        "fixtureEqualsMaximal": true,
+        "fixtureEqualsEdgeLevel": true,
+        "guardsSupplied": 1,
+        "shearMargin": 1,
+        "exhaustiveMargin": 1,
+        "fixtureExpectedMargin": 1,
+        "shearMarginEqualsExhaustive": true,
+        "shearMarginEqualsFixture": true
+      },
+      {
+        "id": "f7c-margin-m1-2",
+        "kind": "defense-in-depth",
+        "activePairs": 0,
+        "shear": [],
+        "fixtureExpected": [],
+        "edgeLevelOracle": [],
+        "cutLevelOracle": [],
+        "maximalOracle": [],
+        "shearEqualsFixture": true,
+        "shearEqualsEdgeLevel": true,
+        "shearEqualsCutLevel": true,
+        "fixtureEqualsMaximal": true,
+        "fixtureEqualsEdgeLevel": true,
+        "guardsSupplied": 1,
+        "shearMargin": 1,
+        "exhaustiveMargin": 1,
+        "fixtureExpectedMargin": 1,
+        "shearMarginEqualsExhaustive": true,
+        "shearMarginEqualsFixture": true
+      },
+      {
+        "id": "f7c-margin-m2-3",
+        "kind": "defense-in-depth",
+        "activePairs": 0,
+        "shear": [],
+        "fixtureExpected": [],
+        "edgeLevelOracle": [],
+        "cutLevelOracle": [],
+        "maximalOracle": [],
+        "shearEqualsFixture": true,
+        "shearEqualsEdgeLevel": true,
+        "shearEqualsCutLevel": true,
+        "fixtureEqualsMaximal": true,
+        "fixtureEqualsEdgeLevel": true,
+        "guardsSupplied": 2,
+        "shearMargin": 2,
+        "exhaustiveMargin": 2,
+        "fixtureExpectedMargin": 2,
+        "shearMarginEqualsExhaustive": true,
+        "shearMarginEqualsFixture": true
+      },
+      {
+        "id": "f7c-margin-m2-4",
+        "kind": "defense-in-depth",
+        "activePairs": 0,
+        "shear": [],
+        "fixtureExpected": [],
+        "edgeLevelOracle": [],
+        "cutLevelOracle": [],
+        "maximalOracle": [],
+        "shearEqualsFixture": true,
+        "shearEqualsEdgeLevel": true,
+        "shearEqualsCutLevel": true,
+        "fixtureEqualsMaximal": true,
+        "fixtureEqualsEdgeLevel": true,
+        "guardsSupplied": 2,
+        "shearMargin": 2,
+        "exhaustiveMargin": 2,
+        "fixtureExpectedMargin": 2,
+        "shearMarginEqualsExhaustive": true,
+        "shearMarginEqualsFixture": true
+      }
+    ]
+  },
+  "f9": {
+    "note": "Exhaustive guard-subset enumeration over core.extractLatentGuards output (guards are INPUT data). Exhaustive margin uses all graph edges as live (engine definition) with entries = isEntryPoint nodes plus audit path entries.",
+    "summary": {
+      "checked": 9,
+      "shearEqualsExhaustive": 9,
+      "lowerBoundMet": 8
+    },
+    "rows": [
+      {
+        "id": "f9-tn01-okta-fido2-enforced",
+        "expectedReachable": false,
+        "expectedMinMargin": 1,
+        "relatePaths": 0,
+        "bfsReachablePairs": 0,
+        "guards": 1,
+        "guardKinds": [
+          "IDP_FIDO2_MFA"
+        ],
+        "shearMargin": 1,
+        "exhaustiveMargin": 1,
+        "shearEqualsExhaustive": true,
+        "lowerBoundMet": true
+      },
+      {
+        "id": "f9-tn04-entra-ca-fido2-enforced",
+        "expectedReachable": false,
+        "expectedMinMargin": 1,
+        "relatePaths": 0,
+        "bfsReachablePairs": 0,
+        "guards": 1,
+        "guardKinds": [
+          "IDP_FIDO2_MFA"
+        ],
+        "shearMargin": 1,
+        "exhaustiveMargin": 1,
+        "shearEqualsExhaustive": true,
+        "lowerBoundMet": true
+      },
+      {
+        "id": "f9-tn05-entra-pim-hardened",
+        "expectedReachable": false,
+        "expectedMinMargin": 1,
+        "relatePaths": 0,
+        "bfsReachablePairs": 0,
+        "guards": 2,
+        "guardKinds": [
+          "IDP_FIDO2_MFA",
+          "AZURE_PIM_APPROVAL"
+        ],
+        "shearMargin": 2,
+        "exhaustiveMargin": 2,
+        "shearEqualsExhaustive": true,
+        "lowerBoundMet": true
+      },
+      {
+        "id": "f9-tn06-aws-scp-explicit-deny",
+        "expectedReachable": false,
+        "expectedMinMargin": 1,
+        "relatePaths": 0,
+        "bfsReachablePairs": 0,
+        "guards": 1,
+        "guardKinds": [
+          "CLOUD_SCP_GUARDRAIL"
+        ],
+        "shearMargin": 1,
+        "exhaustiveMargin": 1,
+        "shearEqualsExhaustive": true,
+        "lowerBoundMet": true
+      },
+      {
+        "id": "f9-tn07-aws-scp-whitelist-only",
+        "expectedReachable": false,
+        "expectedMinMargin": 1,
+        "relatePaths": 0,
+        "bfsReachablePairs": 0,
+        "guards": 1,
+        "guardKinds": [
+          "CLOUD_SCP_GUARDRAIL"
+        ],
+        "shearMargin": 1,
+        "exhaustiveMargin": 1,
+        "shearEqualsExhaustive": true,
+        "lowerBoundMet": true
+      },
+      {
+        "id": "f9-tn08-aws-permission-boundary-ceiling",
+        "expectedReachable": false,
+        "expectedMinMargin": 1,
+        "relatePaths": 0,
+        "bfsReachablePairs": 0,
+        "guards": 1,
+        "guardKinds": [
+          "PERMISSION_BOUNDARY"
+        ],
+        "shearMargin": 1,
+        "exhaustiveMargin": 1,
+        "shearEqualsExhaustive": true,
+        "lowerBoundMet": true
+      },
+      {
+        "id": "f9-tn09-aws-scp-plus-boundary-layered",
+        "expectedReachable": false,
+        "expectedMinMargin": 1,
+        "relatePaths": 0,
+        "bfsReachablePairs": 0,
+        "guards": 1,
+        "guardKinds": [
+          "CLOUD_SCP_GUARDRAIL"
+        ],
+        "shearMargin": 1,
+        "exhaustiveMargin": 1,
+        "shearEqualsExhaustive": true,
+        "lowerBoundMet": true
+      },
+      {
+        "id": "f9-tn10-gcp-deny-sa-key-create",
+        "expectedReachable": false,
+        "expectedMinMargin": 1,
+        "relatePaths": 0,
+        "bfsReachablePairs": 0,
+        "guards": 1,
+        "guardKinds": [
+          "GCP_IAM_DENY"
+        ],
+        "shearMargin": 1,
+        "exhaustiveMargin": 1,
+        "shearEqualsExhaustive": true,
+        "lowerBoundMet": true
+      },
+      {
+        "id": "f9-tn11-gcp-deny-owner-setiampolicy",
+        "expectedReachable": false,
+        "expectedMinMargin": 1,
+        "relatePaths": 2,
+        "bfsReachablePairs": 2,
+        "guards": 0,
+        "guardKinds": [],
+        "shearMargin": 0,
+        "exhaustiveMargin": 0,
+        "shearEqualsExhaustive": true,
+        "lowerBoundMet": false
+      }
+    ]
+  }
+}

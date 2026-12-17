@@ -1,0 +1,1422 @@
+{
+  "schemaVersion": 1,
+  "task": {
+    "id": "external-k8s-pooled.classification",
+    "unit": "single opaque external Kubernetes YAML manifest/bundle",
+    "decisionRule": "Pooled external K8s comparison across S01 BadPods (128), S04 Checkov (35), S05 Trivy (16), S06 Kubescape Rego (79) = 258 external manifests",
+    "preparation": "Raw verbatim bytes with opaque filenames; identical SHA-256 to every tool; zero Shear-only augmentation",
+    "protocolRevision": "reconstructed-h2h-v1",
+    "executionPolicySha256": "6289397592a2d47cfd69572243aa2cd7f1b3e5462b6f4a3dfc02cca02b7a1cf0"
+  },
+  "plannedRuns": [
+    {
+      "tool": "shear-path",
+      "version": "1.0.0",
+      "adapterSha256": "05352d749cf217c729556c863ef4dd0fca1a9c41008c6433911bc19562df8a66",
+      "configurationSha256": "f9d9791af622acf80620f5051f99febbc32b6cdfc2eb288364f8fa2fd356d8e8"
+    },
+    {
+      "tool": "shear-edge",
+      "version": "1.0.0",
+      "adapterSha256": "7f6abf36fa63d6a6ef5a81668390bd5b5f3f7ab62563b6f145e64585a1ff90d5",
+      "configurationSha256": "214b9148155ee4c10717fbb6ed1c4785fd26b468ba569fdbcc55dc2b0eac6e5e"
+    },
+    {
+      "tool": "trivy-default-hc",
+      "version": "v0.77.0",
+      "adapterSha256": "a84b1da777b59587167342fda94abd5b957685e62dfc3bac5447a3911c4acf0d",
+      "configurationSha256": "f5bdf2d3e2cf0aa0bda1726570ec2ed86445a9c83800581bca64391cc0f1a801"
+    },
+    {
+      "tool": "trivy-security",
+      "version": "v0.77.0",
+      "adapterSha256": "5cbcbd9720b8b28be9dc500f87748b204b9aeb7f686bfbfc9bfd9e47d5f71c4d",
+      "configurationSha256": "f5bdf2d3e2cf0aa0bda1726570ec2ed86445a9c83800581bca64391cc0f1a801"
+    },
+    {
+      "tool": "kubescape-default-hc",
+      "version": "v4.0.21",
+      "adapterSha256": "94a4dc092de9974b7c45d810d5b201dbf6d4b78f091f6a4e274dd63f9c44a42f",
+      "configurationSha256": "cc4c729b87eabdab3615a933d55a46c0c3caed0956eebac106428453bc47bce0"
+    },
+    {
+      "tool": "kubescape-security",
+      "version": "v4.0.21",
+      "adapterSha256": "5e87c47efc7c91d2dae6214ea58ca950d58daf0ec39f794cedf564f92e08e3af",
+      "configurationSha256": "cc4c729b87eabdab3615a933d55a46c0c3caed0956eebac106428453bc47bce0"
+    },
+    {
+      "tool": "kube-linter-default",
+      "version": "v0.8.3",
+      "adapterSha256": "333a411e026e466a94792bafb531fd6224c7bdf014278dd5e653483e38a1c9f7",
+      "configurationSha256": "95529849b8aeb8076f47c07499fe2a153d5d0b846abd65b2673a245404963a12"
+    },
+    {
+      "tool": "kube-linter-security",
+      "version": "v0.8.3",
+      "adapterSha256": "9b2f0c4b73be3259a226e0fc9e7ebc9fbd6e3c368e74b4237fa90647495e8c02",
+      "configurationSha256": "877cc797cfd5fe818142b993b223ed7176f8ed8cbb9c23fb0680e88bd35a9e8c"
+    },
+    {
+      "tool": "polaris-default-danger",
+      "version": "v10.2.7",
+      "adapterSha256": "ff28ac70e28d2f6ba43139675a703e661a0fb27abe7068208485e39b20654198",
+      "configurationSha256": "16d1f1d41ccd5dee228b5c07ef0ee116540f6d31ceff48acddd76787ba5f4e4c"
+    },
+    {
+      "tool": "polaris-security",
+      "version": "v10.2.7",
+      "adapterSha256": "39da2a9087141371ea9ec61e3a4140adbfd3fe1d1be3c3fc056881ee6895fe12",
+      "configurationSha256": "bdd5e07a00e0537f7e102b24330989d6cdce3298d8f6a8bbdc499940502d486d"
+    },
+    {
+      "tool": "grype",
+      "version": "v0.122.1",
+      "adapterSha256": "795c526459f70339b43c85d4a60c4932bfa65872839850cdfcff2878ee3a7aa7",
+      "configurationSha256": "e63cf16d24623f9d9be620569ed5b9f1b0a3af2a44c576afbdb2e99ab1164b94"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "S01-badpods",
+      "origin": "external",
+      "inference": "descriptive",
+      "provenance": {
+        "source": "BishopFox/badpods (benchmarks/corpora/bishopfox-badpods)",
+        "revision": "pinned-in-SOURCES.json",
+        "labelSource": "Upstream directory category (nothing-allowed=negative, 7 attack categories=positive)",
+        "selection": "All 128 YAML manifests without exclusion",
+        "snapshotSha256": "859101fed15140ab87cbb39abe7c537d97804ed9b55eeb39a72ac3b83d0025b5"
+      },
+      "cases": [
+        {
+          "caseId": "S01-badpods::case-0001",
+          "label": "positive",
+          "inputSha256": "b20bc35fd2370d31c6833296d1db5be04f900cdccfe8146845c2612b1818d745"
+        },
+        {
+          "caseId": "S01-badpods::case-0002",
+          "label": "positive",
+          "inputSha256": "e2c3ca36cd7d4fff933f6f90451289a91c18c89abefac1324d1f5b062965e2f0"
+        },
+        {
+          "caseId": "S01-badpods::case-0003",
+          "label": "positive",
+          "inputSha256": "189466c7a9030797176f10a5f7788bdcb153761129cacfc626d5c224034b0880"
+        },
+        {
+          "caseId": "S01-badpods::case-0004",
+          "label": "positive",
+          "inputSha256": "d6d03ede73b68a8de9157bfc7fafbfee0f8a22f249fe3aa4f341b27bfd658987"
+        },
+        {
+          "caseId": "S01-badpods::case-0005",
+          "label": "positive",
+          "inputSha256": "960638759c5276de96e95442bc2b49444635df11b21a70c64e42eaff7a6b461a"
+        },
+        {
+          "caseId": "S01-badpods::case-0006",
+          "label": "positive",
+          "inputSha256": "48fae78b54878b4ab0a2f58e7d89139b181c0dba647a8436d2fcb61150e75320"
+        },
+        {
+          "caseId": "S01-badpods::case-0007",
+          "label": "positive",
+          "inputSha256": "071ce1ec8127ceae9604c0b49cdf1c7fc379bc9ee42d4f3028219262e591f29d"
+        },
+        {
+          "caseId": "S01-badpods::case-0008",
+          "label": "positive",
+          "inputSha256": "7b6827d387e33a6ed6c8daa56e34e4fda5c8b8ec442d9d29801768b675e3ea61"
+        },
+        {
+          "caseId": "S01-badpods::case-0009",
+          "label": "positive",
+          "inputSha256": "f150371247fe47b3550dd5abdb5007b9ac6411ffedccdd6ce91238fc05aae096"
+        },
+        {
+          "caseId": "S01-badpods::case-0010",
+          "label": "positive",
+          "inputSha256": "6661cb995d13ed9ad79df68241a444f53f92351d3da0ecd25862f0ff0c2f5260"
+        },
+        {
+          "caseId": "S01-badpods::case-0011",
+          "label": "positive",
+          "inputSha256": "51d74da0fe728593f1325ac3b6eb1236afa308485b65568242182dd1394cd646"
+        },
+        {
+          "caseId": "S01-badpods::case-0012",
+          "label": "positive",
+          "inputSha256": "e679343507faf4c1969dabf7f4909dd69a1c0345055352c7817edf58c677bb79"
+        },
+        {
+          "caseId": "S01-badpods::case-0013",
+          "label": "positive",
+          "inputSha256": "b58d27792585119e9902fe8b81c0b59741c805ad81e7164cae602635d1f99dd9"
+        },
+        {
+          "caseId": "S01-badpods::case-0014",
+          "label": "positive",
+          "inputSha256": "05d7c013c5f290941e721df0b303579d067262ff8d167861220bcdea6796c92a"
+        },
+        {
+          "caseId": "S01-badpods::case-0015",
+          "label": "positive",
+          "inputSha256": "96ded9a093e09dc120ffbe2870d00c4605dc3d355edd310e13b9f5eb867304b3"
+        },
+        {
+          "caseId": "S01-badpods::case-0016",
+          "label": "positive",
+          "inputSha256": "505c228107b2ba9bdfb3df36c1ddcc9a0b70ff68247ae80d786cff41d531d891"
+        },
+        {
+          "caseId": "S01-badpods::case-0017",
+          "label": "positive",
+          "inputSha256": "4af5794e3c081fa14360121ed7b32c39e6434927610069b6dec2f6b25ff74834"
+        },
+        {
+          "caseId": "S01-badpods::case-0018",
+          "label": "positive",
+          "inputSha256": "6a375b0b818e9c15ba6157c01e5615a78d14de9eb2cef89b422f2f2c91f2b7c7"
+        },
+        {
+          "caseId": "S01-badpods::case-0019",
+          "label": "positive",
+          "inputSha256": "dc0bd1e9730b0daab9284d906e82a3a6063c224ec4d9ecb40e6bc2f897edc30c"
+        },
+        {
+          "caseId": "S01-badpods::case-0020",
+          "label": "positive",
+          "inputSha256": "263d4bda824b0f997d4fe68c8edd696e6d6ea530f2f6a37ecafa089029a54211"
+        },
+        {
+          "caseId": "S01-badpods::case-0021",
+          "label": "positive",
+          "inputSha256": "dc038a59da274d23d7ff03936cf062125c0050f956927ece2505546ea23ae268"
+        },
+        {
+          "caseId": "S01-badpods::case-0022",
+          "label": "positive",
+          "inputSha256": "de239154a0705c2a7837e7e1882e319aa6d06ddb5b84ed248fbcba556093b701"
+        },
+        {
+          "caseId": "S01-badpods::case-0023",
+          "label": "positive",
+          "inputSha256": "ab4bda7ad906ad00cbe7536d2b3abe5841f9ac2949f8c03caa675666c696124c"
+        },
+        {
+          "caseId": "S01-badpods::case-0024",
+          "label": "positive",
+          "inputSha256": "b784f18ef663ac732bcb909368bd79186a0ccb49280edf95efa85a79b2763803"
+        },
+        {
+          "caseId": "S01-badpods::case-0025",
+          "label": "positive",
+          "inputSha256": "83cf878f07e3c4c4193bc560afac0b5bf32a6fd6992da4d152106e1c98e593c9"
+        },
+        {
+          "caseId": "S01-badpods::case-0026",
+          "label": "positive",
+          "inputSha256": "80fb99957299e1ce7ccd001901ed63c4a4e7df81bc148eae6d1123a0d742717e"
+        },
+        {
+          "caseId": "S01-badpods::case-0027",
+          "label": "positive",
+          "inputSha256": "db87b022941c41bbd1750bff44fa401780961f9fcfe61b802d5ca72995576cd1"
+        },
+        {
+          "caseId": "S01-badpods::case-0028",
+          "label": "positive",
+          "inputSha256": "e5dbfa4fea1e014e38063317f2befa816e86bd39428c28a7c145be370120d4e9"
+        },
+        {
+          "caseId": "S01-badpods::case-0029",
+          "label": "positive",
+          "inputSha256": "fa9bf03a82afc430fd87c5fd0d974ca046b13feedee9a6ef3f6701389616dea6"
+        },
+        {
+          "caseId": "S01-badpods::case-0030",
+          "label": "positive",
+          "inputSha256": "c885d44514f92e92621dc333dff9bae90f790ffba8b2afb4a9e1b614376270f3"
+        },
+        {
+          "caseId": "S01-badpods::case-0031",
+          "label": "positive",
+          "inputSha256": "a2b93ef3ad9975d103aff078c5446688f74db731ce9a4c1a43e46f0853da06a0"
+        },
+        {
+          "caseId": "S01-badpods::case-0032",
+          "label": "positive",
+          "inputSha256": "9340b018768a98db7e9b2038eae5f21bc141e06ae3f64babc7cd2e3a822a6e5e"
+        },
+        {
+          "caseId": "S01-badpods::case-0033",
+          "label": "positive",
+          "inputSha256": "2f48acf73a036b2851d376cb2423d3f4a3aa1c14a54e637d2afd6463d64a0651"
+        },
+        {
+          "caseId": "S01-badpods::case-0034",
+          "label": "positive",
+          "inputSha256": "fe45169883848c4bc0e5d4b9918d69150811864df2cbc27d9b2ac55f77da7bed"
+        },
+        {
+          "caseId": "S01-badpods::case-0035",
+          "label": "positive",
+          "inputSha256": "7e5adb49634d22580caad5b4de65e2c22b51f20f742b9672acf13eab6c49c9a5"
+        },
+        {
+          "caseId": "S01-badpods::case-0036",
+          "label": "positive",
+          "inputSha256": "dd107979a855afd508a14d0e51dc2ca935edf4755d62b62c912d922d97b00c3b"
+        },
+        {
+          "caseId": "S01-badpods::case-0037",
+          "label": "positive",
+          "inputSha256": "1f3cf80b33f90e737124cc7f2964f9e0e3e8f07310c3634b83d9914b74d444c0"
+        },
+        {
+          "caseId": "S01-badpods::case-0038",
+          "label": "positive",
+          "inputSha256": "7026e4d94e6760fd23b51da73272a4f16a196bc688964d7b5869eaf118680804"
+        },
+        {
+          "caseId": "S01-badpods::case-0039",
+          "label": "positive",
+          "inputSha256": "1137439a01894a2dccc4faf2b5d11e628cd29daa120406c27e8388a95b786981"
+        },
+        {
+          "caseId": "S01-badpods::case-0040",
+          "label": "positive",
+          "inputSha256": "1e4b991738839625355181745898c4b1e8088be7570f25f8aa04bfe3c4e92eb6"
+        },
+        {
+          "caseId": "S01-badpods::case-0041",
+          "label": "positive",
+          "inputSha256": "062d36f06150fef1bbcbb5aafb072e6fd087f6422a7b987fa81afa1639afb63e"
+        },
+        {
+          "caseId": "S01-badpods::case-0042",
+          "label": "positive",
+          "inputSha256": "982b1e4d3b360bc9a22d348fd2dd98270b51369437dc3bbe8e2d8e8e5c06cddf"
+        },
+        {
+          "caseId": "S01-badpods::case-0043",
+          "label": "positive",
+          "inputSha256": "5609df33e90d4685d927661506348b0bb7a99b576830ee9c912abd912ecda968"
+        },
+        {
+          "caseId": "S01-badpods::case-0044",
+          "label": "positive",
+          "inputSha256": "e9293633071517e00f30e0f0d02c67528355c1c361a8393b723946281735e119"
+        },
+        {
+          "caseId": "S01-badpods::case-0045",
+          "label": "positive",
+          "inputSha256": "4fccd0786b0e205998eb141faeaf9f5b35136c2faa3e4494e8022548a7745771"
+        },
+        {
+          "caseId": "S01-badpods::case-0046",
+          "label": "positive",
+          "inputSha256": "420a6e71b5ec5d9385c90a016ed7bc2a0ad2347021beb5d1be6804f85e5ab5a0"
+        },
+        {
+          "caseId": "S01-badpods::case-0047",
+          "label": "positive",
+          "inputSha256": "88b648202367c0952e8578c68f1195c52febe6f5a750375386920f9fd951b0a8"
+        },
+        {
+          "caseId": "S01-badpods::case-0048",
+          "label": "positive",
+          "inputSha256": "29ced36494d2dc3ec8618f3e665e6b4cde09b4ac05eda8727a9455d8e4a851c0"
+        },
+        {
+          "caseId": "S01-badpods::case-0049",
+          "label": "positive",
+          "inputSha256": "4000fbe55c00e003e8247c72ecd2c3f8b22fa4bf62dbb850be71bc1838753e0f"
+        },
+        {
+          "caseId": "S01-badpods::case-0050",
+          "label": "positive",
+          "inputSha256": "0d5435f31857443f2a94775a45b40ea2899d0e167f538b6280560169342fa93a"
+        },
+        {
+          "caseId": "S01-badpods::case-0051",
+          "label": "positive",
+          "inputSha256": "e55a1a9817c1e8d7e22a8c182a2d9a6cfd4da8cc32781b5744d8002aca4a8b2b"
+        },
+        {
+          "caseId": "S01-badpods::case-0052",
+          "label": "positive",
+          "inputSha256": "039da3c0c5ec987b29904b2c6dc08b2c35210709aa667db50f3dacf062c4e190"
+        },
+        {
+          "caseId": "S01-badpods::case-0053",
+          "label": "positive",
+          "inputSha256": "20ebb413a5d289e08fe446b59833965e4be8270f36d8efc0017299e9a8e27b7f"
+        },
+        {
+          "caseId": "S01-badpods::case-0054",
+          "label": "positive",
+          "inputSha256": "f24e1311924fe68b059f2cd5cd5b6247c71db701dbea53562fdd2c952f47dd61"
+        },
+        {
+          "caseId": "S01-badpods::case-0055",
+          "label": "positive",
+          "inputSha256": "19c1c60415431eda357d46382596aaee8d3b8f7e385b6a714cf18305249001ed"
+        },
+        {
+          "caseId": "S01-badpods::case-0056",
+          "label": "positive",
+          "inputSha256": "f476d4eb4cd43e6e6c6240a2cd8822aa251b4d9be373e18bbeae06b685089379"
+        },
+        {
+          "caseId": "S01-badpods::case-0057",
+          "label": "positive",
+          "inputSha256": "4d736097d781526b07eda4090fde8a8d271ccb4212300066c0ed9b07f74326f0"
+        },
+        {
+          "caseId": "S01-badpods::case-0058",
+          "label": "positive",
+          "inputSha256": "d187a7284ce7efa1b0defe1d945384ae3dc1101e091faa6886ad4af42b45e94e"
+        },
+        {
+          "caseId": "S01-badpods::case-0059",
+          "label": "positive",
+          "inputSha256": "fb594e2b7b192670af1593cb9f59a0884465797b220c313150df2c5c4ea92b82"
+        },
+        {
+          "caseId": "S01-badpods::case-0060",
+          "label": "positive",
+          "inputSha256": "f5ce948f3aa928157de2591599fe292f365cf2a6a4a8da02e7ee6aae751e26e4"
+        },
+        {
+          "caseId": "S01-badpods::case-0061",
+          "label": "positive",
+          "inputSha256": "e97e2c3c5d4cacd7f6c92826459ff8fd1d8a96e4196809ffbe585aa5b8df1bce"
+        },
+        {
+          "caseId": "S01-badpods::case-0062",
+          "label": "positive",
+          "inputSha256": "62758a6f47d7e8e2290ed63b253750adf9112b08e512f14f9adec766f9fc457b"
+        },
+        {
+          "caseId": "S01-badpods::case-0063",
+          "label": "positive",
+          "inputSha256": "b2f0e00ac2fab6c4927b24776394745097af0afe487b6c511ecb3ed250cd1a51"
+        },
+        {
+          "caseId": "S01-badpods::case-0064",
+          "label": "positive",
+          "inputSha256": "6768ba97149f9118b5574005a1bae26deb1a7e6dfb1208861c90353021f9233a"
+        },
+        {
+          "caseId": "S01-badpods::case-0065",
+          "label": "positive",
+          "inputSha256": "69b1fbc9bc9f2fb065e7aec8c2e0f46d7bf10cfcb4d465b3ab453a94e81ebd97"
+        },
+        {
+          "caseId": "S01-badpods::case-0066",
+          "label": "positive",
+          "inputSha256": "f598f4b08e5cc2b3c2b86ef301569a1d334cc76d59eb0bf20cb19caca85978ae"
+        },
+        {
+          "caseId": "S01-badpods::case-0067",
+          "label": "positive",
+          "inputSha256": "1af8b637e9080a79368079c5448414c1ecdc23a5f512d3b7f9f253150b11c3c8"
+        },
+        {
+          "caseId": "S01-badpods::case-0068",
+          "label": "positive",
+          "inputSha256": "8de3c90fca542bef537ab5c4cf31b4f3a448b3fac44aad009e727dc20cf1d164"
+        },
+        {
+          "caseId": "S01-badpods::case-0069",
+          "label": "positive",
+          "inputSha256": "507eea849c6651433182dee5c436b0c579fbd418450a33e0c3367298d9734889"
+        },
+        {
+          "caseId": "S01-badpods::case-0070",
+          "label": "positive",
+          "inputSha256": "6c0e78bb9226ceac490d9c89c61b46091a4d6c855de8aed5db98a24ce5ba2d50"
+        },
+        {
+          "caseId": "S01-badpods::case-0071",
+          "label": "positive",
+          "inputSha256": "90258b0a13520dd4563f86d039bb999363f727757a2dd30dc24a5e84be6438c0"
+        },
+        {
+          "caseId": "S01-badpods::case-0072",
+          "label": "positive",
+          "inputSha256": "9bdb70f08ac72a178f1e1a413634c60b39fe7097a84c045ada606d9e8421cbc5"
+        },
+        {
+          "caseId": "S01-badpods::case-0073",
+          "label": "positive",
+          "inputSha256": "aacd67fdaef069aef9f45ac317a266f1364df5021bc0d35fcd56f4d119dea8eb"
+        },
+        {
+          "caseId": "S01-badpods::case-0074",
+          "label": "positive",
+          "inputSha256": "864e83c872027949071a19eb8e70a78bf523159e71ab31468621d5f8dbcadfd8"
+        },
+        {
+          "caseId": "S01-badpods::case-0075",
+          "label": "positive",
+          "inputSha256": "a229351e6e960161a081853d6d5c6aa143288ed042ecc7f4d5c361ab1ef3a057"
+        },
+        {
+          "caseId": "S01-badpods::case-0076",
+          "label": "positive",
+          "inputSha256": "3f308c10d1bcb7538a94f94a41d2dae0239bbbd463447b3d2c070d0a6cd55a84"
+        },
+        {
+          "caseId": "S01-badpods::case-0077",
+          "label": "positive",
+          "inputSha256": "dd628bf153157eaa8b3cbf23e7b627f28d98b81afa6af21c11da3b2b9a84893e"
+        },
+        {
+          "caseId": "S01-badpods::case-0078",
+          "label": "positive",
+          "inputSha256": "14b5e85664a8248cc130bd56a97f7382666ba46264579858871ba0d1690b4852"
+        },
+        {
+          "caseId": "S01-badpods::case-0079",
+          "label": "positive",
+          "inputSha256": "84d27f9e2dd14669a4b24b51e3742c5e8d7bf949946acd7ebb3dd2455a4a854c"
+        },
+        {
+          "caseId": "S01-badpods::case-0080",
+          "label": "positive",
+          "inputSha256": "39487dfd5b8b887380b73f63e1dd72d362e28a86da73ef5f8a3f788c68d09df7"
+        },
+        {
+          "caseId": "S01-badpods::case-0081",
+          "label": "negative",
+          "inputSha256": "482298cbd47767c9c79ec5c21c0f1825ba8ec0fea5b1611411648c31b965bf3d"
+        },
+        {
+          "caseId": "S01-badpods::case-0082",
+          "label": "negative",
+          "inputSha256": "818859634d0407fc9fe85909dfe95efcd122a3376cf49794ea7d6232139fa50a"
+        },
+        {
+          "caseId": "S01-badpods::case-0083",
+          "label": "negative",
+          "inputSha256": "63ffcd47c2df350dff398981587ac46da7bad5585e3735c507cd99a941839fe9"
+        },
+        {
+          "caseId": "S01-badpods::case-0084",
+          "label": "negative",
+          "inputSha256": "f18d359db69aa7ac2a1c354d56beb8c9521a6ba25ec0da4efff746f64d4d6a59"
+        },
+        {
+          "caseId": "S01-badpods::case-0085",
+          "label": "negative",
+          "inputSha256": "95711b3f3df240be968060a98ed96244ab6a79d7be2c4cbee395fcb3ae6398cb"
+        },
+        {
+          "caseId": "S01-badpods::case-0086",
+          "label": "negative",
+          "inputSha256": "a913ff790008d334dd8bf0a6615ce1f5646a07e068690a6cf2f47ff7c93da6d2"
+        },
+        {
+          "caseId": "S01-badpods::case-0087",
+          "label": "negative",
+          "inputSha256": "7bc6b52e5ec9b3ae5b11d30c56c949a53bc686241da43a43059238f3f18bc024"
+        },
+        {
+          "caseId": "S01-badpods::case-0088",
+          "label": "negative",
+          "inputSha256": "c5724e22cbb4b571da3e2ad815414ba4e8411ea20ef7b712332ae7b82af7bcfa"
+        },
+        {
+          "caseId": "S01-badpods::case-0089",
+          "label": "negative",
+          "inputSha256": "d93e0dc9e36ad816eea317644d18fb879bb7d720d4eee5acf8ad29091f417af3"
+        },
+        {
+          "caseId": "S01-badpods::case-0090",
+          "label": "negative",
+          "inputSha256": "a6ac811a6ad81ea471ad7c1e53b0c9205681d4fd0e56b919403687e639c79931"
+        },
+        {
+          "caseId": "S01-badpods::case-0091",
+          "label": "negative",
+          "inputSha256": "096565866acbbc24d53f02db68f3b108c1e4071ed3c93ac4930153156147fb05"
+        },
+        {
+          "caseId": "S01-badpods::case-0092",
+          "label": "negative",
+          "inputSha256": "0a9a9bf7f6fccb828fbd3676734321774b4e86425690685da99d28653bafbfa8"
+        },
+        {
+          "caseId": "S01-badpods::case-0093",
+          "label": "negative",
+          "inputSha256": "9341f2f6f293ab6dbfe80d203aee8565bd6e444758e356ca66604d0da6415ae4"
+        },
+        {
+          "caseId": "S01-badpods::case-0094",
+          "label": "negative",
+          "inputSha256": "bd034726628e496eeec5df9b8b7a35ed4b4c96b01072cb8aea18874b27a9d26e"
+        },
+        {
+          "caseId": "S01-badpods::case-0095",
+          "label": "negative",
+          "inputSha256": "3520f5aaff0a49b3053f614541bc8e78b00cae10fd0fd534f5238b3c169b6224"
+        },
+        {
+          "caseId": "S01-badpods::case-0096",
+          "label": "negative",
+          "inputSha256": "9c695d643788e079fe9dd15ff9853cd70b5ade7959b00fc7757bf414c3597fbf"
+        },
+        {
+          "caseId": "S01-badpods::case-0097",
+          "label": "positive",
+          "inputSha256": "26febd190fa6621228c3ca63fcadf4f6d435d23cb0403565b55cfd4762a2b37e"
+        },
+        {
+          "caseId": "S01-badpods::case-0098",
+          "label": "positive",
+          "inputSha256": "e50a35b751ffcdefed6853341e84670c9cfc8e8feae02d460c670ddb7d654f7d"
+        },
+        {
+          "caseId": "S01-badpods::case-0099",
+          "label": "positive",
+          "inputSha256": "206881b04828fb35ae677037a6e9d185a43d763b0077bfea73a44ec1283554cb"
+        },
+        {
+          "caseId": "S01-badpods::case-0100",
+          "label": "positive",
+          "inputSha256": "da6961e573b03e8fba195ea42d4430550ee9e0bc593903b9034333515b36059b"
+        },
+        {
+          "caseId": "S01-badpods::case-0101",
+          "label": "positive",
+          "inputSha256": "719850805db7e5628ac775d7dbf965465d13de0d2cf40b47a95cb47f037377b5"
+        },
+        {
+          "caseId": "S01-badpods::case-0102",
+          "label": "positive",
+          "inputSha256": "b382dec5c7004388b7fa9d648c5eac1339a3c05c11df440e3569a858a27df2ad"
+        },
+        {
+          "caseId": "S01-badpods::case-0103",
+          "label": "positive",
+          "inputSha256": "8196e39967f7762e0051f99231cde6f51e9f17d74ce4e518c79b072dcd53292f"
+        },
+        {
+          "caseId": "S01-badpods::case-0104",
+          "label": "positive",
+          "inputSha256": "1e03c9913c2776ea94ccae78a62786223a53ccbf8b14bfd69e604ad8b09894ed"
+        },
+        {
+          "caseId": "S01-badpods::case-0105",
+          "label": "positive",
+          "inputSha256": "7117ba2508317b91cba4e1e327864a6c122199c67613800fa4b465539fadbb52"
+        },
+        {
+          "caseId": "S01-badpods::case-0106",
+          "label": "positive",
+          "inputSha256": "f0352e1e230592a0966a2ba3dd7c427e2c6d94ad86761cd7d45aedc61b095831"
+        },
+        {
+          "caseId": "S01-badpods::case-0107",
+          "label": "positive",
+          "inputSha256": "aa37bfd17cb421958b2bfe379c0ecc7c0ee198ed3236f1cb8d3fcb667c49d8fb"
+        },
+        {
+          "caseId": "S01-badpods::case-0108",
+          "label": "positive",
+          "inputSha256": "7985c79b7bff1e50ce1efaba481809eb03fee1d5a580859e67f1f9a41f9dd8ed"
+        },
+        {
+          "caseId": "S01-badpods::case-0109",
+          "label": "positive",
+          "inputSha256": "ef6fa08fcbd25984ebd72c6d2b51490f77bcb1e97030eda289d74a1084862597"
+        },
+        {
+          "caseId": "S01-badpods::case-0110",
+          "label": "positive",
+          "inputSha256": "af29100d84b6ab3ada404c8a471faafa65c567cd883366e8b372e4d8ced683ec"
+        },
+        {
+          "caseId": "S01-badpods::case-0111",
+          "label": "positive",
+          "inputSha256": "48833e3b5e3d6cb57c65efe968a38acc990272cd69874ef0c3a2618771e10aea"
+        },
+        {
+          "caseId": "S01-badpods::case-0112",
+          "label": "positive",
+          "inputSha256": "740af5c1e04b45acd67fb21197e153d97e64c9f424c29226608250bf3fb6db47"
+        },
+        {
+          "caseId": "S01-badpods::case-0113",
+          "label": "positive",
+          "inputSha256": "f3b86af379e2049b1d819804decffbf0699d175919b05726c4967c463fb3d44e"
+        },
+        {
+          "caseId": "S01-badpods::case-0114",
+          "label": "positive",
+          "inputSha256": "1935bea91efc9f0ec96c944be68a82e20df592d8cd1650645ba7cf4c613a8e6d"
+        },
+        {
+          "caseId": "S01-badpods::case-0115",
+          "label": "positive",
+          "inputSha256": "17748370a04b5eadec5c4d64147150be2f22f15cb3d7e08e51e35a1e969d810d"
+        },
+        {
+          "caseId": "S01-badpods::case-0116",
+          "label": "positive",
+          "inputSha256": "2ba171e43da6d92a9773fa21d848644c237c724dde54975c837406b5ac90ad19"
+        },
+        {
+          "caseId": "S01-badpods::case-0117",
+          "label": "positive",
+          "inputSha256": "c1f38ee9367e67527382f62e3aa2db58bdcd4b010cdfa552f6f2a2d78c27a829"
+        },
+        {
+          "caseId": "S01-badpods::case-0118",
+          "label": "positive",
+          "inputSha256": "c0e566a41d0721aa322cea536388adc1e7d2e7d345035cc5612465e693731aea"
+        },
+        {
+          "caseId": "S01-badpods::case-0119",
+          "label": "positive",
+          "inputSha256": "30ce07d08f03bd6ffee9ff78f64115cd48a634771a80683f5dca53927060f5cb"
+        },
+        {
+          "caseId": "S01-badpods::case-0120",
+          "label": "positive",
+          "inputSha256": "2d0a249ccca3ef1936a13f1816776d8eb5e955c329523432c0d5903b70b09efd"
+        },
+        {
+          "caseId": "S01-badpods::case-0121",
+          "label": "positive",
+          "inputSha256": "501bb33793206eb0aeac039ba2fcf2dc87dc3a114172bab4e8d457e8ac2cd4ae"
+        },
+        {
+          "caseId": "S01-badpods::case-0122",
+          "label": "positive",
+          "inputSha256": "1aceb9e3aa4286664fa2eea2740052205bc3f83d8d2918ea26b360f3160e0c7a"
+        },
+        {
+          "caseId": "S01-badpods::case-0123",
+          "label": "positive",
+          "inputSha256": "97a6b203cd7618139af1ba16cf0ce2469ab3910e7a8649d64610a39694df3042"
+        },
+        {
+          "caseId": "S01-badpods::case-0124",
+          "label": "positive",
+          "inputSha256": "94aff12834232f02c04937aeb2a68a06cdc2404e6f380221f88da3ffad7fdacf"
+        },
+        {
+          "caseId": "S01-badpods::case-0125",
+          "label": "positive",
+          "inputSha256": "71d958bcee8636d5238b230303641ed3b23ec51c65d9c9897694e37f26549854"
+        },
+        {
+          "caseId": "S01-badpods::case-0126",
+          "label": "positive",
+          "inputSha256": "478b529f0b31a354f563b89cd301b4f5879acdc82c68d7d1e6dc3e10264a610e"
+        },
+        {
+          "caseId": "S01-badpods::case-0127",
+          "label": "positive",
+          "inputSha256": "0a2fe1920636f652d572a1e84b1df1987db23284b5a88face30100f5f24d9587"
+        },
+        {
+          "caseId": "S01-badpods::case-0128",
+          "label": "positive",
+          "inputSha256": "8c57aee8076e120bc084cdc318a2f4f1a05d34bb16f6075d46abd77b7a872012"
+        }
+      ]
+    },
+    {
+      "id": "S04-checkov-k8s",
+      "origin": "external",
+      "inference": "descriptive",
+      "provenance": {
+        "source": "bridgecrewio/checkov K8s tests (benchmarks/corpora/checkov-k8s)",
+        "revision": "pinned-in-SOURCES.json",
+        "labelSource": "Upstream Checkov filename PASS/FAIL label (raw verbatim YAML, zero context wrapping)",
+        "selection": "All 34 single-label files (3 mixed multi-object files pre-excluded)",
+        "snapshotSha256": "25c3e8b20ad5544ed4a2883d47fe2b230ad642e37bcdb18f0169deca3234fccb"
+      },
+      "cases": [
+        {
+          "caseId": "S04-checkov-k8s::case-0001",
+          "label": "negative",
+          "inputSha256": "190c4c8d336d32ac263989722f926d25ba48c98d266a7d742747658d10b70fd6"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0002",
+          "label": "positive",
+          "inputSha256": "6c825cc983dbdcc3985ff0ce0c9868d7f63c8f3af2a2ba5e8d0d380b494806a6"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0003",
+          "label": "positive",
+          "inputSha256": "990e7e8d8151226f2a9f246032622a1fb4d88423430c5fb3c6f5b7229cebd2c7"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0004",
+          "label": "negative",
+          "inputSha256": "67b4d239f47176f47ad48de873115403963edab9103390907482d58dad0957f9"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0005",
+          "label": "negative",
+          "inputSha256": "eeb3750e46cff4fe5b87341e2fd20234b003a02c7abd754c23a8d221e36294c5"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0006",
+          "label": "positive",
+          "inputSha256": "e90dbaf7beaf8ae7aaced77898435dfd08cd803e70545ced10f528643bb401f1"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0007",
+          "label": "positive",
+          "inputSha256": "040c4c138b54213ccb547cb75298b59d2e7acc1cc0708880116fe6c076c5b354"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0008",
+          "label": "positive",
+          "inputSha256": "a6833a5c4cf7a1cc19a5367761ab85795581f313072249c1d2b23cf554dc55ef"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0009",
+          "label": "positive",
+          "inputSha256": "ee4dde0f07a36aa1d9aee01074f610f539444e8d857c3b9b452b74fff79f7f5e"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0010",
+          "label": "positive",
+          "inputSha256": "6e7f0dcf089ff1bfc77de6b79bedb06301e518391f07594f95fefaa4a76f3650"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0011",
+          "label": "negative",
+          "inputSha256": "4400577fdead3ac61448c3b2db3323e1ed83cbf7985029cb8ea5263f528cd9f3"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0012",
+          "label": "negative",
+          "inputSha256": "2e57f7fedf2ffa8349b6081fa1d7772417d22aa1e9db91aa4b9c859a71ab9499"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0013",
+          "label": "positive",
+          "inputSha256": "e7b4011fd5f7473797e5a9f987477341db0872542ebf7808d9febe09baab7c6e"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0014",
+          "label": "negative",
+          "inputSha256": "0deb4ca8bf73f8c724c38de661712dd578cba7c4f5f096f2cf9a7c1b634e8974"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0015",
+          "label": "positive",
+          "inputSha256": "2f694f5ff850f39a56031cd0700ac29fe9c446b3c76a122b51e5df8766b9ada8"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0016",
+          "label": "negative",
+          "inputSha256": "97a3c9267b90493e2bd437cff012b28654681af536a7c647aa020613726a6f35"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0017",
+          "label": "positive",
+          "inputSha256": "7b0ea1f43685a14434952460f307a8f2c90d381530752ca7f3b0ca850dfe6a61"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0018",
+          "label": "positive",
+          "inputSha256": "bb6781664b970701799224cf7cd3aa6bed1e1990f1559cfca4a794880559c481"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0019",
+          "label": "negative",
+          "inputSha256": "6b996194a89940ca7dcfe76a2231d87c1b44c9ddaa52cdfb01c401130a4f8e91"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0020",
+          "label": "negative",
+          "inputSha256": "7c1d7d21644fd39c9bf8fb26c16b818ea8ac217a7f801e3f7d2cb6f513965ccf"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0021",
+          "label": "positive",
+          "inputSha256": "e8a5f4a78169f946b76cb5c12ce25721e9ae0ed93066d654a26a061247be4483"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0022",
+          "label": "negative",
+          "inputSha256": "4aa37fcab745052ebf5c04d3fe2d81d722f65e7300d79d50f62d857af94bf3e0"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0023",
+          "label": "negative",
+          "inputSha256": "2c95a2204d70ee53160c10b154adc52c36b514791ad1179f977c5177fe2de94a"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0024",
+          "label": "positive",
+          "inputSha256": "f6460a763ac1af3bb704e8fbe4ca2fe485c7fad77d6d2e656dcb4e9e4070b12b"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0025",
+          "label": "negative",
+          "inputSha256": "4f9df612a720299466f46f09a72e94b39e1a89b51ab479eac7e0222615711c2e"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0026",
+          "label": "negative",
+          "inputSha256": "c1683af8ec85fae1ae00bc3e48a9ed3c1503c660d4848a69e916be03b3cb4403"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0027",
+          "label": "positive",
+          "inputSha256": "32b03832a987e0a596c95ffe4822ed5b62b964d77a5a1a1afb01f212308f10f7"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0028",
+          "label": "positive",
+          "inputSha256": "8733305b521aa1d62731c72c4e45333f02861cdc7612348e51055448c59925d3"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0029",
+          "label": "negative",
+          "inputSha256": "3b17a991f46bc85a9068b34c0ca9fda8edde4e2a199756019fb0ef564bd0e0c5"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0030",
+          "label": "positive",
+          "inputSha256": "bf84d3213fd1ba52bf9e5883aa8527e401e8dd9999d23c04b8358bc637b161d0"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0031",
+          "label": "positive",
+          "inputSha256": "8f9570fcb30401e78b3025de6a8ab4aa28d77b001f609d327100907d5a90a1c3"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0032",
+          "label": "positive",
+          "inputSha256": "3cfe7e6ca37bd0eb4897bd07696864e5b20ee9565fb53d24c18e05683cada315"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0033",
+          "label": "negative",
+          "inputSha256": "d688a8ed5f9f004a751a76b65ccc87d389a01e7cc8aa03da6b697e2c1876d801"
+        },
+        {
+          "caseId": "S04-checkov-k8s::case-0034",
+          "label": "negative",
+          "inputSha256": "556a7db22eade4fe90237d461dd05f95fabb423f84130ef90eb1e27a9d1b2fbc"
+        }
+      ]
+    },
+    {
+      "id": "S05-trivy-k8s",
+      "origin": "external",
+      "inference": "descriptive",
+      "provenance": {
+        "source": "aquasecurity/trivy-checks K8s tests (benchmarks/corpora/trivy-k8s)",
+        "revision": "pinned-in-SOURCES.json",
+        "labelSource": "Upstream Trivy good=negative / bad=positive YAML fixtures",
+        "selection": "All 16 unpacked fixtures across 8 check files",
+        "snapshotSha256": "7af142abee91c8901d5f07c5527dc3c168eabcd1034ab539654e76eafc346a8a"
+      },
+      "cases": [
+        {
+          "caseId": "S05-trivy-k8s::case-0001",
+          "label": "negative",
+          "inputSha256": "3b4d82d7c4727918cbb8455ccf38a98f4ea6bdc599e81fc022ce4e4513492fe7"
+        },
+        {
+          "caseId": "S05-trivy-k8s::case-0002",
+          "label": "positive",
+          "inputSha256": "00f4f1b6c6534eb1a031a84f2262b0ae0cd081534b6de13c65c3317e2870c7b3"
+        },
+        {
+          "caseId": "S05-trivy-k8s::case-0003",
+          "label": "negative",
+          "inputSha256": "64d0b631360d31c8fdcad9d7d786916557f68007723d2edc919cb0fa4230cb09"
+        },
+        {
+          "caseId": "S05-trivy-k8s::case-0004",
+          "label": "positive",
+          "inputSha256": "07c48c168510038d83b566832cdffd4a08ab35f7e4accb768cbaa4115d1cb75b"
+        },
+        {
+          "caseId": "S05-trivy-k8s::case-0005",
+          "label": "negative",
+          "inputSha256": "b5189edf297f54e375613ad2e6745170349ad35305008d831b110542b5094760"
+        },
+        {
+          "caseId": "S05-trivy-k8s::case-0006",
+          "label": "positive",
+          "inputSha256": "e1199ce9d0e661975c09fdb9e7abcf3777a44b129c0f979df3e92d3fc1896389"
+        },
+        {
+          "caseId": "S05-trivy-k8s::case-0007",
+          "label": "negative",
+          "inputSha256": "f0dcfdd53081a4b3e0cbba2b9290c6113ef029917c9de8bdd43cba6152384bb8"
+        },
+        {
+          "caseId": "S05-trivy-k8s::case-0008",
+          "label": "positive",
+          "inputSha256": "ed334faa00978478e23b059d871ce61c70a626a306f29c0e239c3668d72f429b"
+        },
+        {
+          "caseId": "S05-trivy-k8s::case-0009",
+          "label": "negative",
+          "inputSha256": "f48a534085fcdae9c82917bdcc42dee1cd16e5f6238d981a13b76ba49e5b77e8"
+        },
+        {
+          "caseId": "S05-trivy-k8s::case-0010",
+          "label": "positive",
+          "inputSha256": "1f99e9e036b145cf1afe624e438ef66c8401c28af2e8e521662bebaef879e341"
+        },
+        {
+          "caseId": "S05-trivy-k8s::case-0011",
+          "label": "negative",
+          "inputSha256": "951ef521b9b238132818d629e8e2d96491427ca79607d1f51c3ea2a8484f2b51"
+        },
+        {
+          "caseId": "S05-trivy-k8s::case-0012",
+          "label": "positive",
+          "inputSha256": "f73086bc8dbd95fdf7051cf93dd2617d1a284d867141036d2c6fc5de6ff0bed7"
+        },
+        {
+          "caseId": "S05-trivy-k8s::case-0013",
+          "label": "negative",
+          "inputSha256": "fac0a1df1963b6e137a13a852c3022a1a797eccb090fcc99b09c755b03c9407b"
+        },
+        {
+          "caseId": "S05-trivy-k8s::case-0014",
+          "label": "positive",
+          "inputSha256": "98eca5b2c24a5ad720a116500a58786ac6e5d83880cc8828232b44915f85792c"
+        },
+        {
+          "caseId": "S05-trivy-k8s::case-0015",
+          "label": "negative",
+          "inputSha256": "d3741c4f2b391ae51afb90a9c78011cf3103399cdd475653edc0d1c92f4af973"
+        },
+        {
+          "caseId": "S05-trivy-k8s::case-0016",
+          "label": "positive",
+          "inputSha256": "9d46cb130847d984a99f5bacdee13154606c5b04e30131b52d2c7e5eb9cbb2fa"
+        }
+      ]
+    },
+    {
+      "id": "S06-kubescape-rego",
+      "origin": "external",
+      "inference": "descriptive",
+      "provenance": {
+        "source": "kubescape/regolibrary (benchmarks/corpora/kubescape-regolibrary)",
+        "revision": "pinned-in-SOURCES.json",
+        "labelSource": "Upstream expected.json non-empty=positive / empty=negative (raw YAML, zero context wrapping)",
+        "selection": "All 79 complete test cases across 14 rules",
+        "snapshotSha256": "7633cfdbdbf734374e11ff2cbe81a26c950204bf2d72c0c3b93c45bccad6acfb"
+      },
+      "cases": [
+        {
+          "caseId": "S06-kubescape-rego::case-0001",
+          "label": "positive",
+          "inputSha256": "2d587f804c416f84c0e917f3651d80f3b3d3d188d87b2f09b5eb0b231c4ef1a4"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0002",
+          "label": "negative",
+          "inputSha256": "87e321db45e2d559acf741091c144627a6ce1fe7fc6f181eef16b0cecdddfc03"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0003",
+          "label": "negative",
+          "inputSha256": "2328437305f5be321b9fd9e9c964676747809eddb4273905a6ee47e3640ee6f3"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0004",
+          "label": "positive",
+          "inputSha256": "bf62deac0b9c5e810d160e278e60a56a17ae839d7f087d65e2cd74eb505cadc6"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0005",
+          "label": "positive",
+          "inputSha256": "47a2fe3074b0480e740ca21dc4d5d51bce39a87c9b4d237ca6767cd9b7f10a17"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0006",
+          "label": "positive",
+          "inputSha256": "6ce3f3ac9a63a7c385ad0d0927f66d83d3cb19207080fef67bff3f9a1b51bd68"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0007",
+          "label": "positive",
+          "inputSha256": "6ad4783602331f84939d36f0c65dd0990a6229c60eba76200890f0ba8d8391c0"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0008",
+          "label": "positive",
+          "inputSha256": "b173e7f8f9328be60d2b3c29616f202860a58fdf29cdfeb163ad915d3938dc8b"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0009",
+          "label": "positive",
+          "inputSha256": "83f7a4915ccc020dd2f8a0691faa68f8cce3c98bcb72a9f231c1af8b7309448b"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0010",
+          "label": "positive",
+          "inputSha256": "773272183bcffb374c3e1b44442d0c9e1c4aa9711065f69db321059c1b1d4838"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0011",
+          "label": "positive",
+          "inputSha256": "e505a455c15aa245cd77e8d86fb1fd033f292b3c09b07b31b2c5e702fd62c727"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0012",
+          "label": "positive",
+          "inputSha256": "38fc92fa8278ef8db55b34c3567ae28718c26a4de8c16930a96d4a486d3a0065"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0013",
+          "label": "positive",
+          "inputSha256": "1bcf46ef6d048d0e0744cc70fc346fe57b1c54c753ae8587dc8e821db20e5f6b"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0014",
+          "label": "positive",
+          "inputSha256": "6fb8967879e8847b17f18fbe041b4a52dbe8816301eccb207b23a5ba8f97805d"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0015",
+          "label": "positive",
+          "inputSha256": "8c139d56b281e4beee3ba8f023349e978690e8dd08601dfe1b10488c4b76b4f8"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0016",
+          "label": "positive",
+          "inputSha256": "0f6226986e5e890e541eacccb5f21b57113fc6e655fdb80df8405ba4abf5197d"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0017",
+          "label": "negative",
+          "inputSha256": "9f38b7e2ad52fd6f04e5e20d47d3b3e373371785a42aec2b451991961aea6453"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0018",
+          "label": "positive",
+          "inputSha256": "6ce9fc50fb38997bd4f2ff16c2600accf511470ec55ea8f85cc70d14e201a205"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0019",
+          "label": "positive",
+          "inputSha256": "296225a9d33c5fc8a89f50f15774f32ff4319d55ba25a7fbda93d402aa82b355"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0020",
+          "label": "positive",
+          "inputSha256": "27526f511e6ef4307b13d7f880ace4c75b52058496576b8ee6392d25cfeaa259"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0021",
+          "label": "negative",
+          "inputSha256": "da8a72fccb7ab3751b807d3f75a4ea3de20c9396fc36278b2237c309754c768b"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0022",
+          "label": "positive",
+          "inputSha256": "b46f4a6abdb2910144e876385fe76e58258ab0d3b40e2c2d07f2d769cbd8ccf5"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0023",
+          "label": "positive",
+          "inputSha256": "2d98a1c034633daca6e7c1284835878d2897d3e90f62685390275a21d080003c"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0024",
+          "label": "positive",
+          "inputSha256": "8257758053b330147ac401693f27194485f2595204846974c4f6bbf7392a227c"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0025",
+          "label": "positive",
+          "inputSha256": "aa05c75a020cdbeca1464f0ee29d5fc26fd47f783cc4c5f2c0ad1414f986785f"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0026",
+          "label": "positive",
+          "inputSha256": "fdcf3a8eaca011286c43b8c2985a4204a7d535f229e89a6e21785f7864b94b62"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0027",
+          "label": "positive",
+          "inputSha256": "eae149ad319b742184fe819987b8060ad8ee860fa913b01ed60d8200568008f9"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0028",
+          "label": "positive",
+          "inputSha256": "ca5f7176e94d3524b282eb755f31af1ba32e2f1942805e30dbb26c8fdce66b0a"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0029",
+          "label": "positive",
+          "inputSha256": "d279aa796d7fe6ac2ed16acf5a3b85d28eb206628f25ff32ddd249d6eab29b60"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0030",
+          "label": "positive",
+          "inputSha256": "6b54e89387583f54fcf75281036f2686b0b48e1152431e36741c68c90c5245e5"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0031",
+          "label": "positive",
+          "inputSha256": "70db5557bfef85d30327c47b079bbfc272a248dd49a0f80d27cdee99cca0db41"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0032",
+          "label": "positive",
+          "inputSha256": "6186419eabfab31fce78ca427bb243459884acb7956ae7a829348a3d0fdd6890"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0033",
+          "label": "positive",
+          "inputSha256": "350ceca29b81a57d66ed75370ffe435fe7a3326bf12ac0f456f9690ca236cce5"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0034",
+          "label": "positive",
+          "inputSha256": "424eb06f795b9554de6073d9ef4124fef18a907e69dbc1ee33cd64f25d3f08da"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0035",
+          "label": "positive",
+          "inputSha256": "c47497080e8793db2c68beaceb0502176dc21f7da9ed828af671f64eab24a505"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0036",
+          "label": "positive",
+          "inputSha256": "ebd274d822eca2ddea373358339d7fd7aaa6a7ad3634f6429fc5b9318d87fccc"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0037",
+          "label": "positive",
+          "inputSha256": "e488628f5472c7b5a85395e8905481eea41d7d42404a88105accb472036783b2"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0038",
+          "label": "positive",
+          "inputSha256": "4a55a46541a8d9a5dd8a26ef960437fc72921b4876c7f1f8456b185b26dbb26b"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0039",
+          "label": "positive",
+          "inputSha256": "65336c135c14d9c6ba3f1102472c3ed5e4d14c9c2069fef2d8e8a91fbc83950f"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0040",
+          "label": "positive",
+          "inputSha256": "ef2f997e757a7cf8c8303ffd3d4f7ea0eb900ca1efc7a0fcbebe5290723ffc3e"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0041",
+          "label": "positive",
+          "inputSha256": "1ed755b030d160e693e916843b6fb1f0e28d770df2bcbd1018b46df0caf7f347"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0042",
+          "label": "negative",
+          "inputSha256": "d5a056f097ea405b42bfcc5cd301f1f0cef113c4193c51b91c3246cb48303f0b"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0043",
+          "label": "positive",
+          "inputSha256": "fca94909a4b01837e7842ae06439a572b04917fa3241cb429287ed3c93e389f7"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0044",
+          "label": "positive",
+          "inputSha256": "28982683ab70f672f70e795afbb1e321747a64e8569705827b8fa202befa953a"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0045",
+          "label": "negative",
+          "inputSha256": "7a4cdbba7698091b7710a50a6dc4c03a400c9c88bab2fb413136ba6490984bec"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0046",
+          "label": "positive",
+          "inputSha256": "feb9a384616147db2ee8c1f636245dbaad244f4eccb846bb97a7caabc67dc3eb"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0047",
+          "label": "positive",
+          "inputSha256": "2d0bdbf7345af5d9b2dadfc0d57f929c1dccf5930c3b0e35b9a72815a32f5a3b"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0048",
+          "label": "positive",
+          "inputSha256": "dff1dda53f0acdc900c76c0c6c3646045ece0bd03283db2720156b633d1e080d"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0049",
+          "label": "positive",
+          "inputSha256": "6c509f48df00e8d60d439f4f7b62abe42b1d34266bce54b8e5179c2f612f629d"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0050",
+          "label": "negative",
+          "inputSha256": "09a67f21182309557492a37512d92b69afc696b6858c8d2493f0ef87f9eaebde"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0051",
+          "label": "positive",
+          "inputSha256": "9ad24d036f39b0842e24f6e661c496203b08c8ce8532b461e72290cc7fb5a95e"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0052",
+          "label": "positive",
+          "inputSha256": "7bb4b8b2ff92d0a88825a707126d3aab938f0f323cc8ea8ad94d0b4e47d591ab"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0053",
+          "label": "negative",
+          "inputSha256": "ab95154827416f809def675d5df513cac55b05bb8153b09982653561ab72c43b"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0054",
+          "label": "negative",
+          "inputSha256": "9340d3dd9659749a61c5db95708769a76d68c332e82615eeb752be6649185283"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0055",
+          "label": "negative",
+          "inputSha256": "d3786831ecd99d8af9fabde13d902cd3da373999f050e985bc08c8aa4a0adad8"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0056",
+          "label": "positive",
+          "inputSha256": "322e46c7999d8e2eeb336eda9c59726ac521f543c286524b03cf2dcf4f6c98a5"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0057",
+          "label": "positive",
+          "inputSha256": "893e96dc26b1207b555b072ea22828d5419f8175f6724bd9c8d07c1594d10f8d"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0058",
+          "label": "positive",
+          "inputSha256": "850dd9a5faa76e5891abceca26208f7f4e1d2a2c12099ddd851845631997de05"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0059",
+          "label": "positive",
+          "inputSha256": "1c22e98051cf47573c095220b015efdaeba494f12b1a4e54e6777d6eae163720"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0060",
+          "label": "positive",
+          "inputSha256": "468352c729c89e7409d23e861671c1e530c87280ec0cfbc6a113206a56cbaefc"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0061",
+          "label": "positive",
+          "inputSha256": "291535036b3f4d3a60a66a2105c2452374bdca0e389f1d7a502d7f4ef6c3fa48"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0062",
+          "label": "positive",
+          "inputSha256": "c6563e21a41cfd7ec2ffdeee38937cf699a4d3e3c4556e021be465744ca0fe21"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0063",
+          "label": "positive",
+          "inputSha256": "0d89916ee15e09920f9675aa8247aa549e209529a45327e0bbf1257bb8bef4fe"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0064",
+          "label": "positive",
+          "inputSha256": "68d7ffd4956a5f5b7f7dd169574ccfb667bcce12d682a4f356bef01cee29fefc"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0065",
+          "label": "positive",
+          "inputSha256": "41a268ece76eb1d973944c3fdc5338957b44b346a8be61af6cf363a0493c1e69"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0066",
+          "label": "positive",
+          "inputSha256": "e7d309ace52321dea62f6db6dd133952ee8ea2c2cfaf5156003b83fe532e0ec8"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0067",
+          "label": "positive",
+          "inputSha256": "3b1acbb95fba4fb77de03f93aa61eab10793028b3cc297944220b94a7a8cdc73"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0068",
+          "label": "negative",
+          "inputSha256": "2695ed856e24a898ab5d1ffc7111dccc0035fe371d0aa86d122a14b74bcde0f2"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0069",
+          "label": "negative",
+          "inputSha256": "01f924a6f301485b58868569162ef0ad0d67e05abe3c7974641575a471a5cc7b"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0070",
+          "label": "positive",
+          "inputSha256": "18b0d329572e2aa18877bf6255a8cb7baa524a58641c9089cccaee660a50a56d"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0071",
+          "label": "positive",
+          "inputSha256": "0eff09124b1b1a4ef020f38d8a3648bf50576a9f5baf5651d2ddbe6a010f5443"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0072",
+          "label": "positive",
+          "inputSha256": "d13cc6c7af62a501894507d14639cc04ad4c8492ac241758333aaafd3ebc90d0"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0073",
+          "label": "positive",
+          "inputSha256": "bb38b9c755b601d8f2c2ec11776570573cabb06170ebd2bfc65c9a62fc79d34e"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0074",
+          "label": "positive",
+          "inputSha256": "180c39e5c5b8161803cc06ac666eeaafc50d2fa20c008d34d0a288f058b781bd"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0075",
+          "label": "negative",
+          "inputSha256": "4fd5f85f197edefa54e98dc2b5fe6bad7986af0ee74d0a5cb6ea19e60be958a9"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0076",
+          "label": "negative",
+          "inputSha256": "b3ebb13894c6d419f87ab055a52b51258f37e261f2caf3d6dda003a5b1266c66"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0077",
+          "label": "negative",
+          "inputSha256": "bf28d5c916f253cad63356924c01c35e5011ffcf588ec680d0f1158f25d43c41"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0078",
+          "label": "negative",
+          "inputSha256": "5f5346c9cf9376a77a68e58f50dd750c9570d82e2c79292cfa4ab2d362a14deb"
+        },
+        {
+          "caseId": "S06-kubescape-rego::case-0079",
+          "label": "negative",
+          "inputSha256": "8ba885be1e3ddc67ccf63929047f72c54359b61a31a755307dc168539d4a68c6"
+        }
+      ]
+    }
+  ]
+}

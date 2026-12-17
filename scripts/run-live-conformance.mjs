@@ -144,6 +144,10 @@ async function probeAwsSimulator(core) {
     }
     executed++;
     const awsDecision = JSON.parse(sim.stdout)?.EvaluationResults?.[0]?.EvalDecision;
+    if (!['allowed', 'explicitDeny', 'implicitDeny'].includes(awsDecision)) {
+      mismatches.push({ case: c.name, status: 'unknown' });
+      continue;
+    }
     const awsAllowed = awsDecision === 'allowed';
 
     // Compare against Shear's compiler on equivalent IAM role + optional permission boundary
@@ -163,11 +167,11 @@ async function probeAwsSimulator(core) {
     ]);
     const shearAllowed = g.edges.some(
       (e) =>
-        e.evidenceState !== 'BLOCKED' &&
+        e.evidenceState === 'PROVEN' &&
         (e.to === 'tz:cloud-admin' || e.kind === 'CLOUD_PRIV_ESC' || e.kind === 'CLOUD_IAM_ADMIN')
     );
 
-    if (awsAllowed === shearAllowed) {
+    if (g.parseCoverage?.complete && !g.edges.some(e => !e.evidenceState || ['POSSIBLE', 'UNKNOWN'].includes(e.evidenceState)) && awsAllowed === shearAllowed) {
       matched++;
     } else {
       mismatches.push({
@@ -183,7 +187,7 @@ async function probeAwsSimulator(core) {
     provider: 'aws',
     oracle: 'aws iam simulate-custom-policy',
     cliVersion: ver.stdout || ver.stderr,
-    status: mismatches.length === 0 ? 'passed' : 'mismatch',
+    status: executed > 0 && mismatches.length === 0 ? 'passed' : 'mismatch',
     executedCases: executed,
     matchedCases: matched,
     mismatches,
@@ -235,7 +239,7 @@ async function probeKubectlRbac() {
     provider: 'kubernetes',
     oracle: 'kubectl auth can-i',
     context: ctx.stdout,
-    status: matched === 1 ? 'passed' : 'mismatch',
+    status: 'skipped', reason: 'Standalone cluster smoke probe lacks a paired prediction',
     executedCases: 1,
     matchedCases: matched,
     mismatches: matched === 1 ? [] : [{ case: 'system:anonymous cannot create clusterrolebindings', liveAnswer }],
@@ -273,17 +277,17 @@ async function probeIstioctl(core) {
     executed++;
     const shearValid = shearMesh.authorizationPolicies.length > 0 && shearMesh.warnings.length === 0;
     const istioNoSchemaErr = !/IST0106|error parsing/i.test(istioCheck.stdout + istioCheck.stderr);
-    if (shearValid && istioNoSchemaErr) {
+    if (istioCheck.ok && shearValid && istioNoSchemaErr) {
       matched++;
     } else {
-      mismatches.push({ file: f, shearValid, istioOut: (istioCheck.stdout || istioCheck.stderr).slice(0, 160) });
+      mismatches.push({ file: f, shearValid, execution: istioCheck.code ?? 'completed', istioOut: (istioCheck.stdout || istioCheck.stderr).slice(0, 160) });
     }
   }
   return {
     provider: 'mesh-ebpf (istio)',
     oracle: 'istioctl analyze --use-kube=false',
     cliVersion: ver.stdout,
-    status: mismatches.length === 0 ? 'passed' : 'mismatch',
+    status: executed > 0 && mismatches.length === 0 ? 'passed' : 'mismatch',
     executedCases: executed,
     matchedCases: matched,
     mismatches,
@@ -362,7 +366,7 @@ async function main() {
         name: c.name,
         repo: c.repo,
         commitSha: c.commitSha,
-        vectorsVerified: c.vectorsVerified,
+        status: 'metadata-only',
       }))
     ),
     liveProbes: probes,
@@ -395,12 +399,12 @@ async function main() {
 
   if (outFile) {
     fs.mkdirSync(path.dirname(path.resolve(outFile)), { recursive: true });
-    fs.writeFileSync(path.resolve(outFile), rendered, 'utf8');
+    fs.writeFileSync(path.resolve(outFile), rendered, { flag: 'wx' });
   } else {
     process.stdout.write(rendered);
   }
 
-  if (strict && report.summary.mismatchedOracles > 0) {
+  if (strict && report.summary.passedOracles !== report.summary.totalOracles) {
     process.exit(1);
   }
   if (requireAll && report.summary.skippedOracles > 0) {

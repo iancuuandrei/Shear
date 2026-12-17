@@ -30,7 +30,7 @@ Every new escalation technique should ship with both a **positive test** and a *
 ## Pull request checklist
 
 - `npm run build` succeeds across `@shear/core`, `@shear/cli`, and `@shear/web`.
-- `npm test` passes across all 21 Vitest suites (`191` tests) with zero skipped tests.
+- `npm test` passes across all Vitest suites with zero skipped tests (the Cyclonus strict gate is a documented known failure; see [TESTING.md](TESTING.md)).
 - `packages/core/src/**` (excluding `*.test.ts`) has `0` `node:*` imports to preserve Browser WASM parity.
-- `npm run benchmark` maintains 100% accuracy (0 false positives, 0 false negatives).
+- `npm run test:benchmark` and `npm run test:audit` pass: scoring, mathematical properties and every published benchmark figure stay consistent with their evidence.
 - No real cluster credentials, tokens, or API keys are committed anywhere in `examples/` or `stores/`.

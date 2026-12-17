@@ -1,0 +1,274 @@
+[
+  {
+    "caseId": "case-0001",
+    "originalRef": "example_AllowedCapabilitiesSysAdmin/cronjob-PASSED.yaml",
+    "label": "negative",
+    "inputSha256": "190c4c8d336d32ac263989722f926d25ba48c98d266a7d742747658d10b70fd6",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0002",
+    "originalRef": "example_AllowedCapabilitiesSysAdmin/pod-FAILED.yaml",
+    "label": "positive",
+    "inputSha256": "6c825cc983dbdcc3985ff0ce0c9868d7f63c8f3af2a2ba5e8d0d380b494806a6",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0003",
+    "originalRef": "example_AllowedCapabilitiesSysAdmin/pod-FAILED2.yaml",
+    "label": "positive",
+    "inputSha256": "990e7e8d8151226f2a9f246032622a1fb4d88423430c5fb3c6f5b7229cebd2c7",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0004",
+    "originalRef": "example_DockerSocketVolume/CronJob-pass.yaml",
+    "label": "negative",
+    "inputSha256": "67b4d239f47176f47ad48de873115403963edab9103390907482d58dad0957f9",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0005",
+    "originalRef": "example_PrivilegedContainers/nginx-deployment-PASSED.yaml",
+    "label": "negative",
+    "inputSha256": "eeb3750e46cff4fe5b87341e2fd20234b003a02c7abd754c23a8d221e36294c5",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0006",
+    "originalRef": "example_PrivilegedContainers/privilegedDaemonSet-FAILED.yaml",
+    "label": "positive",
+    "inputSha256": "e90dbaf7beaf8ae7aaced77898435dfd08cd803e70545ced10f528643bb401f1",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0007",
+    "originalRef": "example_PrivilegedContainers/privilegedPod-FAILED.yaml",
+    "label": "positive",
+    "inputSha256": "040c4c138b54213ccb547cb75298b59d2e7acc1cc0708880116fe6c076c5b354",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0008",
+    "originalRef": "example_RbacApproveCertificateSigningRequests/clusterrole-failed-1.yaml",
+    "label": "positive",
+    "inputSha256": "a6833a5c4cf7a1cc19a5367761ab85795581f313072249c1d2b23cf554dc55ef",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0009",
+    "originalRef": "example_RbacApproveCertificateSigningRequests/clusterrole-failed-2.yaml",
+    "label": "positive",
+    "inputSha256": "ee4dde0f07a36aa1d9aee01074f610f539444e8d857c3b9b452b74fff79f7f5e",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0010",
+    "originalRef": "example_RbacApproveCertificateSigningRequests/clusterrole-failed-3.yaml",
+    "label": "positive",
+    "inputSha256": "6e7f0dcf089ff1bfc77de6b79bedb06301e518391f07594f95fefaa4a76f3650",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0011",
+    "originalRef": "example_RbacApproveCertificateSigningRequests/clusterrole-passed-1.yaml",
+    "label": "negative",
+    "inputSha256": "4400577fdead3ac61448c3b2db3323e1ed83cbf7985029cb8ea5263f528cd9f3",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0012",
+    "originalRef": "example_RbacApproveCertificateSigningRequests/clusterrole-passed-2.yaml",
+    "label": "negative",
+    "inputSha256": "2e57f7fedf2ffa8349b6081fa1d7772417d22aa1e9db91aa4b9c859a71ab9499",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0013",
+    "originalRef": "example_RbacBindRoleBindings/clusterrole-failed-1.yaml",
+    "label": "positive",
+    "inputSha256": "e7b4011fd5f7473797e5a9f987477341db0872542ebf7808d9febe09baab7c6e",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0014",
+    "originalRef": "example_RbacBindRoleBindings/clusterrole-passed-1.yaml",
+    "label": "negative",
+    "inputSha256": "0deb4ca8bf73f8c724c38de661712dd578cba7c4f5f096f2cf9a7c1b634e8974",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0015",
+    "originalRef": "example_RbacBindRoleBindings/role-failed-2.yaml",
+    "label": "positive",
+    "inputSha256": "2f694f5ff850f39a56031cd0700ac29fe9c446b3c76a122b51e5df8766b9ada8",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0016",
+    "originalRef": "example_RbacBindRoleBindings/role-passed-2.yaml",
+    "label": "negative",
+    "inputSha256": "97a3c9267b90493e2bd437cff012b28654681af536a7c647aa020613726a6f35",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0017",
+    "originalRef": "example_RbacControlWebhooks/clusterrole-failed-1.yaml",
+    "label": "positive",
+    "inputSha256": "7b0ea1f43685a14434952460f307a8f2c90d381530752ca7f3b0ca850dfe6a61",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0018",
+    "originalRef": "example_RbacControlWebhooks/clusterrole-failed-2.yaml",
+    "label": "positive",
+    "inputSha256": "bb6781664b970701799224cf7cd3aa6bed1e1990f1559cfca4a794880559c481",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0019",
+    "originalRef": "example_RbacControlWebhooks/clusterrole-passed-1.yaml",
+    "label": "negative",
+    "inputSha256": "6b996194a89940ca7dcfe76a2231d87c1b44c9ddaa52cdfb01c401130a4f8e91",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0020",
+    "originalRef": "example_RbacControlWebhooks/clusterrole-passed-2.yaml",
+    "label": "negative",
+    "inputSha256": "7c1d7d21644fd39c9bf8fb26c16b818ea8ac217a7f801e3f7d2cb6f513965ccf",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0021",
+    "originalRef": "example_RbacEscalateRoles/clusterrole-failed-1.yaml",
+    "label": "positive",
+    "inputSha256": "e8a5f4a78169f946b76cb5c12ce25721e9ae0ed93066d654a26a061247be4483",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0022",
+    "originalRef": "example_RbacEscalateRoles/clusterrole-passed-1.yaml",
+    "label": "negative",
+    "inputSha256": "4aa37fcab745052ebf5c04d3fe2d81d722f65e7300d79d50f62d857af94bf3e0",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0023",
+    "originalRef": "example_RbacEscalateRoles/role-passed-2.yaml",
+    "label": "negative",
+    "inputSha256": "2c95a2204d70ee53160c10b154adc52c36b514791ad1179f977c5177fe2de94a",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0024",
+    "originalRef": "example_ShareHost/cronjob-hostresources-FAILED.yaml",
+    "label": "positive",
+    "inputSha256": "f6460a763ac1af3bb704e8fbe4ca2fe485c7fad77d6d2e656dcb4e9e4070b12b",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0025",
+    "originalRef": "example_ShareHost/jenkinsDeployment-PASSED.yaml",
+    "label": "negative",
+    "inputSha256": "4f9df612a720299466f46f09a72e94b39e1a89b51ab479eac7e0222615711c2e",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0026",
+    "originalRef": "example_ShareHost/memcachedStatefulSet-PASSED.yaml",
+    "label": "negative",
+    "inputSha256": "c1683af8ec85fae1ae00bc3e48a9ed3c1503c660d4848a69e916be03b3cb4403",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0027",
+    "originalRef": "example_ShareHost/privilegedDaemonSet-FAILED.yaml",
+    "label": "positive",
+    "inputSha256": "32b03832a987e0a596c95ffe4822ed5b62b964d77a5a1a1afb01f212308f10f7",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0028",
+    "originalRef": "example_ShareHost/privilegedPod-FAILED.yaml",
+    "label": "positive",
+    "inputSha256": "8733305b521aa1d62731c72c4e45333f02861cdc7612348e51055448c59925d3",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0029",
+    "originalRef": "example_ShareHost/privilegedPod-PASS.yaml",
+    "label": "negative",
+    "inputSha256": "3b17a991f46bc85a9068b34c0ca9fda8edde4e2a199756019fb0ef564bd0e0c5",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0030",
+    "originalRef": "example_WildcardRoles/role-failed-1.yaml",
+    "label": "positive",
+    "inputSha256": "bf84d3213fd1ba52bf9e5883aa8527e401e8dd9999d23c04b8358bc637b161d0",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0031",
+    "originalRef": "example_WildcardRoles/role-failed-2.yaml",
+    "label": "positive",
+    "inputSha256": "8f9570fcb30401e78b3025de6a8ab4aa28d77b001f609d327100907d5a90a1c3",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0032",
+    "originalRef": "example_WildcardRoles/role-failed-3.yaml",
+    "label": "positive",
+    "inputSha256": "3cfe7e6ca37bd0eb4897bd07696864e5b20ee9565fb53d24c18e05683cada315",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0033",
+    "originalRef": "example_WildcardRoles/role-passed-1.yaml",
+    "label": "negative",
+    "inputSha256": "d688a8ed5f9f004a751a76b65ccc87d389a01e7cc8aa03da6b697e2c1876d801",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0034",
+    "originalRef": "example_WildcardRoles/role-passed-2.yaml",
+    "label": "negative",
+    "inputSha256": "556a7db22eade4fe90237d461dd05f95fabb423f84130ef90eb1e27a9d1b2fbc",
+    "scope": null,
+    "category": null
+  }
+]

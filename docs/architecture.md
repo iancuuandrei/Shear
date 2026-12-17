@@ -1,6 +1,19 @@
 # Architecture
 
-**Shear v1.0** is an embedded, zero-server **graph reasoning engine** built on **[Relate by Neo4j](https://relatedb.ai)** (`@relate/relate@1.5.0` native Rust C ABI + `@relate/relate-wasm@1.5.0` WebAssembly). It brings live read-only multi-cloud &amp; enterprise IdP polling, AWS SCP / Permission Boundary / GCP Deny guardrail intersection, BloodHound-grade attack paths, function-level call-graph CVE reachability, eBPF zero-downtime remediation, game-theoretic resilience quantification, bitemporal drift/Git attack-path bisection, and 1,000-cluster hierarchical federation into **one portable `.rl` file** and **one zero-upload Browser WebAssembly workbench**.
+Shear uses embedded [Relate](https://relatedb.ai) for infrastructure analysis and for a separate graph of [verified policy decisions](repair-review.md#relate-review-history). Repair review, proposal checks and receipt verification run locally with supplied files. In the standalone HTML one worker runs the policy engine. Recording a review starts a second worker that loads the embedded Relate WebAssembly module and repeats verification.
+
+### Review graph
+
+The [shared history API](../packages/core/src/engine/reviewHistory.ts) runs parameterized Cypher against native Relate or its in-memory WASM build. Only complete, independently replayed decisions enter this graph. The review store has its own format marker and never requires a live cluster. Indexed manifest digests, operation keys and edit keys allow reuse across revisions. An edit key includes its source digest so a positional edit cannot be reused across unrelated YAML inputs.
+
+```text
+(ShearReview)-[:USES_SOURCE|PRODUCES]->(ReviewManifest)
+(ShearReview)-[:DECIDES {intent}]->(ShearOperation)
+(ShearReview)-[:WEIGHS {cost, selected, frequency, breaks}]->(ShearEdit)
+(ShearEdit)-[:BLOCKS {reviewId}]->(ShearOperation)
+```
+
+Trace follows produced manifests into later inputs, or the reverse path into earlier candidates. The second traversal follows an edit to obligations it would remove on its own. Filtering by review ID keeps shared edits from mixing contracts. Comparison reads both sets of decisions and reports changed states, including additions and removals. [Native and WASM checks](performance.md) compare query answers as well as graph sizes.
 
 <p align="center">
   <picture>
@@ -13,12 +26,13 @@
 
 Every byte of `@shear/core` is strictly browser-WASM pure (`0` `node:*` or Node builtin imports across all non-test core TypeScript files, verified by CI contract tests). Both runtime surfaces execute the identical parsers, compilers, Cypher 25 query suite, and graph-math solvers over one compact `RelateDriver` interface:
 
-- **Native CLI, Live Collectors, Watch Daemon, SDK &amp; 29-Tool MCP Server (`packages/cli/`):** Links `@relate/relate@1.5.0` over koffi C ABI (`preferredChunkSize = 20000`), reads/writes durable single-file `.rl` stores, runs zero-dependency read-only API collectors (`k8s, aws, gcp, azure, github, okta`) with bounded concurrency &amp; Last-Known-Good (LKG) partial-failure caching, and manages an adaptive `UV_THREADPOOL_SIZE`-aware multi-connection MVCC pool (`openPool()`, `withParallelSimulatedCuts()`, `withSpeculativeTransaction()`) for concurrent rollback-only counterfactual queries with `0` disk writes and `0` write-write conflicts.
-- **Zero-Upload Browser Workbench (`packages/web/src/worker/relateWorker.ts`):** Runs `@relate/relate-wasm@1.5.0` (`preferredChunkSize = 5000`) inside a dedicated Web Worker with lossless `:ATTACK ↔ :CUT_EDGE` property preservation. Verified at **100.0% exact row-by-row parity (`0` diffs across all 9 scale tiers in `v3-wasm-parity.json`)**, scaling cleanly to `105,000` dual-layer nodes (`5.75 ms`, `347.8 MB` linear memory) and `1,000`-cluster (`10M`-asset) hierarchical federation (`1.35–1.70 ms`).
+- **Native CLI, Live Collectors, Watch Daemon, SDK &amp; 32-Tool MCP Server (`packages/cli/`):** Links `@relate/relate@1.5.0` over koffi C ABI (`preferredChunkSize = 20000`), reads/writes durable single-file `.rl` stores, runs zero-dependency read-only API collectors (`k8s, aws, gcp, azure, github, okta`) with bounded concurrency &amp; Last-Known-Good (LKG) partial-failure caching, and manages an adaptive `UV_THREADPOOL_SIZE`-aware multi-connection MVCC pool (`openPool()`, `withParallelSimulatedCuts()`, `withSpeculativeTransaction()`) for concurrent rollback-only counterfactual queries with `0` disk writes and `0` write-write conflicts.
+- **Zero-Upload Browser Workbench (`packages/web/src/worker/relateWorker.ts`):** Runs `@relate/relate-wasm@1.5.0` (`preferredChunkSize = 5000`) inside a dedicated Web Worker with lossless `:ATTACK ↔ :CUT_EDGE` property preservation. The [parity evidence](benchmark-evidence.md) lists the executed and skipped dimensions for each benchmark family.
+- **Policy engine** in `packages/core/src/engine/rbacRepair.ts` parses both YAML inputs, builds authorization obligations and independently checks rendered changes. `repairChoices.ts` solves the associated Boolean model for optimal multiplicity and conditional minima. The CLI module handles file I/O only. The browser worker, MCP server and CLI use the same public core methods. The Kustomize adapter independently re-renders changes in a temporary workspace.
 
 ## 2. Dual-Plane + Bitemporal unified graph schema
 
-To sustain sub-5 ms shortest-path traversals at `250,000+` nodes and `100+` historical commits/watch epochs without SBOM or temporal bloat contaminating live attack-path BFS, Shear enforces strict label segregation across three orthogonal planes inside one `.rl` store:
+To keep shortest-path traversals in the low milliseconds at `250,000+` nodes (archived BFS p50 1.95 ms on the 250k tier; see [performance validation](PERFORMANCE_VALIDATION.md)) and `100+` historical commits/watch epochs without SBOM or temporal bloat contaminating live attack-path BFS, Shear enforces strict label segregation across three orthogonal planes inside one `.rl` store:
 
 ### Plane A — Operational Attack Graph (`:Asset` + `:ATTACK` + `:CutSpec`)
 Every Plane-A vertex carries `:Asset` (indexed by `asset_id_idx`), a domain label, and structural fast-anchor labels (`:TierZero`, `:AttackEntry`, `:Portal`, `:ExposureGate`):

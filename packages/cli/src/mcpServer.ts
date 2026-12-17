@@ -12,6 +12,7 @@ import {
   buildHierarchicalSuperGraph,
   buildSeparationPartitionCertificate,
   buildTemporalLedger,
+  compareRbacChangeFromStrings,
   compileClusterGraph,
   compileMeshPolicies,
   compileMultiCloudGraph,
@@ -39,12 +40,14 @@ import {
   queryToxicReachableCves,
   RelateAttackAnalyzer,
   RelateSpeculativeBorrowChecker,
+  reviewRbacRepairFromStrings,
   runCostAwareMinimalCut,
   sequenceAnytimeRiskIntegral,
   simulateZeroDayVirtualPatch,
   solveFederatedMinimalCut,
   verifyCounterfactualAvailability,
   verifyPathWitness,
+  verifyRbacReviewFromStrings,
   verifySecurityCertificate,
   verifySeparationCertificate,
   type AuditReport,
@@ -54,6 +57,7 @@ import {
   type CompiledGraph,
   type GraphEdge,
   type GraphNode,
+  type RbacReview,
   type RegionSuperShard,
   type RelateDriver,
   type RemediationOptimalityCertificate,
@@ -2208,6 +2212,73 @@ export async function createShearMcpServer(
           verdict.valid &&
           Boolean(parsedBundle && typeof parsedBundle === 'object' && (parsedBundle as { patchedSource?: unknown }).patchedSource !== null);
         return jsonOk({ ...verdict, status: planStatus, hasCandidate });
+      } catch (err) {
+        return jsonErr(err instanceof Error ? err.message : String(err));
+      }
+    }
+  );
+
+  // Keep the original text, including whitespace and line endings, for CLI receipt digests.
+  const inlineRbac = {
+    yaml: z.string().min(1).describe('Exact original Kubernetes YAML text'),
+    contract: z.string().min(1).describe('Exact original contract JSON text, including whitespace'),
+  };
+  const reviewLimits = {
+    timeBudgetMs: z.number().int().safe().nonnegative().optional().describe('Time budget in milliseconds'),
+    maxStates: z.number().int().safe().nonnegative().optional().describe('Choice analysis state budget'),
+  };
+  server.tool(
+    'rbac_review',
+    'Review minimum-cost repairs, alternatives and conflicts for supplied RBAC only. Offline, in memory. A budget result is incomplete.',
+    { ...inlineRbac, ...reviewLimits },
+    async ({ yaml, contract, timeBudgetMs, maxStates }) => {
+      try {
+        const review = reviewRbacRepairFromStrings(yaml, contract, { timeBudgetMs, maxStates });
+        const planStatus = review.bundle.plan.status;
+        const incomplete = planStatus === 'budget' || review.choices.status === 'budget' || review.conflict?.minimal === false;
+        return jsonOk({
+          status: incomplete ? 'budget' : planStatus,
+          planStatus,
+          hasCandidate: review.bundle.patchedSource !== null,
+          review,
+        });
+      } catch (err) {
+        return jsonErr(err instanceof Error ? err.message : String(err));
+      }
+    }
+  );
+  server.tool(
+    'verify_rbac_review',
+    'Replay an inline RBAC review offline and optionally compare the primary candidate exactly. A valid infeasibility proof has no candidate.',
+    {
+      ...inlineRbac, ...reviewLimits,
+      review: z.union([z.string().min(1), z.record(z.unknown())]).describe('shear-rbac-review-v1 object or JSON text'),
+      candidateYaml: z.string().optional().describe('Exact primary candidate YAML text to check'),
+    },
+    async ({ yaml, contract, review, candidateYaml, timeBudgetMs, maxStates }) => {
+      try {
+        const report = (typeof review === 'string' ? JSON.parse(review) : review) as RbacReview;
+        const verdict = verifyRbacReviewFromStrings(yaml, contract, report, { timeBudgetMs, maxStates });
+        const candidateCompared = candidateYaml !== undefined && verdict.valid;
+        if (candidateCompared && candidateYaml !== report.bundle.patchedSource) {
+          verdict.valid = false;
+          verdict.errors.push('Candidate manifest differs from the verified bytes');
+        }
+        const status = verdict.valid ? report.bundle.plan.status : null;
+        const hasCandidate = verdict.valid && report.bundle.patchedSource !== null;
+        return jsonOk({ ...verdict, status, hasCandidate, candidateCompared, optimalCandidate: status === 'optimal' && hasCandidate });
+      } catch (err) {
+        return jsonErr(err instanceof Error ? err.message : String(err));
+      }
+    }
+  );
+  server.tool(
+    'compare_rbac_change',
+    'Compare supplied baseline and candidate RBAC against an inline contract offline. Reports access changes within supported scope only. No optimality or live cluster guarantee.',
+    { ...inlineRbac, candidateYaml: z.string().min(1).describe('Proposed Kubernetes YAML text') },
+    async ({ yaml, contract, candidateYaml }) => {
+      try {
+        return jsonOk(compareRbacChangeFromStrings(yaml, contract, candidateYaml));
       } catch (err) {
         return jsonErr(err instanceof Error ? err.message : String(err));
       }

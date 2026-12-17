@@ -1,0 +1,2 @@
+id,origin,inference,cases,caseManifestSha256,source,revision,labelSource,selection,snapshotSha256
+"F7a-mesh-l7","internal","descriptive",24,"feb1c2bc57de6583ff8684c44d2d79c02623d9e5881314d5cadb42d7aefac86a","packages/core/src/benchmarks/v3Datasets.ts (generateF7MeshEbpfScenarios.meshL7Cases)","local-working-tree","Authored Istio/Cilium L7 policy exposure ground truth (12 pos, 12 neg)","All 24 L7 mesh scenarios","065c6e4d8bf54d92485d37d7e1126d73e1bbc276de95f8e0700a6c2acdd979e1"
