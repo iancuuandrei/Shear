@@ -1,0 +1,46 @@
+{
+  "shear-path": {
+    "totalMs": 688.1939000000001,
+    "mode": "in-process-per-case"
+  },
+  "shear-edge": {
+    "totalMs": 688.1939000000001,
+    "mode": "in-process-per-case"
+  },
+  "trivy-default-hc": {
+    "batchMs": 4850.6459,
+    "exitCode": 0
+  },
+  "trivy-security": {
+    "batchMs": 4850.6459,
+    "exitCode": 0
+  },
+  "kubescape-default-hc": {
+    "batchMs": 9354.3655,
+    "exitCode": 0
+  },
+  "kubescape-security": {
+    "batchMs": 9354.3655,
+    "exitCode": 0
+  },
+  "kube-linter-default": {
+    "batchMs": 142.11210000000028,
+    "exitCode": 1
+  },
+  "kube-linter-security": {
+    "batchMs": 124.69959999999992,
+    "exitCode": 1
+  },
+  "polaris-default-danger": {
+    "batchMs": 927.0478999999978,
+    "totalPerCaseMs": 12001.2436
+  },
+  "polaris-security": {
+    "batchMs": 235.7042999999976,
+    "totalPerCaseMs": 10092.593299999997
+  },
+  "grype": {
+    "batchMs": null,
+    "note": "Capability gap: K8s YAML unsupported"
+  }
+}

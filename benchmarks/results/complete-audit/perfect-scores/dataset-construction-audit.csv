@@ -1,0 +1,8 @@
+dataset,n,positives,negatives,exactDistinctInputs,effectiveDistinctAt095,nearDuplicatePairsAt090,sameLabelNearDuplicatesAt090,crossLabelMinimalPairsAt090,caseIdsSpellingLabel,casesWhoseInputsContainLabelWords,perfectSingleTokenSeparators,labelSpellingSeparators,bestSingleTokenAccuracy,bestSingleToken,bestSingleTokenRule
+S11 graph accuracy (30),30,22,8,30,30,0,0,0,8,3,0,0,0.8,prod,present=>negative
+S15/F3b CI/CD cross-plane (20),20,10,10,20,20,0,0,0,20,3,0,0,0.75,write,present=>positive
+S18/F4b multi-cloud pivots (24),24,16,8,24,24,0,0,0,8,4,0,0,0.75,roles/logging.logwriter,present=>negative
+S19/F6a call graph (40),40,20,20,40,40,0,0,0,40,40,0,0,0.625,/healthz,present=>negative
+S20/F7a mesh L7 (24),24,12,12,24,24,0,0,0,24,24,13,0,1,rbac.authorization.k8s.io/v1,present=>positive
+S23/F9 IdP guardrails (24),24,12,12,24,24,0,0,0,24,5,0,0,0.6667,active,present=>positive
+S01 BadPods (128),128,112,16,128,128,0,0,0,0,128,0,0,0.8906,nothing-allowed-pod,present=>negative

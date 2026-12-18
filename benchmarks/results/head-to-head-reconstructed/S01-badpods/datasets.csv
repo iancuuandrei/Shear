@@ -1,0 +1,2 @@
+id,origin,inference,cases,caseManifestSha256,source,revision,labelSource,selection,snapshotSha256
+"S01-badpods","external","descriptive",128,"05f350bd9ea1b50115f847e43eb3e42db25cc0b50a7ded8c655ed16d4d848127","BishopFox/badpods (benchmarks/corpora/bishopfox-badpods)","pinned-in-SOURCES.json","Upstream directory category (nothing-allowed=negative, 7 attack categories=positive)","All 128 YAML manifests without exclusion","859101fed15140ab87cbb39abe7c537d97804ed9b55eeb39a72ac3b83d0025b5"

@@ -275,7 +275,7 @@ export const Relate: React.FC = () => {
           <div style={{ display: 'flex', gap: 14 }}>
             {[
               ['Terminal and CI', 'shear-cli'],
-              ['Coding agents', 'MCP, 29 tools'],
+              ['Coding agents', 'MCP, 32 tools'],
               ['Browser tab', 'WebAssembly'],
             ].map(([a, b], i) => (
               <div key={a} style={{ flex: 1, background: C.surface, borderRadius: 10, padding: '14px 18px', opacity: p(f, A + 8 + i * 6, 18) }}>

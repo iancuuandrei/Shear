@@ -1,0 +1,130 @@
+[
+  {
+    "caseId": "case-0001",
+    "originalRef": "SYS_ADMIN_capability.yaml#good[0]",
+    "label": "negative",
+    "inputSha256": "3b4d82d7c4727918cbb8455ccf38a98f4ea6bdc599e81fc022ce4e4513492fe7",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0002",
+    "originalRef": "SYS_ADMIN_capability.yaml#bad[0]",
+    "label": "positive",
+    "inputSha256": "00f4f1b6c6534eb1a031a84f2262b0ae0cd081534b6de13c65c3317e2870c7b3",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0003",
+    "originalRef": "host_ipc.yaml#good[0]",
+    "label": "negative",
+    "inputSha256": "64d0b631360d31c8fdcad9d7d786916557f68007723d2edc919cb0fa4230cb09",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0004",
+    "originalRef": "host_ipc.yaml#bad[0]",
+    "label": "positive",
+    "inputSha256": "07c48c168510038d83b566832cdffd4a08ab35f7e4accb768cbaa4115d1cb75b",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0005",
+    "originalRef": "host_network.yaml#good[0]",
+    "label": "negative",
+    "inputSha256": "b5189edf297f54e375613ad2e6745170349ad35305008d831b110542b5094760",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0006",
+    "originalRef": "host_network.yaml#bad[0]",
+    "label": "positive",
+    "inputSha256": "e1199ce9d0e661975c09fdb9e7abcf3777a44b129c0f979df3e92d3fc1896389",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0007",
+    "originalRef": "host_pid.yaml#good[0]",
+    "label": "negative",
+    "inputSha256": "f0dcfdd53081a4b3e0cbba2b9290c6113ef029917c9de8bdd43cba6152384bb8",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0008",
+    "originalRef": "host_pid.yaml#bad[0]",
+    "label": "positive",
+    "inputSha256": "ed334faa00978478e23b059d871ce61c70a626a306f29c0e239c3668d72f429b",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0009",
+    "originalRef": "hostpath_volumes_mounted.yaml#good[0]",
+    "label": "negative",
+    "inputSha256": "f48a534085fcdae9c82917bdcc42dee1cd16e5f6238d981a13b76ba49e5b77e8",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0010",
+    "originalRef": "hostpath_volumes_mounted.yaml#bad[0]",
+    "label": "positive",
+    "inputSha256": "1f99e9e036b145cf1afe624e438ef66c8401c28af2e8e521662bebaef879e341",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0011",
+    "originalRef": "mounts_docker_socket.yaml#good[0]",
+    "label": "negative",
+    "inputSha256": "951ef521b9b238132818d629e8e2d96491427ca79607d1f51c3ea2a8484f2b51",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0012",
+    "originalRef": "mounts_docker_socket.yaml#bad[0]",
+    "label": "positive",
+    "inputSha256": "f73086bc8dbd95fdf7051cf93dd2617d1a284d867141036d2c6fc5de6ff0bed7",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0013",
+    "originalRef": "privileged.yaml#good[0]",
+    "label": "negative",
+    "inputSha256": "fac0a1df1963b6e137a13a852c3022a1a797eccb090fcc99b09c755b03c9407b",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0014",
+    "originalRef": "privileged.yaml#bad[0]",
+    "label": "positive",
+    "inputSha256": "98eca5b2c24a5ad720a116500a58786ac6e5d83880cc8828232b44915f85792c",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0015",
+    "originalRef": "specific_capabilities_added.yaml#good[0]",
+    "label": "negative",
+    "inputSha256": "d3741c4f2b391ae51afb90a9c78011cf3103399cdd475653edc0d1c92f4af973",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0016",
+    "originalRef": "specific_capabilities_added.yaml#bad[0]",
+    "label": "positive",
+    "inputSha256": "9d46cb130847d984a99f5bacdee13154606c5b04e30131b52d2c7e5eb9cbb2fa",
+    "scope": null,
+    "category": null
+  }
+]

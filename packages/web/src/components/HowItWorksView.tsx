@@ -279,13 +279,13 @@ export const HowItWorksView: React.FC<HowItWorksViewProps> = ({
       num: '4',
       label: 'Test fixes safely',
       short: 'Rollback what-if cuts catch detours',
-      metric: `${baselineAudit?.minimalCutPlan.length ?? 0} cuts`,
+      metric: `${baselineAudit?.minimalCutPlan.length ?? '—'} cuts`,
     },
     {
       id: 'verify',
       num: '5',
       label: 'Verify the proof',
-      short: 'Independent linear-time check',
+      short: 'Independent certificate check',
       metric: `${kernelExperiment.verifyMs} ms`,
     },
   ];
@@ -295,12 +295,12 @@ export const HowItWorksView: React.FC<HowItWorksViewProps> = ({
   return (
     <div className="page">
       <div className="page-inner wide">
-        <h1 className="page-title">How Shear turns raw configs into proven fixes</h1>
+        <h1 className="page-title">How Shear tests changes to your configuration</h1>
         <p className="page-lede">
-          Traditional scanners inspect one file or package at a time and dump hundreds of disconnected alerts. Shear
-          connects Kubernetes, cloud IAM, identity providers, CI/CD, and application code into a single embedded{' '}
-          <strong>Relate by Neo4j</strong> graph, simulates every fix in a rollback transaction, and proves no attack
-          path remains. Everything runs locally in this browser tab via WebAssembly.
+          Shear connects Kubernetes, cloud IAM, identity providers, CI/CD, and application code into a single embedded{' '}
+          <strong>Relate by Neo4j</strong> graph. The greedy planner simulates changes locally and reports remaining paths.
+          For Kubernetes RBAC, <a href="#/repair" style={{ textDecoration: 'underline' }}>protected repair</a> checks
+          a candidate against your JSON contract and lets you replay its proof without deploying anything.
         </p>
 
         {/* Section 1: Interactive 5-Step Pipeline Wired Live to Current Cluster */}
@@ -433,7 +433,7 @@ export const HowItWorksView: React.FC<HowItWorksViewProps> = ({
                   <p>
                     Counting how many paths touch a resource is misleading because attackers route around partial fixes.
                     Shear removes each candidate fix inside a rollback-only Relate transaction, re-runs reachability, and
-                    measures the true drop in exposure before recommending a minimal plan.
+                    measures the modeled change in exposure before choosing the next step.
                   </p>
                   <div style={{ marginTop: 12 }}>
                     <button type="button" className="btn btn-sm" onClick={onJumpToGraphDetour}>
@@ -445,15 +445,15 @@ export const HowItWorksView: React.FC<HowItWorksViewProps> = ({
                 <div className="how-metrics-list">
                   <div className="how-metric-row">
                     <span>Baseline attack paths</span>
-                    <strong className="mono">{baselineAudit?.summary.totalAttackPaths ?? 0}</strong>
+                    <strong className="mono">{baselineAudit?.summary.totalAttackPaths ?? '—'}</strong>
                   </div>
                   <div className="how-metric-row">
-                    <span>Minimum fixes to reach 0%</span>
-                    <strong className="mono ok-text">{baselineAudit?.minimalCutPlan.length ?? 0}</strong>
+                    <span>Greedy plan steps</span>
+                    <strong className="mono ok-text">{baselineAudit?.minimalCutPlan.length ?? '—'}</strong>
                   </div>
                   <div className="how-metric-row">
                     <span>Relate query time (this tab)</span>
-                    <strong className="mono">{(audit?.totalRelateMs ?? 0).toFixed(2)} ms</strong>
+                    <strong className="mono">{audit ? `${audit.totalRelateMs.toFixed(2)} ms` : '—'}</strong>
                   </div>
                   <div className="how-metric-row">
                     <span>Disk writes during simulation</span>
@@ -466,11 +466,10 @@ export const HowItWorksView: React.FC<HowItWorksViewProps> = ({
             {activeStep === 'verify' && (
               <div className="how-detail-grid">
                 <div>
-                  <h3>Independent linear-time verification kernel</h3>
+                  <h3>Independent certificate verification kernel</h3>
                   <p>
-                    A standalone verifier with zero imports from the solver re-checks the cut plan in O(|V| + |E|) time.
-                    It binds every certificate to the exact graph digest, costs, exclusions, and proof partition so a
-                    forged or stale certificate cannot pass.
+                    A standalone verifier checks the plan against the supplied graph, costs and exclusions.
+                    A valid certificate only establishes optimality when its proof supports the claimed cost.
                   </p>
                 </div>
                 <div className="how-metrics-list">
@@ -479,15 +478,15 @@ export const HowItWorksView: React.FC<HowItWorksViewProps> = ({
                     <strong className="mono ok-text">0</strong>
                   </div>
                   <div className="how-metric-row">
-                    <span>Optimal plan solved (acme-prod)</span>
+                    <span>Candidate plan ({kernelExperiment.clusterName})</span>
                     <strong className="mono">
                       {kernelExperiment.cutCount} cuts (cost {kernelExperiment.totalCost})
                     </strong>
                   </div>
                   <div className="how-metric-row">
-                    <span>Certificate lower bound = cost</span>
+                    <span>Lower bound / candidate cost</span>
                     <strong className="mono ok-text">
-                      {kernelExperiment.lowerBound} = {kernelExperiment.totalCost}
+                      {kernelExperiment.lowerBound} / {kernelExperiment.totalCost}
                     </strong>
                   </div>
                   <div className="how-metric-row">
@@ -678,7 +677,7 @@ export const HowItWorksView: React.FC<HowItWorksViewProps> = ({
                   </div>
                   <p className="muted" style={{ marginTop: 10 }}>
                     Shear immediately pairs the automount fix with removing the legacy secret mount and recommends the 4
-                    exact cuts that drop exposure from 71.4% to 0.0%.
+                    greedy steps that reduce modeled exposure from 71.4% to 0.0% in this fixture.
                   </p>
                 </div>
                 <div className="compare-box muted-box">
@@ -704,7 +703,7 @@ export const HowItWorksView: React.FC<HowItWorksViewProps> = ({
               <div className="how-lab-controls">
                 <h3>Try forging a remediation certificate</h3>
                 <p className="muted">
-                  Shear solves the global minimum-cost fix set on <span className="mono">{kernelExperiment.clusterName}</span>{' '}
+                  Shear searches for a minimum-cost plan on <span className="mono">{kernelExperiment.clusterName}</span>{' '}
                   using Branch-and-Cut, then hands the certificate to an isolated verification kernel with zero solver
                   imports.
                 </p>
@@ -725,14 +724,14 @@ export const HowItWorksView: React.FC<HowItWorksViewProps> = ({
                 <div className="compare-box">
                   <div className="compare-box-head">
                     <strong>Standalone verification kernel</strong>
-                    <span className="timing">Verified in {kernelExperiment.verifyMs} ms</span>
+                    <span className="timing">Checked in {kernelExperiment.verifyMs} ms</span>
                   </div>
                   <div className={`verdict-line ${kernelExperiment.valid ? 'ok-text' : 'bad-text'}`}>
                     {kernelExperiment.valid ? <ShieldCheck size={18} /> : <ShieldAlert size={18} />}
                     <span>
                       {kernelExperiment.valid
-                        ? `Valid proof (${kernelExperiment.verdict}): lower bound ${kernelExperiment.lowerBound} = cost ${kernelExperiment.totalCost}`
-                        : `Tampered certificate rejected (${kernelExperiment.verdict})`}
+                        ? `Valid proof (${kernelExperiment.verdict}): lower bound ${kernelExperiment.lowerBound}, cost ${kernelExperiment.totalCost}`
+                        : `Certificate rejected (${kernelExperiment.verdict})`}
                     </span>
                   </div>
                   {kernelExperiment.errors.length > 0 ? (
@@ -747,7 +746,7 @@ export const HowItWorksView: React.FC<HowItWorksViewProps> = ({
                       </div>
                       <div className="how-metric-row">
                         <span>Proven globally optimal</span>
-                        <strong className="mono ok-text">{kernelExperiment.provenOptimal ? 'Yes' : 'Bound'}</strong>
+                        <strong className="mono ok-text">{kernelExperiment.valid && kernelExperiment.provenOptimal ? 'Yes' : 'Unconfirmed'}</strong>
                       </div>
                       <div className="how-metric-row">
                         <span>Verified fixes</span>

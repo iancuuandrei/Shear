@@ -1,0 +1,54 @@
+{
+  "versions": {
+    "apiserver": "Kubernetes v1.32.0",
+    "etcd": "etcd Version: 3.5.16"
+  },
+  "etcdSha256": "be73ad9e8fd3f2067f7528257ddb239ce9455c9e85a3c518181df12121d6b505",
+  "kube-apiserverSha256": "6a7a8d3ad88a85f6a52dd36a0a3f927826e65238b0ca84d02680657269964c91",
+  "result": [
+    {
+      "stage": "single-before",
+      "scope": "supplied-kubernetes-rbac",
+      "queries": 51,
+      "allowed": 9,
+      "denied": 42,
+      "mismatches": 0
+    },
+    {
+      "stage": "single-after",
+      "scope": "supplied-kubernetes-rbac",
+      "queries": 51,
+      "allowed": 8,
+      "denied": 43,
+      "mismatches": 0,
+      "legacyStatus": "infeasible",
+      "splitStatus": "optimal",
+      "splitCost": 1,
+      "receiptsVerified": 2,
+      "required": 8,
+      "forbidden": 1
+    },
+    {
+      "stage": "diagonal-before",
+      "scope": "supplied-kubernetes-rbac",
+      "queries": 51,
+      "allowed": 9,
+      "denied": 42,
+      "mismatches": 0
+    },
+    {
+      "stage": "diagonal-after",
+      "scope": "supplied-kubernetes-rbac",
+      "queries": 51,
+      "allowed": 7,
+      "denied": 44,
+      "mismatches": 0,
+      "legacyStatus": "infeasible",
+      "splitStatus": "optimal",
+      "splitCost": 2,
+      "receiptsVerified": 2,
+      "required": 7,
+      "forbidden": 2
+    }
+  ]
+}

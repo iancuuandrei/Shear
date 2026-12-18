@@ -1,0 +1,54 @@
+{
+  "generatedAt": "2026-12-17T23:36:59.887Z",
+  "results": [
+    {
+      "suite": "S20/F7a",
+      "cases": 24,
+      "casesWithRenamedIdentifiers": 24,
+      "outputInvariant": 24,
+      "differing": []
+    },
+    {
+      "suite": "S19/F6a",
+      "cases": 40,
+      "casesWithRenamedIdentifiers": 40,
+      "outputInvariant": 40,
+      "differing": []
+    },
+    {
+      "suite": "S19/F6a (attested inventory)",
+      "cases": 40,
+      "casesWithRenamedIdentifiers": 40,
+      "outputInvariant": 40,
+      "differing": []
+    },
+    {
+      "suite": "S18/F4b",
+      "cases": 24,
+      "casesWithRenamedIdentifiers": 2,
+      "outputInvariant": 24,
+      "differing": []
+    },
+    {
+      "suite": "S15/F3b",
+      "cases": 20,
+      "casesWithRenamedIdentifiers": 3,
+      "outputInvariant": 20,
+      "differing": []
+    },
+    {
+      "suite": "S23/F9",
+      "cases": 24,
+      "casesWithRenamedIdentifiers": 0,
+      "outputInvariant": 24,
+      "differing": []
+    },
+    {
+      "suite": "S11",
+      "cases": 30,
+      "casesWithRenamedIdentifiers": 2,
+      "outputInvariant": 30,
+      "differing": []
+    }
+  ]
+}

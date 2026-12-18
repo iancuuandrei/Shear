@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "scope": "supplied-kubernetes-rbac",
+  "editCosts": { "remove-rule-cell": 1 },
+  "forbidden": [
+    {
+      "serviceAccount": { "namespace": "operations", "name": "release-bot" },
+      "namespace": "payments", "apiGroup": "", "resource": "configmaps",
+      "verb": "update", "name": "release-info"
+    }
+  ],
+  "required": [
+    {
+      "serviceAccount": { "namespace": "operations", "name": "release-bot" },
+      "namespace": "payments", "apiGroup": "", "resource": "configmaps",
+      "verb": "get", "name": "release-info"
+    },
+    {
+      "serviceAccount": { "namespace": "operations", "name": "release-bot" },
+      "namespace": "payments", "apiGroup": "", "resource": "services",
+      "verb": "get", "name": "release-info"
+    },
+    {
+      "serviceAccount": { "namespace": "operations", "name": "release-bot" },
+      "namespace": "payments", "apiGroup": "", "resource": "services",
+      "verb": "update", "name": "release-info"
+    }
+  ]
+}

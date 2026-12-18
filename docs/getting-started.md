@@ -1,6 +1,6 @@
 # Getting started with Shear
 
-Go from zero to live multi-cloud & enterprise IdP collection, continuous drift monitoring, 7-layer call-graph CVE reachability, zero-downtime eBPF remediation, and sub-5 ms admission checks in under 60 seconds — with zero database servers, zero cluster agents, and zero SaaS egress.
+Go from zero to live multi-cloud & enterprise IdP collection, continuous drift monitoring, 7-layer call-graph CVE reachability, zero-downtime eBPF remediation, and speculative admission checks (about 1–2 ms in process, about 0.5 s as a cold CLI command) in under 60 seconds — with zero database servers, zero cluster agents, and zero SaaS egress.
 
 ## Prerequisites
 
@@ -109,7 +109,9 @@ node packages/cli/dist/index.js zero-day stores/acme-prod-eks.rl \
 
 ---
 
-## 5. Sub-5 ms Admission Borrow-Checker & PR Diff Gates
+## 5. Speculative Admission Checks & PR Diff Gates
+
+The speculative check itself takes about 1–2 ms in process; the CLI command below includes Node start-up (about 0.5 s). See [performance validation](PERFORMANCE_VALIDATION.md).
 
 ```bash
 # Speculative MVCC Admission Borrow-Checker (exits 0 on ALLOW, 2 on REJECT, 0 disk writes)

@@ -1,24 +1,24 @@
 <div align="center">
 
-<img src="docs/assets/deck/01-cover.png" alt="Shear: every path to takeover, closed with the fewest changes. iancuuandrei.github.io/Shear and npx -y shear-cli mcp. Built on Relate by Neo4j." width="100%">
+# Shear
 
-<br>
+**Verified attack-path analysis and minimum-cost repair for Kubernetes and cloud identity, computed locally on an embedded Relate graph.**
 
-**[Try it in your browser](https://iancuuandrei.github.io/Shear/)** &ensp;·&ensp;
-**[Guided demo](https://iancuuandrei.github.io/Shear/?demo=1)** &ensp;·&ensp;
-**[Run it in 2 minutes](#run-it-in-2-minutes)** &ensp;·&ensp;
-**[Use it from your agent](#use-it-from-your-coding-agent)** &ensp;·&ensp;
-**[How it uses Relate](#how-it-uses-relate)**
+[Try it in your browser](https://iancuuandrei.github.io/Shear/) · [Guided demo](https://iancuuandrei.github.io/Shear/?demo=1) · [Run it in 2 minutes](#run-it-in-2-minutes) · [Benchmarks](docs/benchmarks.md) · [How it uses Relate](#architecture-one-relate-graph-everywhere)
 
 </div>
 
-# Shear
+Security findings in infrastructure are rarely single misconfigurations. A public pod that can exec into a CI pod, whose service account can edit RBAC, which can grant cluster-admin: each link looks harmless in its own file. Shear compiles Kubernetes, cloud IAM, identity providers, CI/CD and mesh policy into one attack graph, finds every route to your crown jewels, and computes the smallest set of changes that closes them.
 
-**Shear finds every path an attacker can take from the internet to full control of your Kubernetes cluster and cloud account, then hands you the fewest changes that close all of them. It runs on one Relate file, in your terminal, your browser, your CI and your coding agent.**
+Every remediation comes with a certificate that an independent verifier can replay.
 
-Your scanner tells you about 118 problems. An attacker needs one path. Shear shows you that path, and the 4 changes that end it.
+Three things set it apart:
 
-<img src="docs/assets/deck/02-noise.png" alt="Scanners bury you in warnings: Trivy 2,681, Grype 10,745 on 45 real container images. Shear keeps the 1 an attacker can actually reach." width="100%">
+- **Mathematically verified.** The graph algorithms behind every answer — dominators, min-cut, certified optimal cuts, security margins, remediation sequencing — agree with independently written reference implementations on 11,471 generated instances, including every one of the 4,096 four-vertex digraphs. The minimum-cost RBAC repair matches exhaustive enumeration of 228,220 edit subsets, and its authorization decisions match a real Kubernetes API server on 1,608 checks.
+- **Precise.** On 253 distinct third-party Kubernetes manifests, Shear has the highest precision of the nine configurations compared (98.3%, 3 false positives). Its accuracy matches Trivy's security profile (TOST-equivalent within ±5 points), and it is significantly ahead of Kubescape (+15.0 pp after multiple-comparison correction).
+- **Embedded and local-first.** The whole analysis runs on Relate by Neo4j, as a single portable `.rl` file natively or as WebAssembly in a browser tab. There is no server, no API key and no upload. Native and browser runtimes return identical results: 160/160 random-graph result sets and 22/22 applicable product-tier checks.
+
+<img src="docs/assets/deck/09-try.png" alt="Try it now, nothing to install: the live site audits a sample cluster in the browser, and npx -y shear-cli summary prints the same verdict in a terminal." width="100%">
 
 ---
 
@@ -26,11 +26,9 @@ Your scanner tells you about 118 problems. An attacker needs one path. Shear sho
 
 No build, no database server, no API keys. Node.js 20+ is all you need.
 
-<img src="docs/assets/deck/09-try.png" alt="Try it now, nothing to install: the live site audits a sample cluster in the browser, and npx -y shear-cli summary prints the same verdict in a terminal." width="100%">
+**In the browser:** open **[iancuuandrei.github.io/Shear](https://iancuuandrei.github.io/Shear/)**. Relate runs as WebAssembly in the tab, audits a sample cluster in under a second, and accepts your own Kubernetes, Terraform or IAM files. Nothing leaves the tab.
 
-**In the browser:** open **[iancuuandrei.github.io/Shear](https://iancuuandrei.github.io/Shear/)**. Relate runs as WebAssembly in the tab, audits a sample cluster in under a second, and lets you drop your own Kubernetes, Terraform or IAM files. Nothing is uploaded.
-
-**In a terminal**, against the Relate store committed in this repo:
+**In a terminal**, against a Relate store committed in this repository:
 
 ```bash
 git clone https://github.com/iancuuandrei/Shear.git && cd Shear
@@ -51,17 +49,13 @@ npx -y shear-cli cypher stores/acme-prod-eks.rl "MATCH (tz:TierZero) MATCH p = A
 npx -y shear-cli diff examples/pr-diff/base.yaml examples/pr-diff/head-risky-pr.yaml --fail-on-new
 ```
 
----
+## Why paths, not findings
 
-## Use case
-
-Cloud breaches are chains of small permissions. A public pod can exec into a CI pod. The CI service account is bound to a role that can edit RBAC. That role grants cluster-admin. Each link looks harmless in its own file. Together they hand over the cluster, and through IRSA, the AWS account.
-
-Here is one of the 17 chains in the committed sample cluster, `stores/acme-prod-eks.rl`:
+Here is one of the 17 chains in the committed sample cluster:
 
 <img src="docs/assets/deck/03-path.png" alt="7 steps from the internet to full control of the cluster: Internet, edge-gateway, edge-gateway-sa, pod-diagnostics-exec, release-deployer, release-deployer-sa, release-rbac-operator, cluster-admin." width="100%">
 
-Most teams fix the first thing they see: stop mounting the service-account token on the internet-facing pod. Shear proves that changes nothing. Every path survives through a legacy token Secret, and 5 detours appear:
+Most teams fix the first thing they see: stop mounting the service-account token on the internet-facing pod. Shear shows that this closes nothing. Every path survives through a legacy token Secret, and 5 detours appear:
 
 <img src="docs/assets/deck/05-obvious-fix.png" alt="The obvious fix closes nothing: with the token mount switched off, the attacker takes a detour through an old key. Still 17 routes." width="100%">
 
@@ -69,58 +63,113 @@ The real fix is 4 changes, three of them nowhere near the internet:
 
 <img src="docs/assets/deck/06-four-changes.png" alt="Shear finds the 4 changes that close every route, each with its file and line. Exposure goes from 71.4% to 0%." width="100%">
 
-### What Shear does
+---
 
-<img src="docs/assets/deck/04-three-things.png" alt="Shear does three things: finds every path to takeover, gives you the fewest changes that close them, stops new paths before they merge." width="100%">
+## Key capabilities
 
-1. **Finds every path to takeover.** Kubernetes RBAC, workloads, secrets and nodes, plus AWS, GCP and Azure IAM, joined into one attack graph. Shear walks it from every entry point to five crown jewels: `cluster-admin`, `node-root`, `cloud-admin`, `cluster-secrets` and `cloud-data`.
-2. **Gives you the fewest changes that close them all, with zero downtime.** A minimum cut over the graph, every step verified by replaying it inside a Relate transaction and rolling back. Detours are caught before you ship the fix, and with live traffic data Shear picks cuts that no real request depends on. Output is a dry-run script, YAML, SARIF or Markdown, each change pointing at its file and line.
-3. **Stops new paths before they merge.** `shear diff --fail-on-new` fails the pull request that opens a new route to Tier Zero. The same check runs inside Claude Code, Cursor and Codex through 29 MCP tools, so an agent can ask "is this manifest safe to commit?" before it writes the commit.
+| Capability | What it does |
+|---|---|
+| **Attack-path compilation** | Kubernetes RBAC and workloads, AWS/GCP/Azure IAM and Terraform, Okta and Entra ID with AWS SCPs, permission boundaries and GCP deny policies, GitHub Actions and GitOps, Istio and Cilium. Everything goes into one graph with 112 attack techniques across 13 layers. |
+| **Minimum-cost remediation** | Graph cuts that close every route. A certifying optimiser proves optimality or reports infeasibility and the best achievable residual. |
+| **Protected RBAC repair** | Owners declare the operations that must keep working; Shear finds the cheapest edit set that removes the unwanted access while preserving them, and emits a [replayable receipt](docs/repair-review.md). |
+| **Certificates** | Remediation and security certificates bind the input bytes and the claimed result. Independent verifiers re-check them and reject tampered graphs, dropped cuts and understated costs. |
+| **Explicit uncertainty** | When evidence is missing (unobserved traffic, unattested source inventory), Shear answers `UNVERIFIED` instead of guessing. It never counts an abstention as a pass. |
+| **PR gate and history** | `diff --fail-on-new` blocks a change that opens a new path. `bisect` finds the commit that introduced an exposure. |
+| **Agent-native** | A 32-tool MCP server for Claude Code, Codex and Cursor. |
 
-<img src="docs/assets/deck/08-gate.png" alt="PR #412 adds pods/exec for quick debugging: shear diff blocks it with 2 new paths to cluster-admin, exposure 50% to 100%. A coding agent asks if the manifest is safe to commit and gets the same answer over MCP." width="100%">
+<details>
+<summary><b>Protected RBAC repair, end to end</b></summary>
 
-### Who it is for
+A release bot can read and update both ConfigMaps and Services. The team wants to remove only ConfigMap updates. Dropping the whole verb also loses Service updates, and dropping the resource loses reads. [Splitting one rule](examples/rbac-split/access.yaml) preserves the three permissions in the [contract](examples/rbac-split/contract.json).
 
-Platform and security engineers who run Kubernetes on a cloud provider, and the coding agents that now write their YAML and Terraform. Wiz and BloodHound Enterprise answer this question as SaaS products that need your infrastructure metadata. Trivy, Kubescape and KubeLinter run locally but check one file at a time. Shear does the graph locally, on one file you can commit.
+```sh
+npm ci && npm run build
+node packages/cli/dist/index.js rbac-review examples/rbac-split/access.yaml examples/rbac-split/contract.json --out review.json --patched-out candidate.yaml
+node packages/cli/dist/index.js verify-rbac-review examples/rbac-split/access.yaml examples/rbac-split/contract.json review.json candidate.yaml --require-optimal
+node packages/cli/dist/index.js compare-rbac-change examples/rbac-split/access.yaml examples/rbac-split/contract.json candidate.yaml
+```
+
+The receipt binds the input bytes and the eligible edit set, and verification replays it. `npm run offline --workspace=@shear/web` builds a single-file browser reviewer (`packages/web/dist/Shear-repair.html`) that runs without Node, network or cluster. See [the review guide](docs/repair-review.md).
+
+</details>
 
 ---
 
-## How it uses Relate
+## Verified benchmark highlights
 
-Attack paths are a graph problem. A breach is a walk across relationships between things that live in different files and different systems. Relate makes that graph cheap enough to build on every commit, small enough to commit to git, and private enough to run in a browser tab.
+All figures are recomputed from preserved case-level observations by an independent scorer. Every number below is bound to its source artifact by an automated test ([`headline-claims.json`](benchmarks/results/complete-audit/headline-claims.json)). The full methodology, sensitivity analyses and limitations are in **[docs/benchmarks.md](docs/benchmarks.md)**.
 
-<img src="docs/assets/deck/07-relate.png" alt="All of it runs on one 156 KB Relate file: one Cypher query finds all 17 paths, each fix is tested in a transaction and rolled back, and the same file runs in a terminal, in CI, in a coding agent over MCP and in a browser tab." width="100%">
+### Classification on third-party Kubernetes manifests
 
-- **Mode:** **single file** (`.rl`, via `@relate/relate@1.5.0`) for the CLI, CI, the watch daemon and the MCP server, **plus in memory** (`@relate/relate-wasm@1.5.0` in a Web Worker) for the browser.
-- **Why this mode:**
-  - **A cluster's attack graph becomes an artifact.** One `.rl` file (108 to 156 KB per cluster) can be committed next to the manifests, passed between CI jobs, attached to a pull request, or handed to a coding agent over MCP. The [5 stores in this repo](#where-the-data-lives) are exactly that.
-  - **Private config never leaves the machine.** In the browser the same engine and the same Cypher queries run in memory inside the tab, within 0.88x to 2.41x of native speed, with 0 result differences across 9 scale tiers.
-- **What the graph models:**
-  - **Assets** (`:Asset` with `:EntryPoint`, `:Workload`, `:Principal`, `:Role`, `:Secret`, `:Node`, `:CloudRole`, `:DataAsset` and more), up to five `:TierZero` crown jewels, joined by one `:ATTACK` relationship type that carries the technique, its MITRE ID and the source file and line. 112 attack techniques across 13 layers.
-  - **Fixes** as `:CutSpec` nodes linked to the edges they remove, so one cut can close many paths at once.
-  - **Software supply chain** on a separate plane (`:Image`, `:Package`, `:CVE`, `:CodeSymbol` joined by `:CALLS` and `:CALLS_VULN_API`), so 10,745 CVE matches never slow down path search.
-  - **History** as `:Commit` nodes and retired `:ATTACK_HIST` edges, so Shear can bisect to the exact commit that opened a path.
+**Corpus:** 253 distinct manifests from four public test suites (BishopFox BadPods, Checkov, Trivy, Kubescape regolibrary). Every tool received identical opaque bytes. Scanner versions: Trivy v0.77.0, Kubescape v4.0.21, KubeLinter v0.8.3, Polaris v10.2.7, each in default and security-focused configurations.
 
-### What Relate makes possible
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/benchmarks/precision-recall-dark.svg">
+  <img src="docs/assets/benchmarks/precision-recall-light.svg" alt="Precision versus recall for Shear and eight scanner configurations on 253 external manifests" width="100%">
+</picture>
+
+| | Shear | Trivy (security) | Polaris (security) | Kubescape (security) |
+|---|---:|---:|---:|---:|
+| Precision | **98.3%** | 91.6% | 95.5% | 97.3% |
+| Recall | 86.4% | **93.5%** | 84.4% | 77.7% |
+| Accuracy | **88.1%** | **88.1%** | 84.2% | 73.1% |
+| MCC | **0.718** | 0.638 | 0.616 | 0.558 |
+| False positives | **3** | 17 | 8 | 4 |
+
+- **Against Trivy's security profile:** accuracy is practically equivalent (TOST, ±5 pp). The two tools trade errors: Shear raises fewer false alarms, Trivy misses fewer positives.
+- **Against Kubescape and default-configured scanners:** the advantage is statistically supported after Holm correction.
+- **Robustness:** the result holds on the full 257-row record and under spec-family deduplication. Equivalence is not established when BadPods is removed or the disputed single-rule labels are flipped ([sensitivity analysis](docs/benchmarks.md#i-sensitivity-analyses)).
+
+### Mathematical correctness
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/benchmarks/math-validation-dark.svg">
+  <img src="docs/assets/benchmarks/math-validation-light.svg" alt="Instances validated against independent mathematical oracles per property" width="100%">
+</picture>
+
+| Result | Evidence |
+|---|---|
+| 11,471 generated instances agree with independent oracles across reachability, dominators, min-cut, optimal cuts, certificates, margins and sequencing | [Mathematical correctness](docs/MATHEMATICAL_CORRECTNESS.md) |
+| Dominator trees match on all 4,096 labelled four-vertex digraphs | Exhaustive enumeration |
+| A latent bridge-certification defect, found by this validation, has been fixed and re-validated on 8,251 generic graphs | [DEF-DOM-01](docs/DEF-DOM-01.md) |
+| 264 repair contracts match exhaustive enumeration of 228,220 edit subsets | [Choice oracle](docs/repair-choices-benchmark.md) |
+| 1,608 authorization decisions match an isolated Kubernetes v1.32.0 API server | [Kubernetes comparison](docs/rbac-kubernetes-oracle.md) |
+| On 12 traffic-aware topologies where complete remediation is infeasible without disruption, Shear detects the infeasibility and reaches the best achievable residual with minimum cuts in every case | [Root causes §4](docs/BENCHMARK_ROOT_CAUSES.md#4-f7b-zero-downtime-remediation) |
+
+### Explicit uncertainty
+
+On the Cyclonus NetworkPolicy truth table, Shear decided 163/243 cells, all correctly, for 67.1% coverage. It marked the rest `UNVERIFIED` because the test supplied too little observed traffic to certify a disruption-free rollout. Supplying policy-consistent observations raises coverage to 90.5% with no wrong decisions ([conformance](docs/conformance.md)).
+
+---
+
+## Architecture: one Relate graph, everywhere
+
+Attack paths are a graph problem, and Relate makes the graph an artifact: cheap to build on every commit, small enough to commit to git, and private enough to run in a browser tab.
+
+<img src="docs/assets/deck/07-relate.png" alt="All of it runs on one Relate file: one Cypher query finds all 17 paths, each fix is tested in a transaction and rolled back, and the same file runs in a terminal, in CI, in a coding agent over MCP and in a browser tab." width="100%">
 
 | Relate feature | What Shear does with it |
 |---|---|
-| Cypher 25 `ANY SHORTEST` quantified paths | Shortest route from every entry point to every crown jewel in milliseconds, anchored on `:TierZero` so the planner never builds a Cartesian product |
-| Transactions with rollback | Every proposed fix is tested for real: begin, delete the cut edges, re-run the path query, roll back. 0 disk writes, 2,133 checks per second at 250k nodes |
-| One file per graph | Committed stores, CI artifacts, 1,000 federated clusters (10M assets) in a 368 KB file |
-| WebAssembly build | The full audit in a browser tab with nothing installed and nothing uploaded |
-| MCP | 29 tools that let a coding agent read the attack graph and gate its own changes |
-| Full-text index | `search_assets` finds any workload, role or identity by name across the graph |
+| Single-file stores (`@relate/relate@1.5.0`) | A cluster's attack graph is a 108–468 KB `.rl` file, committed next to the manifests, passed between CI jobs or handed to an agent |
+| WebAssembly (`@relate/relate-wasm@1.5.0`) | The same analysis in a browser Web Worker, with nothing installed and nothing uploaded |
+| Cypher 25 `ANY SHORTEST` quantified paths | Shortest route from every entry point to every crown jewel, anchored on `:TierZero` so the planner never builds a Cartesian product |
+| Transactions with rollback | Every candidate fix is applied, measured and rolled back before it is proposed |
+| Full-text index | `search_assets` finds any workload, role or identity by name |
+
+**The graph model:**
+
+- **Assets:** `:Asset` nodes with domain labels (`:EntryPoint`, `:Workload`, `:Principal`, `:Role`, `:Secret`, `:Node`, `:CloudRole`, `:DataAsset`, …) and up to five `:TierZero` crown jewels. One `:ATTACK` relationship type carries the technique, its MITRE ID, and the source file and line.
+- **Remediations:** `:CutSpec` nodes, so one cut can close many paths.
+- **Supply chain:** a separate plane (`:Image`, `:Package`, `:CVE`, `:CodeSymbol`) for call-graph CVE reachability.
+- **History:** `:Commit` nodes and retired `:ATTACK_HIST` edges.
 
 <details>
-<summary>The full architecture and the core Cypher 25 queries</summary>
+<summary>Architecture diagram and core Cypher</summary>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture-dark.png">
-  <img src="docs/assets/architecture-light.png" alt="Shear architecture on Relate 1.5.0: dual-plane graph, bitemporal history and hierarchical federation" width="100%">
+  <img src="docs/assets/architecture-light.png" alt="Shear architecture on Relate 1.5.0" width="100%">
 </picture>
-
-Every path to Tier Zero, reverse-anchored on the crown jewels:
 
 ```cypher
 MATCH (tz:TierZero)
@@ -130,158 +179,105 @@ WHERE entry.id <> tz.id
 RETURN entry.id, tz.id, length(p) AS hops
 ```
 
-CVEs that are actually reachable: a vulnerable function, called from a route handler, in a workload that sits on a path to Tier Zero:
-
-```cypher
-MATCH (tz:TierZero)
-WHERE EXISTS { ()-[:ATTACK]->(tz) }
-MATCH pAtk = ANY SHORTEST (tz)<-[:ATTACK]-{1,14}(wl:Workload)
-WHERE EXISTS { (wl)-[:EXPOSES_ROUTE]->() }
-WITH collect([wl.id, tz.id, length(pAtk), wl.internetExposed]) AS wlRefs
-WITH wlRefs, [w IN wlRefs | w[0]] AS wlIds
-CALL (wlIds) {
-  MATCH (caller:CodeSymbol)-[va:CALLS_VULN_API]->(cve)
-  WHERE va.workloadId IN wlIds
-    AND coalesce(cve.exploitClass, '') <> 'DOS_ONLY'
-    AND (cve.isKev = true OR cve.epss >= $minEpss OR cve.cvss >= $minCvss)
-  MATCH (pkg:SbomEntity {id: va.pkgId})-[aff:AFFECTED_BY]->(cve)
-  WHERE coalesce(aff.vexStatus, '') <> 'not_affected'
-    AND coalesce(aff.vexStatus, '') <> 'fixed'
-    AND coalesce(aff.vexStatus, '') <> 'false_positive'
-  MATCH pCall = ANY SHORTEST (caller)<-[:CALLS]-{0,10}(entryFn:RouteHandler)
-  MATCH (route)-[:HANDLES_VIA]->(entryFn)
-  WHERE route.workloadId = va.workloadId
-  RETURN cve, pkg, route, pCall, va
-}
-UNWIND [w IN wlRefs WHERE w[0] = va.workloadId] AS wr
-RETURN cve.cveId AS cveId, pkg.name AS packageName, wr[0] AS workloadId, wr[1] AS targetId,
-       wr[2] AS hopsToTierZero, route.routePath AS routePath, [n IN nodes(pCall) | n.name] AS callChain
-ORDER BY cve.isKev DESC, cve.epss DESC, cve.cvss DESC, hopsToTierZero ASC
-LIMIT $limit;
-```
+See [docs/architecture.md](docs/architecture.md) for the dual-plane schema, bitemporal history and federation.
 
 </details>
 
+## Mathematical foundations
+
+| Component | Method | Validation |
+|---|---|---|
+| Reachability | Cypher 25 quantified shortest paths on Relate; unbounded reachability certificates | Equal to BFS on every tested graph |
+| Choke points and bridges | Lengauer–Tarjan dominators and edge-split post-dominators | Exhaustive at n = 4; per-pair bridge oracle |
+| Minimum cut | Weighted and multi-terminal Dinic; exhaustive and certifying optimisers | Edmonds–Karp and subset enumeration, including infeasible instances |
+| Security margin M* | Minimum number of latent guards whose failure opens a path | Exhaustive guard enumeration |
+| Remediation order | Anytime risk-integral sequencing (Held–Karp exact; Smith rule for large plans) | All m! orders |
+| Certificates | Byte-bound remediation and security certificates | Rejection of four forgery classes |
+| Protected repair | Minimum-cost edit selection under preservation contracts | Exhaustive enumeration and a real Kubernetes API server |
+
+Details and scope are in [MATHEMATICAL_CORRECTNESS.md](docs/MATHEMATICAL_CORRECTNESS.md).
+
+## Native and browser execution
+
+The CLI, CI jobs, the watch daemon and the MCP server use native Relate on a file. The web app runs Relate WebAssembly in a Web Worker. On identical graphs, the two runtimes return identical result sets (160/160 random-graph checks, 22/22 applicable product-tier checks). Warm browser queries on small graphs run at native speed; WASM start-up is slower ([performance](docs/PERFORMANCE_VALIDATION.md)).
+
 ---
 
-## Setup and run
+## Use it
 
-Requires **Node.js 20+**. Nothing else: no Docker, no Neo4j server, no Rust toolchain, no API keys.
-
-### Use it from your coding agent
-
-Shear is on npm as [`shear-cli`](https://www.npmjs.com/package/shear-cli). One line connects its 29 MCP tools:
+### From your coding agent
 
 ```bash
 claude mcp add --scope user shear -- npx -y shear-cli mcp   # Claude Code (Windows: ... -- cmd /c npx -y shear-cli mcp)
 codex mcp add shear -- npx -y shear-cli mcp                 # Codex
 ```
 
-Cursor: add `"shear": { "command": "npx", "args": ["-y", "shear-cli", "mcp"] }` under `mcpServers` in `~/.cursor/mcp.json`. Put a store after `mcp` (`mcp cluster.rl`) to unlock the tools that work on a saved cluster.
-
-Then ask in plain words:
+For Cursor, add `"shear": { "command": "npx", "args": ["-y", "shear-cli", "mcp"] }` under `mcpServers` in `~/.cursor/mcp.json`. Put a store after `mcp` (`mcp cluster.rl`) to unlock the tools that work on a saved cluster.
 
 | Ask your agent | Tool it calls |
 |---|---|
 | Is this manifest safe to commit? | `audit_inline_yaml` |
 | Does this PR open a new path to cluster-admin? | `check_manifest_diff` |
-| Give me the fewest changes that close every path. | `generate_remediation_plan` |
+| Does this change meet our access requirements? | `compare_rbac_change` |
+| Which edits must appear in every minimum-cost repair? | `rbac_review` |
 | What could an attacker reach from this pod? | `blast_radius` |
 | There is no patch for this CVE yet. What can we change? | `simulate_zero_day_virtual_patch` |
 
-Full tool list in [AGENTS.md](AGENTS.md) and [llms.txt](https://iancuuandrei.github.io/Shear/llms.txt).
+Full tool list: [AGENTS.md](AGENTS.md) · [llms.txt](https://iancuuandrei.github.io/Shear/llms.txt).
 
-### Use it on your own cluster
+### On your own cluster
 
 ```bash
-# Files, folders, Helm output or stdin; Kubernetes YAML, kubectl JSON, Terraform and IAM policies
-npx -y shear-cli scan ./k8s --out cluster.rl --audit
+npx -y shear-cli scan ./k8s --out cluster.rl --audit                                  # files, folders or stdin
 helm template app ./chart | npx -y shear-cli scan - --audit --format sarif --fail-on-toxic
-
-# Grade, exposure and top fixes as JSON for dashboards and scripts
-npx -y shear-cli summary cluster.rl --format json
-
-# Gate every pull request
-npx -y shear-cli diff base.yaml head.yaml --fail-on-new
+npx -y shear-cli summary cluster.rl --format json                                     # grade, exposure, top fixes
+npx -y shear-cli diff base.yaml head.yaml --fail-on-new                               # gate every pull request
 ```
 
-Exit codes: `0` pass, `1` error or a new path (`--fail-on-new`), `2` policy gate breached.
+**Exit codes:** `0` pass, `1` error or a new path (`--fail-on-new`), `2` policy gate breached.
 
-### Build from source
+### From source
 
 ```bash
-git clone https://github.com/iancuuandrei/Shear.git && cd Shear
-npm ci && npm run build      # @shear/core, @shear/cli and the web app (Vite + WASM)
-npm test                     # Vitest suites across core and CLI
-npm run dev:web              # the browser app on localhost
+npm ci && npm run build   # @shear/core, @shear/cli and the web app
+npm test                  # Vitest suites across core and CLI
+npm run dev:web           # the browser app on localhost
 ```
-
-Every CLI command is then available as `node packages/cli/dist/index.js <command>`. More recipes in [docs/getting-started.md](docs/getting-started.md).
 
 ---
 
-## Where the data lives
+## Reproducibility
 
-Five persistent Relate stores are committed in [`stores/`](stores/). Open any of them with `npx -y shear-cli summary`, `explain`, `fix` or `cypher`, or point the MCP server at one.
+Every benchmark artifact, scorer and oracle is in the repository.
 
-| Store | Size | What is inside |
-|---|---:|---|
-| [`stores/acme-prod-eks.rl`](stores/acme-prod-eks.rl) | 156 KB | A production-shaped EKS cluster with AWS IRSA, a hidden fallback detour and a hardened control ([source YAML](examples/acme-prod-eks.yaml)) |
-| [`stores/k8s-goat-badpods.rl`](stores/k8s-goat-badpods.rl) | 128 KB | Kubernetes Goat and BadPods: container escapes, CSR forgery, aggregated roles ([source YAML](examples/k8s-goat-badpods.yaml)) |
-| [`stores/helm-gitops-stack.rl`](stores/helm-gitops-stack.rl) | 108 KB | Argo CD, Prometheus `nodes/proxy`, Ingress-NGINX and wildcard OIDC ([source YAML](examples/helm-gitops-stack.yaml)) |
-| [`stores/federation-1000-clusters.rl`](stores/federation-1000-clusters.rl) | 368 KB | 1,000 clusters (10M assets) across 25 regions folded into one super-graph |
-| [`stores/temporal-ingress-history.rl`](stores/temporal-ingress-history.rl) | 468 KB | 20 commits of history for `shear bisect` to find the one that opened a path |
+```bash
+npm run test:benchmark    # scoring, statistics and mathematical property tests (incl. exhaustive enumeration)
+npm run test:audit        # re-runs every investigation and checks each published number against its artifact
+npm run benchmark:audit   # regenerates all evaluation artifacts from preserved observations
+npm run verify:repairs    # protected-repair oracles, policy parity and browser checks
+```
 
-Rebuild them with `npm run generate:stores`. Benchmark results live in [`benchmarks/results/`](benchmarks/results/) as JSON, and the browser app reads its numbers straight from them.
+The evaluation methodology, dataset provenance and statistical procedures are documented in [docs/benchmarks.md](docs/benchmarks.md). The correction record from the evaluation review is in [COMPLETE_BENCHMARK_AUDIT.md](docs/COMPLETE_BENCHMARK_AUDIT.md). Original benchmark records are preserved byte-for-byte and verified by a test.
+
+## Scope and limitations
+
+- **Model-based results.** Results describe the supplied manifests and policies, so coverage depends on what you provide. Kinds Shear cannot model are reported, not silently ignored.
+- **Who wrote the scenarios.** Shear's distinctive capabilities (cross-plane paths, guardrail intersection, call-graph reachability, traffic-aware planning, history bisection) are demonstrated on scenarios written by the project. No external labelled benchmark for these tasks exists yet, and no competitor attempts them.
+- **Standalone RBAC files.** Unbound `Role`/`ClusterRole` documents produce no path, so Shear reports fewer findings on them than single-resource linters do.
+- **Speed.** Compiled single-resource linters such as KubeLinter and Polaris are faster than the Shear CLI on per-file scans. Shear does more work per input, so cross-tool speed ratios are not reported.
+- **Not tested here.** Live-cluster and live-cloud collectors are exercised with recorded fixtures in this repository; production behaviour depends on your environment.
+
+## Repository
 
 | Path | Contents |
 |---|---|
-| [`packages/core/`](packages/core/) | The engine: parsers, the attack-graph compiler, Cypher 25 solvers, the minimum-cut planner and the verification kernel. Pure TypeScript, runs in Node and the browser |
-| [`packages/cli/`](packages/cli/) | The `shear` CLI, the native Relate driver, live collectors, the watch daemon and the 29-tool MCP server |
-| [`packages/web/`](packages/web/) | The browser app on Relate WebAssembly |
-| [`examples/`](examples/) | Source manifests, PR diff fixtures, recorded collector snapshots, read-only collector Terraform for AWS, GCP and Azure |
-| [`benchmarks/`](benchmarks/) | 80 open-source corpora, 5 third-party conformance suites, 45 real container image SBOMs, and the results |
-| [`docs/`](docs/) | [Getting started](docs/getting-started.md) · [Architecture](docs/architecture.md) · [Benchmarks](docs/benchmarks.md) · [MCP and CI](docs/mcp-and-agents.md) · [112 attack techniques](docs/attack-primitives.md) · [Conformance](docs/conformance.md) |
+| [`packages/core/`](packages/core/) | Engine: parsers, attack-graph compiler, Cypher 25 solvers, cut planners, verification kernel. Pure TypeScript, runs in Node and the browser |
+| [`packages/cli/`](packages/cli/) | `shear` CLI, native Relate driver, collectors, watch daemon, MCP server |
+| [`packages/web/`](packages/web/) | Browser app on Relate WebAssembly |
+| [`stores/`](stores/) | Five committed Relate stores (sample EKS cluster, Kubernetes Goat + BadPods, Helm/GitOps stack, modelled 1,000-cluster federation, 20-commit history) |
+| [`benchmarks/`](benchmarks/) | Pinned open-source corpora, independent scorers and oracles, and all results |
+| [`docs/`](docs/) | [Getting started](docs/getting-started.md) · [Architecture](docs/architecture.md) · [Benchmarks](docs/benchmarks.md) · [Conformance](docs/conformance.md) · [MCP and CI](docs/mcp-and-agents.md) · [Attack techniques](docs/attack-primitives.md) |
 
----
+## Contributing and license
 
-## The same graph also covers
-
-Everything below feeds the same attack graph, so it shows up in the same paths, the same fixes and the same gate.
-
-- **Identity and cloud guardrails.** Okta and Entra ID sign-in, conditional access and PIM, intersected with AWS SCPs, permission boundaries and GCP deny policies, so a path blocked by a guardrail is not reported. `shear collect`
-- **Multi-cloud Terraform.** HCL2, plan and state for AWS, GCP and Azure, parsed in pure TypeScript. `shear scan infra.tf`
-- **CI/CD and GitOps.** GitHub Actions, Argo CD, Flux and cloud OIDC trust policies, where a workflow can become a cloud admin. `audit_cicd_supply_chain`
-- **Service mesh.** Istio and Cilium L7 policies, including access to the cloud metadata endpoint. `audit_mesh_l7_policies`
-- **CVE reachability.** Models software supply chain and static call-graph reachability from image SBOMs and scanner outputs; Shear does not ship a standalone CVE database and consumes Trivy/Grype scan results. `shear callgraph-audit`
-- **Unpatched zero-days.** Simulates topology-level virtual-patch cuts around unpatched CVEs (12/12 independently BFS-verified zero residual on authored scenarios; external scanners do not perform topology patching). `shear zero-day`
-- **Traffic-aware remediation.** Integrates Hubble, Tetragon and Falco telemetry to avoid disrupting verified live traffic while reporting residual exposure separately from preserved RPS. `shear fix --zero-downtime`
-- **Time.** Continuous drift watch into a history ledger, and `shear bisect` to attribute the commit that opened an attack path. `shear watch`, `shear bisect`
-- **Scale.** Single-file Relate graphs and folded hierarchical federation summaries for large multi-cluster topologies. `shear federate`
-- **Protected RBAC repair.** Generates a patched RBAC or Kustomize manifest that removes forbidden access while preserving declared required operations, with a replayable verification receipt. `shear rbac-repair`, [details](docs/protected-repair.md)
-
----
-
-## Proof & Revised Benchmark Methodology
-
-Following a full independent integrity audit and duplicate-input reconstruction, earlier overstated headline claims (such as `298/298` conformance, `97.1%` vs `89.3%` on 206 Kubernetes files, and hardcoded `0/12` scanner remediation scores) have been corrected and replaced with equivalent-condition, label-blind evaluations. See **[docs/benchmarks.md](docs/benchmarks.md)** for the complete revised methodology, results, and limitations.
-
-- **Deduplicated external Kubernetes (`253` canonical unique manifests across BadPods, Checkov K8s, Trivy K8s, Kubescape Rego):** On identical opaque YAML inputs with zero Shear-only context wrapping, **Shear (`88.1%`) and security-configured Trivy (`88.1%`) tied in overall accuracy** (exact McNemar `p = 1.00`, 16 vs. 16 discordant pairs). Shear achieved higher precision (**`98.3%` vs. `91.6%`**), while Trivy achieved higher recall (**`93.5%` vs. `86.4%`**, driven by standalone unbound `Role`/`ClusterRole` manifests). Against out-of-the-box Trivy (`trivy-default-hc`, `79.8%` accuracy, `82.2%` precision), Shear reduced false positives substantially, though overall accuracy gaps narrowed and lost statistical significance once BadPods was excluded (`76.0%` vs. `72.0%`, `p = 0.522`). See **[docs/DEDUPLICATED_COMPARISON.md](docs/DEDUPLICATED_COMPARISON.md)** and **[docs/DUPLICATE_AUDIT.md](docs/DUPLICATE_AUDIT.md)**.
-- **Multi-resource cluster attack paths (`S11`, `26` unscoped clusters, internal):** Shear scored **`100.0%`** (`MCC 1.000`) versus `trivy-default-hc` (`73.1%`), `trivy-security` (`61.5%`), `polaris-security` (`46.2%`), and `kubescape-security` / `kube-linter-security` (`42.3%`), with **`30/30`** Native/WASM parity.
-- **Equivalent-work latency (`128` BadPods manifests, median of 3 rotating repeats):** Compiled Go single-resource linters **KubeLinter (`132.2 ms`)** and **Polaris (`238.5 ms`)** are faster than `shear-cli` (**`930.0 ms`**), while `shear-cli` is **5.0× faster than Trivy config (`4,636.6 ms`)** and **10.0× faster than Kubescape (`9,318.2 ms`)**.
-- **Real SBOM corpus (`50` CycloneDX SBOMs):** Trivy (`50/50`, `2,845` image-CVEs, `188.9 ms` median) and Grype (`50/50`, `6,639` image-CVEs, `4,818.6 ms` median) perform standalone CVE database matching (`12.4%` mean Jaccard overlap); Shear ingests SBOM + scanner outputs (`11.36 ms` median) for reachability rather than competing as a standalone CVE database.
-- **Strict Cyclonus NetworkPolicy conformance:** Under stricter evidence criteria that do not treat `UNVERIFIED` as allowed, **`163 of 243`** decisions were confirmed (`51/51` denies as `DISRUPTIVE`, `112/192` allows as `VERIFIED`, `0` false denials) and **`80 of 243`** were classified as `UNVERIFIED`.
-- **Mathematical verification of remediation & graph analytics:** Independent brute-force $2^k$ verification of the `F7b` traffic-safe optimizer confirmed **`12/12` feasibility detection and `12/12` optimal partial solutions** (`50%` exposure reduction, `0` disrupted RPS) across the 12 originally infeasible scenarios (where dormant workloads lack telemetry, yielding `0/12` complete remediation), alongside **`12/12` complete `0%`-residual remediation** on 12 matched feasible synthetic controls. Independent brute-force BFS verification confirmed **`16/16` per-pair zero-detour bridges** (`12/16` vs. original `F7c` fixture expectations) and **`16/16` exact security margins**, plus fresh **`9/9` BFS, `9/9` Cut, and `4/4` applicable SBOM CVE Native/WASM parity** (`S22d`).
-
-All detailed reports, raw CSV/JSON tables, and known limitations are published in:
-- **[Benchmarks overview & methodology](docs/benchmarks.md)**
-- **[Deduplicated Shear vs. Trivy sensitivity comparison](docs/DEDUPLICATED_COMPARISON.md)**
-- **[Duplicate-input & hash-salting audit](docs/DUPLICATE_AUDIT.md)**
-- **[Full 6-tool reconstructed comparison](docs/BENCHMARK_COMPARISON.md)**
-- **[Integrity audit](docs/BENCHMARK_AUDIT.md)** · **[Unsupported historical claims](docs/BENCHMARK_UNSUPPORTED_CLAIMS.md)** · **[Limitations](docs/BENCHMARK_LIMITATIONS.md)** · **[Independent scoring methodology](docs/BENCHMARK_METHODOLOGY.md)**
-
----
-
-## License
-
-[MIT](LICENSE) · [TESTING.md](TESTING.md) · [SECURITY.md](SECURITY.md) · [CONTRIBUTING.md](CONTRIBUTING.md)
+Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md), [TESTING.md](TESTING.md) and [SECURITY.md](SECURITY.md). Licensed under [MIT](LICENSE).

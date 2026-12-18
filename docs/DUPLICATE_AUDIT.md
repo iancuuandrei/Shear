@@ -1,12 +1,12 @@
 # Duplicate Input & Hash-Salting Forensic Audit
 
-**Scope:** Audit of duplicate-handling mechanisms in `benchmarks/independent/head-to-head.mjs` and forensic duplicate classification across all 257 recorded external Kubernetes observations (`S01-badpods`, `S04-checkov-k8s`, `S05-trivy-k8s`, `S06-kubescape-rego`) plus upstream pre-exclusions. All original observations and corpora are preserved untouched; no production detection engine was modified.
+**Scope:** Audit of duplicate-handling mechanisms in [`benchmarks/independent/head-to-head.mjs`](../benchmarks/independent/head-to-head.mjs) and forensic duplicate classification across all 257 recorded external Kubernetes observations (`S01-badpods`, `S04-checkov-k8s`, `S05-trivy-k8s`, `S06-kubescape-rego`) plus upstream pre-exclusions. All original observations and corpora are preserved untouched; no production detection engine was modified.
 
 **Machine-readable traceability:**
 - Complete duplicate & conflict ledger: [`DUPLICATE_INVENTORY.csv`](../benchmarks/results/deduplicated-analysis/DUPLICATE_INVENTORY.csv)
-- Canonical deduplication module: `benchmarks/independent/deduplicate.mjs`
-- Deduplication & sensitivity runner: `benchmarks/independent/run-dedup-analysis.mjs`
-- Regression tests: `benchmarks/independent/deduplicate.test.mjs`
+- Canonical deduplication module: [`benchmarks/independent/deduplicate.mjs`](../benchmarks/independent/deduplicate.mjs)
+- Deduplication & sensitivity runner: [`benchmarks/independent/run-dedup-analysis.mjs`](../benchmarks/independent/run-dedup-analysis.mjs)
+- Regression tests: [`benchmarks/independent/deduplicate.test.mjs`](../benchmarks/independent/deduplicate.test.mjs)
 
 ---
 
@@ -19,7 +19,7 @@ Prior to remediation, `head-to-head.mjs` contained two mechanisms that bypassed 
 | **YAML comment injection** | `head-to-head.mjs:868–879` (`loadKubescapeRego`) | Prepended `# opaque-unit: ${c.caseId}\n` to colliding inputs inside `S06-kubescape-rego` and recomputed `inputSha256` on the modified string. | **4 observations** (`case-0031`, `case-0045`, `case-0050`, `case-0076`) | **Artificially doubled the weight of 4 exact byte-identical manifests** in `S06` and the 257-case pool, creating the entire **+0.4 pp** (1-case) accuracy lead of `shear-path` over `trivy-security` (`226/257` vs `225/257` -> exact tie `223/253` vs `223/253` once removed). |
 | **Cross-dataset hash salting** | `head-to-head.mjs:1786–1792` (`main`) | Replaced `inputSha256` with `sha256(`${gid}:${c.inputSha256}`)` when identical hashes appeared across pooled datasets. | **0 observations** | No cross-dataset exact hash collisions occurred among the 4 external K8s suites, so 0 rows were salted in that run — **however**, the code path would silently mask future cross-dataset duplicates and has now been removed. |
 
-**Remediation applied:** Both mechanisms have been completely removed from `head-to-head.mjs`. The runner now calls `deduplicateObservations(..., 'canonicalSha256')` from `benchmarks/independent/deduplicate.mjs`, preserves original `rawSha256` and `canonicalSha256`, never alters YAML bytes or hashes, and is guarded by automated regression tests in `deduplicate.test.mjs`.
+**Remediation applied:** Both mechanisms have been completely removed from `head-to-head.mjs`. The runner now calls `deduplicateObservations(..., 'canonicalSha256')` from `benchmarks/independent/deduplicate.mjs`, preserves original `rawSha256` and `canonicalSha256`, never alters YAML bytes or hashes, and is guarded by automated regression tests in [`deduplicate.test.mjs`](../benchmarks/independent/deduplicate.test.mjs).
 
 ---
 

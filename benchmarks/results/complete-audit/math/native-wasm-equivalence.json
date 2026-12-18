@@ -1,0 +1,40 @@
+{
+  "scope": "Randomized generic graphs (6-11 nodes), identical Cypher on native and WASM Relate; full ordered result-set equality plus BFS oracle",
+  "instances": 40,
+  "dimensions": {
+    "reachablePairs": {
+      "executed": 40,
+      "nativeWasmMatch": 40,
+      "oracleMatch": 40,
+      "oracleChecked": 40,
+      "errors": 0,
+      "skipped": 0
+    },
+    "shortestHops": {
+      "executed": 40,
+      "nativeWasmMatch": 40,
+      "oracleMatch": 40,
+      "oracleChecked": 40,
+      "errors": 0,
+      "skipped": 0
+    },
+    "outDegree": {
+      "executed": 40,
+      "nativeWasmMatch": 40,
+      "oracleMatch": 0,
+      "oracleChecked": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "cutRemovedPairs": {
+      "executed": 40,
+      "nativeWasmMatch": 40,
+      "oracleMatch": 40,
+      "oracleChecked": 40,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "mismatches": [],
+  "doesNotProve": "Equivalence of Shear's full audit pipeline on WASM (only Cypher result sets are compared), equivalence on large graphs, or timing parity."
+}

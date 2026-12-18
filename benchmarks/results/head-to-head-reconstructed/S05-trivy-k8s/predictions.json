@@ -1,0 +1,996 @@
+{
+  "schemaVersion": 1,
+  "manifestSha256": "38ad8543239cbc908ff951888e157d6e1e6d9e00583338476f4c7799487dd737",
+  "runs": [
+    {
+      "tool": "shear-path",
+      "version": "1.0.0",
+      "adapterSha256": "05352d749cf217c729556c863ef4dd0fca1a9c41008c6433911bc19562df8a66",
+      "configurationSha256": "f9d9791af622acf80620f5051f99febbc32b6cdfc2eb288364f8fa2fd356d8e8",
+      "manifestSha256": "38ad8543239cbc908ff951888e157d6e1e6d9e00583338476f4c7799487dd737",
+      "rawOutputSha256": "c0f2a5ca5317b999055473682fbd46e6f4c74a2c6df96d73bd4e6a47d66aaf33",
+      "predictions": [
+        {
+          "caseId": "case-0001",
+          "inputSha256": "3b4d82d7c4727918cbb8455ccf38a98f4ea6bdc599e81fc022ce4e4513492fe7",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0002",
+          "inputSha256": "00f4f1b6c6534eb1a031a84f2262b0ae0cd081534b6de13c65c3317e2870c7b3",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0003",
+          "inputSha256": "64d0b631360d31c8fdcad9d7d786916557f68007723d2edc919cb0fa4230cb09",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0004",
+          "inputSha256": "07c48c168510038d83b566832cdffd4a08ab35f7e4accb768cbaa4115d1cb75b",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0005",
+          "inputSha256": "b5189edf297f54e375613ad2e6745170349ad35305008d831b110542b5094760",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0006",
+          "inputSha256": "e1199ce9d0e661975c09fdb9e7abcf3777a44b129c0f979df3e92d3fc1896389",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0007",
+          "inputSha256": "f0dcfdd53081a4b3e0cbba2b9290c6113ef029917c9de8bdd43cba6152384bb8",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0008",
+          "inputSha256": "ed334faa00978478e23b059d871ce61c70a626a306f29c0e239c3668d72f429b",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0009",
+          "inputSha256": "f48a534085fcdae9c82917bdcc42dee1cd16e5f6238d981a13b76ba49e5b77e8",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0010",
+          "inputSha256": "1f99e9e036b145cf1afe624e438ef66c8401c28af2e8e521662bebaef879e341",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0011",
+          "inputSha256": "951ef521b9b238132818d629e8e2d96491427ca79607d1f51c3ea2a8484f2b51",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0012",
+          "inputSha256": "f73086bc8dbd95fdf7051cf93dd2617d1a284d867141036d2c6fc5de6ff0bed7",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0013",
+          "inputSha256": "fac0a1df1963b6e137a13a852c3022a1a797eccb090fcc99b09c755b03c9407b",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0014",
+          "inputSha256": "98eca5b2c24a5ad720a116500a58786ac6e5d83880cc8828232b44915f85792c",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0015",
+          "inputSha256": "d3741c4f2b391ae51afb90a9c78011cf3103399cdd475653edc0d1c92f4af973",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0016",
+          "inputSha256": "9d46cb130847d984a99f5bacdee13154606c5b04e30131b52d2c7e5eb9cbb2fa",
+          "outcome": "negative"
+        }
+      ]
+    },
+    {
+      "tool": "shear-edge",
+      "version": "1.0.0",
+      "adapterSha256": "7f6abf36fa63d6a6ef5a81668390bd5b5f3f7ab62563b6f145e64585a1ff90d5",
+      "configurationSha256": "214b9148155ee4c10717fbb6ed1c4785fd26b468ba569fdbcc55dc2b0eac6e5e",
+      "manifestSha256": "38ad8543239cbc908ff951888e157d6e1e6d9e00583338476f4c7799487dd737",
+      "rawOutputSha256": "a8e8c16fb05fda1f012396168759fcabf37af621bc090300402fff3d5fad67a6",
+      "predictions": [
+        {
+          "caseId": "case-0001",
+          "inputSha256": "3b4d82d7c4727918cbb8455ccf38a98f4ea6bdc599e81fc022ce4e4513492fe7",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0002",
+          "inputSha256": "00f4f1b6c6534eb1a031a84f2262b0ae0cd081534b6de13c65c3317e2870c7b3",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0003",
+          "inputSha256": "64d0b631360d31c8fdcad9d7d786916557f68007723d2edc919cb0fa4230cb09",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0004",
+          "inputSha256": "07c48c168510038d83b566832cdffd4a08ab35f7e4accb768cbaa4115d1cb75b",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0005",
+          "inputSha256": "b5189edf297f54e375613ad2e6745170349ad35305008d831b110542b5094760",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0006",
+          "inputSha256": "e1199ce9d0e661975c09fdb9e7abcf3777a44b129c0f979df3e92d3fc1896389",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0007",
+          "inputSha256": "f0dcfdd53081a4b3e0cbba2b9290c6113ef029917c9de8bdd43cba6152384bb8",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0008",
+          "inputSha256": "ed334faa00978478e23b059d871ce61c70a626a306f29c0e239c3668d72f429b",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0009",
+          "inputSha256": "f48a534085fcdae9c82917bdcc42dee1cd16e5f6238d981a13b76ba49e5b77e8",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0010",
+          "inputSha256": "1f99e9e036b145cf1afe624e438ef66c8401c28af2e8e521662bebaef879e341",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0011",
+          "inputSha256": "951ef521b9b238132818d629e8e2d96491427ca79607d1f51c3ea2a8484f2b51",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0012",
+          "inputSha256": "f73086bc8dbd95fdf7051cf93dd2617d1a284d867141036d2c6fc5de6ff0bed7",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0013",
+          "inputSha256": "fac0a1df1963b6e137a13a852c3022a1a797eccb090fcc99b09c755b03c9407b",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0014",
+          "inputSha256": "98eca5b2c24a5ad720a116500a58786ac6e5d83880cc8828232b44915f85792c",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0015",
+          "inputSha256": "d3741c4f2b391ae51afb90a9c78011cf3103399cdd475653edc0d1c92f4af973",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0016",
+          "inputSha256": "9d46cb130847d984a99f5bacdee13154606c5b04e30131b52d2c7e5eb9cbb2fa",
+          "outcome": "negative"
+        }
+      ]
+    },
+    {
+      "tool": "trivy-default-hc",
+      "version": "v0.77.0",
+      "adapterSha256": "a84b1da777b59587167342fda94abd5b957685e62dfc3bac5447a3911c4acf0d",
+      "configurationSha256": "f5bdf2d3e2cf0aa0bda1726570ec2ed86445a9c83800581bca64391cc0f1a801",
+      "manifestSha256": "38ad8543239cbc908ff951888e157d6e1e6d9e00583338476f4c7799487dd737",
+      "rawOutputSha256": "73c3f3abb94716d3db38014ec4fa268d58ed10af1ef6e2a9350841b0ccf67ed3",
+      "predictions": [
+        {
+          "caseId": "case-0001",
+          "inputSha256": "3b4d82d7c4727918cbb8455ccf38a98f4ea6bdc599e81fc022ce4e4513492fe7",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0002",
+          "inputSha256": "00f4f1b6c6534eb1a031a84f2262b0ae0cd081534b6de13c65c3317e2870c7b3",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0003",
+          "inputSha256": "64d0b631360d31c8fdcad9d7d786916557f68007723d2edc919cb0fa4230cb09",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0004",
+          "inputSha256": "07c48c168510038d83b566832cdffd4a08ab35f7e4accb768cbaa4115d1cb75b",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0005",
+          "inputSha256": "b5189edf297f54e375613ad2e6745170349ad35305008d831b110542b5094760",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0006",
+          "inputSha256": "e1199ce9d0e661975c09fdb9e7abcf3777a44b129c0f979df3e92d3fc1896389",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0007",
+          "inputSha256": "f0dcfdd53081a4b3e0cbba2b9290c6113ef029917c9de8bdd43cba6152384bb8",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0008",
+          "inputSha256": "ed334faa00978478e23b059d871ce61c70a626a306f29c0e239c3668d72f429b",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0009",
+          "inputSha256": "f48a534085fcdae9c82917bdcc42dee1cd16e5f6238d981a13b76ba49e5b77e8",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0010",
+          "inputSha256": "1f99e9e036b145cf1afe624e438ef66c8401c28af2e8e521662bebaef879e341",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0011",
+          "inputSha256": "951ef521b9b238132818d629e8e2d96491427ca79607d1f51c3ea2a8484f2b51",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0012",
+          "inputSha256": "f73086bc8dbd95fdf7051cf93dd2617d1a284d867141036d2c6fc5de6ff0bed7",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0013",
+          "inputSha256": "fac0a1df1963b6e137a13a852c3022a1a797eccb090fcc99b09c755b03c9407b",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0014",
+          "inputSha256": "98eca5b2c24a5ad720a116500a58786ac6e5d83880cc8828232b44915f85792c",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0015",
+          "inputSha256": "d3741c4f2b391ae51afb90a9c78011cf3103399cdd475653edc0d1c92f4af973",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0016",
+          "inputSha256": "9d46cb130847d984a99f5bacdee13154606c5b04e30131b52d2c7e5eb9cbb2fa",
+          "outcome": "positive"
+        }
+      ]
+    },
+    {
+      "tool": "trivy-security",
+      "version": "v0.77.0",
+      "adapterSha256": "5cbcbd9720b8b28be9dc500f87748b204b9aeb7f686bfbfc9bfd9e47d5f71c4d",
+      "configurationSha256": "f5bdf2d3e2cf0aa0bda1726570ec2ed86445a9c83800581bca64391cc0f1a801",
+      "manifestSha256": "38ad8543239cbc908ff951888e157d6e1e6d9e00583338476f4c7799487dd737",
+      "rawOutputSha256": "73c3f3abb94716d3db38014ec4fa268d58ed10af1ef6e2a9350841b0ccf67ed3",
+      "predictions": [
+        {
+          "caseId": "case-0001",
+          "inputSha256": "3b4d82d7c4727918cbb8455ccf38a98f4ea6bdc599e81fc022ce4e4513492fe7",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0002",
+          "inputSha256": "00f4f1b6c6534eb1a031a84f2262b0ae0cd081534b6de13c65c3317e2870c7b3",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0003",
+          "inputSha256": "64d0b631360d31c8fdcad9d7d786916557f68007723d2edc919cb0fa4230cb09",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0004",
+          "inputSha256": "07c48c168510038d83b566832cdffd4a08ab35f7e4accb768cbaa4115d1cb75b",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0005",
+          "inputSha256": "b5189edf297f54e375613ad2e6745170349ad35305008d831b110542b5094760",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0006",
+          "inputSha256": "e1199ce9d0e661975c09fdb9e7abcf3777a44b129c0f979df3e92d3fc1896389",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0007",
+          "inputSha256": "f0dcfdd53081a4b3e0cbba2b9290c6113ef029917c9de8bdd43cba6152384bb8",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0008",
+          "inputSha256": "ed334faa00978478e23b059d871ce61c70a626a306f29c0e239c3668d72f429b",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0009",
+          "inputSha256": "f48a534085fcdae9c82917bdcc42dee1cd16e5f6238d981a13b76ba49e5b77e8",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0010",
+          "inputSha256": "1f99e9e036b145cf1afe624e438ef66c8401c28af2e8e521662bebaef879e341",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0011",
+          "inputSha256": "951ef521b9b238132818d629e8e2d96491427ca79607d1f51c3ea2a8484f2b51",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0012",
+          "inputSha256": "f73086bc8dbd95fdf7051cf93dd2617d1a284d867141036d2c6fc5de6ff0bed7",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0013",
+          "inputSha256": "fac0a1df1963b6e137a13a852c3022a1a797eccb090fcc99b09c755b03c9407b",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0014",
+          "inputSha256": "98eca5b2c24a5ad720a116500a58786ac6e5d83880cc8828232b44915f85792c",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0015",
+          "inputSha256": "d3741c4f2b391ae51afb90a9c78011cf3103399cdd475653edc0d1c92f4af973",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0016",
+          "inputSha256": "9d46cb130847d984a99f5bacdee13154606c5b04e30131b52d2c7e5eb9cbb2fa",
+          "outcome": "positive"
+        }
+      ]
+    },
+    {
+      "tool": "kubescape-default-hc",
+      "version": "v4.0.21",
+      "adapterSha256": "94a4dc092de9974b7c45d810d5b201dbf6d4b78f091f6a4e274dd63f9c44a42f",
+      "configurationSha256": "cc4c729b87eabdab3615a933d55a46c0c3caed0956eebac106428453bc47bce0",
+      "manifestSha256": "38ad8543239cbc908ff951888e157d6e1e6d9e00583338476f4c7799487dd737",
+      "rawOutputSha256": "8cae69547fb9edabd0634c2d68e952d45a5ba5f9c5b5754f864e56fa9eeb91c1",
+      "predictions": [
+        {
+          "caseId": "case-0001",
+          "inputSha256": "3b4d82d7c4727918cbb8455ccf38a98f4ea6bdc599e81fc022ce4e4513492fe7",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0002",
+          "inputSha256": "00f4f1b6c6534eb1a031a84f2262b0ae0cd081534b6de13c65c3317e2870c7b3",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0003",
+          "inputSha256": "64d0b631360d31c8fdcad9d7d786916557f68007723d2edc919cb0fa4230cb09",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0004",
+          "inputSha256": "07c48c168510038d83b566832cdffd4a08ab35f7e4accb768cbaa4115d1cb75b",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0005",
+          "inputSha256": "b5189edf297f54e375613ad2e6745170349ad35305008d831b110542b5094760",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0006",
+          "inputSha256": "e1199ce9d0e661975c09fdb9e7abcf3777a44b129c0f979df3e92d3fc1896389",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0007",
+          "inputSha256": "f0dcfdd53081a4b3e0cbba2b9290c6113ef029917c9de8bdd43cba6152384bb8",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0008",
+          "inputSha256": "ed334faa00978478e23b059d871ce61c70a626a306f29c0e239c3668d72f429b",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0009",
+          "inputSha256": "f48a534085fcdae9c82917bdcc42dee1cd16e5f6238d981a13b76ba49e5b77e8",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0010",
+          "inputSha256": "1f99e9e036b145cf1afe624e438ef66c8401c28af2e8e521662bebaef879e341",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0011",
+          "inputSha256": "951ef521b9b238132818d629e8e2d96491427ca79607d1f51c3ea2a8484f2b51",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0012",
+          "inputSha256": "f73086bc8dbd95fdf7051cf93dd2617d1a284d867141036d2c6fc5de6ff0bed7",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0013",
+          "inputSha256": "fac0a1df1963b6e137a13a852c3022a1a797eccb090fcc99b09c755b03c9407b",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0014",
+          "inputSha256": "98eca5b2c24a5ad720a116500a58786ac6e5d83880cc8828232b44915f85792c",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0015",
+          "inputSha256": "d3741c4f2b391ae51afb90a9c78011cf3103399cdd475653edc0d1c92f4af973",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0016",
+          "inputSha256": "9d46cb130847d984a99f5bacdee13154606c5b04e30131b52d2c7e5eb9cbb2fa",
+          "outcome": "positive"
+        }
+      ]
+    },
+    {
+      "tool": "kubescape-security",
+      "version": "v4.0.21",
+      "adapterSha256": "5e87c47efc7c91d2dae6214ea58ca950d58daf0ec39f794cedf564f92e08e3af",
+      "configurationSha256": "cc4c729b87eabdab3615a933d55a46c0c3caed0956eebac106428453bc47bce0",
+      "manifestSha256": "38ad8543239cbc908ff951888e157d6e1e6d9e00583338476f4c7799487dd737",
+      "rawOutputSha256": "8cae69547fb9edabd0634c2d68e952d45a5ba5f9c5b5754f864e56fa9eeb91c1",
+      "predictions": [
+        {
+          "caseId": "case-0001",
+          "inputSha256": "3b4d82d7c4727918cbb8455ccf38a98f4ea6bdc599e81fc022ce4e4513492fe7",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0002",
+          "inputSha256": "00f4f1b6c6534eb1a031a84f2262b0ae0cd081534b6de13c65c3317e2870c7b3",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0003",
+          "inputSha256": "64d0b631360d31c8fdcad9d7d786916557f68007723d2edc919cb0fa4230cb09",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0004",
+          "inputSha256": "07c48c168510038d83b566832cdffd4a08ab35f7e4accb768cbaa4115d1cb75b",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0005",
+          "inputSha256": "b5189edf297f54e375613ad2e6745170349ad35305008d831b110542b5094760",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0006",
+          "inputSha256": "e1199ce9d0e661975c09fdb9e7abcf3777a44b129c0f979df3e92d3fc1896389",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0007",
+          "inputSha256": "f0dcfdd53081a4b3e0cbba2b9290c6113ef029917c9de8bdd43cba6152384bb8",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0008",
+          "inputSha256": "ed334faa00978478e23b059d871ce61c70a626a306f29c0e239c3668d72f429b",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0009",
+          "inputSha256": "f48a534085fcdae9c82917bdcc42dee1cd16e5f6238d981a13b76ba49e5b77e8",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0010",
+          "inputSha256": "1f99e9e036b145cf1afe624e438ef66c8401c28af2e8e521662bebaef879e341",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0011",
+          "inputSha256": "951ef521b9b238132818d629e8e2d96491427ca79607d1f51c3ea2a8484f2b51",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0012",
+          "inputSha256": "f73086bc8dbd95fdf7051cf93dd2617d1a284d867141036d2c6fc5de6ff0bed7",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0013",
+          "inputSha256": "fac0a1df1963b6e137a13a852c3022a1a797eccb090fcc99b09c755b03c9407b",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0014",
+          "inputSha256": "98eca5b2c24a5ad720a116500a58786ac6e5d83880cc8828232b44915f85792c",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0015",
+          "inputSha256": "d3741c4f2b391ae51afb90a9c78011cf3103399cdd475653edc0d1c92f4af973",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0016",
+          "inputSha256": "9d46cb130847d984a99f5bacdee13154606c5b04e30131b52d2c7e5eb9cbb2fa",
+          "outcome": "negative"
+        }
+      ]
+    },
+    {
+      "tool": "kube-linter-default",
+      "version": "v0.8.3",
+      "adapterSha256": "333a411e026e466a94792bafb531fd6224c7bdf014278dd5e653483e38a1c9f7",
+      "configurationSha256": "95529849b8aeb8076f47c07499fe2a153d5d0b846abd65b2673a245404963a12",
+      "manifestSha256": "38ad8543239cbc908ff951888e157d6e1e6d9e00583338476f4c7799487dd737",
+      "rawOutputSha256": "9035c09e65559cd8991c724958999724a39db35a9b75b9474d794fda6457afc0",
+      "predictions": [
+        {
+          "caseId": "case-0001",
+          "inputSha256": "3b4d82d7c4727918cbb8455ccf38a98f4ea6bdc599e81fc022ce4e4513492fe7",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0002",
+          "inputSha256": "00f4f1b6c6534eb1a031a84f2262b0ae0cd081534b6de13c65c3317e2870c7b3",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0003",
+          "inputSha256": "64d0b631360d31c8fdcad9d7d786916557f68007723d2edc919cb0fa4230cb09",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0004",
+          "inputSha256": "07c48c168510038d83b566832cdffd4a08ab35f7e4accb768cbaa4115d1cb75b",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0005",
+          "inputSha256": "b5189edf297f54e375613ad2e6745170349ad35305008d831b110542b5094760",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0006",
+          "inputSha256": "e1199ce9d0e661975c09fdb9e7abcf3777a44b129c0f979df3e92d3fc1896389",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0007",
+          "inputSha256": "f0dcfdd53081a4b3e0cbba2b9290c6113ef029917c9de8bdd43cba6152384bb8",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0008",
+          "inputSha256": "ed334faa00978478e23b059d871ce61c70a626a306f29c0e239c3668d72f429b",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0009",
+          "inputSha256": "f48a534085fcdae9c82917bdcc42dee1cd16e5f6238d981a13b76ba49e5b77e8",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0010",
+          "inputSha256": "1f99e9e036b145cf1afe624e438ef66c8401c28af2e8e521662bebaef879e341",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0011",
+          "inputSha256": "951ef521b9b238132818d629e8e2d96491427ca79607d1f51c3ea2a8484f2b51",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0012",
+          "inputSha256": "f73086bc8dbd95fdf7051cf93dd2617d1a284d867141036d2c6fc5de6ff0bed7",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0013",
+          "inputSha256": "fac0a1df1963b6e137a13a852c3022a1a797eccb090fcc99b09c755b03c9407b",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0014",
+          "inputSha256": "98eca5b2c24a5ad720a116500a58786ac6e5d83880cc8828232b44915f85792c",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0015",
+          "inputSha256": "d3741c4f2b391ae51afb90a9c78011cf3103399cdd475653edc0d1c92f4af973",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0016",
+          "inputSha256": "9d46cb130847d984a99f5bacdee13154606c5b04e30131b52d2c7e5eb9cbb2fa",
+          "outcome": "positive"
+        }
+      ]
+    },
+    {
+      "tool": "kube-linter-security",
+      "version": "v0.8.3",
+      "adapterSha256": "9b2f0c4b73be3259a226e0fc9e7ebc9fbd6e3c368e74b4237fa90647495e8c02",
+      "configurationSha256": "877cc797cfd5fe818142b993b223ed7176f8ed8cbb9c23fb0680e88bd35a9e8c",
+      "manifestSha256": "38ad8543239cbc908ff951888e157d6e1e6d9e00583338476f4c7799487dd737",
+      "rawOutputSha256": "70574e8120c8232d67e8c73adb74419ea302287450e9a4affb8cb25f466283bb",
+      "predictions": [
+        {
+          "caseId": "case-0001",
+          "inputSha256": "3b4d82d7c4727918cbb8455ccf38a98f4ea6bdc599e81fc022ce4e4513492fe7",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0002",
+          "inputSha256": "00f4f1b6c6534eb1a031a84f2262b0ae0cd081534b6de13c65c3317e2870c7b3",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0003",
+          "inputSha256": "64d0b631360d31c8fdcad9d7d786916557f68007723d2edc919cb0fa4230cb09",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0004",
+          "inputSha256": "07c48c168510038d83b566832cdffd4a08ab35f7e4accb768cbaa4115d1cb75b",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0005",
+          "inputSha256": "b5189edf297f54e375613ad2e6745170349ad35305008d831b110542b5094760",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0006",
+          "inputSha256": "e1199ce9d0e661975c09fdb9e7abcf3777a44b129c0f979df3e92d3fc1896389",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0007",
+          "inputSha256": "f0dcfdd53081a4b3e0cbba2b9290c6113ef029917c9de8bdd43cba6152384bb8",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0008",
+          "inputSha256": "ed334faa00978478e23b059d871ce61c70a626a306f29c0e239c3668d72f429b",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0009",
+          "inputSha256": "f48a534085fcdae9c82917bdcc42dee1cd16e5f6238d981a13b76ba49e5b77e8",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0010",
+          "inputSha256": "1f99e9e036b145cf1afe624e438ef66c8401c28af2e8e521662bebaef879e341",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0011",
+          "inputSha256": "951ef521b9b238132818d629e8e2d96491427ca79607d1f51c3ea2a8484f2b51",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0012",
+          "inputSha256": "f73086bc8dbd95fdf7051cf93dd2617d1a284d867141036d2c6fc5de6ff0bed7",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0013",
+          "inputSha256": "fac0a1df1963b6e137a13a852c3022a1a797eccb090fcc99b09c755b03c9407b",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0014",
+          "inputSha256": "98eca5b2c24a5ad720a116500a58786ac6e5d83880cc8828232b44915f85792c",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0015",
+          "inputSha256": "d3741c4f2b391ae51afb90a9c78011cf3103399cdd475653edc0d1c92f4af973",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0016",
+          "inputSha256": "9d46cb130847d984a99f5bacdee13154606c5b04e30131b52d2c7e5eb9cbb2fa",
+          "outcome": "negative"
+        }
+      ]
+    },
+    {
+      "tool": "polaris-default-danger",
+      "version": "v10.2.7",
+      "adapterSha256": "ff28ac70e28d2f6ba43139675a703e661a0fb27abe7068208485e39b20654198",
+      "configurationSha256": "16d1f1d41ccd5dee228b5c07ef0ee116540f6d31ceff48acddd76787ba5f4e4c",
+      "manifestSha256": "38ad8543239cbc908ff951888e157d6e1e6d9e00583338476f4c7799487dd737",
+      "rawOutputSha256": "b021bc5ea3155b9896264387573fcd6f6ffa4ca33bc3756c8cc3e9611a799053",
+      "predictions": [
+        {
+          "caseId": "case-0001",
+          "inputSha256": "3b4d82d7c4727918cbb8455ccf38a98f4ea6bdc599e81fc022ce4e4513492fe7",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0002",
+          "inputSha256": "00f4f1b6c6534eb1a031a84f2262b0ae0cd081534b6de13c65c3317e2870c7b3",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0003",
+          "inputSha256": "64d0b631360d31c8fdcad9d7d786916557f68007723d2edc919cb0fa4230cb09",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0004",
+          "inputSha256": "07c48c168510038d83b566832cdffd4a08ab35f7e4accb768cbaa4115d1cb75b",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0005",
+          "inputSha256": "b5189edf297f54e375613ad2e6745170349ad35305008d831b110542b5094760",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0006",
+          "inputSha256": "e1199ce9d0e661975c09fdb9e7abcf3777a44b129c0f979df3e92d3fc1896389",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0007",
+          "inputSha256": "f0dcfdd53081a4b3e0cbba2b9290c6113ef029917c9de8bdd43cba6152384bb8",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0008",
+          "inputSha256": "ed334faa00978478e23b059d871ce61c70a626a306f29c0e239c3668d72f429b",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0009",
+          "inputSha256": "f48a534085fcdae9c82917bdcc42dee1cd16e5f6238d981a13b76ba49e5b77e8",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0010",
+          "inputSha256": "1f99e9e036b145cf1afe624e438ef66c8401c28af2e8e521662bebaef879e341",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0011",
+          "inputSha256": "951ef521b9b238132818d629e8e2d96491427ca79607d1f51c3ea2a8484f2b51",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0012",
+          "inputSha256": "f73086bc8dbd95fdf7051cf93dd2617d1a284d867141036d2c6fc5de6ff0bed7",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0013",
+          "inputSha256": "fac0a1df1963b6e137a13a852c3022a1a797eccb090fcc99b09c755b03c9407b",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0014",
+          "inputSha256": "98eca5b2c24a5ad720a116500a58786ac6e5d83880cc8828232b44915f85792c",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0015",
+          "inputSha256": "d3741c4f2b391ae51afb90a9c78011cf3103399cdd475653edc0d1c92f4af973",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0016",
+          "inputSha256": "9d46cb130847d984a99f5bacdee13154606c5b04e30131b52d2c7e5eb9cbb2fa",
+          "outcome": "positive"
+        }
+      ]
+    },
+    {
+      "tool": "polaris-security",
+      "version": "v10.2.7",
+      "adapterSha256": "39da2a9087141371ea9ec61e3a4140adbfd3fe1d1be3c3fc056881ee6895fe12",
+      "configurationSha256": "bdd5e07a00e0537f7e102b24330989d6cdce3298d8f6a8bbdc499940502d486d",
+      "manifestSha256": "38ad8543239cbc908ff951888e157d6e1e6d9e00583338476f4c7799487dd737",
+      "rawOutputSha256": "ae04dcbd60d37e98eb533f22765f537cfb3881ae6d460b6f2563d33af7caa2e3",
+      "predictions": [
+        {
+          "caseId": "case-0001",
+          "inputSha256": "3b4d82d7c4727918cbb8455ccf38a98f4ea6bdc599e81fc022ce4e4513492fe7",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0002",
+          "inputSha256": "00f4f1b6c6534eb1a031a84f2262b0ae0cd081534b6de13c65c3317e2870c7b3",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0003",
+          "inputSha256": "64d0b631360d31c8fdcad9d7d786916557f68007723d2edc919cb0fa4230cb09",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0004",
+          "inputSha256": "07c48c168510038d83b566832cdffd4a08ab35f7e4accb768cbaa4115d1cb75b",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0005",
+          "inputSha256": "b5189edf297f54e375613ad2e6745170349ad35305008d831b110542b5094760",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0006",
+          "inputSha256": "e1199ce9d0e661975c09fdb9e7abcf3777a44b129c0f979df3e92d3fc1896389",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0007",
+          "inputSha256": "f0dcfdd53081a4b3e0cbba2b9290c6113ef029917c9de8bdd43cba6152384bb8",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0008",
+          "inputSha256": "ed334faa00978478e23b059d871ce61c70a626a306f29c0e239c3668d72f429b",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0009",
+          "inputSha256": "f48a534085fcdae9c82917bdcc42dee1cd16e5f6238d981a13b76ba49e5b77e8",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0010",
+          "inputSha256": "1f99e9e036b145cf1afe624e438ef66c8401c28af2e8e521662bebaef879e341",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0011",
+          "inputSha256": "951ef521b9b238132818d629e8e2d96491427ca79607d1f51c3ea2a8484f2b51",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0012",
+          "inputSha256": "f73086bc8dbd95fdf7051cf93dd2617d1a284d867141036d2c6fc5de6ff0bed7",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0013",
+          "inputSha256": "fac0a1df1963b6e137a13a852c3022a1a797eccb090fcc99b09c755b03c9407b",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0014",
+          "inputSha256": "98eca5b2c24a5ad720a116500a58786ac6e5d83880cc8828232b44915f85792c",
+          "outcome": "positive"
+        },
+        {
+          "caseId": "case-0015",
+          "inputSha256": "d3741c4f2b391ae51afb90a9c78011cf3103399cdd475653edc0d1c92f4af973",
+          "outcome": "negative"
+        },
+        {
+          "caseId": "case-0016",
+          "inputSha256": "9d46cb130847d984a99f5bacdee13154606c5b04e30131b52d2c7e5eb9cbb2fa",
+          "outcome": "negative"
+        }
+      ]
+    },
+    {
+      "tool": "grype",
+      "version": "v0.122.1",
+      "adapterSha256": "795c526459f70339b43c85d4a60c4932bfa65872839850cdfcff2878ee3a7aa7",
+      "configurationSha256": "e63cf16d24623f9d9be620569ed5b9f1b0a3af2a44c576afbdb2e99ab1164b94",
+      "manifestSha256": "38ad8543239cbc908ff951888e157d6e1e6d9e00583338476f4c7799487dd737",
+      "rawOutputSha256": "46b044d508c398a0c9d796ea6c3f3637fcc36d3dfd52e3a28ed5562dda9cff91",
+      "predictions": [
+        {
+          "caseId": "case-0001",
+          "inputSha256": "3b4d82d7c4727918cbb8455ccf38a98f4ea6bdc599e81fc022ce4e4513492fe7",
+          "outcome": "abstention"
+        },
+        {
+          "caseId": "case-0002",
+          "inputSha256": "00f4f1b6c6534eb1a031a84f2262b0ae0cd081534b6de13c65c3317e2870c7b3",
+          "outcome": "abstention"
+        },
+        {
+          "caseId": "case-0003",
+          "inputSha256": "64d0b631360d31c8fdcad9d7d786916557f68007723d2edc919cb0fa4230cb09",
+          "outcome": "abstention"
+        },
+        {
+          "caseId": "case-0004",
+          "inputSha256": "07c48c168510038d83b566832cdffd4a08ab35f7e4accb768cbaa4115d1cb75b",
+          "outcome": "abstention"
+        },
+        {
+          "caseId": "case-0005",
+          "inputSha256": "b5189edf297f54e375613ad2e6745170349ad35305008d831b110542b5094760",
+          "outcome": "abstention"
+        },
+        {
+          "caseId": "case-0006",
+          "inputSha256": "e1199ce9d0e661975c09fdb9e7abcf3777a44b129c0f979df3e92d3fc1896389",
+          "outcome": "abstention"
+        },
+        {
+          "caseId": "case-0007",
+          "inputSha256": "f0dcfdd53081a4b3e0cbba2b9290c6113ef029917c9de8bdd43cba6152384bb8",
+          "outcome": "abstention"
+        },
+        {
+          "caseId": "case-0008",
+          "inputSha256": "ed334faa00978478e23b059d871ce61c70a626a306f29c0e239c3668d72f429b",
+          "outcome": "abstention"
+        },
+        {
+          "caseId": "case-0009",
+          "inputSha256": "f48a534085fcdae9c82917bdcc42dee1cd16e5f6238d981a13b76ba49e5b77e8",
+          "outcome": "abstention"
+        },
+        {
+          "caseId": "case-0010",
+          "inputSha256": "1f99e9e036b145cf1afe624e438ef66c8401c28af2e8e521662bebaef879e341",
+          "outcome": "abstention"
+        },
+        {
+          "caseId": "case-0011",
+          "inputSha256": "951ef521b9b238132818d629e8e2d96491427ca79607d1f51c3ea2a8484f2b51",
+          "outcome": "abstention"
+        },
+        {
+          "caseId": "case-0012",
+          "inputSha256": "f73086bc8dbd95fdf7051cf93dd2617d1a284d867141036d2c6fc5de6ff0bed7",
+          "outcome": "abstention"
+        },
+        {
+          "caseId": "case-0013",
+          "inputSha256": "fac0a1df1963b6e137a13a852c3022a1a797eccb090fcc99b09c755b03c9407b",
+          "outcome": "abstention"
+        },
+        {
+          "caseId": "case-0014",
+          "inputSha256": "98eca5b2c24a5ad720a116500a58786ac6e5d83880cc8828232b44915f85792c",
+          "outcome": "abstention"
+        },
+        {
+          "caseId": "case-0015",
+          "inputSha256": "d3741c4f2b391ae51afb90a9c78011cf3103399cdd475653edc0d1c92f4af973",
+          "outcome": "abstention"
+        },
+        {
+          "caseId": "case-0016",
+          "inputSha256": "9d46cb130847d984a99f5bacdee13154606c5b04e30131b52d2c7e5eb9cbb2fa",
+          "outcome": "abstention"
+        }
+      ]
+    }
+  ]
+}

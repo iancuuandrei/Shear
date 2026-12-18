@@ -5,26 +5,28 @@ import { Landing } from './landing/Landing.js';
 
 /** The workbench loads on demand, so the landing page never pays for it. */
 const Workbench = React.lazy(() => import('./App.js').then((m) => ({ default: m.App })));
+const Repair = React.lazy(() => import('./repair/Repair.js'));
 
 /** `#/app` opens the workbench; `?demo=1` (linked from the README) still opens it straight into the guided demo. */
-function wantsWorkbench(): boolean {
+function route() {
+  if (window.location.hash === '#/repair') return 'repair';
   const q = new URLSearchParams(window.location.search);
-  return window.location.hash.startsWith('#/app') || q.has('demo') || q.has('app');
+  return window.location.hash.startsWith('#/app') || q.has('demo') || q.has('app') ? 'workbench' : 'home';
 }
 
 const Root: React.FC = () => {
-  const [workbench, setWorkbench] = useState(wantsWorkbench);
+  const [page, setPage] = useState(route);
   useEffect(() => {
     const sync = () => {
-      setWorkbench(wantsWorkbench());
+      setPage(route());
       window.scrollTo(0, 0);
     };
     window.addEventListener('hashchange', sync);
     return () => window.removeEventListener('hashchange', sync);
   }, []);
-  return workbench ? (
+  return page !== 'home' ? (
     <Suspense fallback={<div className="boot" style={{ height: '100vh' }} />}>
-      <Workbench />
+      {page === 'repair' ? <Repair /> : <Workbench />}
     </Suspense>
   ) : (
     <Landing />

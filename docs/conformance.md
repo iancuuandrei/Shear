@@ -4,7 +4,7 @@ Shear models heterogeneous infrastructure policies (Kubernetes, AWS, Google Clou
 
 1. **Exact supported inputs, semantics, and conditions** per provider.
 2. **Explicit unmodeled gaps** and the **fail-closed behavior** (`UNKNOWN` / `POSSIBLE` / `parseCoverage.complete = false` / `UNVERIFIED`) whenever Shear encounters an out-of-scope construct.
-3. **Held-out third-party upstream conformance vectors** pinned by commit SHA and executed automatically on every `npm test` run.
+3. **Third-party regression fixtures** pinned by commit SHA and checked by `npm test`. These fixtures informed implementation changes.
 4. **Opt-in live-oracle differential testing** (`npm run conformance:live`) comparing Shear directly against real vendor CLIs (`aws iam simulate-custom-policy`, `kubectl auth can-i`, `istioctl analyze`, `cilium`) when available.
 
 ---
@@ -64,24 +64,35 @@ Every attack edge in Shear carries a four-state evidence label (`PROVEN` | `POSS
 
 ---
 
-## Held-Out Third-Party Upstream Conformance Datasets
+## Third-Party Upstream Regression Fixtures
 
-All 5 third-party conformance corpora are fetched via `npm run fetch:conformance` ([`scripts/fetch-conformance-corpora.mjs`](../scripts/fetch-conformance-corpora.mjs)), sanitized to **0 secret hits** via [`scripts/sanitize-corpora.mjs`](../scripts/sanitize-corpora.mjs), pinned by exact commit SHA in [`benchmarks/corpora/SOURCES.json`](../benchmarks/corpora/SOURCES.json), and enforced automatically on every `npm test` run by [`packages/core/src/externalConformance.test.ts`](../packages/core/src/externalConformance.test.ts):
+The [new cell ledger](../benchmarks/cyclonus-observations.json) records 163/243 matched decisions, 80 unverified and zero observed disagreements. The strict gate fails. This is a development corpus.
 
-| Conformance Corpus | Upstream Repo & License | Pinned Commit SHA | Files | Verified Result in `npm test` |
+**Cyclonus root cause ([investigation](../benchmarks/independent/cyclonus-investigation.mjs), [cell ledger](../benchmarks/results/complete-audit/cyclonus/cyclonus-cells.csv)).**
+
+- **Reference.** An independent NetworkPolicy evaluator ([`netpol-oracle.mjs`](../benchmarks/independent/netpol-oracle.mjs), no engine imports) reproduces all 243 upstream cells.
+- **Results.** Expected deny: 51/51 confirmed. Expected allow: 112/192 confirmed and 80/192 `UNVERIFIED`. There are no incorrect definitive decisions. Coverage is 67.1%, conditional accuracy 100% and all-case accuracy 67.1%.
+- **A single cause.** Every one of the 80 carries the verifier's reason "target workload(s) lack complete Hubble coverage". The test asks whether `src → dst` is allowed. The API answers a different question: whether applying the whole policy set is zero-downtime for every targeted workload, given the observed traffic. The test supplies only one flow per cell.
+- **Policy-consistent observations (diagnostic, not a score).** When the evidence includes an allowed observed flow for every targeted endpoint and governed direction, 57 of the 80 become `VERIFIED` and correct. None becomes a wrong decision, and the 163 decided cells do not change.
+- **Unanswerable cells.** The remaining 23 involve a pod whose every flow in the governed direction is blocked: `y/c` ingress, `y/c` egress, or `y/a` in the combined set. The required coverage can never be observed without disruption, so `UNVERIFIED` is the correct answer to the availability question.
+- **What this does not show.** It is not a semantic error. It is also not evidence that Shear answers the Cyclonus question for those cells.
+
+The five upstream corpora are pinned in [`benchmarks/corpora/SOURCES.json`](../benchmarks/corpora/SOURCES.json). The [test suite](../packages/core/src/externalConformance.test.ts) checks selected fixture assertions. The [integrity audit](BENCHMARK_AUDIT.md#conformance) documents which assertions support each interpretation.
+
+| Corpus | Upstream Repo & License | Pinned Commit SHA | Files | Regression Check |
 |---|---|---|---:|---|
-| **SIG-Network Cyclonus Truth Table** | [`mattfenwick/cyclonus`](https://github.com/mattfenwick/cyclonus) (`MIT`) | `12f646fbd7d3` | 17 | **243 / 243 (100.0%)** exact match across official 9×9 Ingress (`81/81`), 9×9 Egress (`81/81`), and 9×9 Combined (`81/81`) truth tables + all `12/12` policy manifests |
-| **Datadog `pathfinding.cloud` AWS + GCP** | [`DataDog/pathfinding.cloud`](https://github.com/DataDog/pathfinding.cloud) (`Apache-2.0`) | `b3f449e50cb7` | 55 | **55 / 55 (100.0%)** (`49/49` AWS IAM/STS/Lambda/EC2/ECS/CFN/SSM + `6/6` GCP IAM/Functions/Run) + **0 false positives** on read-only negative controls |
+| **SIG-Network Cyclonus Truth Table** | [`mattfenwick/cyclonus`](https://github.com/mattfenwick/cyclonus) (`MIT`) | `12f646fbd7d3` | 17 | 243 cell comparisons. The historical predicate treated every status other than `DISRUPTIVE` as allowed, including `UNVERIFIED`. |
+| **Datadog `pathfinding.cloud` AWS + GCP** | [`DataDog/pathfinding.cloud`](https://github.com/DataDog/pathfinding.cloud) (`Apache-2.0`) | `b3f449e50cb7` | 55 | 55 constructed inputs checked for a qualifying edge or cloud-admin target. The test also checks two distinct read-only controls. |
 | **Kubernetes Production Infra (`k8s.io`)** | [`kubernetes/k8s.io`](https://github.com/kubernetes/k8s.io) (`Apache-2.0`) | `050adcd7cf57` | 57 | **57 / 57** real production AWS/GCP Terraform & K8s manifests compiled with **0 crashes**; surfaces real CRDs (`Certificate`, `ManagedCertificate`, `ConfigMap`) in `parseCoverage.unsupportedKinds` (`complete: false`) and rejects strict `CERTIFIED_SAFE_UPPER` |
 | **Official Cilium Example Policies** | [`cilium/cilium`](https://github.com/cilium/cilium) (`Apache-2.0`) | `28a6f5a5f41a` | 10 | **10 / 10** upstream L3/L4/L7 & clusterwide CNP/CCNP files (`11/11` YAML docs parsed, `0` malformed) |
 | **Official Istio AuthZ Builder Fixtures** | [`istio/istio`](https://github.com/istio/istio) (`Apache-2.0`) | `2131a0a6725e` | 16 | **16 / 16** upstream `AuthorizationPolicy` manifests (`29/29` YAML docs parsed, `0` malformed) |
 
 ### Real Conformance Bugs Surfaced & Fixed by Third-Party Corpora
 
-Testing Shear against held-out upstream datasets immediately exposed and fixed two classes of real bugs that synthetic unit tests did not catch:
+These upstream regression fixtures informed two implementation changes.
 
-1. **Cyclonus `k=v` label-string selector bug (`availabilityVerifier.ts`):** `extractNodeLabels()` previously only parsed JSON object strings in `node.metadata.labels`, ignoring comma-separated `k=v` label strings — causing `20/81` mismatches on Cyclonus's official truth table. Fixing `extractNodeLabels()` brought conformance to **243/243 (100.0%)**.
-2. **`DataDog/pathfinding.cloud` missing cloud escalation primitives (`multiCloudCompiler.ts`):** Testing all 55 real Datadog AWS+GCP escalation YAML definitions surfaced 11 unmodeled AWS escalation paths (`cloudformation:CreateStackSet`/`UpdateStackSet` + `PassRole`, `CreateChangeSet`+`ExecuteChangeSet`, `ec2:RequestSpotInstances`+`PassRole`, `ec2:ModifyInstanceAttribute`, `CreateLaunchTemplateVersion`+`ModifyLaunchTemplate`, `ecs:ExecuteCommand`, `ecs:StartTask`+`PassRole`, `ssm:StartAutomationExecution`+`PassRole`, wildcard `sts:AssumeRole`) and 1 GCP custom-role vector (`iam.serviceAccounts.setIamPolicy`). Adding them lifted detection from `38/49` AWS & `5/6` GCP to **49/49 AWS + 6/6 GCP (55/55 = 100.0%)** with `0` false positives on read-only controls.
+1. Cyclonus prompted a fix for comma-separated `k=v` selector labels in `availabilityVerifier.ts`.
+2. Datadog examples prompted additions to the AWS and GCP rule coverage in `multiCloudCompiler.ts`.
 
 ---
 
@@ -101,5 +112,5 @@ node scripts/run-live-conformance.mjs --format json --strict
 |---|---|---|
 | AWS IAM Policy Simulator | `aws iam simulate-custom-policy` | Read-only live AWS API (skipped if `aws` missing or unauthenticated) |
 | Kubernetes RBAC | `kubectl auth can-i --as=system:anonymous` | Read-only kube-apiserver check (skipped if no active cluster context) |
-| Istio Policy Analyzer | `istioctl analyze --use-kube=false` | Offline schema validation against pinned upstream `istio-authz/*.yaml` |
+| Istio Policy Analyzer | `istioctl analyze --use-kube=false` | Offline smoke check on five pinned upstream fixtures. The historical matcher can accept an execution failure when its output lacks known schema-error text. |
 | Cilium CLI | `cilium version --client` | Client probe (cluster datapath requires live Cilium agent) |

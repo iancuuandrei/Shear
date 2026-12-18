@@ -107,7 +107,7 @@ export function getProviderCapabilities(): ShearCapabilityManifest {
             license: 'MIT',
             commitSha: '12f646fbd7d35c4e2444d9d549d806438b47350e',
             corpusPath: 'benchmarks/corpora/external-conformance/cyclonus',
-            vectorsVerified: '243/243 cells (81 Ingress + 81 Egress + 81 Combined) + 12 policy manifests',
+            vectorsVerified: '163/243 cells decided, 0 incorrect (81 Ingress + 81 Egress + 81 Combined; remaining 80 UNVERIFIED for lack of observed traffic) + 12 policy manifests parsed',
           },
           {
             name: 'Kubernetes Production Infrastructure (kubernetes/k8s.io)',
@@ -152,7 +152,7 @@ export function getProviderCapabilities(): ShearCapabilityManifest {
             license: 'Apache-2.0',
             commitSha: 'b3f449e50cb7e5f7c25847607b295e0b8b06a997',
             corpusPath: 'benchmarks/corpora/external-conformance/datadog-pathfinding-cloud/aws',
-            vectorsVerified: '49/49 AWS privilege-escalation definitions detected (0 FP on read-only controls)',
+            vectorsVerified: '49/49 AWS privilege-escalation definitions produce a qualifying edge on constructed inputs (0 FP on read-only controls; development corpus)',
           },
           {
             name: 'AWS Organizations SCP Randomized Differential Suite',
@@ -196,7 +196,7 @@ export function getProviderCapabilities(): ShearCapabilityManifest {
             license: 'Apache-2.0',
             commitSha: 'b3f449e50cb7e5f7c25847607b295e0b8b06a997',
             corpusPath: 'benchmarks/corpora/external-conformance/datadog-pathfinding-cloud/gcp',
-            vectorsVerified: '6/6 GCP privilege-escalation definitions detected',
+            vectorsVerified: '6/6 GCP privilege-escalation definitions produce a qualifying edge on constructed inputs (development corpus)',
           },
           {
             name: 'GCP IAM Deny v2 Randomized Differential Suite',
@@ -382,7 +382,7 @@ export function getProviderCapabilities(): ShearCapabilityManifest {
             license: 'MIT',
             commitSha: '80cddeac3132',
             corpusPath: 'benchmarks/corpora/SOURCES.json',
-            vectorsVerified: '75/75 product-scoped VEX suppression + 40/40 4-language call-graph matrix + CLI two-product round-trip gate',
+            vectorsVerified: '75/75 product-scoped VEX state propagation (labels supplied as VEX input) + 4-language call-graph matrix: 24/40 decided without inventory attestation, 40/40 with it + CLI two-product round-trip gate',
           },
         ],
       },

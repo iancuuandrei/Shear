@@ -3,52 +3,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  analyzeFederatedSuperGraph,
-  analyzeHierarchicalFederation,
-  analyzeSecurityMargin,
-  bisectTemporalAttackPath,
-  buildFederatedSuperGraph,
-  buildHierarchicalSuperGraph,
-  buildSeparationPartitionCertificate,
-  buildTemporalLedger,
-  compileClusterGraph,
-  computeAttackDominators,
-  computeExactUnboundedReachability,
-  computeRiskGrade,
-  computeZeroDowntimePlanSummary,
-  detectGlobalPortalIds,
-  diffManifestsWithRelate,
-  extractLatentGuards,
-  extractShardPortalSummary,
-  foldRegionSuperShard,
-  formatAuditAsMarkdown,
-  formatAuditAsSarif,
-  formatDiffAsMarkdown,
-  formatRemediationScript,
-  formatRemediationYamlPlan,
-  generateEnterpriseClusterYaml,
-  generateF8TemporalTimelines,
-  generateHierarchicalFleet1000,
-  getProviderCapabilities,
-  ingestGraphToRelate,
-  ingestTemporalLedger,
-  parseRuntimeTelemetry,
-  PRESET_CLUSTERS,
-  queryHistoryTimeline,
-  querySevenLayerReachability,
-  queryToxicReachableCves,
-  RelateAttackAnalyzer,
-  RelateSpeculativeBorrowChecker,
-  runAccuracyBenchmark,
-  sequenceAnytimeRiskIntegral,
-  simulateZeroDayVirtualPatch,
-  solveFederatedMinimalCut,
-  solveProtectedRepair,
-  verifyProtectedRepair,
-  verifyCounterfactualAvailability,
-  verifyPathWitness,
-  verifySecurityCertificate,
-  verifySeparationCertificate,
   type AuditReport,
   type AvailabilityRequirement,
   type AvailabilityVerificationResult,
@@ -66,22 +20,8 @@ import {
   type VexAssertion,
   type ZeroDowntimePlanSummary,
 } from '@shear/core';
-import { runRbacRepair, verifyRbacRepair } from './rbacRepair.js';
-import { runKustomizeSourceRepair, verifyKustomizeSourceRepair } from './sourceRepair.js';
 import { createColors, shouldUseColor } from './ansi.js';
-import {
-  ALL_COLLECTOR_PROVIDERS,
-  compileCollectedSnapshot,
-  runContinuousWatch,
-  runMultiCloudCollection,
-  type CollectOptions,
-} from './collectors/orchestrator.js';
-import {
-  createNativeMemoryDriver,
-  NativeRelateDriver,
-  publishRelateStoreAtomically,
-} from './driver.js';
-import { loadManifestInputs, loadManifestInputsWithStdin, loadSourceCodeInputs } from './fsLoader.js';
+import type { CollectOptions } from './collectors/orchestrator.js';
 
 const BOOLEAN_FLAGS = new Set([
   'audit',
@@ -112,6 +52,7 @@ const BOOLEAN_FLAGS = new Set([
   'allow-live-collect',
   'allow-write',
   'source-inventory-complete',
+  'require-optimal',
 ]);
 
 /** Flags that accept either an optional value (`--github org`) or bare boolean presence (`--github --replay-fixtures`). */
@@ -176,6 +117,8 @@ const VALUE_FLAGS = new Set([
   'preserve',
   'reuse',
   'max-subproblems',
+  'max-states',
+  'max-representatives',
   'patched-out',
   'patched-overlay-out',
   'baseline',
@@ -198,7 +141,7 @@ const SHORT_ALIASES: Record<string, string> = {
   '-v': 'version',
 };
 
-function parseFlags(args: string[]): { positional: string[]; flags: Record<string, string | boolean> } {
+function parseFlags(args: string[], valueFlags = VALUE_FLAGS): { positional: string[]; flags: Record<string, string | boolean> } {
   const positional: string[] = [];
   const flags: Record<string, string | boolean> = {};
   let afterDoubleDash = false;
@@ -222,7 +165,7 @@ function parseFlags(args: string[]): { positional: string[]; flags: Record<strin
       if (eq > 2) {
         const key = a.slice(2, eq);
         const val = a.slice(eq + 1);
-        if (!BOOLEAN_FLAGS.has(key) && !OPTIONAL_VALUE_FLAGS.has(key) && !VALUE_FLAGS.has(key)) {
+        if (!BOOLEAN_FLAGS.has(key) && !OPTIONAL_VALUE_FLAGS.has(key) && !valueFlags.has(key)) {
           throw new Error(`Unknown flag: --${key}`);
         }
         if (BOOLEAN_FLAGS.has(key)) {
@@ -258,7 +201,7 @@ function parseFlags(args: string[]): { positional: string[]; flags: Record<strin
         }
         continue;
       }
-      if (VALUE_FLAGS.has(key)) {
+      if (valueFlags.has(key)) {
         const next = args[i + 1];
         if (next === undefined || next === '' || (next !== '-' && next.startsWith('-'))) {
           throw new Error(`Missing value for flag --${key}.`);
@@ -435,11 +378,21 @@ Commands:
       Compute the minimum-cost modeled deletion plan preserving every declared service operation. Emits JSON.
   shear rbac-repair <roles.yaml> <contract.json> [--patched-out candidate.yaml] [--out receipt.json]
       Plan, render and verify scoped Kubernetes RBAC edits. Both outputs must be new files.
-  shear verify-rbac-repair <roles.yaml> <contract.json> <receipt.json> [candidate.yaml]
+  shear compare-rbac-change <original.yaml> <contract.json> <proposed.yaml> [--out report.json] [--max-representatives n]
+      Compare supplied authorizations for an independently authored change. Fails on new grants or broken requirements.
+  shear rbac-review <roles.yaml> <contract.json> [--patched-out candidate.yaml] [--out review.json] [--max-states n] [--timeout-ms n]
+      Count cheapest repairs, show conditional costs and return a second verified candidate when tied.
+  shear verify-rbac-review <roles.yaml> <contract.json> <review.json> [candidate.yaml] [--require-optimal]
+      Recheck candidate proofs and recompute the choices. --require-optimal also requires the candidate file.
+  shear review-record <history.rl> <manifest.yaml> <contract.json> <review.json>
+      Verify a supplied offline RBAC review and record it once in a dedicated local Relate store.
+  shear review-history <history.rl> [--left id --right id | --trace id]
+      List reviews, compare two IDs, or trace a review's parents, children and edit impacts.
+  shear verify-rbac-repair <roles.yaml> <contract.json> <receipt.json> [candidate.yaml] [--require-optimal]
       Replay the proof and check the exact candidate manifest bytes when supplied.
   shear source-repair <kustomize-overlay-dir> <contract.json> [--patched-overlay-out dir] [--out receipt.json] [--timeout-ms n]
       Render a Kustomize overlay, solve protected RBAC repair, synthesize idiomatic RFC 6902 overlay patches, re-render, and independently verify.
-  shear verify-source-repair <kustomize-overlay-dir> <contract.json> <receipt.json> [patched-workspace-dir]
+  shear verify-source-repair <kustomize-overlay-dir> <contract.json> <receipt.json> [patched-workspace-dir] [--require-optimal]
       Replay Kustomize render, protected RBAC proof, overlay patches, re-render equivalence, and untouched base-file bytes.
   shear verify-repair <file.rl> <service-contract.json> <receipt.json>
       Independently replay the incumbent and search proof against the original inputs.
@@ -457,7 +410,7 @@ Commands:
       Execute ad-hoc Cypher 25 directly against a persistent .rl store.
 
   shear mcp [file.rl]
-      Launch a stdio MCP server exposing 29 attack-path, protected RBAC repair, IdP/SCP, live collector, CVE, call-graph, eBPF/mesh, multi-cloud, temporal, resilience & federation tools.
+      Launch the 32-tool stdio MCP server, including local RBAC change comparison, repair review and proof replay.
 
   shear init-mcp [file.rl] [--client claude|cursor|codex] [--write]
       Print (or write with --write) ready-to-use MCP client config for Claude Code, Cursor, or Codex/Antigravity.
@@ -484,6 +437,7 @@ Exit Codes:
 }
 
 function printTerminalAudit(
+  computeRiskGrade: typeof import('@shear/core').computeRiskGrade,
   report: AuditReport,
   c: ReturnType<typeof createColors>
 ): void {
@@ -581,6 +535,7 @@ function buildAvailabilityAuditOptions(
 }
 
 function computeIndependentRemediationVerification(
+  core: typeof import('@shear/core'),
   compiledGraph: CompiledGraph,
   appliedCutIds: string[],
   optimalityCertificate?: RemediationOptimalityCertificate
@@ -595,7 +550,7 @@ function computeIndependentRemediationVerification(
   kernelVerified: boolean;
   kernelErrors: string[];
 } {
-  const exactAfter = computeExactUnboundedReachability(
+  const exactAfter = core.computeExactUnboundedReachability(
     compiledGraph.nodes,
     compiledGraph.edges,
     appliedCutIds
@@ -617,13 +572,13 @@ function computeIndependentRemediationVerification(
   const kernelErrors: string[] = [...(exactAfter.invalidGraphErrors ?? [])];
 
   if (optimalityCertificate) {
-    const certRes = verifySecurityCertificate(compiledGraph, optimalityCertificate);
+    const certRes = core.verifySecurityCertificate(compiledGraph, optimalityCertificate);
     certificateValid = certRes.valid;
     separationCertified = certRes.separationValid;
     kernelErrors.push(...certRes.errors);
   } else {
-    const sepCert = buildSeparationPartitionCertificate(compiledGraph, appliedCutIds, 'active');
-    const sepRes = verifySeparationCertificate(compiledGraph, appliedCutIds, sepCert);
+    const sepCert = core.buildSeparationPartitionCertificate(compiledGraph, appliedCutIds, 'active');
+    const sepRes = core.verifySeparationCertificate(compiledGraph, appliedCutIds, sepCert);
     separationCertified = sepRes.valid;
     if (exactAfter.reachablePairs === 0) {
       kernelErrors.push(...sepRes.errors);
@@ -636,7 +591,7 @@ function computeIndependentRemediationVerification(
     const edgeById = new Map(compiledGraph.edges.map((e) => [e.id, e]));
     const appliedSet = new Set(appliedCutIds);
     for (const w of exactAfter.witnesses) {
-      const wRes = verifyPathWitness(compiledGraph, w, 'active', { nodeById, edgeById });
+      const wRes = core.verifyPathWitness(compiledGraph, w, 'active', { nodeById, edgeById });
       if (!wRes.valid || wRes.actualCutIds.some((cid) => appliedSet.has(cid))) {
         witnessesValid = false;
         kernelErrors.push(...wRes.errors);
@@ -771,10 +726,10 @@ function parsePathListFlag(val: string | boolean | undefined): string[] {
     .filter(Boolean);
 }
 
-function buildCollectOptionsFromFlags(flags: Record<string, string | boolean>): CollectOptions {
+function buildCollectOptionsFromFlags(flags: Record<string, string | boolean>, allProviders: readonly CollectorSourceKind[]): CollectOptions {
   const providers: CollectorSourceKind[] = [];
   if (flags['all-providers']) {
-    providers.push(...ALL_COLLECTOR_PROVIDERS);
+    providers.push(...allProviders);
   } else {
     if (flags.k8s || flags.kubeconfig || flags.contexts) providers.push('k8s');
     if (flags.aws || flags['aws-accounts'] || flags['aws-role-arn']) providers.push('aws');
@@ -879,13 +834,224 @@ async function main(): Promise<void> {
     return;
   }
 
-  const { positional, flags } = parseFlags(rest);
+  const { positional, flags } = parseFlags(rest, cmd === 'review-history'
+    ? new Set([...VALUE_FLAGS, 'left', 'right', 'trace']) : VALUE_FLAGS);
   if (flags.help) {
     printHelp();
     return;
   }
 
   const colors = createColors(shouldUseColor(Boolean(flags['no-color'])));
+  if ('require-optimal' in flags && !['verify-rbac-review', 'verify-rbac-repair', 'verify-source-repair'].includes(cmd))
+    throw new Error('--require-optimal is only available for verification of candidate files');
+  if ('max-states' in flags && !['rbac-review', 'verify-rbac-review'].includes(cmd))
+    throw new Error('--max-states is only available for RBAC review and replay');
+  if ('max-representatives' in flags && cmd !== 'compare-rbac-change')
+    throw new Error('--max-representatives is only available for RBAC proposal comparisons');
+
+  // Load only the runtime needed by each offline policy command.
+  switch (cmd) {
+    case 'review-record': {
+      if (positional.length !== 4 || Object.keys(flags).some(f => f !== 'no-color')) {
+        throw new Error('Usage: shear review-record <history.rl> <manifest.yaml> <contract.json> <review.json>');
+      }
+      const { recordReview } = await import('./reviewHistory.js');
+      const [store, source, contract, report] = positional;
+      process.stdout.write(JSON.stringify(await recordReview(store, source, contract, report), null, 2) + '\n');
+      return;
+    }
+
+    case 'review-history': {
+      if (positional.length !== 1 || Object.keys(flags).some(f => !['no-color', 'left', 'right', 'trace'].includes(f))
+          || ('left' in flags) !== ('right' in flags) || ('trace' in flags && 'left' in flags)) {
+        throw new Error('Usage: shear review-history <history.rl> [--left id --right id | --trace id]');
+      }
+      const { readReviewHistory } = await import('./reviewHistory.js');
+      const query = typeof flags.trace === 'string' ? { trace: flags.trace }
+        : typeof flags.left === 'string' && typeof flags.right === 'string'
+          ? { left: flags.left, right: flags.right } : undefined;
+      process.stdout.write(JSON.stringify(await readReviewHistory(positional[0], query), null, 2) + '\n');
+      return;
+    }
+
+    case 'compare-rbac-change': {
+      if (positional.length !== 3 || Object.keys(flags).some(f => !['out', 'no-color', 'max-representatives'].includes(f))) {
+        throw new Error('Usage: shear compare-rbac-change <original.yaml> <contract.json> <proposed.yaml> [--out report.json] [--max-representatives n]');
+      }
+      const { readRbacFile, compareRbacChangeFromStrings } = await import('./repairCli.js');
+      const [source, contract, candidate] = positional.map(readRbacFile);
+      const result = compareRbacChangeFromStrings(source, contract, candidate, {
+        maxRepresentatives: parseOptionalNumberFlag(flags, 'max-representatives', { min: 1 }),
+      });
+      const json = JSON.stringify(result, null, 2) + '\n';
+      if (typeof flags.out === 'string') fs.writeFileSync(flags.out, json, { flag: 'wx' });
+      else process.stdout.write(json);
+      if (result.status !== 'pass') process.exitCode = 2;
+      return;
+    }
+
+    case 'rbac-review':
+    case 'rbac-repair': {
+      const reviewMode = cmd === 'rbac-review';
+      const allowed = ['out', 'patched-out', 'timeout-ms', 'no-color'];
+      if (reviewMode) allowed.push('max-states');
+      if (positional.length !== 2 || Object.keys(flags).some(f => !allowed.includes(f))) {
+        throw new Error('Usage: shear ' + cmd + ' <roles.yaml> <contract.json> [--out report.json] [--patched-out candidate.yaml] [--timeout-ms n]' + (reviewMode ? ' [--max-states n]' : ''));
+      }
+      const [source, contract] = positional;
+      const output = typeof flags.out === 'string' ? flags.out : undefined;
+      const candidate = typeof flags['patched-out'] === 'string' ? flags['patched-out'] : undefined;
+      const paths = [output, candidate].filter((p): p is string => Boolean(p)).map(p => path.resolve(p));
+      if (paths.some(p => fs.existsSync(p)) || new Set(paths).size !== paths.length) throw new Error('Choose distinct new output files');
+      const timeBudgetMs = parseOptionalNumberFlag(flags, 'timeout-ms', { min: 0 });
+      const { readRbacFile, reviewRbacRepairFromStrings, runRbacRepair } = await import('./repairCli.js');
+      const review = reviewMode ? reviewRbacRepairFromStrings(readRbacFile(source), readRbacFile(contract), {
+        timeBudgetMs, maxStates: parseOptionalNumberFlag(flags, 'max-states', { min: 0 }),
+      }) : null;
+      const bundle = review?.bundle ?? runRbacRepair(source, contract, { timeBudgetMs });
+      const json = JSON.stringify(review ?? bundle, null, 2) + '\n';
+      if (candidate && bundle.patchedSource !== null) fs.writeFileSync(candidate, bundle.patchedSource, { flag: 'wx' });
+      if (output) fs.writeFileSync(output, json, { flag: 'wx' });
+      else process.stdout.write(json);
+      if (bundle.plan.status !== 'optimal' || review?.choices.status === 'budget') process.exitCode = 2;
+      return;
+    }
+
+    case 'verify-rbac-review':
+    case 'verify-rbac-repair': {
+      const reviewMode = cmd === 'verify-rbac-review';
+      const allowed = ['no-color', 'out', 'require-optimal'];
+      if (reviewMode) allowed.push('timeout-ms', 'max-states');
+      if (positional.length < 3 || positional.length > 4 || Object.keys(flags).some(f => !allowed.includes(f))) {
+        throw new Error('Usage: shear ' + cmd + ' <roles.yaml> <contract.json> <receipt.json> [candidate.yaml] [--require-optimal]');
+      }
+      const [source, contract, receiptPath, candidate] = positional;
+      if (flags['require-optimal'] && !candidate) throw new Error('--require-optimal requires a candidate file');
+      const data = JSON.parse(fs.readFileSync(receiptPath, 'utf8'));
+      const bundle = reviewMode ? data?.bundle : data;
+      const { readRbacFile, verifyRbacReviewFromStrings, verifyRbacRepair } = await import('./repairCli.js');
+      const verdict = reviewMode ? verifyRbacReviewFromStrings(readRbacFile(source), readRbacFile(contract), data, {
+        timeBudgetMs: parseOptionalNumberFlag(flags, 'timeout-ms', { min: 0 }),
+        maxStates: parseOptionalNumberFlag(flags, 'max-states', { min: 0 }),
+      }) : verifyRbacRepair(source, contract, bundle);
+      if (candidate && (typeof bundle?.patchedSource !== 'string' || !fs.readFileSync(candidate).equals(Buffer.from(bundle.patchedSource)))) {
+        verdict.valid = false;
+        verdict.errors.push('Candidate manifest differs from the verified bytes');
+      }
+      const optimalCandidate = verdict.valid && bundle.plan.status === 'optimal' && bundle.patchedSource !== null;
+      const output = JSON.stringify({ ...verdict, status: verdict.valid ? bundle.plan.status : null,
+        hasCandidate: verdict.valid && bundle.patchedSource !== null, candidateCompared: Boolean(candidate),
+        optimalCandidate, ...(reviewMode && verdict.valid && { optimalSets: data.choices.count ?? null }) }, null, 2) + '\n';
+      if (typeof flags.out === 'string') fs.writeFileSync(flags.out, output, { flag: 'wx' });
+      else process.stdout.write(output);
+      if (!verdict.valid || (flags['require-optimal'] && !optimalCandidate)) process.exitCode = 2;
+      return;
+    }
+
+    case 'source-repair': {
+      if (
+        positional.length !== 2 ||
+        Object.keys(flags).some((f) => !['out', 'patched-overlay-out', 'timeout-ms', 'no-color'].includes(f))
+      ) {
+        throw new Error(
+          'Usage: shear source-repair <kustomize-overlay-dir> <contract.json> [--out receipt.json] [--patched-overlay-out dir] [--timeout-ms n]'
+        );
+      }
+      const [overlayDir, contract] = positional;
+      const output = typeof flags.out === 'string' ? flags.out : undefined;
+      const patchedOverlayOut =
+        typeof flags['patched-overlay-out'] === 'string' ? flags['patched-overlay-out'] : undefined;
+      const targets = [output, patchedOverlayOut].filter((p): p is string => Boolean(p)).map((p) => path.resolve(p));
+      if (targets.some((p) => fs.existsSync(p)) || new Set(targets).size !== targets.length) {
+        throw new Error('Choose distinct new output paths');
+      }
+      const { runKustomizeSourceRepair } = await import('./sourceRepair.js');
+      const receipt = runKustomizeSourceRepair(overlayDir, contract, {
+        timeBudgetMs: parseOptionalNumberFlag(flags, 'timeout-ms', { min: 0 }),
+        patchedOverlayOut,
+      });
+      const json = JSON.stringify(receipt, null, 2) + '\n';
+      if (output) fs.writeFileSync(output, json, { flag: 'wx' });
+      else process.stdout.write(json);
+      if (receipt.rbacRepair.plan.status !== 'optimal') process.exitCode = 2;
+      return;
+    }
+
+    case 'verify-source-repair': {
+      if (positional.length < 3 || positional.length > 4) {
+        throw new Error(
+          'Usage: shear verify-source-repair <kustomize-overlay-dir> <contract.json> <receipt.json> [patched-workspace-dir]'
+        );
+      }
+      const [overlayDir, contract, receiptPath, patchedWorkspace] = positional;
+      if (flags['require-optimal'] && !patchedWorkspace) throw new Error('--require-optimal requires a patched workspace');
+      const receipt = JSON.parse(fs.readFileSync(receiptPath, 'utf8'));
+      const { verifyKustomizeSourceRepair } = await import('./sourceRepair.js');
+      const verdict = verifyKustomizeSourceRepair(overlayDir, contract, receipt, patchedWorkspace);
+      const status = verdict.valid ? receipt.rbacRepair?.plan?.status ?? null : null;
+      const hasCandidate = verdict.valid && receipt.overlayEdits !== null;
+      const optimalCandidate = status === 'optimal' && hasCandidate;
+      const json = JSON.stringify({ ...verdict, status, hasCandidate, optimalCandidate,
+        candidateCompared: Boolean(patchedWorkspace) }, null, 2) + '\n';
+      if (typeof flags.out === 'string') fs.writeFileSync(flags.out, json, { flag: 'wx' });
+      else process.stdout.write(json);
+      if (!verdict.valid || (flags['require-optimal'] && !optimalCandidate)) process.exitCode = 2;
+      return;
+    }
+  }
+
+  const [core, collectors, driverModule, loaders] = await Promise.all([
+    import('@shear/core'),
+    import('./collectors/orchestrator.js'),
+    import('./driver.js'),
+    import('./fsLoader.js'),
+  ]);
+  const {
+    analyzeFederatedSuperGraph,
+    analyzeHierarchicalFederation,
+    analyzeSecurityMargin,
+    bisectTemporalAttackPath,
+    buildFederatedSuperGraph,
+    buildHierarchicalSuperGraph,
+    buildTemporalLedger,
+    compileClusterGraph,
+    computeAttackDominators,
+    computeRiskGrade,
+    computeZeroDowntimePlanSummary,
+    detectGlobalPortalIds,
+    diffManifestsWithRelate,
+    extractLatentGuards,
+    extractShardPortalSummary,
+    foldRegionSuperShard,
+    formatAuditAsMarkdown,
+    formatAuditAsSarif,
+    formatDiffAsMarkdown,
+    formatRemediationScript,
+    formatRemediationYamlPlan,
+    generateEnterpriseClusterYaml,
+    generateF8TemporalTimelines,
+    generateHierarchicalFleet1000,
+    getProviderCapabilities,
+    ingestGraphToRelate,
+    ingestTemporalLedger,
+    parseRuntimeTelemetry,
+    PRESET_CLUSTERS,
+    queryHistoryTimeline,
+    querySevenLayerReachability,
+    queryToxicReachableCves,
+    RelateAttackAnalyzer,
+    RelateSpeculativeBorrowChecker,
+    runAccuracyBenchmark,
+    sequenceAnytimeRiskIntegral,
+    simulateZeroDayVirtualPatch,
+    solveFederatedMinimalCut,
+    solveProtectedRepair,
+    verifyProtectedRepair,
+    verifyCounterfactualAvailability,
+  } = core;
+  const { ALL_COLLECTOR_PROVIDERS, compileCollectedSnapshot, runContinuousWatch, runMultiCloudCollection } = collectors;
+  const { createNativeMemoryDriver, NativeRelateDriver, publishRelateStoreAtomically } = driverModule;
+  const { loadManifestInputs, loadManifestInputsWithStdin, loadSourceCodeInputs } = loaders;
 
   switch (cmd) {
     case 'scan': {
@@ -1021,7 +1187,7 @@ async function main(): Promise<void> {
       } else if (fmt === 'markdown') {
         writeOutputOrStdout(formatAuditAsMarkdown(audit), reportOutPath);
       } else {
-        printTerminalAudit(audit, colors);
+        printTerminalAudit(computeRiskGrade, audit, colors);
       }
 
       evaluatePolicyGates(audit, flags, colors);
@@ -1029,7 +1195,7 @@ async function main(): Promise<void> {
     }
 
     case 'collect': {
-      const collectOpts = buildCollectOptionsFromFlags(flags);
+      const collectOpts = buildCollectOptionsFromFlags(flags, ALL_COLLECTOR_PROVIDERS);
       const fmt = typeof flags.format === 'string' ? flags.format : 'terminal';
       const isMachineFmt = fmt === 'json' || fmt === 'sarif' || fmt === 'markdown';
       const explicitOut = typeof flags.out === 'string' ? flags.out : undefined;
@@ -1144,7 +1310,7 @@ async function main(): Promise<void> {
           );
         }
         if (audit) {
-          printTerminalAudit(audit, colors);
+          printTerminalAudit(computeRiskGrade, audit, colors);
         }
       }
 
@@ -1164,7 +1330,7 @@ async function main(): Promise<void> {
       }
 
       const fmt = typeof flags.format === 'string' ? flags.format : 'terminal';
-      const collectOpts = buildCollectOptionsFromFlags(flags);
+      const collectOpts = buildCollectOptionsFromFlags(flags, ALL_COLLECTOR_PROVIDERS);
       const { replayDir: _unusedReplayDir, ...watchCollectOpts } = collectOpts;
       const intervalSeconds = parseOptionalNumberFlag(flags, 'interval', { min: 0 }) ?? 60;
       const iterations = parseOptionalNumberFlag(flags, 'iterations', { min: 1 });
@@ -1247,7 +1413,7 @@ async function main(): Promise<void> {
       } else if (fmt === 'markdown') {
         writeOutputOrStdout(formatAuditAsMarkdown(report), flags.out);
       } else {
-        printTerminalAudit(report, colors);
+        printTerminalAudit(computeRiskGrade, report, colors);
       }
 
       evaluatePolicyGates(report, flags, colors);
@@ -2022,92 +2188,6 @@ async function main(): Promise<void> {
       return;
     }
 
-    case 'rbac-repair': {
-      if (positional.length !== 2 || Object.keys(flags).some(f => !['out', 'patched-out', 'timeout-ms', 'no-color'].includes(f))) {
-        throw new Error('Usage: shear rbac-repair <roles.yaml> <contract.json> [--out receipt.json] [--patched-out candidate.yaml] [--timeout-ms n]');
-      }
-      const [source, contract] = positional;
-      const output = typeof flags.out === 'string' ? flags.out : undefined;
-      const candidate = typeof flags['patched-out'] === 'string' ? flags['patched-out'] : undefined;
-      const paths = [output, candidate].filter((p): p is string => Boolean(p)).map(p => path.resolve(p));
-      if (paths.some(p => fs.existsSync(p)) || new Set(paths).size !== paths.length) throw new Error('Choose distinct new output files');
-      const bundle = runRbacRepair(source, contract, { timeBudgetMs: parseOptionalNumberFlag(flags, 'timeout-ms', { min: 0 }) });
-      const json = JSON.stringify(bundle, null, 2) + '\n';
-      if (candidate && bundle.patchedSource !== null) fs.writeFileSync(candidate, bundle.patchedSource, { flag: 'wx' });
-      if (output) fs.writeFileSync(output, json, { flag: 'wx' });
-      else process.stdout.write(json);
-      if (bundle.plan.status !== 'optimal') process.exitCode = 2;
-      break;
-    }
-
-    case 'verify-rbac-repair': {
-      if (positional.length < 3 || positional.length > 4) throw new Error('Usage: shear verify-rbac-repair <roles.yaml> <contract.json> <receipt.json> [candidate.yaml]');
-      const [source, contract, receiptPath, candidate] = positional;
-      const bundle = JSON.parse(fs.readFileSync(receiptPath, 'utf8'));
-      const verdict = verifyRbacRepair(source, contract, bundle);
-      if (candidate && (typeof bundle.patchedSource !== 'string' || !fs.readFileSync(candidate).equals(Buffer.from(bundle.patchedSource)))) {
-        verdict.valid = false;
-        verdict.errors.push('Candidate manifest differs from the verified bytes');
-      }
-      writeOutputOrStdout(JSON.stringify({ ...verdict, status: verdict.valid ? bundle.plan.status : null,
-        hasCandidate: verdict.valid && bundle.patchedSource !== null }, null, 2) + '\n', flags.out);
-      if (!verdict.valid) process.exitCode = 2;
-      break;
-    }
-
-    case 'source-repair': {
-      if (
-        positional.length !== 2 ||
-        Object.keys(flags).some((f) => !['out', 'patched-overlay-out', 'timeout-ms', 'no-color'].includes(f))
-      ) {
-        throw new Error(
-          'Usage: shear source-repair <kustomize-overlay-dir> <contract.json> [--out receipt.json] [--patched-overlay-out dir] [--timeout-ms n]'
-        );
-      }
-      const [overlayDir, contract] = positional;
-      const output = typeof flags.out === 'string' ? flags.out : undefined;
-      const patchedOverlayOut =
-        typeof flags['patched-overlay-out'] === 'string' ? flags['patched-overlay-out'] : undefined;
-      const targets = [output, patchedOverlayOut].filter((p): p is string => Boolean(p)).map((p) => path.resolve(p));
-      if (targets.some((p) => fs.existsSync(p)) || new Set(targets).size !== targets.length) {
-        throw new Error('Choose distinct new output paths');
-      }
-      const receipt = runKustomizeSourceRepair(overlayDir, contract, {
-        timeBudgetMs: parseOptionalNumberFlag(flags, 'timeout-ms', { min: 0 }),
-        patchedOverlayOut,
-      });
-      const json = JSON.stringify(receipt, null, 2) + '\n';
-      if (output) fs.writeFileSync(output, json, { flag: 'wx' });
-      else process.stdout.write(json);
-      if (receipt.rbacRepair.plan.status !== 'optimal') process.exitCode = 2;
-      break;
-    }
-
-    case 'verify-source-repair': {
-      if (positional.length < 3 || positional.length > 4) {
-        throw new Error(
-          'Usage: shear verify-source-repair <kustomize-overlay-dir> <contract.json> <receipt.json> [patched-workspace-dir]'
-        );
-      }
-      const [overlayDir, contract, receiptPath, patchedWorkspace] = positional;
-      const receipt = JSON.parse(fs.readFileSync(receiptPath, 'utf8'));
-      const verdict = verifyKustomizeSourceRepair(overlayDir, contract, receipt, patchedWorkspace);
-      writeOutputOrStdout(
-        JSON.stringify(
-          {
-            ...verdict,
-            status: verdict.valid ? receipt.rbacRepair?.plan?.status ?? null : null,
-            hasCandidate: verdict.valid && receipt.overlayEdits !== null,
-          },
-          null,
-          2
-        ) + '\n',
-        flags.out
-      );
-      if (!verdict.valid) process.exitCode = 2;
-      break;
-    }
-
     case 'verify-repair': {
       if (positional.length !== 3) throw new Error('Usage: shear verify-repair <store.rl> <contract.json> <receipt.json>');
       const [storePath, contractPath, receiptPath] = positional;
@@ -2230,6 +2310,7 @@ async function main(): Promise<void> {
         const selectedCutIds = report.minimalCutPlan.map((s) => s.cutId);
         const appliedCuts = [...new Set([...cutIds, ...selectedCutIds])];
         kernelVerification = computeIndependentRemediationVerification(
+          core,
           compiledSnap,
           appliedCuts,
           report.optimalityCertificate
@@ -2478,21 +2559,15 @@ async function main(): Promise<void> {
     }
 
     case 'benchmark': {
-      console.log('\n=== Part 1: 30-Scenario Security Accuracy Benchmark (Flat Single-Hop Linter vs Shear on Relate) ===');
       const acc = await runAccuracyBenchmark(createNativeMemoryDriver);
-      console.log(
-        `Shear (Relate Graph) : ${acc.relate.correct}/${acc.totalScenarios} (${acc.relate.accuracyPct}% accuracy | Precision ${acc.relate.precisionPct}% | Recall ${acc.relate.recallPct}% | FP=${acc.relate.fp}, FN=${acc.relate.fn} | Median Query=${acc.relate.medianQueryMs} ms)`
-      );
-      console.log(
-        `Flat Single-Hop Linter : ${acc.flatBaseline.correct}/${acc.totalScenarios} (${acc.flatBaseline.accuracyPct}% accuracy | Precision ${acc.flatBaseline.precisionPct}% | Recall ${acc.flatBaseline.recallPct}% | FP=${acc.flatBaseline.fp}, FN=${acc.flatBaseline.fn})`
-      );
-      console.log('\nScenario Breakdown:');
-      for (const r of acc.results) {
-        const relMark = r.relateCorrect ? 'PASS' : 'FAIL';
-        const flatMark = r.flatCorrect ? 'PASS' : 'MISS';
-        console.log(
-          `  ${r.id.padEnd(6)} | ${r.category.padEnd(16)} | Relate=${relMark} (${String(r.shortestHops ?? '-').padStart(2)} hops, ${r.relateQueryMs.toFixed(2)}ms) | Flat=${flatMark} | ${r.name}`
-        );
+      if (flags.format === 'json') {
+        console.log(JSON.stringify(acc, null, 2));
+        if (acc.relate.covered !== acc.totalScenarios) process.exitCode = 1;
+        return;
+      }
+      console.log('Internal fixture decisions', acc.relate);
+      for (const row of acc.results) {
+        console.log(row.id, row.outcome, row.relateCorrect ? 'correct' : 'unsuccessful', row.name);
       }
 
       const scaleNs = Number(flags['scale-ns'] ?? 16);
@@ -2511,7 +2586,7 @@ async function main(): Promise<void> {
       console.log(`YAML Parse Time        : ${compiled.stats.parseMs} ms`);
       console.log(`Graph Compile Time     : ${compiled.stats.compileMs} ms`);
       console.log(`Relate Bulk Ingest     : ${ingestMs} ms`);
-      console.log(`Shortest-Path Query    : ${audit.telemetry[0]?.elapsedMs ?? 0} ms (${audit.summary.totalAttackPaths} paths found)`);
+      console.log(`Shortest-Path Query    : ${audit.telemetry[0]?.elapsedMs ?? 'unavailable'} ms (${audit.summary.totalAttackPaths} paths found)`);
       console.log(`Full Audit + Min-Cut   : ${audit.totalRelateMs} ms total across all Relate queries`);
       if (audit.minimalCutPlan.length > 0) {
         console.log(

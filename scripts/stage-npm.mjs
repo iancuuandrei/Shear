@@ -12,10 +12,18 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const out = path.join(root, '.npm-stage');
+const staging = path.join(root, '.npm-stage');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
 
-execSync('npm run build:core && npm run build:cli', { cwd: root, stdio: 'inherit' });
+// The consumer test uses an isolated destination and already-built artifacts.
+const isolated = process.argv.includes('--isolated');
+const out = isolated ? fs.realpathSync(process.cwd()) : staging;
+if (isolated) {
+  if (path.dirname(out) !== fs.realpathSync(staging) || fs.readdirSync(out).length)
+    throw new Error('Expected an empty temporary directory directly under .npm-stage');
+} else {
+  execSync('npm run build:core && npm run build:cli', { cwd: root, stdio: 'inherit' });
+}
 
 const coreSrc = read('packages/core/package.json');
 const cliSrc = read('packages/cli/package.json');
@@ -66,8 +74,8 @@ stage(
   {
     name: 'shear-core',
     description:
-      'Shear engine: compiles Kubernetes, cloud IAM, identity and CI config into an attack graph and finds the fewest changes that close every path to Tier Zero.',
-    keywords: ['kubernetes', 'security', 'attack-path', 'iam', 'rbac', 'graph', 'relate', 'neo4j'],
+      'Offline Kubernetes RBAC repair and change review with weighted edits, required access and replayable proofs.',
+    keywords: ['kubernetes', 'security', 'iam', 'rbac', 'policy', 'repair'],
     ...common,
     main: './dist/index.js',
     types: './dist/index.d.ts',
@@ -77,7 +85,22 @@ stage(
   'packages/core/dist',
   `# shear-core
 
-The engine behind [Shear](https://github.com/iancuuandrei/Shear): it turns Kubernetes, Terraform, cloud IAM, identity and CI config into an attack graph and finds the fewest changes that close every path to Tier Zero. Most people want [\`shear-cli\`](https://www.npmjs.com/package/shear-cli) instead.
+[Shear](https://github.com/iancuuandrei/Shear) computes minimum-cost edits to supplied Kubernetes RBAC YAML while preserving required requests. Review alternatives and replay the proof locally. This models the supplied policies and eligible edits only.
+
+~~~js
+import { reviewRbacRepairFromStrings, verifyRbacReviewFromStrings } from 'shear-core';
+import { readFileSync } from 'node:fs';
+
+const source = readFileSync('access.yaml', 'utf8');
+const contract = readFileSync('contract.json', 'utf8');
+const review = reviewRbacRepairFromStrings(source, contract);
+const check = verifyRbacReviewFromStrings(source, contract, review);
+if (!check.valid || review.bundle.plan.status !== 'optimal' || review.choices.status !== 'optimal')
+  throw new Error('No verified optimum with a complete review');
+console.log(review.choices.count, review.bundle.patchedSource);
+~~~
+
+Try the [rule splitting example](https://github.com/iancuuandrei/Shear/tree/main/examples/rbac-split). A valid receipt alone may describe an infeasible or interrupted run.
 `
 );
 
@@ -90,8 +113,8 @@ stage(
   {
     name: 'shear-cli',
     description:
-      'Find every attack path to Tier Zero in Kubernetes and cloud IAM, and the fewest changes that close them. CLI and MCP server with 29 tools for coding agents.',
-    keywords: ['kubernetes', 'security', 'attack-path', 'mcp', 'mcp-server', 'cli', 'iam', 'rbac', 'relate', 'neo4j'],
+      'Offline Kubernetes RBAC repair, review and receipt verification. CLI and MCP server with 32 tools.',
+    keywords: ['kubernetes', 'security', 'mcp', 'mcp-server', 'cli', 'iam', 'rbac', 'repair'],
     ...common,
     bin: { shear: 'dist/index.js' },
     dependencies: Object.fromEntries(Object.entries(cliDeps).sort(([a], [b]) => a.localeCompare(b))),
@@ -99,25 +122,22 @@ stage(
   'packages/cli/dist',
   `# shear-cli
 
-Find every attack path to Tier Zero (cluster-admin, node-root, cloud-admin, cluster-secrets, cloud-data) across Kubernetes, Terraform, cloud IAM, identity providers and CI, and the fewest changes that close them all. Runs locally on Relate by Neo4j. No servers, no API keys.
+Review changes to supplied Kubernetes RBAC YAML offline. Shear can find a minimum-cost repair, check required access and report alternative optimal edit sets. The MCP server exposes 32 tools.
 
-## Use it from your coding agent
+Use the [example inputs](https://github.com/iancuuandrei/Shear/tree/main/examples/rbac-split) in a directory with fresh output paths.
 
-\`\`\`bash
-claude mcp add shear -- npx -y shear-cli mcp
-codex mcp add shear -- npx -y shear-cli mcp
-\`\`\`
+~~~sh
+npx shear-cli rbac-review access.yaml contract.json --out review.json --patched-out candidate.yaml
+npx shear-cli verify-rbac-review access.yaml contract.json review.json candidate.yaml --require-optimal
+npx shear-cli review-record reviews.rl access.yaml contract.json review.json
+npx shear-cli review-history reviews.rl
+~~~
 
-Cursor: add \`{ "command": "npx", "args": ["-y", "shear-cli", "mcp"] }\` under \`mcpServers.shear\` in \`~/.cursor/mcp.json\`. Append a store (\`mcp cluster.rl\`) to unlock the tools that need a saved cluster.
+The local Relate graph stores verified decision summaries and names. Keep the original inputs and receipts for independent replay.
 
-## Use it from the shell
+Inspect the candidate before applying any changes. Verification binds its bytes to the supplied source and contract. The model cannot establish live cluster state, admission or workload success.
 
-\`\`\`bash
-npx shear-cli scan ./k8s --audit --format json
-npx shear-cli diff base.yaml head.yaml --fail-on-new
-\`\`\`
-
-Exit codes: 0 pass, 1 error or a new path, 2 policy gate breached. Try it in the browser at https://iancuuandrei.github.io/Shear/ and see the [repository](https://github.com/iancuuandrei/Shear) for everything else.
+See the [repair guide](https://github.com/iancuuandrei/Shear/blob/main/docs/protected-repair.md).
 `,
-  (src) => src.replaceAll("'@shear/core'", "'shear-core'").replaceAll('"@shear/core"', '"shear-core"')
+  (src) => src.replace(/(['"])@shear\/core(?=['"/])/g, '$1shear-core')
 );

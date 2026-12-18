@@ -1,0 +1,257 @@
+{
+  "seed": 1084906,
+  "shear": [
+    "c0"
+  ],
+  "oracle": {
+    "activePairs": [
+      "n0=>n6",
+      "n1=>n6"
+    ],
+    "cutLevel": {
+      "c0": [
+        "n0=>n6",
+        "n1=>n6"
+      ]
+    },
+    "edgeLevel": {},
+    "cutLevelBridges": [
+      "c0"
+    ],
+    "edgeLevelBridges": [],
+    "maximalBridges": [
+      "c0"
+    ]
+  },
+  "disputedCuts": [
+    "c0"
+  ],
+  "rootCauseClass": "cutId-shared-with-permanent-edge",
+  "graph": {
+    "nodes": [
+      {
+        "id": "n0",
+        "name": "n0",
+        "kind": "Opaque",
+        "label": "Workload",
+        "namespace": "ns",
+        "tierZero": false,
+        "isEntryPoint": true,
+        "internetExposed": true,
+        "riskScore": 1,
+        "summary": "n0",
+        "sourceFile": "synthetic",
+        "sourceLine": 1,
+        "metadata": {}
+      },
+      {
+        "id": "n1",
+        "name": "n1",
+        "kind": "Opaque",
+        "label": "Workload",
+        "namespace": "ns",
+        "tierZero": false,
+        "isEntryPoint": true,
+        "internetExposed": true,
+        "riskScore": 1,
+        "summary": "n1",
+        "sourceFile": "synthetic",
+        "sourceLine": 1,
+        "metadata": {}
+      },
+      {
+        "id": "n2",
+        "name": "n2",
+        "kind": "Opaque",
+        "label": "Opaque",
+        "namespace": "ns",
+        "tierZero": false,
+        "isEntryPoint": false,
+        "internetExposed": false,
+        "riskScore": 1,
+        "summary": "n2",
+        "sourceFile": "synthetic",
+        "sourceLine": 1,
+        "metadata": {}
+      },
+      {
+        "id": "n3",
+        "name": "n3",
+        "kind": "Opaque",
+        "label": "Opaque",
+        "namespace": "ns",
+        "tierZero": false,
+        "isEntryPoint": false,
+        "internetExposed": false,
+        "riskScore": 1,
+        "summary": "n3",
+        "sourceFile": "synthetic",
+        "sourceLine": 1,
+        "metadata": {}
+      },
+      {
+        "id": "n4",
+        "name": "n4",
+        "kind": "Opaque",
+        "label": "Opaque",
+        "namespace": "ns",
+        "tierZero": false,
+        "isEntryPoint": false,
+        "internetExposed": false,
+        "riskScore": 1,
+        "summary": "n4",
+        "sourceFile": "synthetic",
+        "sourceLine": 1,
+        "metadata": {}
+      },
+      {
+        "id": "n5",
+        "name": "n5",
+        "kind": "Opaque",
+        "label": "Opaque",
+        "namespace": "ns",
+        "tierZero": false,
+        "isEntryPoint": false,
+        "internetExposed": false,
+        "riskScore": 1,
+        "summary": "n5",
+        "sourceFile": "synthetic",
+        "sourceLine": 1,
+        "metadata": {}
+      },
+      {
+        "id": "n6",
+        "name": "n6",
+        "kind": "TierZero",
+        "label": "TierZero",
+        "namespace": "ns",
+        "tierZero": true,
+        "isEntryPoint": false,
+        "internetExposed": false,
+        "riskScore": 1,
+        "summary": "n6",
+        "sourceFile": "synthetic",
+        "sourceLine": 1,
+        "metadata": {}
+      }
+    ],
+    "edges": [
+      {
+        "id": "e0",
+        "from": "n0",
+        "to": "n1",
+        "kind": "SYNTHETIC",
+        "layer": "synthetic",
+        "technique": "synthetic",
+        "mitreId": "T0000",
+        "severity": "HIGH",
+        "weight": 1,
+        "remediable": false,
+        "cutId": "c0",
+        "remediationKind": "none",
+        "remediationTitle": "c0",
+        "remediationSummary": "c0",
+        "remediationPatch": "",
+        "reason": "synthetic",
+        "sourceFile": "synthetic",
+        "sourceLine": 1,
+        "resourceRef": "n0",
+        "evidenceState": "PROVEN"
+      },
+      {
+        "id": "e1",
+        "from": "n1",
+        "to": "n2",
+        "kind": "SYNTHETIC",
+        "layer": "synthetic",
+        "technique": "synthetic",
+        "mitreId": "T0000",
+        "severity": "HIGH",
+        "weight": 1,
+        "remediable": false,
+        "cutId": "c1",
+        "remediationKind": "none",
+        "remediationTitle": "c1",
+        "remediationSummary": "c1",
+        "remediationPatch": "",
+        "reason": "synthetic",
+        "sourceFile": "synthetic",
+        "sourceLine": 1,
+        "resourceRef": "n1",
+        "evidenceState": "PROVEN"
+      },
+      {
+        "id": "e3",
+        "from": "n1",
+        "to": "n6",
+        "kind": "SYNTHETIC",
+        "layer": "synthetic",
+        "technique": "synthetic",
+        "mitreId": "T0000",
+        "severity": "HIGH",
+        "weight": 1,
+        "remediable": true,
+        "cutId": "c0",
+        "remediationKind": "none",
+        "remediationTitle": "c0",
+        "remediationSummary": "c0",
+        "remediationPatch": "",
+        "reason": "synthetic",
+        "sourceFile": "synthetic",
+        "sourceLine": 1,
+        "resourceRef": "n1",
+        "evidenceState": "PROVEN"
+      },
+      {
+        "id": "e4",
+        "from": "n2",
+        "to": "n3",
+        "kind": "SYNTHETIC",
+        "layer": "synthetic",
+        "technique": "synthetic",
+        "mitreId": "T0000",
+        "severity": "HIGH",
+        "weight": 1,
+        "remediable": true,
+        "cutId": "c2",
+        "remediationKind": "none",
+        "remediationTitle": "c2",
+        "remediationSummary": "c2",
+        "remediationPatch": "",
+        "reason": "synthetic",
+        "sourceFile": "synthetic",
+        "sourceLine": 1,
+        "resourceRef": "n2",
+        "evidenceState": "PROVEN"
+      },
+      {
+        "id": "e6",
+        "from": "n3",
+        "to": "n6",
+        "kind": "SYNTHETIC",
+        "layer": "synthetic",
+        "technique": "synthetic",
+        "mitreId": "T0000",
+        "severity": "HIGH",
+        "weight": 1,
+        "remediable": true,
+        "cutId": "c0",
+        "remediationKind": "none",
+        "remediationTitle": "c0",
+        "remediationSummary": "c0",
+        "remediationPatch": "",
+        "reason": "synthetic",
+        "sourceFile": "synthetic",
+        "sourceLine": 1,
+        "resourceRef": "n3",
+        "evidenceState": "PROVEN"
+      }
+    ],
+    "cutWeights": {
+      "c0": 5,
+      "c1": 9,
+      "c2": 6,
+      "c3": 7
+    }
+  }
+}

@@ -1,0 +1,5188 @@
+{
+  "schemaVersion": 1,
+  "manifestSha256": "2d26f75b9f7cb02c0a8d221e40860ead5c135ea9d3039d4ec0c2cacd6632b1a7",
+  "predictionsSha256": "bba9bfa106413c86b0e7dd20074556fea11a30b095e7d107df66e367a2281f9e",
+  "task": {
+    "id": "F4a-terraform-24-unique.classification",
+    "unit": "single opaque Terraform HCL file",
+    "decisionRule": "positive iff tool detects a cloud security misconfiguration under frozen adapter",
+    "preparation": "Identical UTF-8 main.tf bytes in opaque case-XXXX/ directory",
+    "protocolRevision": "reconstructed-h2h-v1",
+    "executionPolicySha256": "0c6329bfadc081c383106af7b90a93cacfa02b39e89ae9c0335c000dd07f708a"
+  },
+  "confidenceLevel": 0.95,
+  "datasets": [
+    {
+      "id": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "inference": "descriptive",
+      "provenance": {
+        "source": "Reconstructed F4a 60-case AWS+GCP+Azure Terraform corpus (24 unique templates repeated across 60 instances)",
+        "revision": "local-working-tree",
+        "labelSource": "Authored Terraform security templates (30 pos, 30 neg across 24 distinct templates)",
+        "selection": "24 cases",
+        "snapshotSha256": "a2cc6534ae247ed9f803841fe7709c5ea2988ce76dc2881179f90320ee455704"
+      },
+      "cases": 24,
+      "caseManifestSha256": "433663e3645c59ad1d84680cb5173cca5e82ff202a778e0c4dadc7807652d7bf"
+    }
+  ],
+  "results": [
+    {
+      "tool": "grype",
+      "version": "v0.122.1",
+      "adapterSha256": "21c36a092ae977730462d6e0a1b05e820c973490e129bdb60ce631efdf347d97",
+      "configurationSha256": "2f11531cf9c9c996f94140dfc432e62cd149b4a59dbef6bc611b9f04211799b6",
+      "rawOutputSha256": "1030259b5cf48e64fb4872a7a47ac27eb8078bc6f6b92c0b7d82fbef02d78c2a",
+      "byDataset": [
+        {
+          "id": "F4a-terraform-24-unique",
+          "origin": "internal",
+          "inference": "descriptive",
+          "counts": {
+            "total": 24,
+            "positives": 12,
+            "negatives": 12,
+            "covered": 0,
+            "correct": 0,
+            "tp": 0,
+            "tn": 0,
+            "fp": 0,
+            "fn": 0,
+            "abstention": 24,
+            "unknown": 0,
+            "unverified": 0,
+            "error": 0,
+            "timeout": 0
+          },
+          "matrix": {
+            "positive": {
+              "positive": 0,
+              "negative": 0,
+              "abstention": 12,
+              "unknown": 0,
+              "unverified": 0,
+              "error": 0,
+              "timeout": 0
+            },
+            "negative": {
+              "positive": 0,
+              "negative": 0,
+              "abstention": 12,
+              "unknown": 0,
+              "unverified": 0,
+              "error": 0,
+              "timeout": 0
+            }
+          },
+          "metrics": {
+            "allCaseAccuracy": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "accuracy": {
+              "value": null,
+              "interval": null
+            },
+            "precision": {
+              "value": null,
+              "interval": null
+            },
+            "recall": {
+              "value": null,
+              "interval": null
+            },
+            "specificity": {
+              "value": null,
+              "interval": null
+            },
+            "coverage": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "positiveCoverage": {
+              "value": 0,
+              "interval": [
+                0,
+                0.24249378218330567
+              ]
+            },
+            "negativeCoverage": {
+              "value": 0,
+              "interval": [
+                0,
+                0.24249378218330567
+              ]
+            },
+            "abstentionRate": {
+              "value": 1,
+              "interval": [
+                0.8620239406694393,
+                1
+              ]
+            },
+            "unknownRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "unverifiedRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "errorRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "timeoutRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "f1": {
+              "value": null,
+              "interval": null
+            },
+            "balancedAccuracy": {
+              "value": null,
+              "interval": null
+            },
+            "mcc": {
+              "value": null,
+              "interval": null
+            }
+          }
+        }
+      ],
+      "pooled": [
+        {
+          "origin": "internal",
+          "inference": "descriptive",
+          "datasetIds": [
+            "F4a-terraform-24-unique"
+          ],
+          "micro": {
+            "counts": {
+              "total": 24,
+              "positives": 12,
+              "negatives": 12,
+              "covered": 0,
+              "correct": 0,
+              "tp": 0,
+              "tn": 0,
+              "fp": 0,
+              "fn": 0,
+              "abstention": 24,
+              "unknown": 0,
+              "unverified": 0,
+              "error": 0,
+              "timeout": 0
+            },
+            "matrix": {
+              "positive": {
+                "positive": 0,
+                "negative": 0,
+                "abstention": 12,
+                "unknown": 0,
+                "unverified": 0,
+                "error": 0,
+                "timeout": 0
+              },
+              "negative": {
+                "positive": 0,
+                "negative": 0,
+                "abstention": 12,
+                "unknown": 0,
+                "unverified": 0,
+                "error": 0,
+                "timeout": 0
+              }
+            },
+            "metrics": {
+              "allCaseAccuracy": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "accuracy": {
+                "value": null,
+                "interval": null
+              },
+              "precision": {
+                "value": null,
+                "interval": null
+              },
+              "recall": {
+                "value": null,
+                "interval": null
+              },
+              "specificity": {
+                "value": null,
+                "interval": null
+              },
+              "coverage": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "positiveCoverage": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.24249378218330567
+                ]
+              },
+              "negativeCoverage": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.24249378218330567
+                ]
+              },
+              "abstentionRate": {
+                "value": 1,
+                "interval": [
+                  0.8620239406694393,
+                  1
+                ]
+              },
+              "unknownRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "unverifiedRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "errorRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "timeoutRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "f1": {
+                "value": null,
+                "interval": null
+              },
+              "balancedAccuracy": {
+                "value": null,
+                "interval": null
+              },
+              "mcc": {
+                "value": null,
+                "interval": null
+              }
+            }
+          },
+          "macro": {
+            "datasets": 1,
+            "metrics": {
+              "allCaseAccuracy": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "accuracy": {
+                "value": null,
+                "interval": null
+              },
+              "precision": {
+                "value": null,
+                "interval": null
+              },
+              "recall": {
+                "value": null,
+                "interval": null
+              },
+              "specificity": {
+                "value": null,
+                "interval": null
+              },
+              "coverage": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "positiveCoverage": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.24249378218330567
+                ]
+              },
+              "negativeCoverage": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.24249378218330567
+                ]
+              },
+              "abstentionRate": {
+                "value": 1,
+                "interval": [
+                  0.8620239406694393,
+                  1
+                ]
+              },
+              "unknownRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "unverifiedRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "errorRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "timeoutRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "f1": {
+                "value": null,
+                "interval": null
+              },
+              "balancedAccuracy": {
+                "value": null,
+                "interval": null
+              },
+              "mcc": {
+                "value": null,
+                "interval": null
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "tool": "kube-linter",
+      "version": "v0.8.3",
+      "adapterSha256": "08aa7e9ccef26170b16261a0eb1141ada18188f26ec2a7654505f798754cb319",
+      "configurationSha256": "dfcdc1f675b867d09a5ac23a5167557c480f1c4de7d10d0ef1f64d6a34853c6b",
+      "rawOutputSha256": "1030259b5cf48e64fb4872a7a47ac27eb8078bc6f6b92c0b7d82fbef02d78c2a",
+      "byDataset": [
+        {
+          "id": "F4a-terraform-24-unique",
+          "origin": "internal",
+          "inference": "descriptive",
+          "counts": {
+            "total": 24,
+            "positives": 12,
+            "negatives": 12,
+            "covered": 0,
+            "correct": 0,
+            "tp": 0,
+            "tn": 0,
+            "fp": 0,
+            "fn": 0,
+            "abstention": 24,
+            "unknown": 0,
+            "unverified": 0,
+            "error": 0,
+            "timeout": 0
+          },
+          "matrix": {
+            "positive": {
+              "positive": 0,
+              "negative": 0,
+              "abstention": 12,
+              "unknown": 0,
+              "unverified": 0,
+              "error": 0,
+              "timeout": 0
+            },
+            "negative": {
+              "positive": 0,
+              "negative": 0,
+              "abstention": 12,
+              "unknown": 0,
+              "unverified": 0,
+              "error": 0,
+              "timeout": 0
+            }
+          },
+          "metrics": {
+            "allCaseAccuracy": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "accuracy": {
+              "value": null,
+              "interval": null
+            },
+            "precision": {
+              "value": null,
+              "interval": null
+            },
+            "recall": {
+              "value": null,
+              "interval": null
+            },
+            "specificity": {
+              "value": null,
+              "interval": null
+            },
+            "coverage": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "positiveCoverage": {
+              "value": 0,
+              "interval": [
+                0,
+                0.24249378218330567
+              ]
+            },
+            "negativeCoverage": {
+              "value": 0,
+              "interval": [
+                0,
+                0.24249378218330567
+              ]
+            },
+            "abstentionRate": {
+              "value": 1,
+              "interval": [
+                0.8620239406694393,
+                1
+              ]
+            },
+            "unknownRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "unverifiedRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "errorRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "timeoutRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "f1": {
+              "value": null,
+              "interval": null
+            },
+            "balancedAccuracy": {
+              "value": null,
+              "interval": null
+            },
+            "mcc": {
+              "value": null,
+              "interval": null
+            }
+          }
+        }
+      ],
+      "pooled": [
+        {
+          "origin": "internal",
+          "inference": "descriptive",
+          "datasetIds": [
+            "F4a-terraform-24-unique"
+          ],
+          "micro": {
+            "counts": {
+              "total": 24,
+              "positives": 12,
+              "negatives": 12,
+              "covered": 0,
+              "correct": 0,
+              "tp": 0,
+              "tn": 0,
+              "fp": 0,
+              "fn": 0,
+              "abstention": 24,
+              "unknown": 0,
+              "unverified": 0,
+              "error": 0,
+              "timeout": 0
+            },
+            "matrix": {
+              "positive": {
+                "positive": 0,
+                "negative": 0,
+                "abstention": 12,
+                "unknown": 0,
+                "unverified": 0,
+                "error": 0,
+                "timeout": 0
+              },
+              "negative": {
+                "positive": 0,
+                "negative": 0,
+                "abstention": 12,
+                "unknown": 0,
+                "unverified": 0,
+                "error": 0,
+                "timeout": 0
+              }
+            },
+            "metrics": {
+              "allCaseAccuracy": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "accuracy": {
+                "value": null,
+                "interval": null
+              },
+              "precision": {
+                "value": null,
+                "interval": null
+              },
+              "recall": {
+                "value": null,
+                "interval": null
+              },
+              "specificity": {
+                "value": null,
+                "interval": null
+              },
+              "coverage": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "positiveCoverage": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.24249378218330567
+                ]
+              },
+              "negativeCoverage": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.24249378218330567
+                ]
+              },
+              "abstentionRate": {
+                "value": 1,
+                "interval": [
+                  0.8620239406694393,
+                  1
+                ]
+              },
+              "unknownRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "unverifiedRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "errorRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "timeoutRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "f1": {
+                "value": null,
+                "interval": null
+              },
+              "balancedAccuracy": {
+                "value": null,
+                "interval": null
+              },
+              "mcc": {
+                "value": null,
+                "interval": null
+              }
+            }
+          },
+          "macro": {
+            "datasets": 1,
+            "metrics": {
+              "allCaseAccuracy": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "accuracy": {
+                "value": null,
+                "interval": null
+              },
+              "precision": {
+                "value": null,
+                "interval": null
+              },
+              "recall": {
+                "value": null,
+                "interval": null
+              },
+              "specificity": {
+                "value": null,
+                "interval": null
+              },
+              "coverage": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "positiveCoverage": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.24249378218330567
+                ]
+              },
+              "negativeCoverage": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.24249378218330567
+                ]
+              },
+              "abstentionRate": {
+                "value": 1,
+                "interval": [
+                  0.8620239406694393,
+                  1
+                ]
+              },
+              "unknownRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "unverifiedRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "errorRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "timeoutRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "f1": {
+                "value": null,
+                "interval": null
+              },
+              "balancedAccuracy": {
+                "value": null,
+                "interval": null
+              },
+              "mcc": {
+                "value": null,
+                "interval": null
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "tool": "kubescape",
+      "version": "v4.0.21",
+      "adapterSha256": "8f9387914a99eb7c7a205ac075c049994a15e91ccfad5f3e4529e42421dbf3d8",
+      "configurationSha256": "d6c49489a3659b2cf90fe5cef050b243d94ab5bdad9c2ad6980506bcad886c21",
+      "rawOutputSha256": "1030259b5cf48e64fb4872a7a47ac27eb8078bc6f6b92c0b7d82fbef02d78c2a",
+      "byDataset": [
+        {
+          "id": "F4a-terraform-24-unique",
+          "origin": "internal",
+          "inference": "descriptive",
+          "counts": {
+            "total": 24,
+            "positives": 12,
+            "negatives": 12,
+            "covered": 0,
+            "correct": 0,
+            "tp": 0,
+            "tn": 0,
+            "fp": 0,
+            "fn": 0,
+            "abstention": 24,
+            "unknown": 0,
+            "unverified": 0,
+            "error": 0,
+            "timeout": 0
+          },
+          "matrix": {
+            "positive": {
+              "positive": 0,
+              "negative": 0,
+              "abstention": 12,
+              "unknown": 0,
+              "unverified": 0,
+              "error": 0,
+              "timeout": 0
+            },
+            "negative": {
+              "positive": 0,
+              "negative": 0,
+              "abstention": 12,
+              "unknown": 0,
+              "unverified": 0,
+              "error": 0,
+              "timeout": 0
+            }
+          },
+          "metrics": {
+            "allCaseAccuracy": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "accuracy": {
+              "value": null,
+              "interval": null
+            },
+            "precision": {
+              "value": null,
+              "interval": null
+            },
+            "recall": {
+              "value": null,
+              "interval": null
+            },
+            "specificity": {
+              "value": null,
+              "interval": null
+            },
+            "coverage": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "positiveCoverage": {
+              "value": 0,
+              "interval": [
+                0,
+                0.24249378218330567
+              ]
+            },
+            "negativeCoverage": {
+              "value": 0,
+              "interval": [
+                0,
+                0.24249378218330567
+              ]
+            },
+            "abstentionRate": {
+              "value": 1,
+              "interval": [
+                0.8620239406694393,
+                1
+              ]
+            },
+            "unknownRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "unverifiedRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "errorRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "timeoutRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "f1": {
+              "value": null,
+              "interval": null
+            },
+            "balancedAccuracy": {
+              "value": null,
+              "interval": null
+            },
+            "mcc": {
+              "value": null,
+              "interval": null
+            }
+          }
+        }
+      ],
+      "pooled": [
+        {
+          "origin": "internal",
+          "inference": "descriptive",
+          "datasetIds": [
+            "F4a-terraform-24-unique"
+          ],
+          "micro": {
+            "counts": {
+              "total": 24,
+              "positives": 12,
+              "negatives": 12,
+              "covered": 0,
+              "correct": 0,
+              "tp": 0,
+              "tn": 0,
+              "fp": 0,
+              "fn": 0,
+              "abstention": 24,
+              "unknown": 0,
+              "unverified": 0,
+              "error": 0,
+              "timeout": 0
+            },
+            "matrix": {
+              "positive": {
+                "positive": 0,
+                "negative": 0,
+                "abstention": 12,
+                "unknown": 0,
+                "unverified": 0,
+                "error": 0,
+                "timeout": 0
+              },
+              "negative": {
+                "positive": 0,
+                "negative": 0,
+                "abstention": 12,
+                "unknown": 0,
+                "unverified": 0,
+                "error": 0,
+                "timeout": 0
+              }
+            },
+            "metrics": {
+              "allCaseAccuracy": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "accuracy": {
+                "value": null,
+                "interval": null
+              },
+              "precision": {
+                "value": null,
+                "interval": null
+              },
+              "recall": {
+                "value": null,
+                "interval": null
+              },
+              "specificity": {
+                "value": null,
+                "interval": null
+              },
+              "coverage": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "positiveCoverage": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.24249378218330567
+                ]
+              },
+              "negativeCoverage": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.24249378218330567
+                ]
+              },
+              "abstentionRate": {
+                "value": 1,
+                "interval": [
+                  0.8620239406694393,
+                  1
+                ]
+              },
+              "unknownRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "unverifiedRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "errorRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "timeoutRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "f1": {
+                "value": null,
+                "interval": null
+              },
+              "balancedAccuracy": {
+                "value": null,
+                "interval": null
+              },
+              "mcc": {
+                "value": null,
+                "interval": null
+              }
+            }
+          },
+          "macro": {
+            "datasets": 1,
+            "metrics": {
+              "allCaseAccuracy": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "accuracy": {
+                "value": null,
+                "interval": null
+              },
+              "precision": {
+                "value": null,
+                "interval": null
+              },
+              "recall": {
+                "value": null,
+                "interval": null
+              },
+              "specificity": {
+                "value": null,
+                "interval": null
+              },
+              "coverage": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "positiveCoverage": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.24249378218330567
+                ]
+              },
+              "negativeCoverage": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.24249378218330567
+                ]
+              },
+              "abstentionRate": {
+                "value": 1,
+                "interval": [
+                  0.8620239406694393,
+                  1
+                ]
+              },
+              "unknownRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "unverifiedRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "errorRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "timeoutRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "f1": {
+                "value": null,
+                "interval": null
+              },
+              "balancedAccuracy": {
+                "value": null,
+                "interval": null
+              },
+              "mcc": {
+                "value": null,
+                "interval": null
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "tool": "polaris",
+      "version": "v10.2.7",
+      "adapterSha256": "f6e53c6ecd8951a722d494f24a5b729f97cd938207484e3ed2826cdb0093ab35",
+      "configurationSha256": "fd7cf4c206863aa1bdb3b97b68f534ecd951be29789fd65fa27533958956c779",
+      "rawOutputSha256": "1030259b5cf48e64fb4872a7a47ac27eb8078bc6f6b92c0b7d82fbef02d78c2a",
+      "byDataset": [
+        {
+          "id": "F4a-terraform-24-unique",
+          "origin": "internal",
+          "inference": "descriptive",
+          "counts": {
+            "total": 24,
+            "positives": 12,
+            "negatives": 12,
+            "covered": 0,
+            "correct": 0,
+            "tp": 0,
+            "tn": 0,
+            "fp": 0,
+            "fn": 0,
+            "abstention": 24,
+            "unknown": 0,
+            "unverified": 0,
+            "error": 0,
+            "timeout": 0
+          },
+          "matrix": {
+            "positive": {
+              "positive": 0,
+              "negative": 0,
+              "abstention": 12,
+              "unknown": 0,
+              "unverified": 0,
+              "error": 0,
+              "timeout": 0
+            },
+            "negative": {
+              "positive": 0,
+              "negative": 0,
+              "abstention": 12,
+              "unknown": 0,
+              "unverified": 0,
+              "error": 0,
+              "timeout": 0
+            }
+          },
+          "metrics": {
+            "allCaseAccuracy": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "accuracy": {
+              "value": null,
+              "interval": null
+            },
+            "precision": {
+              "value": null,
+              "interval": null
+            },
+            "recall": {
+              "value": null,
+              "interval": null
+            },
+            "specificity": {
+              "value": null,
+              "interval": null
+            },
+            "coverage": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "positiveCoverage": {
+              "value": 0,
+              "interval": [
+                0,
+                0.24249378218330567
+              ]
+            },
+            "negativeCoverage": {
+              "value": 0,
+              "interval": [
+                0,
+                0.24249378218330567
+              ]
+            },
+            "abstentionRate": {
+              "value": 1,
+              "interval": [
+                0.8620239406694393,
+                1
+              ]
+            },
+            "unknownRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "unverifiedRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "errorRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "timeoutRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "f1": {
+              "value": null,
+              "interval": null
+            },
+            "balancedAccuracy": {
+              "value": null,
+              "interval": null
+            },
+            "mcc": {
+              "value": null,
+              "interval": null
+            }
+          }
+        }
+      ],
+      "pooled": [
+        {
+          "origin": "internal",
+          "inference": "descriptive",
+          "datasetIds": [
+            "F4a-terraform-24-unique"
+          ],
+          "micro": {
+            "counts": {
+              "total": 24,
+              "positives": 12,
+              "negatives": 12,
+              "covered": 0,
+              "correct": 0,
+              "tp": 0,
+              "tn": 0,
+              "fp": 0,
+              "fn": 0,
+              "abstention": 24,
+              "unknown": 0,
+              "unverified": 0,
+              "error": 0,
+              "timeout": 0
+            },
+            "matrix": {
+              "positive": {
+                "positive": 0,
+                "negative": 0,
+                "abstention": 12,
+                "unknown": 0,
+                "unverified": 0,
+                "error": 0,
+                "timeout": 0
+              },
+              "negative": {
+                "positive": 0,
+                "negative": 0,
+                "abstention": 12,
+                "unknown": 0,
+                "unverified": 0,
+                "error": 0,
+                "timeout": 0
+              }
+            },
+            "metrics": {
+              "allCaseAccuracy": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "accuracy": {
+                "value": null,
+                "interval": null
+              },
+              "precision": {
+                "value": null,
+                "interval": null
+              },
+              "recall": {
+                "value": null,
+                "interval": null
+              },
+              "specificity": {
+                "value": null,
+                "interval": null
+              },
+              "coverage": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "positiveCoverage": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.24249378218330567
+                ]
+              },
+              "negativeCoverage": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.24249378218330567
+                ]
+              },
+              "abstentionRate": {
+                "value": 1,
+                "interval": [
+                  0.8620239406694393,
+                  1
+                ]
+              },
+              "unknownRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "unverifiedRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "errorRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "timeoutRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "f1": {
+                "value": null,
+                "interval": null
+              },
+              "balancedAccuracy": {
+                "value": null,
+                "interval": null
+              },
+              "mcc": {
+                "value": null,
+                "interval": null
+              }
+            }
+          },
+          "macro": {
+            "datasets": 1,
+            "metrics": {
+              "allCaseAccuracy": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "accuracy": {
+                "value": null,
+                "interval": null
+              },
+              "precision": {
+                "value": null,
+                "interval": null
+              },
+              "recall": {
+                "value": null,
+                "interval": null
+              },
+              "specificity": {
+                "value": null,
+                "interval": null
+              },
+              "coverage": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "positiveCoverage": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.24249378218330567
+                ]
+              },
+              "negativeCoverage": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.24249378218330567
+                ]
+              },
+              "abstentionRate": {
+                "value": 1,
+                "interval": [
+                  0.8620239406694393,
+                  1
+                ]
+              },
+              "unknownRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "unverifiedRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "errorRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "timeoutRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "f1": {
+                "value": null,
+                "interval": null
+              },
+              "balancedAccuracy": {
+                "value": null,
+                "interval": null
+              },
+              "mcc": {
+                "value": null,
+                "interval": null
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "tool": "shear",
+      "version": "1.0.0",
+      "adapterSha256": "aa1d5c9c15d104688d65acc1ac1cf50f9c2e8993ed34cfb17e1ced0f87520587",
+      "configurationSha256": "cbc89b7f982725d48ea6d29457455f500ee91290cfa4b4d2a43bdee6a73254ef",
+      "rawOutputSha256": "d4ef3715d7cdecfe4df7095ad13d001d5f329c9806e2546a94e223538324ab40",
+      "byDataset": [
+        {
+          "id": "F4a-terraform-24-unique",
+          "origin": "internal",
+          "inference": "descriptive",
+          "counts": {
+            "total": 24,
+            "positives": 12,
+            "negatives": 12,
+            "covered": 24,
+            "correct": 24,
+            "tp": 12,
+            "tn": 12,
+            "fp": 0,
+            "fn": 0,
+            "abstention": 0,
+            "unknown": 0,
+            "unverified": 0,
+            "error": 0,
+            "timeout": 0
+          },
+          "matrix": {
+            "positive": {
+              "positive": 12,
+              "negative": 0,
+              "abstention": 0,
+              "unknown": 0,
+              "unverified": 0,
+              "error": 0,
+              "timeout": 0
+            },
+            "negative": {
+              "positive": 0,
+              "negative": 12,
+              "abstention": 0,
+              "unknown": 0,
+              "unverified": 0,
+              "error": 0,
+              "timeout": 0
+            }
+          },
+          "metrics": {
+            "allCaseAccuracy": {
+              "value": 1,
+              "interval": [
+                0.8620239406694393,
+                1
+              ]
+            },
+            "accuracy": {
+              "value": 1,
+              "interval": [
+                0.8620239406694393,
+                1
+              ]
+            },
+            "precision": {
+              "value": 1,
+              "interval": [
+                0.7575062178166942,
+                1
+              ]
+            },
+            "recall": {
+              "value": 1,
+              "interval": [
+                0.7575062178166942,
+                1
+              ]
+            },
+            "specificity": {
+              "value": 1,
+              "interval": [
+                0.7575062178166942,
+                1
+              ]
+            },
+            "coverage": {
+              "value": 1,
+              "interval": [
+                0.8620239406694393,
+                1
+              ]
+            },
+            "positiveCoverage": {
+              "value": 1,
+              "interval": [
+                0.7575062178166942,
+                1
+              ]
+            },
+            "negativeCoverage": {
+              "value": 1,
+              "interval": [
+                0.7575062178166942,
+                1
+              ]
+            },
+            "abstentionRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "unknownRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "unverifiedRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "errorRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "timeoutRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "f1": {
+              "value": 1,
+              "interval": [
+                0.8620239406694392,
+                1
+              ]
+            },
+            "balancedAccuracy": {
+              "value": 1,
+              "interval": [
+                0.7048921653837799,
+                1
+              ]
+            },
+            "mcc": {
+              "value": 1,
+              "interval": [
+                0.03662049626839993,
+                1
+              ]
+            }
+          }
+        }
+      ],
+      "pooled": [
+        {
+          "origin": "internal",
+          "inference": "descriptive",
+          "datasetIds": [
+            "F4a-terraform-24-unique"
+          ],
+          "micro": {
+            "counts": {
+              "total": 24,
+              "positives": 12,
+              "negatives": 12,
+              "covered": 24,
+              "correct": 24,
+              "tp": 12,
+              "tn": 12,
+              "fp": 0,
+              "fn": 0,
+              "abstention": 0,
+              "unknown": 0,
+              "unverified": 0,
+              "error": 0,
+              "timeout": 0
+            },
+            "matrix": {
+              "positive": {
+                "positive": 12,
+                "negative": 0,
+                "abstention": 0,
+                "unknown": 0,
+                "unverified": 0,
+                "error": 0,
+                "timeout": 0
+              },
+              "negative": {
+                "positive": 0,
+                "negative": 12,
+                "abstention": 0,
+                "unknown": 0,
+                "unverified": 0,
+                "error": 0,
+                "timeout": 0
+              }
+            },
+            "metrics": {
+              "allCaseAccuracy": {
+                "value": 1,
+                "interval": [
+                  0.8620239406694393,
+                  1
+                ]
+              },
+              "accuracy": {
+                "value": 1,
+                "interval": [
+                  0.8620239406694393,
+                  1
+                ]
+              },
+              "precision": {
+                "value": 1,
+                "interval": [
+                  0.7575062178166942,
+                  1
+                ]
+              },
+              "recall": {
+                "value": 1,
+                "interval": [
+                  0.7575062178166942,
+                  1
+                ]
+              },
+              "specificity": {
+                "value": 1,
+                "interval": [
+                  0.7575062178166942,
+                  1
+                ]
+              },
+              "coverage": {
+                "value": 1,
+                "interval": [
+                  0.8620239406694393,
+                  1
+                ]
+              },
+              "positiveCoverage": {
+                "value": 1,
+                "interval": [
+                  0.7575062178166942,
+                  1
+                ]
+              },
+              "negativeCoverage": {
+                "value": 1,
+                "interval": [
+                  0.7575062178166942,
+                  1
+                ]
+              },
+              "abstentionRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "unknownRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "unverifiedRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "errorRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "timeoutRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "f1": {
+                "value": 1,
+                "interval": [
+                  0.8620239406694392,
+                  1
+                ]
+              },
+              "balancedAccuracy": {
+                "value": 1,
+                "interval": [
+                  0.7048921653837799,
+                  1
+                ]
+              },
+              "mcc": {
+                "value": 1,
+                "interval": [
+                  0.03662049626839993,
+                  1
+                ]
+              }
+            }
+          },
+          "macro": {
+            "datasets": 1,
+            "metrics": {
+              "allCaseAccuracy": {
+                "value": 1,
+                "interval": [
+                  0.8620239406694393,
+                  1
+                ]
+              },
+              "accuracy": {
+                "value": 1,
+                "interval": [
+                  0.8620239406694393,
+                  1
+                ]
+              },
+              "precision": {
+                "value": 1,
+                "interval": [
+                  0.7575062178166942,
+                  1
+                ]
+              },
+              "recall": {
+                "value": 1,
+                "interval": [
+                  0.7575062178166942,
+                  1
+                ]
+              },
+              "specificity": {
+                "value": 1,
+                "interval": [
+                  0.7575062178166942,
+                  1
+                ]
+              },
+              "coverage": {
+                "value": 1,
+                "interval": [
+                  0.8620239406694393,
+                  1
+                ]
+              },
+              "positiveCoverage": {
+                "value": 1,
+                "interval": [
+                  0.7575062178166942,
+                  1
+                ]
+              },
+              "negativeCoverage": {
+                "value": 1,
+                "interval": [
+                  0.7575062178166942,
+                  1
+                ]
+              },
+              "abstentionRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "unknownRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "unverifiedRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "errorRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "timeoutRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "f1": {
+                "value": 1,
+                "interval": [
+                  0.8620239406694392,
+                  1
+                ]
+              },
+              "balancedAccuracy": {
+                "value": 1,
+                "interval": [
+                  0.7048921653837799,
+                  1
+                ]
+              },
+              "mcc": {
+                "value": 1,
+                "interval": [
+                  0.03662049626839993,
+                  1
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "tool": "trivy-all-fails",
+      "version": "v0.77.0",
+      "adapterSha256": "30b6deaf5ac310fbc051a177e3a5c4d501cb64ef481a081acbbd83345017d69e",
+      "configurationSha256": "389df22f0dfb786392686258efe6e5b7aa92950a4b5465b38f1f3ea8ad41a759",
+      "rawOutputSha256": "ad4167756283ec4830374a9cb988764c30a637c3dc165ec69f1053c38a99a48a",
+      "byDataset": [
+        {
+          "id": "F4a-terraform-24-unique",
+          "origin": "internal",
+          "inference": "descriptive",
+          "counts": {
+            "total": 24,
+            "positives": 12,
+            "negatives": 12,
+            "covered": 24,
+            "correct": 14,
+            "tp": 6,
+            "tn": 8,
+            "fp": 4,
+            "fn": 6,
+            "abstention": 0,
+            "unknown": 0,
+            "unverified": 0,
+            "error": 0,
+            "timeout": 0
+          },
+          "matrix": {
+            "positive": {
+              "positive": 6,
+              "negative": 6,
+              "abstention": 0,
+              "unknown": 0,
+              "unverified": 0,
+              "error": 0,
+              "timeout": 0
+            },
+            "negative": {
+              "positive": 4,
+              "negative": 8,
+              "abstention": 0,
+              "unknown": 0,
+              "unverified": 0,
+              "error": 0,
+              "timeout": 0
+            }
+          },
+          "metrics": {
+            "allCaseAccuracy": {
+              "value": 0.5833333333333334,
+              "interval": [
+                0.388346767787504,
+                0.755323888990736
+              ]
+            },
+            "accuracy": {
+              "value": 0.5833333333333334,
+              "interval": [
+                0.388346767787504,
+                0.755323888990736
+              ]
+            },
+            "precision": {
+              "value": 0.6,
+              "interval": [
+                0.31267391012952395,
+                0.8318195789025642
+              ]
+            },
+            "recall": {
+              "value": 0.5,
+              "interval": [
+                0.2537817115935,
+                0.7462182884065001
+              ]
+            },
+            "specificity": {
+              "value": 0.6666666666666666,
+              "interval": [
+                0.39062223855183714,
+                0.8618798340537276
+              ]
+            },
+            "coverage": {
+              "value": 1,
+              "interval": [
+                0.8620239406694393,
+                1
+              ]
+            },
+            "positiveCoverage": {
+              "value": 1,
+              "interval": [
+                0.7575062178166942,
+                1
+              ]
+            },
+            "negativeCoverage": {
+              "value": 1,
+              "interval": [
+                0.7575062178166942,
+                1
+              ]
+            },
+            "abstentionRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "unknownRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "unverifiedRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "errorRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "timeoutRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "f1": {
+              "value": 0.5454545454545454,
+              "interval": [
+                0.31196906338610936,
+                0.7605273553349137
+              ]
+            },
+            "balancedAccuracy": {
+              "value": 0.5833333333333333,
+              "interval": [
+                0.2925486909832953,
+                0.8249333365806679
+              ]
+            },
+            "mcc": {
+              "value": 0.1690308509457033,
+              "interval": [
+                -1,
+                1
+              ]
+            }
+          }
+        }
+      ],
+      "pooled": [
+        {
+          "origin": "internal",
+          "inference": "descriptive",
+          "datasetIds": [
+            "F4a-terraform-24-unique"
+          ],
+          "micro": {
+            "counts": {
+              "total": 24,
+              "positives": 12,
+              "negatives": 12,
+              "covered": 24,
+              "correct": 14,
+              "tp": 6,
+              "tn": 8,
+              "fp": 4,
+              "fn": 6,
+              "abstention": 0,
+              "unknown": 0,
+              "unverified": 0,
+              "error": 0,
+              "timeout": 0
+            },
+            "matrix": {
+              "positive": {
+                "positive": 6,
+                "negative": 6,
+                "abstention": 0,
+                "unknown": 0,
+                "unverified": 0,
+                "error": 0,
+                "timeout": 0
+              },
+              "negative": {
+                "positive": 4,
+                "negative": 8,
+                "abstention": 0,
+                "unknown": 0,
+                "unverified": 0,
+                "error": 0,
+                "timeout": 0
+              }
+            },
+            "metrics": {
+              "allCaseAccuracy": {
+                "value": 0.5833333333333334,
+                "interval": [
+                  0.388346767787504,
+                  0.755323888990736
+                ]
+              },
+              "accuracy": {
+                "value": 0.5833333333333334,
+                "interval": [
+                  0.388346767787504,
+                  0.755323888990736
+                ]
+              },
+              "precision": {
+                "value": 0.6,
+                "interval": [
+                  0.31267391012952395,
+                  0.8318195789025642
+                ]
+              },
+              "recall": {
+                "value": 0.5,
+                "interval": [
+                  0.2537817115935,
+                  0.7462182884065001
+                ]
+              },
+              "specificity": {
+                "value": 0.6666666666666666,
+                "interval": [
+                  0.39062223855183714,
+                  0.8618798340537276
+                ]
+              },
+              "coverage": {
+                "value": 1,
+                "interval": [
+                  0.8620239406694393,
+                  1
+                ]
+              },
+              "positiveCoverage": {
+                "value": 1,
+                "interval": [
+                  0.7575062178166942,
+                  1
+                ]
+              },
+              "negativeCoverage": {
+                "value": 1,
+                "interval": [
+                  0.7575062178166942,
+                  1
+                ]
+              },
+              "abstentionRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "unknownRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "unverifiedRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "errorRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "timeoutRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "f1": {
+                "value": 0.5454545454545454,
+                "interval": [
+                  0.31196906338610936,
+                  0.7605273553349137
+                ]
+              },
+              "balancedAccuracy": {
+                "value": 0.5833333333333333,
+                "interval": [
+                  0.2925486909832953,
+                  0.8249333365806679
+                ]
+              },
+              "mcc": {
+                "value": 0.1690308509457033,
+                "interval": [
+                  -1,
+                  1
+                ]
+              }
+            }
+          },
+          "macro": {
+            "datasets": 1,
+            "metrics": {
+              "allCaseAccuracy": {
+                "value": 0.5833333333333334,
+                "interval": [
+                  0.388346767787504,
+                  0.755323888990736
+                ]
+              },
+              "accuracy": {
+                "value": 0.5833333333333334,
+                "interval": [
+                  0.388346767787504,
+                  0.755323888990736
+                ]
+              },
+              "precision": {
+                "value": 0.6,
+                "interval": [
+                  0.31267391012952395,
+                  0.8318195789025642
+                ]
+              },
+              "recall": {
+                "value": 0.5,
+                "interval": [
+                  0.2537817115935,
+                  0.7462182884065001
+                ]
+              },
+              "specificity": {
+                "value": 0.6666666666666666,
+                "interval": [
+                  0.39062223855183714,
+                  0.8618798340537276
+                ]
+              },
+              "coverage": {
+                "value": 1,
+                "interval": [
+                  0.8620239406694393,
+                  1
+                ]
+              },
+              "positiveCoverage": {
+                "value": 1,
+                "interval": [
+                  0.7575062178166942,
+                  1
+                ]
+              },
+              "negativeCoverage": {
+                "value": 1,
+                "interval": [
+                  0.7575062178166942,
+                  1
+                ]
+              },
+              "abstentionRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "unknownRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "unverifiedRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "errorRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "timeoutRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "f1": {
+                "value": 0.5454545454545454,
+                "interval": [
+                  0.31196906338610936,
+                  0.7605273553349137
+                ]
+              },
+              "balancedAccuracy": {
+                "value": 0.5833333333333333,
+                "interval": [
+                  0.2925486909832953,
+                  0.8249333365806679
+                ]
+              },
+              "mcc": {
+                "value": 0.1690308509457033,
+                "interval": [
+                  -1,
+                  1
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "tool": "trivy-default-hc",
+      "version": "v0.77.0",
+      "adapterSha256": "d7539317017dc16ede95d84da1ca9c39199c3d8fd07fc0289768c47a6164df65",
+      "configurationSha256": "389df22f0dfb786392686258efe6e5b7aa92950a4b5465b38f1f3ea8ad41a759",
+      "rawOutputSha256": "ad4167756283ec4830374a9cb988764c30a637c3dc165ec69f1053c38a99a48a",
+      "byDataset": [
+        {
+          "id": "F4a-terraform-24-unique",
+          "origin": "internal",
+          "inference": "descriptive",
+          "counts": {
+            "total": 24,
+            "positives": 12,
+            "negatives": 12,
+            "covered": 24,
+            "correct": 16,
+            "tp": 6,
+            "tn": 10,
+            "fp": 2,
+            "fn": 6,
+            "abstention": 0,
+            "unknown": 0,
+            "unverified": 0,
+            "error": 0,
+            "timeout": 0
+          },
+          "matrix": {
+            "positive": {
+              "positive": 6,
+              "negative": 6,
+              "abstention": 0,
+              "unknown": 0,
+              "unverified": 0,
+              "error": 0,
+              "timeout": 0
+            },
+            "negative": {
+              "positive": 2,
+              "negative": 10,
+              "abstention": 0,
+              "unknown": 0,
+              "unverified": 0,
+              "error": 0,
+              "timeout": 0
+            }
+          },
+          "metrics": {
+            "allCaseAccuracy": {
+              "value": 0.6666666666666666,
+              "interval": [
+                0.4670632872018515,
+                0.8202780263546282
+              ]
+            },
+            "accuracy": {
+              "value": 0.6666666666666666,
+              "interval": [
+                0.4670632872018515,
+                0.8202780263546282
+              ]
+            },
+            "precision": {
+              "value": 0.75,
+              "interval": [
+                0.4092756148941946,
+                0.928520736576257
+              ]
+            },
+            "recall": {
+              "value": 0.5,
+              "interval": [
+                0.2537817115935,
+                0.7462182884065001
+              ]
+            },
+            "specificity": {
+              "value": 0.8333333333333334,
+              "interval": [
+                0.5519693204658107,
+                0.953034824745319
+              ]
+            },
+            "coverage": {
+              "value": 1,
+              "interval": [
+                0.8620239406694393,
+                1
+              ]
+            },
+            "positiveCoverage": {
+              "value": 1,
+              "interval": [
+                0.7575062178166942,
+                1
+              ]
+            },
+            "negativeCoverage": {
+              "value": 1,
+              "interval": [
+                0.7575062178166942,
+                1
+              ]
+            },
+            "abstentionRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "unknownRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "unverifiedRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "errorRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "timeoutRate": {
+              "value": 0,
+              "interval": [
+                0,
+                0.13797605933056079
+              ]
+            },
+            "f1": {
+              "value": 0.6,
+              "interval": [
+                0.35229306469613964,
+                0.8053235465797107
+              ]
+            },
+            "balancedAccuracy": {
+              "value": 0.6666666666666667,
+              "interval": [
+                0.36912944874070014,
+                0.8658346063872264
+              ]
+            },
+            "mcc": {
+              "value": 0.3535533905932738,
+              "interval": [
+                -1,
+                1
+              ]
+            }
+          }
+        }
+      ],
+      "pooled": [
+        {
+          "origin": "internal",
+          "inference": "descriptive",
+          "datasetIds": [
+            "F4a-terraform-24-unique"
+          ],
+          "micro": {
+            "counts": {
+              "total": 24,
+              "positives": 12,
+              "negatives": 12,
+              "covered": 24,
+              "correct": 16,
+              "tp": 6,
+              "tn": 10,
+              "fp": 2,
+              "fn": 6,
+              "abstention": 0,
+              "unknown": 0,
+              "unverified": 0,
+              "error": 0,
+              "timeout": 0
+            },
+            "matrix": {
+              "positive": {
+                "positive": 6,
+                "negative": 6,
+                "abstention": 0,
+                "unknown": 0,
+                "unverified": 0,
+                "error": 0,
+                "timeout": 0
+              },
+              "negative": {
+                "positive": 2,
+                "negative": 10,
+                "abstention": 0,
+                "unknown": 0,
+                "unverified": 0,
+                "error": 0,
+                "timeout": 0
+              }
+            },
+            "metrics": {
+              "allCaseAccuracy": {
+                "value": 0.6666666666666666,
+                "interval": [
+                  0.4670632872018515,
+                  0.8202780263546282
+                ]
+              },
+              "accuracy": {
+                "value": 0.6666666666666666,
+                "interval": [
+                  0.4670632872018515,
+                  0.8202780263546282
+                ]
+              },
+              "precision": {
+                "value": 0.75,
+                "interval": [
+                  0.4092756148941946,
+                  0.928520736576257
+                ]
+              },
+              "recall": {
+                "value": 0.5,
+                "interval": [
+                  0.2537817115935,
+                  0.7462182884065001
+                ]
+              },
+              "specificity": {
+                "value": 0.8333333333333334,
+                "interval": [
+                  0.5519693204658107,
+                  0.953034824745319
+                ]
+              },
+              "coverage": {
+                "value": 1,
+                "interval": [
+                  0.8620239406694393,
+                  1
+                ]
+              },
+              "positiveCoverage": {
+                "value": 1,
+                "interval": [
+                  0.7575062178166942,
+                  1
+                ]
+              },
+              "negativeCoverage": {
+                "value": 1,
+                "interval": [
+                  0.7575062178166942,
+                  1
+                ]
+              },
+              "abstentionRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "unknownRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "unverifiedRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "errorRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "timeoutRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "f1": {
+                "value": 0.6,
+                "interval": [
+                  0.35229306469613964,
+                  0.8053235465797107
+                ]
+              },
+              "balancedAccuracy": {
+                "value": 0.6666666666666667,
+                "interval": [
+                  0.36912944874070014,
+                  0.8658346063872264
+                ]
+              },
+              "mcc": {
+                "value": 0.3535533905932738,
+                "interval": [
+                  -1,
+                  1
+                ]
+              }
+            }
+          },
+          "macro": {
+            "datasets": 1,
+            "metrics": {
+              "allCaseAccuracy": {
+                "value": 0.6666666666666666,
+                "interval": [
+                  0.4670632872018515,
+                  0.8202780263546282
+                ]
+              },
+              "accuracy": {
+                "value": 0.6666666666666666,
+                "interval": [
+                  0.4670632872018515,
+                  0.8202780263546282
+                ]
+              },
+              "precision": {
+                "value": 0.75,
+                "interval": [
+                  0.4092756148941946,
+                  0.928520736576257
+                ]
+              },
+              "recall": {
+                "value": 0.5,
+                "interval": [
+                  0.2537817115935,
+                  0.7462182884065001
+                ]
+              },
+              "specificity": {
+                "value": 0.8333333333333334,
+                "interval": [
+                  0.5519693204658107,
+                  0.953034824745319
+                ]
+              },
+              "coverage": {
+                "value": 1,
+                "interval": [
+                  0.8620239406694393,
+                  1
+                ]
+              },
+              "positiveCoverage": {
+                "value": 1,
+                "interval": [
+                  0.7575062178166942,
+                  1
+                ]
+              },
+              "negativeCoverage": {
+                "value": 1,
+                "interval": [
+                  0.7575062178166942,
+                  1
+                ]
+              },
+              "abstentionRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "unknownRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "unverifiedRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "errorRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "timeoutRate": {
+                "value": 0,
+                "interval": [
+                  0,
+                  0.13797605933056079
+                ]
+              },
+              "f1": {
+                "value": 0.6,
+                "interval": [
+                  0.35229306469613964,
+                  0.8053235465797107
+                ]
+              },
+              "balancedAccuracy": {
+                "value": 0.6666666666666667,
+                "interval": [
+                  0.36912944874070014,
+                  0.8658346063872264
+                ]
+              },
+              "mcc": {
+                "value": 0.3535533905932738,
+                "interval": [
+                  -1,
+                  1
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "scope": "dataset",
+      "id": "F4a-terraform-24-unique",
+      "inference": "descriptive",
+      "left": "grype",
+      "right": "kube-linter",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 0,
+      "neitherCorrect": 24,
+      "total": 24,
+      "accuracyDifference": 0,
+      "accuracyDifferenceInterval": [
+        -0.17309472153612124,
+        0.17309472153612124
+      ],
+      "pValue": 1,
+      "holmPValue": 1
+    },
+    {
+      "scope": "origin",
+      "id": "internal",
+      "inference": "descriptive",
+      "left": "grype",
+      "right": "kube-linter",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 0,
+      "neitherCorrect": 24,
+      "total": 24,
+      "accuracyDifference": 0,
+      "accuracyDifferenceInterval": [
+        -0.17309472153612124,
+        0.17309472153612124
+      ],
+      "pValue": 1,
+      "holmPValue": 1
+    },
+    {
+      "scope": "dataset",
+      "id": "F4a-terraform-24-unique",
+      "inference": "descriptive",
+      "left": "grype",
+      "right": "kubescape",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 0,
+      "neitherCorrect": 24,
+      "total": 24,
+      "accuracyDifference": 0,
+      "accuracyDifferenceInterval": [
+        -0.17309472153612124,
+        0.17309472153612124
+      ],
+      "pValue": 1,
+      "holmPValue": 1
+    },
+    {
+      "scope": "origin",
+      "id": "internal",
+      "inference": "descriptive",
+      "left": "grype",
+      "right": "kubescape",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 0,
+      "neitherCorrect": 24,
+      "total": 24,
+      "accuracyDifference": 0,
+      "accuracyDifferenceInterval": [
+        -0.17309472153612124,
+        0.17309472153612124
+      ],
+      "pValue": 1,
+      "holmPValue": 1
+    },
+    {
+      "scope": "dataset",
+      "id": "F4a-terraform-24-unique",
+      "inference": "descriptive",
+      "left": "grype",
+      "right": "polaris",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 0,
+      "neitherCorrect": 24,
+      "total": 24,
+      "accuracyDifference": 0,
+      "accuracyDifferenceInterval": [
+        -0.17309472153612124,
+        0.17309472153612124
+      ],
+      "pValue": 1,
+      "holmPValue": 1
+    },
+    {
+      "scope": "origin",
+      "id": "internal",
+      "inference": "descriptive",
+      "left": "grype",
+      "right": "polaris",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 0,
+      "neitherCorrect": 24,
+      "total": 24,
+      "accuracyDifference": 0,
+      "accuracyDifferenceInterval": [
+        -0.17309472153612124,
+        0.17309472153612124
+      ],
+      "pValue": 1,
+      "holmPValue": 1
+    },
+    {
+      "scope": "dataset",
+      "id": "F4a-terraform-24-unique",
+      "inference": "descriptive",
+      "left": "grype",
+      "right": "shear",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 24,
+      "neitherCorrect": 0,
+      "total": 24,
+      "accuracyDifference": -1,
+      "accuracyDifferenceInterval": [
+        -1,
+        -0.6538105569277575
+      ],
+      "pValue": 1.1920928955078144e-7,
+      "holmPValue": 0.00000500679016113282
+    },
+    {
+      "scope": "origin",
+      "id": "internal",
+      "inference": "descriptive",
+      "left": "grype",
+      "right": "shear",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 24,
+      "neitherCorrect": 0,
+      "total": 24,
+      "accuracyDifference": -1,
+      "accuracyDifferenceInterval": [
+        -1,
+        -0.6538105569277575
+      ],
+      "pValue": 1.1920928955078144e-7,
+      "holmPValue": 0.00000500679016113282
+    },
+    {
+      "scope": "dataset",
+      "id": "F4a-terraform-24-unique",
+      "inference": "descriptive",
+      "left": "grype",
+      "right": "trivy-all-fails",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 14,
+      "neitherCorrect": 10,
+      "total": 24,
+      "accuracyDifference": -0.5833333333333334,
+      "accuracyDifferenceInterval": [
+        -0.7745290582979734,
+        -0.19019376657655193
+      ],
+      "pValue": 0.00012207031250000005,
+      "holmPValue": 0.0031738281250000013
+    },
+    {
+      "scope": "origin",
+      "id": "internal",
+      "inference": "descriptive",
+      "left": "grype",
+      "right": "trivy-all-fails",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 14,
+      "neitherCorrect": 10,
+      "total": 24,
+      "accuracyDifference": -0.5833333333333334,
+      "accuracyDifferenceInterval": [
+        -0.7745290582979734,
+        -0.19019376657655193
+      ],
+      "pValue": 0.00012207031250000005,
+      "holmPValue": 0.0031738281250000013
+    },
+    {
+      "scope": "dataset",
+      "id": "F4a-terraform-24-unique",
+      "inference": "descriptive",
+      "left": "grype",
+      "right": "trivy-default-hc",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 16,
+      "neitherCorrect": 8,
+      "total": 24,
+      "accuracyDifference": -0.6666666666666666,
+      "accuracyDifferenceInterval": [
+        -0.836054186349483,
+        -0.26648618493568865
+      ],
+      "pValue": 0.000030517578125000014,
+      "holmPValue": 0.0010375976562500004
+    },
+    {
+      "scope": "origin",
+      "id": "internal",
+      "inference": "descriptive",
+      "left": "grype",
+      "right": "trivy-default-hc",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 16,
+      "neitherCorrect": 8,
+      "total": 24,
+      "accuracyDifference": -0.6666666666666666,
+      "accuracyDifferenceInterval": [
+        -0.836054186349483,
+        -0.26648618493568865
+      ],
+      "pValue": 0.000030517578125000014,
+      "holmPValue": 0.0010375976562500004
+    },
+    {
+      "scope": "dataset",
+      "id": "F4a-terraform-24-unique",
+      "inference": "descriptive",
+      "left": "kube-linter",
+      "right": "kubescape",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 0,
+      "neitherCorrect": 24,
+      "total": 24,
+      "accuracyDifference": 0,
+      "accuracyDifferenceInterval": [
+        -0.17309472153612124,
+        0.17309472153612124
+      ],
+      "pValue": 1,
+      "holmPValue": 1
+    },
+    {
+      "scope": "origin",
+      "id": "internal",
+      "inference": "descriptive",
+      "left": "kube-linter",
+      "right": "kubescape",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 0,
+      "neitherCorrect": 24,
+      "total": 24,
+      "accuracyDifference": 0,
+      "accuracyDifferenceInterval": [
+        -0.17309472153612124,
+        0.17309472153612124
+      ],
+      "pValue": 1,
+      "holmPValue": 1
+    },
+    {
+      "scope": "dataset",
+      "id": "F4a-terraform-24-unique",
+      "inference": "descriptive",
+      "left": "kube-linter",
+      "right": "polaris",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 0,
+      "neitherCorrect": 24,
+      "total": 24,
+      "accuracyDifference": 0,
+      "accuracyDifferenceInterval": [
+        -0.17309472153612124,
+        0.17309472153612124
+      ],
+      "pValue": 1,
+      "holmPValue": 1
+    },
+    {
+      "scope": "origin",
+      "id": "internal",
+      "inference": "descriptive",
+      "left": "kube-linter",
+      "right": "polaris",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 0,
+      "neitherCorrect": 24,
+      "total": 24,
+      "accuracyDifference": 0,
+      "accuracyDifferenceInterval": [
+        -0.17309472153612124,
+        0.17309472153612124
+      ],
+      "pValue": 1,
+      "holmPValue": 1
+    },
+    {
+      "scope": "dataset",
+      "id": "F4a-terraform-24-unique",
+      "inference": "descriptive",
+      "left": "kube-linter",
+      "right": "shear",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 24,
+      "neitherCorrect": 0,
+      "total": 24,
+      "accuracyDifference": -1,
+      "accuracyDifferenceInterval": [
+        -1,
+        -0.6538105569277575
+      ],
+      "pValue": 1.1920928955078144e-7,
+      "holmPValue": 0.00000500679016113282
+    },
+    {
+      "scope": "origin",
+      "id": "internal",
+      "inference": "descriptive",
+      "left": "kube-linter",
+      "right": "shear",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 24,
+      "neitherCorrect": 0,
+      "total": 24,
+      "accuracyDifference": -1,
+      "accuracyDifferenceInterval": [
+        -1,
+        -0.6538105569277575
+      ],
+      "pValue": 1.1920928955078144e-7,
+      "holmPValue": 0.00000500679016113282
+    },
+    {
+      "scope": "dataset",
+      "id": "F4a-terraform-24-unique",
+      "inference": "descriptive",
+      "left": "kube-linter",
+      "right": "trivy-all-fails",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 14,
+      "neitherCorrect": 10,
+      "total": 24,
+      "accuracyDifference": -0.5833333333333334,
+      "accuracyDifferenceInterval": [
+        -0.7745290582979734,
+        -0.19019376657655193
+      ],
+      "pValue": 0.00012207031250000005,
+      "holmPValue": 0.0031738281250000013
+    },
+    {
+      "scope": "origin",
+      "id": "internal",
+      "inference": "descriptive",
+      "left": "kube-linter",
+      "right": "trivy-all-fails",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 14,
+      "neitherCorrect": 10,
+      "total": 24,
+      "accuracyDifference": -0.5833333333333334,
+      "accuracyDifferenceInterval": [
+        -0.7745290582979734,
+        -0.19019376657655193
+      ],
+      "pValue": 0.00012207031250000005,
+      "holmPValue": 0.0031738281250000013
+    },
+    {
+      "scope": "dataset",
+      "id": "F4a-terraform-24-unique",
+      "inference": "descriptive",
+      "left": "kube-linter",
+      "right": "trivy-default-hc",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 16,
+      "neitherCorrect": 8,
+      "total": 24,
+      "accuracyDifference": -0.6666666666666666,
+      "accuracyDifferenceInterval": [
+        -0.836054186349483,
+        -0.26648618493568865
+      ],
+      "pValue": 0.000030517578125000014,
+      "holmPValue": 0.0010375976562500004
+    },
+    {
+      "scope": "origin",
+      "id": "internal",
+      "inference": "descriptive",
+      "left": "kube-linter",
+      "right": "trivy-default-hc",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 16,
+      "neitherCorrect": 8,
+      "total": 24,
+      "accuracyDifference": -0.6666666666666666,
+      "accuracyDifferenceInterval": [
+        -0.836054186349483,
+        -0.26648618493568865
+      ],
+      "pValue": 0.000030517578125000014,
+      "holmPValue": 0.0010375976562500004
+    },
+    {
+      "scope": "dataset",
+      "id": "F4a-terraform-24-unique",
+      "inference": "descriptive",
+      "left": "kubescape",
+      "right": "polaris",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 0,
+      "neitherCorrect": 24,
+      "total": 24,
+      "accuracyDifference": 0,
+      "accuracyDifferenceInterval": [
+        -0.17309472153612124,
+        0.17309472153612124
+      ],
+      "pValue": 1,
+      "holmPValue": 1
+    },
+    {
+      "scope": "origin",
+      "id": "internal",
+      "inference": "descriptive",
+      "left": "kubescape",
+      "right": "polaris",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 0,
+      "neitherCorrect": 24,
+      "total": 24,
+      "accuracyDifference": 0,
+      "accuracyDifferenceInterval": [
+        -0.17309472153612124,
+        0.17309472153612124
+      ],
+      "pValue": 1,
+      "holmPValue": 1
+    },
+    {
+      "scope": "dataset",
+      "id": "F4a-terraform-24-unique",
+      "inference": "descriptive",
+      "left": "kubescape",
+      "right": "shear",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 24,
+      "neitherCorrect": 0,
+      "total": 24,
+      "accuracyDifference": -1,
+      "accuracyDifferenceInterval": [
+        -1,
+        -0.6538105569277575
+      ],
+      "pValue": 1.1920928955078144e-7,
+      "holmPValue": 0.00000500679016113282
+    },
+    {
+      "scope": "origin",
+      "id": "internal",
+      "inference": "descriptive",
+      "left": "kubescape",
+      "right": "shear",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 24,
+      "neitherCorrect": 0,
+      "total": 24,
+      "accuracyDifference": -1,
+      "accuracyDifferenceInterval": [
+        -1,
+        -0.6538105569277575
+      ],
+      "pValue": 1.1920928955078144e-7,
+      "holmPValue": 0.00000500679016113282
+    },
+    {
+      "scope": "dataset",
+      "id": "F4a-terraform-24-unique",
+      "inference": "descriptive",
+      "left": "kubescape",
+      "right": "trivy-all-fails",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 14,
+      "neitherCorrect": 10,
+      "total": 24,
+      "accuracyDifference": -0.5833333333333334,
+      "accuracyDifferenceInterval": [
+        -0.7745290582979734,
+        -0.19019376657655193
+      ],
+      "pValue": 0.00012207031250000005,
+      "holmPValue": 0.0031738281250000013
+    },
+    {
+      "scope": "origin",
+      "id": "internal",
+      "inference": "descriptive",
+      "left": "kubescape",
+      "right": "trivy-all-fails",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 14,
+      "neitherCorrect": 10,
+      "total": 24,
+      "accuracyDifference": -0.5833333333333334,
+      "accuracyDifferenceInterval": [
+        -0.7745290582979734,
+        -0.19019376657655193
+      ],
+      "pValue": 0.00012207031250000005,
+      "holmPValue": 0.0031738281250000013
+    },
+    {
+      "scope": "dataset",
+      "id": "F4a-terraform-24-unique",
+      "inference": "descriptive",
+      "left": "kubescape",
+      "right": "trivy-default-hc",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 16,
+      "neitherCorrect": 8,
+      "total": 24,
+      "accuracyDifference": -0.6666666666666666,
+      "accuracyDifferenceInterval": [
+        -0.836054186349483,
+        -0.26648618493568865
+      ],
+      "pValue": 0.000030517578125000014,
+      "holmPValue": 0.0010375976562500004
+    },
+    {
+      "scope": "origin",
+      "id": "internal",
+      "inference": "descriptive",
+      "left": "kubescape",
+      "right": "trivy-default-hc",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 16,
+      "neitherCorrect": 8,
+      "total": 24,
+      "accuracyDifference": -0.6666666666666666,
+      "accuracyDifferenceInterval": [
+        -0.836054186349483,
+        -0.26648618493568865
+      ],
+      "pValue": 0.000030517578125000014,
+      "holmPValue": 0.0010375976562500004
+    },
+    {
+      "scope": "dataset",
+      "id": "F4a-terraform-24-unique",
+      "inference": "descriptive",
+      "left": "polaris",
+      "right": "shear",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 24,
+      "neitherCorrect": 0,
+      "total": 24,
+      "accuracyDifference": -1,
+      "accuracyDifferenceInterval": [
+        -1,
+        -0.6538105569277575
+      ],
+      "pValue": 1.1920928955078144e-7,
+      "holmPValue": 0.00000500679016113282
+    },
+    {
+      "scope": "origin",
+      "id": "internal",
+      "inference": "descriptive",
+      "left": "polaris",
+      "right": "shear",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 24,
+      "neitherCorrect": 0,
+      "total": 24,
+      "accuracyDifference": -1,
+      "accuracyDifferenceInterval": [
+        -1,
+        -0.6538105569277575
+      ],
+      "pValue": 1.1920928955078144e-7,
+      "holmPValue": 0.00000500679016113282
+    },
+    {
+      "scope": "dataset",
+      "id": "F4a-terraform-24-unique",
+      "inference": "descriptive",
+      "left": "polaris",
+      "right": "trivy-all-fails",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 14,
+      "neitherCorrect": 10,
+      "total": 24,
+      "accuracyDifference": -0.5833333333333334,
+      "accuracyDifferenceInterval": [
+        -0.7745290582979734,
+        -0.19019376657655193
+      ],
+      "pValue": 0.00012207031250000005,
+      "holmPValue": 0.0031738281250000013
+    },
+    {
+      "scope": "origin",
+      "id": "internal",
+      "inference": "descriptive",
+      "left": "polaris",
+      "right": "trivy-all-fails",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 14,
+      "neitherCorrect": 10,
+      "total": 24,
+      "accuracyDifference": -0.5833333333333334,
+      "accuracyDifferenceInterval": [
+        -0.7745290582979734,
+        -0.19019376657655193
+      ],
+      "pValue": 0.00012207031250000005,
+      "holmPValue": 0.0031738281250000013
+    },
+    {
+      "scope": "dataset",
+      "id": "F4a-terraform-24-unique",
+      "inference": "descriptive",
+      "left": "polaris",
+      "right": "trivy-default-hc",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 16,
+      "neitherCorrect": 8,
+      "total": 24,
+      "accuracyDifference": -0.6666666666666666,
+      "accuracyDifferenceInterval": [
+        -0.836054186349483,
+        -0.26648618493568865
+      ],
+      "pValue": 0.000030517578125000014,
+      "holmPValue": 0.0010375976562500004
+    },
+    {
+      "scope": "origin",
+      "id": "internal",
+      "inference": "descriptive",
+      "left": "polaris",
+      "right": "trivy-default-hc",
+      "bothCorrect": 0,
+      "leftOnly": 0,
+      "rightOnly": 16,
+      "neitherCorrect": 8,
+      "total": 24,
+      "accuracyDifference": -0.6666666666666666,
+      "accuracyDifferenceInterval": [
+        -0.836054186349483,
+        -0.26648618493568865
+      ],
+      "pValue": 0.000030517578125000014,
+      "holmPValue": 0.0010375976562500004
+    },
+    {
+      "scope": "dataset",
+      "id": "F4a-terraform-24-unique",
+      "inference": "descriptive",
+      "left": "shear",
+      "right": "trivy-all-fails",
+      "bothCorrect": 14,
+      "leftOnly": 10,
+      "rightOnly": 0,
+      "neitherCorrect": 0,
+      "total": 24,
+      "accuracyDifference": 0.4166666666666667,
+      "accuracyDifferenceInterval": [
+        0.0523762201659054,
+        0.6367115118873269
+      ],
+      "pValue": 0.001953125,
+      "holmPValue": 0.03515625
+    },
+    {
+      "scope": "origin",
+      "id": "internal",
+      "inference": "descriptive",
+      "left": "shear",
+      "right": "trivy-all-fails",
+      "bothCorrect": 14,
+      "leftOnly": 10,
+      "rightOnly": 0,
+      "neitherCorrect": 0,
+      "total": 24,
+      "accuracyDifference": 0.4166666666666667,
+      "accuracyDifferenceInterval": [
+        0.0523762201659054,
+        0.6367115118873269
+      ],
+      "pValue": 0.001953125,
+      "holmPValue": 0.03515625
+    },
+    {
+      "scope": "dataset",
+      "id": "F4a-terraform-24-unique",
+      "inference": "descriptive",
+      "left": "shear",
+      "right": "trivy-default-hc",
+      "bothCorrect": 16,
+      "leftOnly": 8,
+      "rightOnly": 0,
+      "neitherCorrect": 0,
+      "total": 24,
+      "accuracyDifference": 0.3333333333333333,
+      "accuracyDifferenceInterval": [
+        -0.00914890788560424,
+        0.5604190935281901
+      ],
+      "pValue": 0.007812500000000002,
+      "holmPValue": 0.12500000000000003
+    },
+    {
+      "scope": "origin",
+      "id": "internal",
+      "inference": "descriptive",
+      "left": "shear",
+      "right": "trivy-default-hc",
+      "bothCorrect": 16,
+      "leftOnly": 8,
+      "rightOnly": 0,
+      "neitherCorrect": 0,
+      "total": 24,
+      "accuracyDifference": 0.3333333333333333,
+      "accuracyDifferenceInterval": [
+        -0.00914890788560424,
+        0.5604190935281901
+      ],
+      "pValue": 0.007812500000000002,
+      "holmPValue": 0.12500000000000003
+    },
+    {
+      "scope": "dataset",
+      "id": "F4a-terraform-24-unique",
+      "inference": "descriptive",
+      "left": "trivy-all-fails",
+      "right": "trivy-default-hc",
+      "bothCorrect": 14,
+      "leftOnly": 0,
+      "rightOnly": 2,
+      "neitherCorrect": 8,
+      "total": 24,
+      "accuracyDifference": -0.08333333333333333,
+      "accuracyDifferenceInterval": [
+        -0.2911919502594341,
+        0.1533744038487877
+      ],
+      "pValue": 0.5,
+      "holmPValue": 1
+    },
+    {
+      "scope": "origin",
+      "id": "internal",
+      "inference": "descriptive",
+      "left": "trivy-all-fails",
+      "right": "trivy-default-hc",
+      "bothCorrect": 14,
+      "leftOnly": 0,
+      "rightOnly": 2,
+      "neitherCorrect": 8,
+      "total": 24,
+      "accuracyDifference": -0.08333333333333333,
+      "accuracyDifferenceInterval": [
+        -0.2911919502594341,
+        0.1533744038487877
+      ],
+      "pValue": 0.5,
+      "holmPValue": 1
+    }
+  ],
+  "cases": [
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0001",
+      "inputSha256": "ce7ca68db9115a93ec4e3f9b1f3031cdbb647ef18a2539c2ea28dcda6551f529",
+      "label": "positive",
+      "tool": "grype",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0001",
+      "inputSha256": "ce7ca68db9115a93ec4e3f9b1f3031cdbb647ef18a2539c2ea28dcda6551f529",
+      "label": "positive",
+      "tool": "kube-linter",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0001",
+      "inputSha256": "ce7ca68db9115a93ec4e3f9b1f3031cdbb647ef18a2539c2ea28dcda6551f529",
+      "label": "positive",
+      "tool": "kubescape",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0001",
+      "inputSha256": "ce7ca68db9115a93ec4e3f9b1f3031cdbb647ef18a2539c2ea28dcda6551f529",
+      "label": "positive",
+      "tool": "polaris",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0001",
+      "inputSha256": "ce7ca68db9115a93ec4e3f9b1f3031cdbb647ef18a2539c2ea28dcda6551f529",
+      "label": "positive",
+      "tool": "shear",
+      "outcome": "positive"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0001",
+      "inputSha256": "ce7ca68db9115a93ec4e3f9b1f3031cdbb647ef18a2539c2ea28dcda6551f529",
+      "label": "positive",
+      "tool": "trivy-all-fails",
+      "outcome": "positive"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0001",
+      "inputSha256": "ce7ca68db9115a93ec4e3f9b1f3031cdbb647ef18a2539c2ea28dcda6551f529",
+      "label": "positive",
+      "tool": "trivy-default-hc",
+      "outcome": "positive"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0002",
+      "inputSha256": "ff395131ffd869a64986706f740cb4531f8df77e6576eda9b92b6d38b0486a61",
+      "label": "negative",
+      "tool": "grype",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0002",
+      "inputSha256": "ff395131ffd869a64986706f740cb4531f8df77e6576eda9b92b6d38b0486a61",
+      "label": "negative",
+      "tool": "kube-linter",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0002",
+      "inputSha256": "ff395131ffd869a64986706f740cb4531f8df77e6576eda9b92b6d38b0486a61",
+      "label": "negative",
+      "tool": "kubescape",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0002",
+      "inputSha256": "ff395131ffd869a64986706f740cb4531f8df77e6576eda9b92b6d38b0486a61",
+      "label": "negative",
+      "tool": "polaris",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0002",
+      "inputSha256": "ff395131ffd869a64986706f740cb4531f8df77e6576eda9b92b6d38b0486a61",
+      "label": "negative",
+      "tool": "shear",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0002",
+      "inputSha256": "ff395131ffd869a64986706f740cb4531f8df77e6576eda9b92b6d38b0486a61",
+      "label": "negative",
+      "tool": "trivy-all-fails",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0002",
+      "inputSha256": "ff395131ffd869a64986706f740cb4531f8df77e6576eda9b92b6d38b0486a61",
+      "label": "negative",
+      "tool": "trivy-default-hc",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0003",
+      "inputSha256": "e5800f0ab22f8c0cbc51be391b51216c99230a141c5b33259c0e13e524fbbe85",
+      "label": "positive",
+      "tool": "grype",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0003",
+      "inputSha256": "e5800f0ab22f8c0cbc51be391b51216c99230a141c5b33259c0e13e524fbbe85",
+      "label": "positive",
+      "tool": "kube-linter",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0003",
+      "inputSha256": "e5800f0ab22f8c0cbc51be391b51216c99230a141c5b33259c0e13e524fbbe85",
+      "label": "positive",
+      "tool": "kubescape",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0003",
+      "inputSha256": "e5800f0ab22f8c0cbc51be391b51216c99230a141c5b33259c0e13e524fbbe85",
+      "label": "positive",
+      "tool": "polaris",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0003",
+      "inputSha256": "e5800f0ab22f8c0cbc51be391b51216c99230a141c5b33259c0e13e524fbbe85",
+      "label": "positive",
+      "tool": "shear",
+      "outcome": "positive"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0003",
+      "inputSha256": "e5800f0ab22f8c0cbc51be391b51216c99230a141c5b33259c0e13e524fbbe85",
+      "label": "positive",
+      "tool": "trivy-all-fails",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0003",
+      "inputSha256": "e5800f0ab22f8c0cbc51be391b51216c99230a141c5b33259c0e13e524fbbe85",
+      "label": "positive",
+      "tool": "trivy-default-hc",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0004",
+      "inputSha256": "bef4b9dd5ffe11122afbad18f077868d59fc0c2072aa2db1207509a317a6fd56",
+      "label": "negative",
+      "tool": "grype",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0004",
+      "inputSha256": "bef4b9dd5ffe11122afbad18f077868d59fc0c2072aa2db1207509a317a6fd56",
+      "label": "negative",
+      "tool": "kube-linter",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0004",
+      "inputSha256": "bef4b9dd5ffe11122afbad18f077868d59fc0c2072aa2db1207509a317a6fd56",
+      "label": "negative",
+      "tool": "kubescape",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0004",
+      "inputSha256": "bef4b9dd5ffe11122afbad18f077868d59fc0c2072aa2db1207509a317a6fd56",
+      "label": "negative",
+      "tool": "polaris",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0004",
+      "inputSha256": "bef4b9dd5ffe11122afbad18f077868d59fc0c2072aa2db1207509a317a6fd56",
+      "label": "negative",
+      "tool": "shear",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0004",
+      "inputSha256": "bef4b9dd5ffe11122afbad18f077868d59fc0c2072aa2db1207509a317a6fd56",
+      "label": "negative",
+      "tool": "trivy-all-fails",
+      "outcome": "positive"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0004",
+      "inputSha256": "bef4b9dd5ffe11122afbad18f077868d59fc0c2072aa2db1207509a317a6fd56",
+      "label": "negative",
+      "tool": "trivy-default-hc",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0005",
+      "inputSha256": "be74d1e3075497797d386ed3d1a3f8fc62be8c087633ffd0c58b5401ea8b72ee",
+      "label": "positive",
+      "tool": "grype",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0005",
+      "inputSha256": "be74d1e3075497797d386ed3d1a3f8fc62be8c087633ffd0c58b5401ea8b72ee",
+      "label": "positive",
+      "tool": "kube-linter",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0005",
+      "inputSha256": "be74d1e3075497797d386ed3d1a3f8fc62be8c087633ffd0c58b5401ea8b72ee",
+      "label": "positive",
+      "tool": "kubescape",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0005",
+      "inputSha256": "be74d1e3075497797d386ed3d1a3f8fc62be8c087633ffd0c58b5401ea8b72ee",
+      "label": "positive",
+      "tool": "polaris",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0005",
+      "inputSha256": "be74d1e3075497797d386ed3d1a3f8fc62be8c087633ffd0c58b5401ea8b72ee",
+      "label": "positive",
+      "tool": "shear",
+      "outcome": "positive"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0005",
+      "inputSha256": "be74d1e3075497797d386ed3d1a3f8fc62be8c087633ffd0c58b5401ea8b72ee",
+      "label": "positive",
+      "tool": "trivy-all-fails",
+      "outcome": "positive"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0005",
+      "inputSha256": "be74d1e3075497797d386ed3d1a3f8fc62be8c087633ffd0c58b5401ea8b72ee",
+      "label": "positive",
+      "tool": "trivy-default-hc",
+      "outcome": "positive"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0006",
+      "inputSha256": "2db91e460e8db8df1597018ae369452456d769bb842cec8777a1278c6904e245",
+      "label": "negative",
+      "tool": "grype",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0006",
+      "inputSha256": "2db91e460e8db8df1597018ae369452456d769bb842cec8777a1278c6904e245",
+      "label": "negative",
+      "tool": "kube-linter",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0006",
+      "inputSha256": "2db91e460e8db8df1597018ae369452456d769bb842cec8777a1278c6904e245",
+      "label": "negative",
+      "tool": "kubescape",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0006",
+      "inputSha256": "2db91e460e8db8df1597018ae369452456d769bb842cec8777a1278c6904e245",
+      "label": "negative",
+      "tool": "polaris",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0006",
+      "inputSha256": "2db91e460e8db8df1597018ae369452456d769bb842cec8777a1278c6904e245",
+      "label": "negative",
+      "tool": "shear",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0006",
+      "inputSha256": "2db91e460e8db8df1597018ae369452456d769bb842cec8777a1278c6904e245",
+      "label": "negative",
+      "tool": "trivy-all-fails",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0006",
+      "inputSha256": "2db91e460e8db8df1597018ae369452456d769bb842cec8777a1278c6904e245",
+      "label": "negative",
+      "tool": "trivy-default-hc",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0007",
+      "inputSha256": "31a3d95769cb25e7c2cb7a4907373cf456e98125afd885d839565e1e55e3e696",
+      "label": "positive",
+      "tool": "grype",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0007",
+      "inputSha256": "31a3d95769cb25e7c2cb7a4907373cf456e98125afd885d839565e1e55e3e696",
+      "label": "positive",
+      "tool": "kube-linter",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0007",
+      "inputSha256": "31a3d95769cb25e7c2cb7a4907373cf456e98125afd885d839565e1e55e3e696",
+      "label": "positive",
+      "tool": "kubescape",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0007",
+      "inputSha256": "31a3d95769cb25e7c2cb7a4907373cf456e98125afd885d839565e1e55e3e696",
+      "label": "positive",
+      "tool": "polaris",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0007",
+      "inputSha256": "31a3d95769cb25e7c2cb7a4907373cf456e98125afd885d839565e1e55e3e696",
+      "label": "positive",
+      "tool": "shear",
+      "outcome": "positive"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0007",
+      "inputSha256": "31a3d95769cb25e7c2cb7a4907373cf456e98125afd885d839565e1e55e3e696",
+      "label": "positive",
+      "tool": "trivy-all-fails",
+      "outcome": "positive"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0007",
+      "inputSha256": "31a3d95769cb25e7c2cb7a4907373cf456e98125afd885d839565e1e55e3e696",
+      "label": "positive",
+      "tool": "trivy-default-hc",
+      "outcome": "positive"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0008",
+      "inputSha256": "01360d16f2587363e291a390c6ae242e2dac0059ca888bf75d28da298b51f0d8",
+      "label": "negative",
+      "tool": "grype",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0008",
+      "inputSha256": "01360d16f2587363e291a390c6ae242e2dac0059ca888bf75d28da298b51f0d8",
+      "label": "negative",
+      "tool": "kube-linter",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0008",
+      "inputSha256": "01360d16f2587363e291a390c6ae242e2dac0059ca888bf75d28da298b51f0d8",
+      "label": "negative",
+      "tool": "kubescape",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0008",
+      "inputSha256": "01360d16f2587363e291a390c6ae242e2dac0059ca888bf75d28da298b51f0d8",
+      "label": "negative",
+      "tool": "polaris",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0008",
+      "inputSha256": "01360d16f2587363e291a390c6ae242e2dac0059ca888bf75d28da298b51f0d8",
+      "label": "negative",
+      "tool": "shear",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0008",
+      "inputSha256": "01360d16f2587363e291a390c6ae242e2dac0059ca888bf75d28da298b51f0d8",
+      "label": "negative",
+      "tool": "trivy-all-fails",
+      "outcome": "positive"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0008",
+      "inputSha256": "01360d16f2587363e291a390c6ae242e2dac0059ca888bf75d28da298b51f0d8",
+      "label": "negative",
+      "tool": "trivy-default-hc",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0009",
+      "inputSha256": "f069e7dcc115a9074f98bf832ac89de8925b96beb162dfb9deeaaff3baf49583",
+      "label": "positive",
+      "tool": "grype",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0009",
+      "inputSha256": "f069e7dcc115a9074f98bf832ac89de8925b96beb162dfb9deeaaff3baf49583",
+      "label": "positive",
+      "tool": "kube-linter",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0009",
+      "inputSha256": "f069e7dcc115a9074f98bf832ac89de8925b96beb162dfb9deeaaff3baf49583",
+      "label": "positive",
+      "tool": "kubescape",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0009",
+      "inputSha256": "f069e7dcc115a9074f98bf832ac89de8925b96beb162dfb9deeaaff3baf49583",
+      "label": "positive",
+      "tool": "polaris",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0009",
+      "inputSha256": "f069e7dcc115a9074f98bf832ac89de8925b96beb162dfb9deeaaff3baf49583",
+      "label": "positive",
+      "tool": "shear",
+      "outcome": "positive"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0009",
+      "inputSha256": "f069e7dcc115a9074f98bf832ac89de8925b96beb162dfb9deeaaff3baf49583",
+      "label": "positive",
+      "tool": "trivy-all-fails",
+      "outcome": "positive"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0009",
+      "inputSha256": "f069e7dcc115a9074f98bf832ac89de8925b96beb162dfb9deeaaff3baf49583",
+      "label": "positive",
+      "tool": "trivy-default-hc",
+      "outcome": "positive"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0010",
+      "inputSha256": "f6ebc9ea9e6bf77347b5fcc33e1b40c06e1b042c6beeeb292bd01fdb20a5b233",
+      "label": "negative",
+      "tool": "grype",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0010",
+      "inputSha256": "f6ebc9ea9e6bf77347b5fcc33e1b40c06e1b042c6beeeb292bd01fdb20a5b233",
+      "label": "negative",
+      "tool": "kube-linter",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0010",
+      "inputSha256": "f6ebc9ea9e6bf77347b5fcc33e1b40c06e1b042c6beeeb292bd01fdb20a5b233",
+      "label": "negative",
+      "tool": "kubescape",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0010",
+      "inputSha256": "f6ebc9ea9e6bf77347b5fcc33e1b40c06e1b042c6beeeb292bd01fdb20a5b233",
+      "label": "negative",
+      "tool": "polaris",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0010",
+      "inputSha256": "f6ebc9ea9e6bf77347b5fcc33e1b40c06e1b042c6beeeb292bd01fdb20a5b233",
+      "label": "negative",
+      "tool": "shear",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0010",
+      "inputSha256": "f6ebc9ea9e6bf77347b5fcc33e1b40c06e1b042c6beeeb292bd01fdb20a5b233",
+      "label": "negative",
+      "tool": "trivy-all-fails",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0010",
+      "inputSha256": "f6ebc9ea9e6bf77347b5fcc33e1b40c06e1b042c6beeeb292bd01fdb20a5b233",
+      "label": "negative",
+      "tool": "trivy-default-hc",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0021",
+      "inputSha256": "cdd83c13f3a611452f3b3fdc85f27cec12bfc39b92b65ba3e52da15bf2a1055d",
+      "label": "positive",
+      "tool": "grype",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0021",
+      "inputSha256": "cdd83c13f3a611452f3b3fdc85f27cec12bfc39b92b65ba3e52da15bf2a1055d",
+      "label": "positive",
+      "tool": "kube-linter",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0021",
+      "inputSha256": "cdd83c13f3a611452f3b3fdc85f27cec12bfc39b92b65ba3e52da15bf2a1055d",
+      "label": "positive",
+      "tool": "kubescape",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0021",
+      "inputSha256": "cdd83c13f3a611452f3b3fdc85f27cec12bfc39b92b65ba3e52da15bf2a1055d",
+      "label": "positive",
+      "tool": "polaris",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0021",
+      "inputSha256": "cdd83c13f3a611452f3b3fdc85f27cec12bfc39b92b65ba3e52da15bf2a1055d",
+      "label": "positive",
+      "tool": "shear",
+      "outcome": "positive"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0021",
+      "inputSha256": "cdd83c13f3a611452f3b3fdc85f27cec12bfc39b92b65ba3e52da15bf2a1055d",
+      "label": "positive",
+      "tool": "trivy-all-fails",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0021",
+      "inputSha256": "cdd83c13f3a611452f3b3fdc85f27cec12bfc39b92b65ba3e52da15bf2a1055d",
+      "label": "positive",
+      "tool": "trivy-default-hc",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0022",
+      "inputSha256": "e47c3df6e7320ce09e3e5c8fd71e95c5f971ebd9dbdded641e162c9632a1299b",
+      "label": "negative",
+      "tool": "grype",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0022",
+      "inputSha256": "e47c3df6e7320ce09e3e5c8fd71e95c5f971ebd9dbdded641e162c9632a1299b",
+      "label": "negative",
+      "tool": "kube-linter",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0022",
+      "inputSha256": "e47c3df6e7320ce09e3e5c8fd71e95c5f971ebd9dbdded641e162c9632a1299b",
+      "label": "negative",
+      "tool": "kubescape",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0022",
+      "inputSha256": "e47c3df6e7320ce09e3e5c8fd71e95c5f971ebd9dbdded641e162c9632a1299b",
+      "label": "negative",
+      "tool": "polaris",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0022",
+      "inputSha256": "e47c3df6e7320ce09e3e5c8fd71e95c5f971ebd9dbdded641e162c9632a1299b",
+      "label": "negative",
+      "tool": "shear",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0022",
+      "inputSha256": "e47c3df6e7320ce09e3e5c8fd71e95c5f971ebd9dbdded641e162c9632a1299b",
+      "label": "negative",
+      "tool": "trivy-all-fails",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0022",
+      "inputSha256": "e47c3df6e7320ce09e3e5c8fd71e95c5f971ebd9dbdded641e162c9632a1299b",
+      "label": "negative",
+      "tool": "trivy-default-hc",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0023",
+      "inputSha256": "d2cf1660e160125f673dd8c10ea94fb427acbc148018ce96ce8302a377044444",
+      "label": "positive",
+      "tool": "grype",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0023",
+      "inputSha256": "d2cf1660e160125f673dd8c10ea94fb427acbc148018ce96ce8302a377044444",
+      "label": "positive",
+      "tool": "kube-linter",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0023",
+      "inputSha256": "d2cf1660e160125f673dd8c10ea94fb427acbc148018ce96ce8302a377044444",
+      "label": "positive",
+      "tool": "kubescape",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0023",
+      "inputSha256": "d2cf1660e160125f673dd8c10ea94fb427acbc148018ce96ce8302a377044444",
+      "label": "positive",
+      "tool": "polaris",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0023",
+      "inputSha256": "d2cf1660e160125f673dd8c10ea94fb427acbc148018ce96ce8302a377044444",
+      "label": "positive",
+      "tool": "shear",
+      "outcome": "positive"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0023",
+      "inputSha256": "d2cf1660e160125f673dd8c10ea94fb427acbc148018ce96ce8302a377044444",
+      "label": "positive",
+      "tool": "trivy-all-fails",
+      "outcome": "positive"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0023",
+      "inputSha256": "d2cf1660e160125f673dd8c10ea94fb427acbc148018ce96ce8302a377044444",
+      "label": "positive",
+      "tool": "trivy-default-hc",
+      "outcome": "positive"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0024",
+      "inputSha256": "5c73958716ddd8d2e910e403bc3bd87371e8bed4944ed69605ee68805de008ce",
+      "label": "negative",
+      "tool": "grype",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0024",
+      "inputSha256": "5c73958716ddd8d2e910e403bc3bd87371e8bed4944ed69605ee68805de008ce",
+      "label": "negative",
+      "tool": "kube-linter",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0024",
+      "inputSha256": "5c73958716ddd8d2e910e403bc3bd87371e8bed4944ed69605ee68805de008ce",
+      "label": "negative",
+      "tool": "kubescape",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0024",
+      "inputSha256": "5c73958716ddd8d2e910e403bc3bd87371e8bed4944ed69605ee68805de008ce",
+      "label": "negative",
+      "tool": "polaris",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0024",
+      "inputSha256": "5c73958716ddd8d2e910e403bc3bd87371e8bed4944ed69605ee68805de008ce",
+      "label": "negative",
+      "tool": "shear",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0024",
+      "inputSha256": "5c73958716ddd8d2e910e403bc3bd87371e8bed4944ed69605ee68805de008ce",
+      "label": "negative",
+      "tool": "trivy-all-fails",
+      "outcome": "positive"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0024",
+      "inputSha256": "5c73958716ddd8d2e910e403bc3bd87371e8bed4944ed69605ee68805de008ce",
+      "label": "negative",
+      "tool": "trivy-default-hc",
+      "outcome": "positive"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0025",
+      "inputSha256": "c88549b7587195c3185c9ac30dfdde5a0f23bbce295f7a2b3af06e051220fae0",
+      "label": "positive",
+      "tool": "grype",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0025",
+      "inputSha256": "c88549b7587195c3185c9ac30dfdde5a0f23bbce295f7a2b3af06e051220fae0",
+      "label": "positive",
+      "tool": "kube-linter",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0025",
+      "inputSha256": "c88549b7587195c3185c9ac30dfdde5a0f23bbce295f7a2b3af06e051220fae0",
+      "label": "positive",
+      "tool": "kubescape",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0025",
+      "inputSha256": "c88549b7587195c3185c9ac30dfdde5a0f23bbce295f7a2b3af06e051220fae0",
+      "label": "positive",
+      "tool": "polaris",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0025",
+      "inputSha256": "c88549b7587195c3185c9ac30dfdde5a0f23bbce295f7a2b3af06e051220fae0",
+      "label": "positive",
+      "tool": "shear",
+      "outcome": "positive"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0025",
+      "inputSha256": "c88549b7587195c3185c9ac30dfdde5a0f23bbce295f7a2b3af06e051220fae0",
+      "label": "positive",
+      "tool": "trivy-all-fails",
+      "outcome": "positive"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0025",
+      "inputSha256": "c88549b7587195c3185c9ac30dfdde5a0f23bbce295f7a2b3af06e051220fae0",
+      "label": "positive",
+      "tool": "trivy-default-hc",
+      "outcome": "positive"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0026",
+      "inputSha256": "69bfdc21de346be7ae38b819c17732de256a58f1cab5a5adb2f39ea314963f86",
+      "label": "negative",
+      "tool": "grype",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0026",
+      "inputSha256": "69bfdc21de346be7ae38b819c17732de256a58f1cab5a5adb2f39ea314963f86",
+      "label": "negative",
+      "tool": "kube-linter",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0026",
+      "inputSha256": "69bfdc21de346be7ae38b819c17732de256a58f1cab5a5adb2f39ea314963f86",
+      "label": "negative",
+      "tool": "kubescape",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0026",
+      "inputSha256": "69bfdc21de346be7ae38b819c17732de256a58f1cab5a5adb2f39ea314963f86",
+      "label": "negative",
+      "tool": "polaris",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0026",
+      "inputSha256": "69bfdc21de346be7ae38b819c17732de256a58f1cab5a5adb2f39ea314963f86",
+      "label": "negative",
+      "tool": "shear",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0026",
+      "inputSha256": "69bfdc21de346be7ae38b819c17732de256a58f1cab5a5adb2f39ea314963f86",
+      "label": "negative",
+      "tool": "trivy-all-fails",
+      "outcome": "positive"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0026",
+      "inputSha256": "69bfdc21de346be7ae38b819c17732de256a58f1cab5a5adb2f39ea314963f86",
+      "label": "negative",
+      "tool": "trivy-default-hc",
+      "outcome": "positive"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0027",
+      "inputSha256": "68c688b7bedf5a497d3961e8bbe5647d843d47ad2fdaaa0fd4eb2d6850ae829b",
+      "label": "positive",
+      "tool": "grype",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0027",
+      "inputSha256": "68c688b7bedf5a497d3961e8bbe5647d843d47ad2fdaaa0fd4eb2d6850ae829b",
+      "label": "positive",
+      "tool": "kube-linter",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0027",
+      "inputSha256": "68c688b7bedf5a497d3961e8bbe5647d843d47ad2fdaaa0fd4eb2d6850ae829b",
+      "label": "positive",
+      "tool": "kubescape",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0027",
+      "inputSha256": "68c688b7bedf5a497d3961e8bbe5647d843d47ad2fdaaa0fd4eb2d6850ae829b",
+      "label": "positive",
+      "tool": "polaris",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0027",
+      "inputSha256": "68c688b7bedf5a497d3961e8bbe5647d843d47ad2fdaaa0fd4eb2d6850ae829b",
+      "label": "positive",
+      "tool": "shear",
+      "outcome": "positive"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0027",
+      "inputSha256": "68c688b7bedf5a497d3961e8bbe5647d843d47ad2fdaaa0fd4eb2d6850ae829b",
+      "label": "positive",
+      "tool": "trivy-all-fails",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0027",
+      "inputSha256": "68c688b7bedf5a497d3961e8bbe5647d843d47ad2fdaaa0fd4eb2d6850ae829b",
+      "label": "positive",
+      "tool": "trivy-default-hc",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0028",
+      "inputSha256": "dc25230f2f9bd6f2fb94c80692bd9cb2c3c861f4be7854ef08ebcb3c226dfa3a",
+      "label": "negative",
+      "tool": "grype",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0028",
+      "inputSha256": "dc25230f2f9bd6f2fb94c80692bd9cb2c3c861f4be7854ef08ebcb3c226dfa3a",
+      "label": "negative",
+      "tool": "kube-linter",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0028",
+      "inputSha256": "dc25230f2f9bd6f2fb94c80692bd9cb2c3c861f4be7854ef08ebcb3c226dfa3a",
+      "label": "negative",
+      "tool": "kubescape",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0028",
+      "inputSha256": "dc25230f2f9bd6f2fb94c80692bd9cb2c3c861f4be7854ef08ebcb3c226dfa3a",
+      "label": "negative",
+      "tool": "polaris",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0028",
+      "inputSha256": "dc25230f2f9bd6f2fb94c80692bd9cb2c3c861f4be7854ef08ebcb3c226dfa3a",
+      "label": "negative",
+      "tool": "shear",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0028",
+      "inputSha256": "dc25230f2f9bd6f2fb94c80692bd9cb2c3c861f4be7854ef08ebcb3c226dfa3a",
+      "label": "negative",
+      "tool": "trivy-all-fails",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0028",
+      "inputSha256": "dc25230f2f9bd6f2fb94c80692bd9cb2c3c861f4be7854ef08ebcb3c226dfa3a",
+      "label": "negative",
+      "tool": "trivy-default-hc",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0029",
+      "inputSha256": "ab25d44caf7f5277e585b0c2b89bf4552bbd6d4311d4df7a3def77a765682616",
+      "label": "positive",
+      "tool": "grype",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0029",
+      "inputSha256": "ab25d44caf7f5277e585b0c2b89bf4552bbd6d4311d4df7a3def77a765682616",
+      "label": "positive",
+      "tool": "kube-linter",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0029",
+      "inputSha256": "ab25d44caf7f5277e585b0c2b89bf4552bbd6d4311d4df7a3def77a765682616",
+      "label": "positive",
+      "tool": "kubescape",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0029",
+      "inputSha256": "ab25d44caf7f5277e585b0c2b89bf4552bbd6d4311d4df7a3def77a765682616",
+      "label": "positive",
+      "tool": "polaris",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0029",
+      "inputSha256": "ab25d44caf7f5277e585b0c2b89bf4552bbd6d4311d4df7a3def77a765682616",
+      "label": "positive",
+      "tool": "shear",
+      "outcome": "positive"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0029",
+      "inputSha256": "ab25d44caf7f5277e585b0c2b89bf4552bbd6d4311d4df7a3def77a765682616",
+      "label": "positive",
+      "tool": "trivy-all-fails",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0029",
+      "inputSha256": "ab25d44caf7f5277e585b0c2b89bf4552bbd6d4311d4df7a3def77a765682616",
+      "label": "positive",
+      "tool": "trivy-default-hc",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0030",
+      "inputSha256": "cf1063da5a1d55328d0b25a3205aa29a70320388e46820027137dbbd6f0bc320",
+      "label": "negative",
+      "tool": "grype",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0030",
+      "inputSha256": "cf1063da5a1d55328d0b25a3205aa29a70320388e46820027137dbbd6f0bc320",
+      "label": "negative",
+      "tool": "kube-linter",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0030",
+      "inputSha256": "cf1063da5a1d55328d0b25a3205aa29a70320388e46820027137dbbd6f0bc320",
+      "label": "negative",
+      "tool": "kubescape",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0030",
+      "inputSha256": "cf1063da5a1d55328d0b25a3205aa29a70320388e46820027137dbbd6f0bc320",
+      "label": "negative",
+      "tool": "polaris",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0030",
+      "inputSha256": "cf1063da5a1d55328d0b25a3205aa29a70320388e46820027137dbbd6f0bc320",
+      "label": "negative",
+      "tool": "shear",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0030",
+      "inputSha256": "cf1063da5a1d55328d0b25a3205aa29a70320388e46820027137dbbd6f0bc320",
+      "label": "negative",
+      "tool": "trivy-all-fails",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0030",
+      "inputSha256": "cf1063da5a1d55328d0b25a3205aa29a70320388e46820027137dbbd6f0bc320",
+      "label": "negative",
+      "tool": "trivy-default-hc",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0041",
+      "inputSha256": "f1cac4eb2fbde7b239acfa4a0747ad1142d6294f7948bffc444d2832627c8c97",
+      "label": "positive",
+      "tool": "grype",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0041",
+      "inputSha256": "f1cac4eb2fbde7b239acfa4a0747ad1142d6294f7948bffc444d2832627c8c97",
+      "label": "positive",
+      "tool": "kube-linter",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0041",
+      "inputSha256": "f1cac4eb2fbde7b239acfa4a0747ad1142d6294f7948bffc444d2832627c8c97",
+      "label": "positive",
+      "tool": "kubescape",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0041",
+      "inputSha256": "f1cac4eb2fbde7b239acfa4a0747ad1142d6294f7948bffc444d2832627c8c97",
+      "label": "positive",
+      "tool": "polaris",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0041",
+      "inputSha256": "f1cac4eb2fbde7b239acfa4a0747ad1142d6294f7948bffc444d2832627c8c97",
+      "label": "positive",
+      "tool": "shear",
+      "outcome": "positive"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0041",
+      "inputSha256": "f1cac4eb2fbde7b239acfa4a0747ad1142d6294f7948bffc444d2832627c8c97",
+      "label": "positive",
+      "tool": "trivy-all-fails",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0041",
+      "inputSha256": "f1cac4eb2fbde7b239acfa4a0747ad1142d6294f7948bffc444d2832627c8c97",
+      "label": "positive",
+      "tool": "trivy-default-hc",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0042",
+      "inputSha256": "ee748734cb77ac65ca930edbf8782905a3ffb58581b7ff1b9aa2dc6909061fff",
+      "label": "negative",
+      "tool": "grype",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0042",
+      "inputSha256": "ee748734cb77ac65ca930edbf8782905a3ffb58581b7ff1b9aa2dc6909061fff",
+      "label": "negative",
+      "tool": "kube-linter",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0042",
+      "inputSha256": "ee748734cb77ac65ca930edbf8782905a3ffb58581b7ff1b9aa2dc6909061fff",
+      "label": "negative",
+      "tool": "kubescape",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0042",
+      "inputSha256": "ee748734cb77ac65ca930edbf8782905a3ffb58581b7ff1b9aa2dc6909061fff",
+      "label": "negative",
+      "tool": "polaris",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0042",
+      "inputSha256": "ee748734cb77ac65ca930edbf8782905a3ffb58581b7ff1b9aa2dc6909061fff",
+      "label": "negative",
+      "tool": "shear",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0042",
+      "inputSha256": "ee748734cb77ac65ca930edbf8782905a3ffb58581b7ff1b9aa2dc6909061fff",
+      "label": "negative",
+      "tool": "trivy-all-fails",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0042",
+      "inputSha256": "ee748734cb77ac65ca930edbf8782905a3ffb58581b7ff1b9aa2dc6909061fff",
+      "label": "negative",
+      "tool": "trivy-default-hc",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0043",
+      "inputSha256": "1ed9014fb1fd8115c405d93f59415bff4ec692f5cee6df3c54bd4fa49cf2a258",
+      "label": "positive",
+      "tool": "grype",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0043",
+      "inputSha256": "1ed9014fb1fd8115c405d93f59415bff4ec692f5cee6df3c54bd4fa49cf2a258",
+      "label": "positive",
+      "tool": "kube-linter",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0043",
+      "inputSha256": "1ed9014fb1fd8115c405d93f59415bff4ec692f5cee6df3c54bd4fa49cf2a258",
+      "label": "positive",
+      "tool": "kubescape",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0043",
+      "inputSha256": "1ed9014fb1fd8115c405d93f59415bff4ec692f5cee6df3c54bd4fa49cf2a258",
+      "label": "positive",
+      "tool": "polaris",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0043",
+      "inputSha256": "1ed9014fb1fd8115c405d93f59415bff4ec692f5cee6df3c54bd4fa49cf2a258",
+      "label": "positive",
+      "tool": "shear",
+      "outcome": "positive"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0043",
+      "inputSha256": "1ed9014fb1fd8115c405d93f59415bff4ec692f5cee6df3c54bd4fa49cf2a258",
+      "label": "positive",
+      "tool": "trivy-all-fails",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0043",
+      "inputSha256": "1ed9014fb1fd8115c405d93f59415bff4ec692f5cee6df3c54bd4fa49cf2a258",
+      "label": "positive",
+      "tool": "trivy-default-hc",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0044",
+      "inputSha256": "161e27e77b18922269a3f78a073e004cc66c96406fd7004c093b0f5ffa50f222",
+      "label": "negative",
+      "tool": "grype",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0044",
+      "inputSha256": "161e27e77b18922269a3f78a073e004cc66c96406fd7004c093b0f5ffa50f222",
+      "label": "negative",
+      "tool": "kube-linter",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0044",
+      "inputSha256": "161e27e77b18922269a3f78a073e004cc66c96406fd7004c093b0f5ffa50f222",
+      "label": "negative",
+      "tool": "kubescape",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0044",
+      "inputSha256": "161e27e77b18922269a3f78a073e004cc66c96406fd7004c093b0f5ffa50f222",
+      "label": "negative",
+      "tool": "polaris",
+      "outcome": "abstention"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0044",
+      "inputSha256": "161e27e77b18922269a3f78a073e004cc66c96406fd7004c093b0f5ffa50f222",
+      "label": "negative",
+      "tool": "shear",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0044",
+      "inputSha256": "161e27e77b18922269a3f78a073e004cc66c96406fd7004c093b0f5ffa50f222",
+      "label": "negative",
+      "tool": "trivy-all-fails",
+      "outcome": "negative"
+    },
+    {
+      "datasetId": "F4a-terraform-24-unique",
+      "origin": "internal",
+      "caseId": "case-0044",
+      "inputSha256": "161e27e77b18922269a3f78a073e004cc66c96406fd7004c093b0f5ffa50f222",
+      "label": "negative",
+      "tool": "trivy-default-hc",
+      "outcome": "negative"
+    }
+  ]
+}

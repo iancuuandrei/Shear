@@ -1,0 +1,2 @@
+id,origin,inference,cases,caseManifestSha256,source,revision,labelSource,selection,snapshotSha256
+"S04-checkov-k8s","external","descriptive",34,"339ffe9dfb595d43b673319d372258c741bdcbe1d8543a4aabda5e00ff5bbf06","bridgecrewio/checkov K8s tests (benchmarks/corpora/checkov-k8s)","pinned-in-SOURCES.json","Upstream Checkov filename PASS/FAIL label (raw verbatim YAML, zero context wrapping)","All 34 single-label files (3 mixed multi-object files pre-excluded)","25c3e8b20ad5544ed4a2883d47fe2b230ad642e37bcdb18f0169deca3234fccb"

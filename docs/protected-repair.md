@@ -2,6 +2,8 @@
 
 Shear can compute an exact repair for modeled forbidden access while preserving declared service routes. For a supported subset of Kubernetes RBAC it can discover candidate changes in authored YAML, generate the changed file, and independently check its bytes and access decisions. The receipt answers a scoped question about the supplied inputs and eligible edits. Production inventory, Kubernetes admission, successful execution of a workload, and post-deployment convergence each require additional evidence.
 
+See [reviewing changes](repair-review.md) for rule splitting, alternative plans, conflicts, proposal comparison and the standalone reviewer.
+
 ## Try it on authored source
 
 After `npm ci` and `npm run build`, run from the repository root with new output filenames.
@@ -14,7 +16,7 @@ git diff --no-index examples/rbac-repair/access.yaml candidate.yaml
 
 The example's release account needs to read a named ConfigMap. The team wants to revoke its ability to update that object. The explicitly permitted edits cost 1 for removing the binding subject and 3 for removing the write rule. Only the latter preserves reads. Changing the source, contract, or candidate bytes invalidates the replay. The command never contacts a cluster. A valid receipt may describe an infeasible or interrupted run. For an optimal reviewed candidate, require `valid`, `hasCandidate`, `status === "optimal"`, and supply the candidate manifest to the verification command.
 
-For automatic discovery, omit the `edits` property. Shear enumerates removals of matching subjects, rules, explicit verbs, and (in `supplied-kubernetes-rbac`) explicit resources in grants that authorize the forbidden request. A positive-cost removal that affects none of these grants cannot improve a solution. Default costs are 1 for an individual verb or resource, 2 for a whole rule, and 3 for a binding subject. These configurable policy weights rank common edit types. Teams can calibrate them against observed change costs. Set `editCosts` for per-type overrides, or specify an explicit list with individual costs and edit IDs. An empty list means no changes are permitted. Wildcard verbs (`*`) and wildcard resources (`*`, `*/<subresource>`) must be removed with their rule or binding in this catalog.
+For automatic discovery, omit the `edits` property. Shear enumerates removals of matching subjects, rules, explicit verbs, and (in `supplied-kubernetes-rbac`) explicit resources in grants that authorize the forbidden request. A positive-cost removal that affects none of these grants cannot improve a solution. Default costs are 1 for an individual verb or resource, 2 for a whole rule, and 3 for a binding subject. These configurable policy weights rank common edit types. Teams can calibrate them against observed change costs. In the full scope, opt in to individual verb–resource removals with `editCosts: {"remove-rule-cell": 1}`. Set `editCosts` for per-type overrides, or specify an explicit list with individual costs and edit IDs. An empty list means no changes are permitted. Wildcard verbs (`*`) and wildcard resources (`*`, `*/<subresource>`) must be removed with their rule or binding in this catalog.
 
 Two contract scopes are supported:
 
@@ -25,14 +27,14 @@ Set `preserveOtherSupportedAccess: true` to preserve every other previously allo
 
 ### End-to-end Kustomize authored-source repair (`source-repair`)
 
-For Kustomize repositories with shared bases and environment overlays (including overlay `namespace:`, `namePrefix:`, and `nameSuffix:` transformers), Shear renders the overlay locally via `kubectl kustomize` (or `kustomize build`), solves exact minimum-cost protected RBAC repair across the complete rendered cluster manifest, traces edited RBAC objects back to their authored base/overlay files, synthesizes minimal RFC 6902 JSON Patch files inside the overlay without mutating shared `base/` manifests, re-renders the patched overlay, and independently verifies canonical RBAC equality, non-RBAC workload invariance, and zero-edit contract satisfaction:
+For Kustomize repositories with shared bases and environment overlays (including overlay `namespace:`, `namePrefix:`, and `nameSuffix:` transformers), Shear renders the overlay locally via `kubectl kustomize` (or `kustomize build`), solves exact minimum-cost protected RBAC repair across the complete rendered cluster manifest, traces edited RBAC objects back to their authored base/overlay files, synthesizes RFC 6902 JSON Patch files inside the overlay without mutating shared `base/` manifests, re-renders the patched overlay, and independently verifies canonical RBAC equality, non-RBAC workload invariance, and zero-edit contract satisfaction:
 
 ```sh
 node packages/cli/dist/index.js source-repair examples/kustomize-repair/overlays/prod examples/kustomize-repair/contract.json --out source-receipt.json --patched-overlay-out patched-kustomize
 node packages/cli/dist/index.js verify-source-repair examples/kustomize-repair/overlays/prod examples/kustomize-repair/contract.json source-receipt.json patched-kustomize
 ```
 
-The same in-memory protected RBAC solver and independent verifier are also exposed over MCP stdio as `rbac_repair` and `verify_rbac_repair` (`shear mcp`, 29 tools total, zero disk writes).
+The same in-memory protected RBAC solver and independent verifier are also exposed over MCP stdio as `rbac_repair` and `verify_rbac_repair` (`shear mcp`, 32 tools total, zero disk writes).
 
 ## Use the graph model
 

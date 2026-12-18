@@ -1,0 +1,2 @@
+id,origin,inference,cases,caseManifestSha256,source,revision,labelSource,selection,snapshotSha256
+"F4a-terraform-24-unique","internal","descriptive",24,"433663e3645c59ad1d84680cb5173cca5e82ff202a778e0c4dadc7807652d7bf","Reconstructed F4a 60-case AWS+GCP+Azure Terraform corpus (24 unique templates repeated across 60 instances)","local-working-tree","Authored Terraform security templates (30 pos, 30 neg across 24 distinct templates)","24 cases","a2cc6534ae247ed9f803841fe7709c5ea2988ce76dc2881179f90320ee455704"

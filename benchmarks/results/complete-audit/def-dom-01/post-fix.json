@@ -1,0 +1,29 @@
+{
+  "label": "post-fix",
+  "generatedAt": "2026-12-17T23:37:55.282Z",
+  "dominatorsTsSha256": "7f71caa813ef1a1df2ca61a0c43c523ddb27eecab910b24e536231e3ee3dcc42",
+  "sections": {
+    "minimal": {
+      "graphs": 1,
+      "violatingGraphs": 0
+    },
+    "exhaustive-parallel": {
+      "graphs": 3125,
+      "violatingGraphs": 0
+    },
+    "exhaustive-diamond": {
+      "graphs": 3125,
+      "violatingGraphs": 0
+    },
+    "random": {
+      "graphs": 2000,
+      "violatingGraphs": 0
+    }
+  },
+  "totals": {
+    "graphs": 8251,
+    "violatingGraphs": 0,
+    "byKind": {}
+  },
+  "firstExamples": []
+}

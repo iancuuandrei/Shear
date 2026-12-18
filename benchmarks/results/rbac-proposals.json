@@ -1,0 +1,3815 @@
+{
+  "schema": 1,
+  "quick": false,
+  "runtime": {
+    "node": "v25.9.0",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "defaultNamespace": "default",
+  "coverage": {
+    "files": 36,
+    "withRbac": 32,
+    "supported": 30,
+    "supportedWithRbac": 26,
+    "abstentions": 6,
+    "roleBindings": 55,
+    "testedRolePairs": 49,
+    "referencesClusterRole": 4,
+    "unresolvedRole": 2,
+    "emptyPairs": 0
+  },
+  "checks": {
+    "checks": 359,
+    "matched": 359,
+    "pass": 140,
+    "fail": 219,
+    "maxRepresentatives": 8929,
+    "latencyMs": {
+      "p50": 20.96,
+      "p95": 203.434,
+      "max": 638.637
+    }
+  },
+  "byGroup": {
+    "identity": {
+      "checks": 30,
+      "matched": 30,
+      "pass": 30,
+      "fail": 0,
+      "maxRepresentatives": 8926,
+      "latencyMs": {
+        "p50": 47.628,
+        "p95": 228.026,
+        "max": 638.637
+      }
+    },
+    "appended": {
+      "checks": 180,
+      "matched": 180,
+      "pass": 60,
+      "fail": 120,
+      "maxRepresentatives": 8929,
+      "latencyMs": {
+        "p50": 42.078,
+        "p95": 215.786,
+        "max": 616.891
+      }
+    },
+    "pairs": {
+      "checks": 147,
+      "matched": 147,
+      "pass": 49,
+      "fail": 98,
+      "maxRepresentatives": 135,
+      "latencyMs": {
+        "p50": 4.635,
+        "p95": 10.251,
+        "max": 16.302
+      }
+    },
+    "releases": {
+      "checks": 2,
+      "matched": 2,
+      "pass": 1,
+      "fail": 1,
+      "maxRepresentatives": 37,
+      "latencyMs": {
+        "p50": 4.741,
+        "p95": 14.021,
+        "max": 14.021
+      }
+    }
+  },
+  "releases": [
+    {
+      "project": "Dashboard",
+      "scope": "full manifests",
+      "urls": [
+        "https://raw.githubusercontent.com/kubernetes/dashboard/2ce9133f71d80ce549e9b0493f1075de3e8d5d1a/aio/deploy/recommended.yaml",
+        "https://raw.githubusercontent.com/kubernetes/dashboard/42deb6b32a27296ac47d1f9839a68fab6053e5fc/aio/deploy/recommended.yaml"
+      ],
+      "sha256": [
+        "35fce6d87de49fc80223fc0ec465218b1c5c69c5dcc64fce1d33cc063fd101c0",
+        "943ae40251f1ba64ef012c53271bf6766d1883dd024093e854567b56443764b8"
+      ],
+      "expected": "pass"
+    },
+    {
+      "project": "Ingress NGINX",
+      "scope": "Role + RoleBinding named ingress-nginx",
+      "urls": [
+        "https://raw.githubusercontent.com/kubernetes/ingress-nginx/e222b74b9e1055e34259eab0281974af77281df6/deploy/static/provider/cloud/deploy.yaml",
+        "https://raw.githubusercontent.com/kubernetes/ingress-nginx/0a5901f3c64f11e92e487799b8da3f00cca37515/deploy/static/provider/cloud/deploy.yaml"
+      ],
+      "sha256": [
+        "9a2d908945c29ba20a82e426698ab230594e25d96c091cdf6563f583602581e6",
+        "ea488c0941175c3dfa0d0d0835ade60c8877cd3493e33cb8bb14cabe525e0f99"
+      ],
+      "expected": "fail"
+    }
+  ],
+  "rows": [
+    {
+      "file": "argo-rollouts.yaml",
+      "repo": "argoproj/argo-rollouts",
+      "commit": null,
+      "sha256": "4c8a63b30fa1e705a9cd14727980fe502aa6c931886bba9ea1777f2b0d415d70",
+      "hasRbac": true,
+      "abstention": null,
+      "bindings": 0,
+      "pairs": 0,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "argo-workflows.yaml",
+      "repo": "argoproj/argo-workflows",
+      "commit": null,
+      "sha256": "257abf749fbefc881d8a36bc3d6379a9506ab95829a6172018178a21384cb5ff",
+      "hasRbac": true,
+      "abstention": null,
+      "bindings": 7,
+      "pairs": 7,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "argocd-core-install.yaml",
+      "repo": "argoproj/argo-cd",
+      "commit": "559db620ab261a327f050a449ef75c71faeb8824",
+      "sha256": "78ed0aaaf4cbd5a79094e55b2db0e6cabf6bb1fd16f187e5f189c83854738826",
+      "hasRbac": true,
+      "abstention": null,
+      "bindings": 3,
+      "pairs": 3,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "aws-cluster-autoscaler.yaml",
+      "repo": "kubernetes/autoscaler",
+      "commit": null,
+      "sha256": "5c8a7e508cc489f87cb987a181bcc8fb3149590a896fd854a152cf017b125155",
+      "hasRbac": true,
+      "abstention": null,
+      "bindings": 1,
+      "pairs": 1,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "aws-load-balancer-controller.yaml",
+      "repo": "kubernetes-sigs/aws-load-balancer-controller",
+      "commit": null,
+      "sha256": "6bb10f0f121c20486f098b05decc34cec697203f84c83b88c4be91df17a82af3",
+      "hasRbac": true,
+      "abstention": null,
+      "bindings": 1,
+      "pairs": 1,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "azure-workload-identity.yaml",
+      "repo": "Azure/azure-workload-identity",
+      "commit": null,
+      "sha256": "0da47ee45e119ada3e902721d781749ba9fb42d4a2fac2eae6ac78ea1ef40572",
+      "hasRbac": true,
+      "abstention": null,
+      "bindings": 1,
+      "pairs": 1,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "calico-cni.yaml",
+      "repo": "projectcalico/calico",
+      "commit": null,
+      "sha256": "ad8e86ed4c9c3cda9f68ac33a416c46e6a4ae52a5dcc162986b5a23896154265",
+      "hasRbac": true,
+      "abstention": null,
+      "bindings": 0,
+      "pairs": 0,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "cert-manager.yaml",
+      "repo": "cert-manager/cert-manager",
+      "commit": null,
+      "sha256": "165667e3db6966333629ee8a078a1cdfe149dbc94331a56fcff65f66d3795a45",
+      "hasRbac": true,
+      "abstention": null,
+      "bindings": 3,
+      "pairs": 3,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "cloudnative-pg.yaml",
+      "repo": "cloudnative-pg/cloudnative-pg",
+      "commit": null,
+      "sha256": "e00d07526467242f26eeb730d73f012a409f3f715606d952ee36931b3160fb5e",
+      "hasRbac": true,
+      "abstention": null,
+      "bindings": 0,
+      "pairs": 0,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "contour.yaml",
+      "repo": "projectcontour/contour",
+      "commit": null,
+      "sha256": "eeed5c14589f7825b4e1fae029475f325766f7c37637a8b6ac2a2a3d02f4e551",
+      "hasRbac": true,
+      "abstention": null,
+      "bindings": 2,
+      "pairs": 2,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "envoy-gateway.yaml",
+      "repo": "envoyproxy/gateway",
+      "commit": null,
+      "sha256": "ddf90f213ee66ed8ea98b64bf139514ce0eaa0544efe8a42c43ebc30b1daf36a",
+      "hasRbac": true,
+      "abstention": null,
+      "bindings": 3,
+      "pairs": 3,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "flannel-cni.yaml",
+      "repo": "flannel-io/flannel",
+      "commit": null,
+      "sha256": "ce933683a1bcb3c128f6530ab35a4938e997dbbedb79aca962add63189330fb3",
+      "hasRbac": true,
+      "abstention": null,
+      "bindings": 0,
+      "pairs": 0,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "fluent-bit-logging.yaml",
+      "repo": "fluent/fluent-bit-kubernetes-logging",
+      "commit": null,
+      "sha256": "5944ae5434e9a41fde2485c28c1b6a9923d41ab8546c8570cc30d8f37fca7fa3",
+      "hasRbac": true,
+      "abstention": null,
+      "bindings": 0,
+      "pairs": 0,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "flux2-install.yaml",
+      "repo": "fluxcd/flux2",
+      "commit": null,
+      "sha256": "da64265817f26edf8d0f559fa78b32188aee33cfe2cc7e5d54f3dbe2d029f1f6",
+      "hasRbac": true,
+      "abstention": "externalRole",
+      "bindings": 0,
+      "pairs": 0,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "gcp-bank-of-anthos.yaml",
+      "repo": "GoogleCloudPlatform/bank-of-anthos",
+      "commit": "db35fea9fd09",
+      "sha256": "3f5686a3f5c1200ee5f98840729837c005b5a9ab2c3d770ed21ce0ed39fccea0",
+      "hasRbac": false,
+      "abstention": null,
+      "bindings": 0,
+      "pairs": 0,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "ingress-nginx.yaml",
+      "repo": "kubernetes/ingress-nginx",
+      "commit": "dbb11b92ddb77bee9c35e462479129354c84f939",
+      "sha256": "502fddca66b09c20dd48b6d0a792a9671cd663a3a0d2a8bda5ae990d13b6c5b2",
+      "hasRbac": true,
+      "abstention": null,
+      "bindings": 2,
+      "pairs": 2,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "istio-bookinfo.yaml",
+      "repo": "istio/istio",
+      "commit": null,
+      "sha256": "e5d6bb6dd3aa452b7a423a9b879f060cea7a681f0361911e5a76712fa3e98cfb",
+      "hasRbac": false,
+      "abstention": null,
+      "bindings": 0,
+      "pairs": 0,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "keda-core.yaml",
+      "repo": "kedacore/keda",
+      "commit": null,
+      "sha256": "8a665ab9c583010dc77c9b18b16c970ae4eb86ce77fd41a5c01c22ad0a7e6632",
+      "hasRbac": true,
+      "abstention": "externalRole",
+      "bindings": 2,
+      "pairs": 1,
+      "clusterRefs": 0,
+      "unresolved": 1,
+      "empty": 0
+    },
+    {
+      "file": "knative-serving.yaml",
+      "repo": "knative/serving",
+      "commit": null,
+      "sha256": "38fe8135acf02fa3571929358220be97bd447deded11390d13056afadc902748",
+      "hasRbac": true,
+      "abstention": "aggregation",
+      "bindings": 1,
+      "pairs": 1,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "kube-state-metrics.yaml",
+      "repo": "kubernetes/kube-state-metrics",
+      "commit": null,
+      "sha256": "8b2aef3050b470675e1415e297a450d83b8e7745b308138f17f26bdb0c1cbae9",
+      "hasRbac": true,
+      "abstention": null,
+      "bindings": 0,
+      "pairs": 0,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "kubernetes-dashboard.yaml",
+      "repo": "kubernetes/dashboard",
+      "commit": "42deb6b32a27296ac47d1f9839a68fab6053e5fc",
+      "sha256": "943ae40251f1ba64ef012c53271bf6766d1883dd024093e854567b56443764b8",
+      "hasRbac": true,
+      "abstention": null,
+      "bindings": 1,
+      "pairs": 1,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "kubevirt-operator.yaml",
+      "repo": "kubevirt/kubevirt",
+      "commit": null,
+      "sha256": "34be792edb94361c1d233c1167070e1756effd4156eb30990350123377f212ba",
+      "hasRbac": true,
+      "abstention": null,
+      "bindings": 1,
+      "pairs": 1,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "kyverno.yaml",
+      "repo": "kyverno/kyverno",
+      "commit": null,
+      "sha256": "5c2554b622b8fedfed9ce9e781272522556be4c0cff4e80f2dd9f27ebe35fb31",
+      "hasRbac": true,
+      "abstention": "aggregation",
+      "bindings": 4,
+      "pairs": 4,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "local-path-provisioner.yaml",
+      "repo": "rancher/local-path-provisioner",
+      "commit": null,
+      "sha256": "9781b39c24f3f651bd6d6e41b561e04e4904bbdb6d4f8c7a6009df3a702dcd65",
+      "hasRbac": true,
+      "abstention": null,
+      "bindings": 1,
+      "pairs": 1,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "longhorn.yaml",
+      "repo": "longhorn/longhorn",
+      "commit": null,
+      "sha256": "17a8361a211c8710de9cdedccf3cc04d8af8b837aa6b75e18ffa06254969662e",
+      "hasRbac": true,
+      "abstention": "externalRole",
+      "bindings": 2,
+      "pairs": 2,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "metallb-native.yaml",
+      "repo": "metallb/metallb",
+      "commit": null,
+      "sha256": "26e783610da600d4164f212d3f7f3d32c5e61eab34f0d155ceeafa0b44a0ab58",
+      "hasRbac": true,
+      "abstention": null,
+      "bindings": 2,
+      "pairs": 2,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "metrics-server.yaml",
+      "repo": "kubernetes-sigs/metrics-server",
+      "commit": null,
+      "sha256": "3c7f57cdbee0f57fb0259a150e8f6d6cb4f29d72d1aa5dce8803151dd6d4c2a1",
+      "hasRbac": true,
+      "abstention": "externalRole",
+      "bindings": 1,
+      "pairs": 0,
+      "clusterRefs": 0,
+      "unresolved": 1,
+      "empty": 0
+    },
+    {
+      "file": "online-boutique.yaml",
+      "repo": "GoogleCloudPlatform/microservices-demo",
+      "commit": "c7cb6d5bfd6e",
+      "sha256": "ae3c20181c051048e6a5cae51fa530681affa4043ba60ae95d4f39e1262f2744",
+      "hasRbac": false,
+      "abstention": null,
+      "bindings": 0,
+      "pairs": 0,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "opa-gatekeeper.yaml",
+      "repo": "open-policy-agent/gatekeeper",
+      "commit": null,
+      "sha256": "9e329b408c0aa92e0b36b7ca218aacdd613198cb5fcadc30adac0d23614e5011",
+      "hasRbac": true,
+      "abstention": null,
+      "bindings": 1,
+      "pairs": 1,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "opentelemetry-operator.yaml",
+      "repo": "open-telemetry/opentelemetry-operator",
+      "commit": null,
+      "sha256": "ca4b663486060396a396c368c755ff3fad22847d302caafb0e5c00d108f8220a",
+      "hasRbac": true,
+      "abstention": null,
+      "bindings": 1,
+      "pairs": 1,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "prometheus-operator.yaml",
+      "repo": "prometheus-operator/prometheus-operator",
+      "commit": null,
+      "sha256": "c537b4cf48e203d0e41a6a15a733d278473a97122b908eafc17add1064a1334b",
+      "hasRbac": true,
+      "abstention": null,
+      "bindings": 0,
+      "pairs": 0,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "sealed-secrets.yaml",
+      "repo": "bitnami-labs/sealed-secrets",
+      "commit": null,
+      "sha256": "5973b18ef77ae91e464bac62542a12c48844a08da69d80e45a8fc7f0d67fe205",
+      "hasRbac": true,
+      "abstention": null,
+      "bindings": 2,
+      "pairs": 2,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "sock-shop.yaml",
+      "repo": "microservices-demo/microservices-demo",
+      "commit": null,
+      "sha256": "02d70d2c7b576ea8b18fc436e18b9158d5b662e50180998b82127d8050813771",
+      "hasRbac": false,
+      "abstention": null,
+      "bindings": 0,
+      "pairs": 0,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "spiffe-spire.yaml",
+      "repo": "spiffe/spire-tutorials",
+      "commit": null,
+      "sha256": "3e3322ac94d8ac71bbdbd5da04d594ab6497227421397dd0ee7443578c2d0a63",
+      "hasRbac": true,
+      "abstention": null,
+      "bindings": 1,
+      "pairs": 1,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "strimzi-kafka-operator.yaml",
+      "repo": "strimzi/strimzi-kafka-operator",
+      "commit": null,
+      "sha256": "1a8c10a7eb52d076e81a34620bdd2bf2d35b55f9864d6999c24c0ad179df9b03",
+      "hasRbac": true,
+      "abstention": null,
+      "bindings": 4,
+      "pairs": 0,
+      "clusterRefs": 4,
+      "unresolved": 0,
+      "empty": 0
+    },
+    {
+      "file": "tekton-pipelines.yaml",
+      "repo": "tektoncd/pipeline",
+      "commit": null,
+      "sha256": "8df75bd666006e1e3d82ca0b3fb79842cd30a65ae70164d68f1a5901daf903b9",
+      "hasRbac": true,
+      "abstention": null,
+      "bindings": 8,
+      "pairs": 8,
+      "clusterRefs": 0,
+      "unresolved": 0,
+      "empty": 0
+    }
+  ],
+  "decisions": [
+    {
+      "group": "identity",
+      "name": "unchangedDistribution",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 359,
+      "inputSha256": "af828a5541ccadb101dc9d3db9a55513710e26918d23da7f8c25281c43868019",
+      "decisionSha256": "42999c57ed448d3ef98a179150b9f0ee6d93c9c9569f04ded78ed3080d43d090"
+    },
+    {
+      "group": "appended",
+      "name": "intended",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 361,
+      "inputSha256": "d31458ef791580f66b2c4e9fdff5d1e58e60732582d0fa19d620ac968ea24ae9",
+      "decisionSha256": "4027faf9157d9f4a26dd9de82d055b9ba757eb92528dbb5e17d0b88dc95d02ad"
+    },
+    {
+      "group": "appended",
+      "name": "missingRead",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 361,
+      "inputSha256": "0de606267c3a35c01fc4aa92da129b9e6cc7ae72de73d2ad48f1b651f2db997c",
+      "decisionSha256": "328c546f39e892966ce8ed987b898b3f131ff031b6d61eb21baf554025281ec9"
+    },
+    {
+      "group": "appended",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 361,
+      "inputSha256": "64bebfda42bb6fe275b38bba21383742e016f5363c43a823c3f6424696fbcb9a",
+      "decisionSha256": "5758248f2f428e05eed1f04a4dfbb728d2e09542a99b8bdd6c1544fcffced3dd"
+    },
+    {
+      "group": "appended",
+      "name": "newName",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 362,
+      "inputSha256": "b198e2f560213f9dff59442778b2328f8e6dc6d35dd3f0bc4595ec7e28ecf257",
+      "decisionSha256": "7b7ee9b4d0eba9278b4d8bdc342e059d2bbe871c44008eb410ebb537b01f6811"
+    },
+    {
+      "group": "appended",
+      "name": "optionalLoss",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 361,
+      "inputSha256": "9ad57bf3433cfd52b878d824fea468c397beb4f6b992a0b106076aea026e069a",
+      "decisionSha256": "a1dd9b8b68eab7ed86b105c9cfc561a7e23d3cf51e792277a200bd1672cb2ec5"
+    },
+    {
+      "group": "appended",
+      "name": "strictLoss",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 361,
+      "inputSha256": "751d6306fc5c3881844c12082d082f6ae763d2f150633c62f5bc6678d8abfe9b",
+      "decisionSha256": "4b548e69ec2d93658ab6cbeacfe5311d8946645e13f1e7483bbb67dc0f8be9b8"
+    },
+    {
+      "group": "identity",
+      "name": "unchangedDistribution",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 473,
+      "inputSha256": "9c3e758d4310aff65a51ce7d31d0c8d2a7c12b45cf26c09aa05c49190a7abf09",
+      "decisionSha256": "2f075a4eb2d37eb525f87f2bb377980f03443d5e5df318fee57c6fe7fc49c2ce"
+    },
+    {
+      "group": "appended",
+      "name": "intended",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 475,
+      "inputSha256": "6b9885331d6237385aa302463f5b67b7b90ee223ceec11df01cb5aa1c1628241",
+      "decisionSha256": "28423c7da9b319904c635e04dced276143875d3f601676a079181236e68c655c"
+    },
+    {
+      "group": "appended",
+      "name": "missingRead",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 475,
+      "inputSha256": "bbd6905dab7fc478add775ad573af9f27f256c3ca9b392ef41322bcfeb63d031",
+      "decisionSha256": "b71ce292e054d491729d3947c75b7f8bedf892a0235e2c7718a885a3a4cffc19"
+    },
+    {
+      "group": "appended",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 475,
+      "inputSha256": "5f32727df80075eb28b9d01db945b354b1c20db53d05562ff5f90ee647c5a38e",
+      "decisionSha256": "bdee39e9864dd0825f438f18835b98f62cb0423138452d38f8dfedc754dd5f83"
+    },
+    {
+      "group": "appended",
+      "name": "newName",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 476,
+      "inputSha256": "098ff70b23b15a70d34d68e4496af2aaa21ac9d099c607fd5101d6e65cc095d2",
+      "decisionSha256": "0a695ce6355f926b39c3407ab56ff35bd1e08a5a32bd88ac6ac62e27369bc645"
+    },
+    {
+      "group": "appended",
+      "name": "optionalLoss",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 475,
+      "inputSha256": "9c2ecf4b11cb1d9f644a21b470670b61b584dd761dab76ca3f2fd0f8fd13d38d",
+      "decisionSha256": "0e3af21763b1decefdb8186a8dc285b23df58b8416159499568419d21e532ef0"
+    },
+    {
+      "group": "appended",
+      "name": "strictLoss",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 475,
+      "inputSha256": "7bfdaba9cbe47feb8533ff88d69ba1da2ab22c70599a88b5c17c160ce015f168",
+      "decisionSha256": "ab6bbd271be353d2a30c32891acea51e7325ee8193cf1488fa9ab55d65d10cae"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 5,
+      "inputSha256": "5a0a67e3c41b1ee9101e74406093bde9642c7a6b723480bd6edaff0e1422c029",
+      "decisionSha256": "f1d18ff43c84ce625e026be916a6f93b4a1ffd6bab9fce2fc2b7492b1bd88618"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 5,
+      "inputSha256": "f26a538fc7f54d3506275d7d898385465d13fd5228fcf75aaf3aaf9e19320653",
+      "decisionSha256": "e47a547e6aa06a2a2645ae4ddda67cf3d60e6844cc8c437b7df043c2c11e74ab"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 6,
+      "inputSha256": "db361fcedabac29adffbe9d08ccfaacf0092f2d4c094e3a9593fdc3b4471cf20",
+      "decisionSha256": "1081a43295ffc92f3c6a61c75b0253565a56f30603567bb0e5a828534edf9b45"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 4,
+      "inputSha256": "d7d4932c613137a758fb149e396ee7fe2fda70b043b87be0928420a60363f7ae",
+      "decisionSha256": "7aecddc21bb10d21780c1908351dc4da22328f70e14b90971330ac487189ffbe"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 4,
+      "inputSha256": "f8f042c4defb3f512455ae328002817a9ca434933c57b386c72044812e17add2",
+      "decisionSha256": "248b0b2991101231dc8446b4de4ae26753f27a9c490475ec559e2d8f189fee20"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 5,
+      "inputSha256": "206339246972ac26b685f04374ec21852d8512f3a46e5953f30c4db34b5fc231",
+      "decisionSha256": "91e3cb00baa0df2793b6c35173f84802ddefd5f045ba3820b222f8defcb3ff0f"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 4,
+      "inputSha256": "1a0ad877f38b77f74ff4c063ed857049633850106f5b0298cee5eb591efd455c",
+      "decisionSha256": "d91a944414c42fca1ab9b0e20ae0a36ea93967a330767e7734da75a9275286f6"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 4,
+      "inputSha256": "3f00af2bff155a0216d94b948f64a3d901289d30015852860645258304948c89",
+      "decisionSha256": "acf4ab7a8f4f04feb57832ac4be59e063b68bfdeca8b86e318a21ef0792fdc0b"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 5,
+      "inputSha256": "d30d024e05496c653e0fcd5ae62f8f9ade6528c44ab3cc0c79298bddc36954f5",
+      "decisionSha256": "203d62a73109719521aac9c63736c3deccdd8a44f62f7c27a41a8d26807d9242"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 3,
+      "inputSha256": "96f54559e1e3181d3bc825630351f89e6e969b551a65af37c695701e438b32f6",
+      "decisionSha256": "8c3e611fa5e4c4085100d667b1b616a92a20095dc31053f1889671ff94103608"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 3,
+      "inputSha256": "ee9ea2204ea5c132af921cf47880d57530ba070c497c58b72b56f376bb8628ff",
+      "decisionSha256": "893923b9f98f2adfc0c8533954f2536ab3599bd7b5c2d8f7b5ee67408aea24b0"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 4,
+      "inputSha256": "fed43de4c0bfd84326bd4ecd1b8f451eeb26ccec708742d7bf09316bd44fc129",
+      "decisionSha256": "811af8a29ac488cf73172c37e7804ac0c3faec77b19acb8ec0b2391edf4f97ca"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 4,
+      "inputSha256": "de47abb9bb85e0f42669de5b43ce8145f868d3a232709cbc02ade6b9a3e1c3da",
+      "decisionSha256": "46c9b00717c89e4d626cb5b2f0d226915b40afb7963e3dfc7cea871296afe967"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 4,
+      "inputSha256": "d226473e51429e7b34b79f321f4099af5e3846b9ce88f8380524d634e05f246b",
+      "decisionSha256": "36d7e42669ec0381c9aa3ea2b8a972c5539d96f6dd8a0d5fee6e684803781643"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 5,
+      "inputSha256": "c9cefddd8c9c15c65afa4507463841bfad0aa21bcbc7bad6c6aab5aa05404a3f",
+      "decisionSha256": "e5748230dd0ee8c88e745bf33851a9b755631aefb1fc399e0c1475f8cc5fe5a8"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 4,
+      "inputSha256": "ffa883d810fe9e9e04c6e5fd2214765571b48425b3bc0cf316e778f24b46bcb7",
+      "decisionSha256": "a6c65f86dddc3bf4b4b39df5b850156f10dfbc65c2af174b6ada5f5d9e209453"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 4,
+      "inputSha256": "2b26e76fe181e95b70d5295cc513ac001c3bce2994c16c5c4da22f0a74618690",
+      "decisionSha256": "f222d585fe51a1b5ec93088fe37ac61bae387580add1b3d541337f56ed001fff"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 5,
+      "inputSha256": "3fb544c47984e1c48abb8f39bc305757a37925e76c0593a6d40ea17d98c18707",
+      "decisionSha256": "73ccb4c45c18540735434616e7fe5f061ff0072ba673a57c596d601b05dea3d6"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 3,
+      "inputSha256": "2e52541b9b78d1dcabd20c27eae179564f283ea2633eacb3152727e5d54142c4",
+      "decisionSha256": "8d0a440f108651da2500eab8cda640c0faddb2a8aa5d74cb1212dacde61fcaad"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 3,
+      "inputSha256": "66354f71778ed4e2aa33071bda17bbc64b44ea8ede307791e1911a24db8d3fd8",
+      "decisionSha256": "25d56edfe23a05270964d75d26e34f96985b8b8d3e3fec3999f035d774335a99"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 4,
+      "inputSha256": "a6a0750034f7188e817cb3a8e8d4f6810e4ddf59ec16d25b4f2a4789a65caa47",
+      "decisionSha256": "d1810ab987c8eea8d8b68ac11dc630af79eaaa65ce1c2f42a935c80f6132f354"
+    },
+    {
+      "group": "identity",
+      "name": "unchangedDistribution",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 82,
+      "inputSha256": "68963c05540c00cb70c9285019a2a15e10e098c635c00b425a270b599b6a824c",
+      "decisionSha256": "8052cc2f2853f882a7048d80544b40318f419265234c23ef1c2e2304bb1ec838"
+    },
+    {
+      "group": "appended",
+      "name": "intended",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 84,
+      "inputSha256": "32d3af51479141e11bf8e9c746b4770b2c4bd648b5965ae7ecc37a91cd923ad3",
+      "decisionSha256": "7b412ef0cc1648f424309b49e30dfe441ad7ae897bd5c106200f5d67cd1ef03f"
+    },
+    {
+      "group": "appended",
+      "name": "missingRead",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 84,
+      "inputSha256": "215e161c5823e61c6bbde309ae8d6541474125c70e55b683d902f62dc208562d",
+      "decisionSha256": "60dd80a9a11b8f2f84c80287785f6f12eef6e842f21afb4732fee625a09f3d65"
+    },
+    {
+      "group": "appended",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 84,
+      "inputSha256": "090b7ab64f1d3ddb574bbe7e8e056144641aaee1811c91d07c8557d63c32e4a6",
+      "decisionSha256": "3f702b3549f69c8093f9e5da0edb3531ab41a40aca3526c51a9cb0ea2964eda8"
+    },
+    {
+      "group": "appended",
+      "name": "newName",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 85,
+      "inputSha256": "280304a5e0123d86167a08acbfe9bc2c8f6f937105c3c752b372d05a1cf57b3c",
+      "decisionSha256": "3680859afe1bf951ecacb10588b18ea69641e001fc6a7acdf423bc49bfeea723"
+    },
+    {
+      "group": "appended",
+      "name": "optionalLoss",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 84,
+      "inputSha256": "9a774f39c68acfb789af47d03e5fcc41105e76ab6e69b1fd6b3e509040b502ca",
+      "decisionSha256": "b7bf4bc6de5c72442670bce59c1b27d9dcc6ea900a5c0fb683354e288eaa5770"
+    },
+    {
+      "group": "appended",
+      "name": "strictLoss",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 84,
+      "inputSha256": "8dfbede57e7457ad856c78d8110f95308236589da9d905e2af787d4f1a14cf4f",
+      "decisionSha256": "4dcc8aa05baf050652f5c35cb3011a78060eecc624e7bb8ad391f3e8bef26245"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 33,
+      "inputSha256": "f99d8f1c51986e7a7d98c0c0f27f9ce1660923cef25209e98c09cb84d10f7241",
+      "decisionSha256": "b8d1eaaf74feccf3bc49ad397fb1a7e38b2118296fca662915ea3ac905790fd3"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 33,
+      "inputSha256": "6e46b588c30e2771e2fc6422dca7465aff5972613828fe43306ea1691f45a9d2",
+      "decisionSha256": "9420c3b0f5833b97afb6f1ccfdfd3a2ad463701fe56e0bdcc70acd1ddb7c016a"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 34,
+      "inputSha256": "37b0fbd9f1ca42be6372c327e7ff92017312fc06836e148ddc87e8134c20b1ee",
+      "decisionSha256": "c02ce5fce87ab3b13d47f696215761f2dba6dcb9d8916eb310eaee55d872d2d5"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 43,
+      "inputSha256": "0e6ec57d45447c3d739ddb514824e13862580f48788c79fc69e30e02027b2209",
+      "decisionSha256": "60d59c2b30635041ada062bc82a9a29850baf2a363e8a8e0ddd1b4008160dac4"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 43,
+      "inputSha256": "27b09809f9b6f790d580d6cd98cff68cad7c3d1a8af0b8f9b1dbee99cc9d0edb",
+      "decisionSha256": "e392706552d21bc05e185a7023a7e6c9ecfe5139bf990d585f33cd5e153d0c8f"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 44,
+      "inputSha256": "ade1eedaeccbaab6dfa6b8aa0dd722561f6e81752165a6886685c93d85bd9fb2",
+      "decisionSha256": "bc16b67ed8cf6df3fd769b1be2cb18f89202c660b4587a654c0a29e0f153d9f9"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 2,
+      "inputSha256": "9f85a9d57c7abd8b7aa6ab658532b673f2f312e29a4636fc1ba6fc5c94005bb9",
+      "decisionSha256": "3fec5f6b18553f7e1305d793a65bb82a5899111b09cf38ae18e0ff5ba3cda106"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 2,
+      "inputSha256": "3a167056b529c96b4123f972342ecad880f9cc05b26789b5bd4d887bba654e88",
+      "decisionSha256": "0d8dfd00f6b05b8bddb7cf64b467675282fa8a0bd15d97de4b882610d5aaa0e4"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 3,
+      "inputSha256": "723c1937d9ac8929f9cf3b78b4348da1c4acd45f60adb79397886a514db31ed6",
+      "decisionSha256": "b23e1ffdc49f4c2f7a09aa0aa15aee496c3e12d869c2c9c18a3ddfd7048e02d2"
+    },
+    {
+      "group": "identity",
+      "name": "unchangedDistribution",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 258,
+      "inputSha256": "db8a6957f7d78108c799d72d45199fe773aa41be7becaf7db12b6d22c3214ef0",
+      "decisionSha256": "699907534e59f9771712bb8335e7781ffba5da882d710af68255e33d48645695"
+    },
+    {
+      "group": "appended",
+      "name": "intended",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 260,
+      "inputSha256": "8ab911b2bb945024124cd46a86148ae02f835b0ca27d0235630f01a35a2fe402",
+      "decisionSha256": "ec4637a4e448111f1fc248d1b9ce332e5670173a666e1125db9d714252276a8a"
+    },
+    {
+      "group": "appended",
+      "name": "missingRead",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 260,
+      "inputSha256": "10f7854fb5302eb29fb8d0dad90d9828662460502c286d69b119f6c03575526b",
+      "decisionSha256": "2a9aacbe562a4cbf1263ff9755cb12435cf6ca21e0b21a6dfc4229a1360e9c82"
+    },
+    {
+      "group": "appended",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 260,
+      "inputSha256": "e5ff1055a88708ba83f379438d09b58906a234659a9a5a39c7ec4904186620e1",
+      "decisionSha256": "953ed72055af44b6d5a6817c576ca8c165ba4df77e7b05f3a3e2a6d053e40802"
+    },
+    {
+      "group": "appended",
+      "name": "newName",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 261,
+      "inputSha256": "2c2812e32e3e23334a742390c1f8d0f6c35c709a6163543010e6d0c1f0a33763",
+      "decisionSha256": "9bded60467c43d7fed56ba46dfb3c94971ce6e732f8c4cefb39992916a7d48d1"
+    },
+    {
+      "group": "appended",
+      "name": "optionalLoss",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 260,
+      "inputSha256": "b01cf481827dbc742488ea107d4d4ed198fe85d63b6d2d9c0c3d50bf941a22c1",
+      "decisionSha256": "3127a4a60a769bef04fe4285663218f174d242143e7d427ca821c6c50c85afc6"
+    },
+    {
+      "group": "appended",
+      "name": "strictLoss",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 260,
+      "inputSha256": "c1b631d442916eecb3fa557c212c837148913bc34653afe3a5ff55d26d741318",
+      "decisionSha256": "ded933fd4278eb209116b9af3117a04e5daf178a764ab9bb9e6b0d8719f16da9"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 12,
+      "inputSha256": "f7183a0376271cd3ced9d2c122f3689a6d595843605e98c5d6ad453a7206ff92",
+      "decisionSha256": "d2dd0b2a9ba402e5e31b2592c4c447b9b51146f430db3dd4155fd6fe0334e239"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 12,
+      "inputSha256": "dcacf7c6ce2230d5ffea00e55ab659a1e9f99b08ded61b4c6e41cf5306ef79e3",
+      "decisionSha256": "c0d8cbc468bef16c2a60756fd4caacef7cf850d6301c0cecb58593eda617d45a"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 13,
+      "inputSha256": "86146152a0a2c1b8bb3fb558d1bc2f4bd1f51907a312fa1497f582eb30fc80a0",
+      "decisionSha256": "9c07f1dbe0c89ea3e4ea5b47336a3140f607c5fbbe85019a403eda3e18988e0a"
+    },
+    {
+      "group": "identity",
+      "name": "unchangedDistribution",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 437,
+      "inputSha256": "b1e5507b6c1d37ddc3692da75d5e8dd8ffcc9663c94b5c477bce09fc0060900a",
+      "decisionSha256": "a7370a6ec629bac46de879c5a855b1f600ef689df6f20d2c36897ee4655d276e"
+    },
+    {
+      "group": "appended",
+      "name": "intended",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 439,
+      "inputSha256": "1ed16636eaa34270397732d6fb704f7505e8cd2cf4663e864f3f40f7107aa108",
+      "decisionSha256": "3f1d9adf82f14d08f0e7e28404682113d390a9c4d780a0c3cbd42c4e4df13737"
+    },
+    {
+      "group": "appended",
+      "name": "missingRead",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 439,
+      "inputSha256": "a945b83bceb07675deb2feb234b4693cc3ed7a9a30a8c524597d95136b5ed80d",
+      "decisionSha256": "acb08a0b074739dd9d7d96e8d2db02e434f4a54c243f7cf9044547b5083ae15a"
+    },
+    {
+      "group": "appended",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 439,
+      "inputSha256": "94506d7789f1e46f3436a0dca642ec0e190c23e905ba2d3616ccc6b930f298df",
+      "decisionSha256": "6acf4b709ec76a53a58a65ee89a03782cc9b87ae9b30d47087f54cdc66c049c6"
+    },
+    {
+      "group": "appended",
+      "name": "newName",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 440,
+      "inputSha256": "caded349dcae1386a3669e65eed9b17ef148e64070e98a24f45f7d4acedddd4a",
+      "decisionSha256": "a8cfa6dc8d799a6e2f06022ea217a2513ffca273d44a6e8c34647e87b96f4b37"
+    },
+    {
+      "group": "appended",
+      "name": "optionalLoss",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 439,
+      "inputSha256": "6ac2b1a7378a9b45387b57b848792b562e11e16c4eec73aa832e6b6319f63fbe",
+      "decisionSha256": "b96d80a32e6435f46f9563c24f1c4e4ed53d727c00989181b99f70e8e520cd24"
+    },
+    {
+      "group": "appended",
+      "name": "strictLoss",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 439,
+      "inputSha256": "0c429dd2e36df3c2e4063538b0264e10b3343e796787ec63a90cfd4edc829966",
+      "decisionSha256": "8515612bbe85dae26a335ce83e4958a9dd417055316830ebff7aaaae4bb2b294"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 9,
+      "inputSha256": "d1c5f77518e2901c2acccee8b64a6fcdeece47ce7f1b86aae59751b1c70d7607",
+      "decisionSha256": "7fb6794433d239ade4319bb5c1ac093f2b2ec29261e63083c976f460f7e6d686"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 9,
+      "inputSha256": "e55680749839619d36a2335f74159556673fa0b0723cfea1cca9b1783d942cbc",
+      "decisionSha256": "b931b954b3ed20169534657b7a3170e0ce1158219b2b77308581e9e740fea3ba"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 10,
+      "inputSha256": "98c4b3843d53c24b90dc612dd7485d538eee0b4b7e0ab56a694d0ea86a89fffb",
+      "decisionSha256": "5fd40cfbcc866ac3cfaeefc56f01eeeb8cd614413df35311f15252a4187dcd82"
+    },
+    {
+      "group": "identity",
+      "name": "unchangedDistribution",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 29,
+      "inputSha256": "38859c70e12460f905ca99a18fa4d84315c89e4debcf938dd73c9fb8770e725f",
+      "decisionSha256": "49595448869ce403ad3151041aaf9dabe9ff0368e900114470bdc6c09c7280b0"
+    },
+    {
+      "group": "appended",
+      "name": "intended",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 31,
+      "inputSha256": "5f6421f23140403c0d351f5dafd3cb116d54d0e136afc500f2ea6ea38dbb0174",
+      "decisionSha256": "c575ade06e234ffa490980a5d6432ea87bb69609758328a1cd23c7324c2f02e5"
+    },
+    {
+      "group": "appended",
+      "name": "missingRead",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 31,
+      "inputSha256": "b31a0f5513bdc8ca476592e5fe2e912b981633683980b3c0ba79f6421713d4e2",
+      "decisionSha256": "95d998c609e7d15160c19f02b8d1a4e5f24c99509be566f367a6dc8a22fd4c0c"
+    },
+    {
+      "group": "appended",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 31,
+      "inputSha256": "47ef18e7d5ba522298fa8a04926ce6e18ceda38283d5a4cf9daa4f4974b9b960",
+      "decisionSha256": "e35d1cbf672f62165e4edfc3f7d0e1a9119c932c89add001cc6046c81c59e1f5"
+    },
+    {
+      "group": "appended",
+      "name": "newName",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 32,
+      "inputSha256": "11eadc616d5df51e2227ac9001f93169f765b18da742b9eafa692c46b60c5350",
+      "decisionSha256": "1a2307d130609d9eb05c7d4c82ca7e4c0786f7681a426baadcd1dbdbf5199da8"
+    },
+    {
+      "group": "appended",
+      "name": "optionalLoss",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 31,
+      "inputSha256": "91c6fd9d565d22b67722330331bebcbe3d9fcb5a9cfa006a3891caf6591e32d3",
+      "decisionSha256": "5ccaa8e3135fd4b566a8245139f633ae8bc27ae45f265fa14c348b3839cd2909"
+    },
+    {
+      "group": "appended",
+      "name": "strictLoss",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 31,
+      "inputSha256": "48c99aeca751a3b46829451e046cbc715cf435422701207fc6d63905a31ae94b",
+      "decisionSha256": "cab2e993b02086d144652d300f469c8e556e124054377bf43480b7874b91cad4"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 8,
+      "inputSha256": "fa193e663dbf2db7c6ca9ddf70ea4ee434a7ff6307198b8205cc8521c6ce17ab",
+      "decisionSha256": "c0a6bf891ea9135a3d4a1f1e4861f4e194ab64017f765fe45b02e76e90088e74"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 8,
+      "inputSha256": "4cc660f5d09a17afaebba5b1ec63739c1b8a9daaf7e445f3114647597748071f",
+      "decisionSha256": "69f6c420df3dda42632bd025a6faa81fd641a6f658e1dd9c1949a7d5077c23f0"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 9,
+      "inputSha256": "a3b5191ac488ee01365b31363a46b62798d0d386a30ed3ec764e43e1c6474fe2",
+      "decisionSha256": "129b6f891af0272a3f1044496de0d479d6f2fe2dd5690db60fa7a6aeee40679c"
+    },
+    {
+      "group": "identity",
+      "name": "unchangedDistribution",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 1427,
+      "inputSha256": "9bb2701d370102ff4292ba9115a80b780b78963645e694b0958c1d3100cc722f",
+      "decisionSha256": "c23575b20f6844fd24f709a4ad8673ed348d29f76f3fe4a58c6a33658f281c98"
+    },
+    {
+      "group": "appended",
+      "name": "intended",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 1429,
+      "inputSha256": "f0a7d973f2327f52f083d94667babb28bf0c002679944a26954edef3973e774b",
+      "decisionSha256": "38aaf0ef14da8e490ec33f19294e257fe98c65f5e8ef97fb7c497ee87ad0828a"
+    },
+    {
+      "group": "appended",
+      "name": "missingRead",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 1429,
+      "inputSha256": "bab019bb05c272628e926a7c3693407eab9e00f7fa5cf4a5577ea5e799eb84c9",
+      "decisionSha256": "e305e8e79ce7c4b5f31fad33f645294b3b39895d1f7b21f52430bb0dfe0f7853"
+    },
+    {
+      "group": "appended",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 1429,
+      "inputSha256": "6fd7c597b1230522eca14efb1a1dbb25e8be2172930811565e98c44876712e44",
+      "decisionSha256": "69eca3dd2ee73fec8f71adf35fb078c0cad036d708f94682ae1aeff681228c81"
+    },
+    {
+      "group": "appended",
+      "name": "newName",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 1430,
+      "inputSha256": "6335d0cc577cfddc57cabe51f03b289bfeae63f367bb4b79b6693e8e8912c22a",
+      "decisionSha256": "242dffad66125f8a5066a7fdc0a8eb8a79324fe51de0174a0928130421bdbe9f"
+    },
+    {
+      "group": "appended",
+      "name": "optionalLoss",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 1429,
+      "inputSha256": "a99b3a3102c9710fc3ac5a6dbd01732ddac83cd10c8b60f68de48be582758814",
+      "decisionSha256": "1fc00a89ede6e3ae05e4e8f1423f77c206f3bce39be5fc3872afc7a637183fa2"
+    },
+    {
+      "group": "appended",
+      "name": "strictLoss",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 1429,
+      "inputSha256": "7c3442357caa2fa0db1ed0449e8b36fdecedd40f94325b1593a94e3a20702ba5",
+      "decisionSha256": "dd2dfc141b1aad3c3b4fc3a707ba70f302e529782c9b80dbd3371c6a3969e572"
+    },
+    {
+      "group": "identity",
+      "name": "unchangedDistribution",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 425,
+      "inputSha256": "e49b586de8011df1ddd260689430c915cfab7704d51fe3de61b64bedf6066167",
+      "decisionSha256": "f30b4cb5242cd4b12ee39c22471844d63ae02b1a54787cc1d693c9f56996117f"
+    },
+    {
+      "group": "appended",
+      "name": "intended",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 427,
+      "inputSha256": "a4b50b652de2baa7fdc68ec390491fa11d7a8258e5b2ce5f413b7c49e2e68f6a",
+      "decisionSha256": "c0aad6d305d356a45aa60b942952b45ee7297663fcbef37a61916111f787b6b5"
+    },
+    {
+      "group": "appended",
+      "name": "missingRead",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 427,
+      "inputSha256": "855290bd6f17b1016f3a97ebb1560c43a646af8fb517f23ee3d758b8b16c412c",
+      "decisionSha256": "91d3418cd1be691b8959ed24ef5e435acd889c6f02c94e69db1e28faf6e5c2a3"
+    },
+    {
+      "group": "appended",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 427,
+      "inputSha256": "b25919177d187c814529d7a53472d86bd8a84ea46f5ec9205c8d8571f54c9d20",
+      "decisionSha256": "fbe329a5a210d7762471995a5bf9e5ad2c9d60c297995a70a04b3ed1fb6a3437"
+    },
+    {
+      "group": "appended",
+      "name": "newName",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 428,
+      "inputSha256": "0dec771c0a5c1d0632400a36fcf67d42fd443925202033adf4e6e323c372d26e",
+      "decisionSha256": "00da74f69eb08d4e6000501b662cacc5ddedd0415502c38c81c8963cdbcb9e64"
+    },
+    {
+      "group": "appended",
+      "name": "optionalLoss",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 427,
+      "inputSha256": "41eea838282fb1815b37209477abe34c822ff4f9a8c44028241fdd7347f58fbb",
+      "decisionSha256": "a23aa6644bf3eebdac948cf1f8b25a272111293caaad42b569c9bce08fc2011c"
+    },
+    {
+      "group": "appended",
+      "name": "strictLoss",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 427,
+      "inputSha256": "6bac04478cf1f142300d4a31ca2ae8112fd5578e00786f6a9fdd6f7715e7b2a4",
+      "decisionSha256": "2a44da9695c0d748b37fd7d81cc1e32c250845bd1eac746df54028d2cd53cdca"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 7,
+      "inputSha256": "3f77298dc2ad9bb9ddecf3878e10c5292d625a028ff16924daed77ed2df00b36",
+      "decisionSha256": "197bb1bb04ac15bc13f4e279bf5afaeaba574fb53c0a59008558a94aa6a1a8d3"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 7,
+      "inputSha256": "f37f50fe627dbc04d6dd66ea75ca49e6fcc9d1fb12d5db533ab427159e28496f",
+      "decisionSha256": "d7a8c2f28808bf6c4bfeec94827b86cb9ff11fbcf4a3a0d361bb1f0f4ddcae4f"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 8,
+      "inputSha256": "7207893c90d7e2b04dda104e05ab7181f2775e9b0633d0bdda06b053d3900517",
+      "decisionSha256": "873017495190c00f65944031cba51419f6258450df04d29517d0306d24140586"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 4,
+      "inputSha256": "dab0f506d57d13f16432b5ba203a534edc6e9f5875917ab666cf5f4ae6198151",
+      "decisionSha256": "289a022c4615a5c1c77e2b5a6b65688f93dc54ac391dfd8922dbc96888641af7"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 4,
+      "inputSha256": "93a7b27abb5a46be61e5ddc43af9c77974747de2c19783c8c6a6daed14e1cf9e",
+      "decisionSha256": "31abb55aea34944e2faf40b5723ada2a9abc7e89917d878b0a37bc5d343597ab"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 5,
+      "inputSha256": "3a40dec3f4fda1485423254896eff528131c7584a56742bbe3abe67e20a1b347",
+      "decisionSha256": "332202dfc97c118930c414037fda46954f8e0fb32437a231a826b7075081ce59"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 5,
+      "inputSha256": "4b8a91988f88169eec7a980cfab5320b0fe60365b94c552bd5faa00a0e726b8a",
+      "decisionSha256": "68f04e8720432f9c2d1f10ea3dbb5b68f0027ba93b5e86088823285fe5fac763"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 5,
+      "inputSha256": "a1a9c8701bb650905168a1873e1c0d1e6e98648b24d3f345a5be90a28bde325b",
+      "decisionSha256": "5c531ccf7bb6f37cbcc91fbc6d79fc4da1932c291a22609c20d76e76137ab829"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 6,
+      "inputSha256": "e4a6ffcf0ea1c40779c932171d753bb6222b751f2f394a38d2ef0307458c07c8",
+      "decisionSha256": "ecbcf0e1a6e8eb860173857de9a29d9bd0530b5c23fc15452748fca73302e1d6"
+    },
+    {
+      "group": "identity",
+      "name": "unchangedDistribution",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 393,
+      "inputSha256": "aa4cc3729c41f3f7fab128b2ebeb8e2bade7b278abada687465d9fc843ef20ac",
+      "decisionSha256": "7139579c4e5c2e54065d292f67e4dd377239214c83fed9e5b58f0f29dc67c114"
+    },
+    {
+      "group": "appended",
+      "name": "intended",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 395,
+      "inputSha256": "4ff4558480aca68a0e1524e422390a7793e406366ac711589f1aaafaa4b6a3a0",
+      "decisionSha256": "4afdc4295c73bcc8f295e421a27bdd9ec0347264cccc1c02dbeb078741662fc1"
+    },
+    {
+      "group": "appended",
+      "name": "missingRead",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 395,
+      "inputSha256": "363768b761b5dd7a25a9bd8337b2f9a74e3b5dcd385d859df3edc2d640128988",
+      "decisionSha256": "e2418f90892ace20c46632dc0a098ec1235fd2d456039cd807b67aae0f3982b8"
+    },
+    {
+      "group": "appended",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 395,
+      "inputSha256": "72743f9bf529f7cdf4f280d9977765fb86be25e3d89205d533b218334a791e2e",
+      "decisionSha256": "0bc00d94884e86564eb325b36cb51bad028fd204aba163ad47466714e2118832"
+    },
+    {
+      "group": "appended",
+      "name": "newName",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 396,
+      "inputSha256": "afde5741c0eecc3e6a8b4b03817fd7622aaa5b81334bc2a03aeef2281d00a842",
+      "decisionSha256": "8e7f21627f414a1d89a2bdf82012b59806b50112a0fd8b1c1625f4371da9e446"
+    },
+    {
+      "group": "appended",
+      "name": "optionalLoss",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 395,
+      "inputSha256": "a4637a98246387eab3bcfb54980b8c6e167ab4d650653931ebff5ae72b5645cf",
+      "decisionSha256": "63967158077b65c1ef1243f1eb86601ace67ed56dc42e1b88d61a926118be0fb"
+    },
+    {
+      "group": "appended",
+      "name": "strictLoss",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 395,
+      "inputSha256": "f15ed6be0628591e9c29001ac23bedacffe7bee44f6a5af0defb200e439865c4",
+      "decisionSha256": "851a2a5373225d408db0270f196485c74465ee54842e59899874de403b94ddd8"
+    },
+    {
+      "group": "identity",
+      "name": "unchangedDistribution",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 228,
+      "inputSha256": "15191ae830e4ff31ef750dabfd933c396fdfd3bec60f28dd8254500614130745",
+      "decisionSha256": "6215fcb049381a4dbcd606fdf66369795d82cc6756fb5568984654c2d29c58d2"
+    },
+    {
+      "group": "appended",
+      "name": "intended",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 230,
+      "inputSha256": "4c26b1c69f2e060b7b82ca057bd23116ff4bd27e9a7df40baf7a44af4530933b",
+      "decisionSha256": "3fa8b65e7dcf02ac7752417429c49be63bbf10c35c672e2407faf1918e4209d6"
+    },
+    {
+      "group": "appended",
+      "name": "missingRead",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 230,
+      "inputSha256": "a39be1da088e243303e67670d68a75ce473380964a36dc8ff594ca6bd12b230f",
+      "decisionSha256": "68cff31485eea6818515eee7a4f886b294f26145c1e90f55212dff1f4091b47b"
+    },
+    {
+      "group": "appended",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 230,
+      "inputSha256": "d5f055fca0182f6f044eac9f33b91fbf457d8eaaaf9e01ce494782da6c05eb1e",
+      "decisionSha256": "69f25b86bcdb14104a5bbc19d1ebb79315f64a20d836a03a74147b04eda66694"
+    },
+    {
+      "group": "appended",
+      "name": "newName",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 231,
+      "inputSha256": "f74b47937fc98640b7b90654aee42e88182baf6f35e115b17a1e0c7da7e82ae7",
+      "decisionSha256": "e51524b8926afcdcd8db61a14d3ad3e26a9e936704aaa0cee48ada0e2af78456"
+    },
+    {
+      "group": "appended",
+      "name": "optionalLoss",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 230,
+      "inputSha256": "9b52ae72b01427ee4c1e92caf9baf2d9edae4e39791eb7206a65f079f8c5a45c",
+      "decisionSha256": "9f82aa6bb88c4041ca22a0dab00fde8650754661335cd03cea7ffe545f2f8cd0"
+    },
+    {
+      "group": "appended",
+      "name": "strictLoss",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 230,
+      "inputSha256": "917de739c9f612f520ef048bfce132309e17abfa2518f7555922c9f7ba0ed691",
+      "decisionSha256": "6f37d0047ee4d5d9156b97b8f7c83b3f98d8c874969807ea207faca54751e502"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 3,
+      "inputSha256": "874773731ec562254a3e469e38c602d99843f268bc80e8972897898488e05a4c",
+      "decisionSha256": "dcfa74d845187bdcf932e02a7b25db15e9de3b14c426aa4b2597b74ceb391b6c"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 3,
+      "inputSha256": "b040d5a5c9db26c30ecca5d84a325529953f4a95da17aa3fc15e0288c4235b07",
+      "decisionSha256": "a5840ca071fb2edda161b882b0745cf319c0e265dd904145536cb1f0fb9d9b6b"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 4,
+      "inputSha256": "f9139e12dff5802c5e7620049768190ef958a721a994ae6ad3ff99d5119ed30f",
+      "decisionSha256": "a46148bd57eed47b969150cd49e1186173ab567732c68122a936bf502c6d96cf"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 7,
+      "inputSha256": "fbd6882fe7fe89887bcc97949aa4fcfba7d83d49e0bebdfeca82d1051b49a7b5",
+      "decisionSha256": "8fe9d7f13d2b352bdd6b370d272aaa476c67f5c1936f1d352428300e766dc85f"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 7,
+      "inputSha256": "ec2d2bb47e270067ffcc7427a832894dcd00c8db4b077cc634e895b4ea0d08c3",
+      "decisionSha256": "8767dd0c86d046ac9bf8f5fbfe9ad62c27fd1b96a2ec271d88e42fa3c7437c7e"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 8,
+      "inputSha256": "dce219a1e76a6981c0737e82ba1486700b6bdd836f4738517b83b149a2ceaf9d",
+      "decisionSha256": "ded0cfdb2508daf03c9c6812e1a9141f400793671f3dcaed98d7db1f74c62ebe"
+    },
+    {
+      "group": "identity",
+      "name": "unchangedDistribution",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 396,
+      "inputSha256": "d0e351e21f9003eb1e9547fdf8f45b9ecfe466cccbf6ee8928a051572b3633df",
+      "decisionSha256": "45cb909969f33ff5391a9756b5ee5092ed924e081d6bdf8b221c26817c284f13"
+    },
+    {
+      "group": "appended",
+      "name": "intended",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 398,
+      "inputSha256": "0ff5cb2ce26b8c6d68f304dd469dbcce0d4a54dc0afcfb6d6b992c84ea7e076d",
+      "decisionSha256": "53aff995ba7a25818a678d17ca8fe9428d2bd42ad8b788a8e1e4f2fe71fa862b"
+    },
+    {
+      "group": "appended",
+      "name": "missingRead",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 398,
+      "inputSha256": "f4c281a303c6af3ff8f9defe096eb8691a8234a38a09e07fca9f4a1767b79bb7",
+      "decisionSha256": "2394ec81813cd0a72c617501625eaae924686248972902cd76be80f201bf9f6d"
+    },
+    {
+      "group": "appended",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 398,
+      "inputSha256": "a6d0954d15192bc5d3028494fe05c10c79a397ba27232af9fbba58d08b810802",
+      "decisionSha256": "47b538b7c35ddebc2a0769b495d6a689f3034f316c5929ce5feec5028ea918fa"
+    },
+    {
+      "group": "appended",
+      "name": "newName",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 399,
+      "inputSha256": "bc76cc0129dd283f60013cdd7150af0be74a80ce25480fefb4e82e3ba026a735",
+      "decisionSha256": "6a61f228efa60caa9122693ce849832b4e33f933e339b1b64beee2c5b25d20e3"
+    },
+    {
+      "group": "appended",
+      "name": "optionalLoss",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 398,
+      "inputSha256": "2c5a32b4cae2fc2f16e3006d6fd128721d70cb67bf71ce0ad98188ea07ef721c",
+      "decisionSha256": "050d0d7752317a1738c2a73f01b1bd1d7cdddd953d8b8c14d555a3a0633b3c65"
+    },
+    {
+      "group": "appended",
+      "name": "strictLoss",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 398,
+      "inputSha256": "fc3f58a3a6de9db0dfa4e6de9b9a196d7134732e98487f2d182030813bf64251",
+      "decisionSha256": "900de034d749d018019b4cffbc767730a04e8ead0c7a36ce5a9c94867f2be23b"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 53,
+      "inputSha256": "94958e00f632054661c07910297989921dbe0733dd4cd5a2eb7a0b5008ed7f5d",
+      "decisionSha256": "a09459d774d5d825447d61652b459ca717a2bf2fa6f378e8ee8659b020b7d225"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 53,
+      "inputSha256": "c9fba705b15720237600b06e0c1d28980163cb572fda0716db58a70e2412b6ae",
+      "decisionSha256": "7b9aa9ba69fc09f83fe224f2c5ea37e85600f84fb9728d8676e9f617e7953d1a"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 54,
+      "inputSha256": "dc07cd1163a6bb670a20d2e12b8ea538e9eb4f7d3dca7bc2dc52007b6897ccdc",
+      "decisionSha256": "cff94fd2ab5c34e825e2cbdeb0b71d7bb60c227dfedd38eb0a35fbf7c756e51d"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 17,
+      "inputSha256": "dd5940e253823332e3406b99dbe47d8225acae0afd47ccdd63f6ab4da430f16d",
+      "decisionSha256": "d0808f5e4959dc3a338546bf542fe0542e1c209450df770f13b4fa94bef4dcbb"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 17,
+      "inputSha256": "c16e2e11a6cbab5ca3dc882b38b646816b52c9554f681439a5e8244d452dcd0f",
+      "decisionSha256": "a71809d5fd4597b6a806e4c547e72e4d6927dce62db1bf3be5383d363c0823a8"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 18,
+      "inputSha256": "1dfee58d811d07c56228f463409b0f215de3b9cd1b46e608e5e2094a3aa8160b",
+      "decisionSha256": "95f4ae2a44bade7ad5aa4916c02de6ec451f4836675d5a9b36631e27a4f06b07"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 4,
+      "inputSha256": "2650c1c44eef74b8277d79e38feb4e3cf5ca210c9c61faa5d03ce29e9f4552de",
+      "decisionSha256": "0137a62b3735f8866f8d3fe9a76bc491054a2f3172a8b96e600bef78131575f1"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 4,
+      "inputSha256": "7b66e43fd28995be3598f54ef962e3f0eaaee315f6c48b369f8634511fe5d197",
+      "decisionSha256": "b920f8aa752a755c17fd9d1dd272a7108261f770d71604bd3709a56cd0b8d77e"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 5,
+      "inputSha256": "e3793f792895a401c2e6a805f6be59ffc53fa808b4c4b47832be7cef4320d2bf",
+      "decisionSha256": "c76454e97da4d867d88ee07efa9b665392bd101e5803ee715caa650ff5059916"
+    },
+    {
+      "group": "identity",
+      "name": "unchangedDistribution",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 11,
+      "inputSha256": "5f83d25ee7d329bd7fd0495a44c6ac8a2531231ebab7eb46d8b649a9dd00ea98",
+      "decisionSha256": "55b519af638b194f7eb14c4723a53cca3b8e5b824fd0519b2700c1ec8a864c2b"
+    },
+    {
+      "group": "appended",
+      "name": "intended",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 13,
+      "inputSha256": "3c55453d840433a89f875b2b51abb552c40faa34643eca280c1eb81640cb4828",
+      "decisionSha256": "ebb0a9029007a6e66ee6942d01102770b2a1a028d2588f6e247af794200891c8"
+    },
+    {
+      "group": "appended",
+      "name": "missingRead",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 13,
+      "inputSha256": "c7fd279938269b8832329ee8d34d22a0321083d2e9a821c0247f0ed4a94b95a0",
+      "decisionSha256": "73c7621f060bfb364bee21e778c653f9a414bf595b5932bb003822317956f932"
+    },
+    {
+      "group": "appended",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 13,
+      "inputSha256": "d3203583aef9b96fd2d0687eaf826d573f6c3a1790e13cbee240ff783c496189",
+      "decisionSha256": "27b047f8956bee78c597947205bcf9a7fcd8afb0f3b2a042d3439b0d4a10cb15"
+    },
+    {
+      "group": "appended",
+      "name": "newName",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 14,
+      "inputSha256": "02eebaf5ad02b83b111caebc84e45d543590d8b1b509bab4d875495f73da37eb",
+      "decisionSha256": "ea9b6c0330a46e88f4f07fcc01a3ec1fe3820e73433c5cf2a43b174333f59113"
+    },
+    {
+      "group": "appended",
+      "name": "optionalLoss",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 13,
+      "inputSha256": "d647bfb25e54e978e81cbe1b774225b128bf09f53313f453994e9844ed67bf1f",
+      "decisionSha256": "4e70d37b926edd721d77f1486016f31300f4913c5b740639ce49a0414f835249"
+    },
+    {
+      "group": "appended",
+      "name": "strictLoss",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 13,
+      "inputSha256": "1045a9a453b20d56ac339e5fd623ff1816a6d2fdce4eae03d4ce897485f05c16",
+      "decisionSha256": "cbea493a40b4ecd66be941ab9ecf2adb805a87ddc1bdb40022478059c037af77"
+    },
+    {
+      "group": "identity",
+      "name": "unchangedDistribution",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 13,
+      "inputSha256": "1f3dbcda84f7ee3c9a41c7d9d84ab27cb73ad5bcb99f599383cfc3ee7ab81413",
+      "decisionSha256": "ba5c83ec29db3dec427b445031f635133b2eba0a932e739c6394f8c84b2773c8"
+    },
+    {
+      "group": "appended",
+      "name": "intended",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 15,
+      "inputSha256": "ecf669fcacca3d2f6af3809e8045c6c8eee280b30d5daca8b170888a5e07962e",
+      "decisionSha256": "c0b197a5c25789a0eec2e8915d8b0b452f33783e08fc8a5c71fcc9dba3d85b87"
+    },
+    {
+      "group": "appended",
+      "name": "missingRead",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 15,
+      "inputSha256": "53e216372735bc870051eb4169aac85a5c025b03978625074c63ed4418eca8f4",
+      "decisionSha256": "d76e89706fdf9f277b5ed9469849ae21fc5beb8961aa5b9b2740a818f0c89f2f"
+    },
+    {
+      "group": "appended",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 15,
+      "inputSha256": "a31832bb9f4acbd08fe99ed8439d8f25846a6430e2ed280bc0f8088efaa77e70",
+      "decisionSha256": "d9c4d1372f2fd75bdb8ad5421d8beb611cf74db228c450f9a62ebfa41b9f3896"
+    },
+    {
+      "group": "appended",
+      "name": "newName",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 16,
+      "inputSha256": "8e6566bb47ce2ba38f148006ade27b85d670fcdc54137946633c6322c830ff15",
+      "decisionSha256": "b09795e07cb924746ad26364eb27cadb5123c23cd52eae7a5367d1892c491ae4"
+    },
+    {
+      "group": "appended",
+      "name": "optionalLoss",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 15,
+      "inputSha256": "0f2ac09a436b4375ffee42da68d1f486958e497a4433de6fb19e5bc7a377d627",
+      "decisionSha256": "a8352d582d089caa732625107b6d43134116a41996fb94ba4fe5db4b01cd677f"
+    },
+    {
+      "group": "appended",
+      "name": "strictLoss",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 15,
+      "inputSha256": "23978321f8a6959f775a8cfdd88fb87c1856a64aec438b2f5460041097abf3b1",
+      "decisionSha256": "4cc1073ef9dc0becaef530e1f6ef4ac047ef345e8e38daa5234881c29d3fcc4d"
+    },
+    {
+      "group": "identity",
+      "name": "unchangedDistribution",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 1,
+      "inputSha256": "6583feb53551abaef3d1572a21f98b1e6c59a82b37b3e42b582d290c25384fd2",
+      "decisionSha256": "0628664b3fb835148fa63e50b45cfbb942acca3cd209e00dd58e82349a0207fc"
+    },
+    {
+      "group": "appended",
+      "name": "intended",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 3,
+      "inputSha256": "051764cbf0ce5be526a9d5944e50ff22ed7175fb4b6aff99323d81a7024ec1b9",
+      "decisionSha256": "67c30726fedd5ad691c83693b28d34d4b7d4ba26b2fdea5477e352d0bf1957b8"
+    },
+    {
+      "group": "appended",
+      "name": "missingRead",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 3,
+      "inputSha256": "c100141676e2a291df526f36acfa7f84e93d29886c9ced7816fe74f9a416e35b",
+      "decisionSha256": "01765a12be7c586807d8305a06f100b3cdd27d57a0a7c1b21c05b1d7e13d110a"
+    },
+    {
+      "group": "appended",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 3,
+      "inputSha256": "d05a36d59943f619c60ef9155e6f4ebb594a41adea87496955df598b45ac69ee",
+      "decisionSha256": "f729cfbef6d84253e297499ba84ebe62c22446558db35235f8b3ac85f96053a6"
+    },
+    {
+      "group": "appended",
+      "name": "newName",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 4,
+      "inputSha256": "84d74373de82af48f3d909361a5c08be823636d03d4ede5c9f3c1f370fb9170a",
+      "decisionSha256": "d8f7602718c7f437ac1d464e3b317ae22913e2236ce053c6cc918ff1e48c63ec"
+    },
+    {
+      "group": "appended",
+      "name": "optionalLoss",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 3,
+      "inputSha256": "1c47c335a4d34dfcb657c8374a083827ef763c267319b765c2bc410421c42206",
+      "decisionSha256": "837c5fbeb66c5057ae836216ba75e71cd12e9493aae496fa0b3f5a351c18f30c"
+    },
+    {
+      "group": "appended",
+      "name": "strictLoss",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 3,
+      "inputSha256": "f65bc3aa5af25287bb92eef6c6ce9e38340e9f9cd29d06d51d79c68e1d4114fe",
+      "decisionSha256": "304b40de8df02ae6316fe05a66bf19b90bfd8a464c25dd67114d5970011a736b"
+    },
+    {
+      "group": "identity",
+      "name": "unchangedDistribution",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 107,
+      "inputSha256": "9eb7a45f4f52335b3ba90ef4e27f94c8649a37467ec356ffe44fe35aad334455",
+      "decisionSha256": "7d0e4ea36891074ae186be8cc598986bd89015c159665d68d5f56ad8d8918ce2"
+    },
+    {
+      "group": "appended",
+      "name": "intended",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 109,
+      "inputSha256": "31afb95568b64d001aede44627d1b5555e499b7334e37c23b0e1873ce81cd274",
+      "decisionSha256": "4e8c264fca4958a2d6eec49df68a2f06afcee20dcdf65b79e08ec8210b791aa5"
+    },
+    {
+      "group": "appended",
+      "name": "missingRead",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 109,
+      "inputSha256": "5b8d717e8f9b19499f1384aacdf25577aff81b1dcfd1764e5a2393d29f5649ca",
+      "decisionSha256": "5532a209d56958fc1e7863cb1b00d844be5a4282215573da1c1bc4543f23b503"
+    },
+    {
+      "group": "appended",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 109,
+      "inputSha256": "37f7ecb2041a5dddc960b28d6a851591345f098bb2c4e429b53e888c71d77162",
+      "decisionSha256": "427bcaf5991a369b46b62e32717289af9d5ce0a203dddf3d455cd1c557ff779a"
+    },
+    {
+      "group": "appended",
+      "name": "newName",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 110,
+      "inputSha256": "a81ddfe06ac08892d64fc6a0299f0853fef39b072d68f2cc433fc3050659a7cb",
+      "decisionSha256": "5754072f669d10cdb6f67a207a9816ab771014f88b7d6418df28945d95fc5ee5"
+    },
+    {
+      "group": "appended",
+      "name": "optionalLoss",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 109,
+      "inputSha256": "0219e7b453930f3c2d43c811fd37a7ce9f65a7580121715a088ddf4be74e61a4",
+      "decisionSha256": "196b7be7ff1aa62cd63bf19c6d5779956d0b18f86c9c90b64fa8439fea2468a4"
+    },
+    {
+      "group": "appended",
+      "name": "strictLoss",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 109,
+      "inputSha256": "8284ee971ce83a8aa7d4f95ceebd9646c39b62f8ee6ea675c6ed59ba4b3b73e9",
+      "decisionSha256": "9e18bee36be6fbac364861ba6d54274a4d58f898a63da8a702679dacfa5ac76f"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 32,
+      "inputSha256": "3d937d4291034480c1acefa9c6520f82e633c490d56edabc26219d989585c185",
+      "decisionSha256": "451494fbc3a81531207f093d172ccd89776820d8a65e5c09d7500c5c002335c8"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 32,
+      "inputSha256": "8b82a631bf33bcda26e3512d02170143348ae1cf7865f8fbfc1f3f0e4cc69d84",
+      "decisionSha256": "1e488307084eb4eb96106f99f097a7d1e18f16ec79e28dd8ae4113aaa661963d"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 33,
+      "inputSha256": "2c0b5b270beb981b3a3841decc217273e562d92a2d44bff455d9937176a49b44",
+      "decisionSha256": "566a9a32b5cc4411b88a02bc301a9d5d0cd6790b5d9b23ff6168ba53a6661f45"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 3,
+      "inputSha256": "c8d7bf926ab4ccd983d54a20abd395aef4d0d25dc9a12dfc2b9cf26d0524b9b8",
+      "decisionSha256": "049cd71d652a0187906a3be1744eb3ffe8bbebe715db5725a0ef2f3e248a0a38"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 3,
+      "inputSha256": "c956a7b1599ac7b1e42f45a41356c614b90f0b85ad0eb5f1c345e4555d354c5e",
+      "decisionSha256": "c44eb3296a38f6be004cfbc7523704ed3f38285e6f73c664f2db6db7cc6d3bc5"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 4,
+      "inputSha256": "944aa1dcac865050096641e71e7b8ca520dcfedd4a3e77928f132514f3a25f40",
+      "decisionSha256": "b0cd200f5355abe2b5714c5eebe8331756fb9fb1b833adc90e251178e2211964"
+    },
+    {
+      "group": "identity",
+      "name": "unchangedDistribution",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 1,
+      "inputSha256": "c1cd348af2efa9e90378b8665fd86aa4508c77d1026935270ea0ced00d57e541",
+      "decisionSha256": "969401777456ee3c2ef715df411eb9e51b0771ca65118825fb3a26be6d07dfa8"
+    },
+    {
+      "group": "appended",
+      "name": "intended",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 3,
+      "inputSha256": "29185392ec65e32d0739737e783a58e8012d78b44def2592aec57a030f3378df",
+      "decisionSha256": "4b88959879d76df0070cfbd970e3788782e5245d5571ecf3d3bac6f4122521a1"
+    },
+    {
+      "group": "appended",
+      "name": "missingRead",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 3,
+      "inputSha256": "07c1d55cfd448d00a94d70abed87caae51fa0ee1fcbc3d836ebc429e16fdf14b",
+      "decisionSha256": "3b71dde69fa7946864b9e49c3ec18720c5a7c7adf5a3773e9f7a1b267eb37faf"
+    },
+    {
+      "group": "appended",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 3,
+      "inputSha256": "0859294b4626aade56bed29957f6315b02116d25e4ae1c2ebeddea8113daff01",
+      "decisionSha256": "4ca18c5866bad63ca182b62ae50b7d5ff39f8c1a8718a422a109563d6868c45e"
+    },
+    {
+      "group": "appended",
+      "name": "newName",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 4,
+      "inputSha256": "db35dc1c5ca20ce987b8436497f08823077f6c0f9ffb9b8cbc7f46244e8aec0b",
+      "decisionSha256": "62778b7a2dfefea8f62dbe9039ec96d8b4066bad167224f72b848574fe303c0c"
+    },
+    {
+      "group": "appended",
+      "name": "optionalLoss",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 3,
+      "inputSha256": "2cb30cb4f597965b4197c3c319a16136b4d3706241b6dbf0a196aa81378f9134",
+      "decisionSha256": "2f46f062a97bf2ebd1d6979500943c54929c5663e50137a5039c06af2e0e6790"
+    },
+    {
+      "group": "appended",
+      "name": "strictLoss",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 3,
+      "inputSha256": "4438b881d379275b4477a37cb704be8831d3a53aa304a197a390106cf4d97a2c",
+      "decisionSha256": "7e463d6b8b852c36ccb9bd0b3d4d7e5784ee89199d09c98056b07d44db80f828"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 15,
+      "inputSha256": "98f7b7fe0469efcc845d7a299e6db30772f78320e8342206c30afa326e122579",
+      "decisionSha256": "0707d7611a041b6509abedff42233517888680e0641b2e0aaad21cd0590701c3"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 15,
+      "inputSha256": "9d4168e0311ffc673f60a34d116288b5823da2cdb4c8aac938f439c677316983",
+      "decisionSha256": "0a70265240d2b0ab184bdce46e18cbd0f808c5083c6014df6088aa29fdd6013a"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 16,
+      "inputSha256": "1e51f6c237cb6b00f928cb7abc1b0cf6f7d231914431ed4446574894fe4dc728",
+      "decisionSha256": "88f8d5aa2e5d9c3549c21632f2eb453fef9046c8d81c8c9ede816b8e1af049b4"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 13,
+      "inputSha256": "3828119dc6656d1230c2d0b455f87fe53c2fa1eb806950234c794d8817585c86",
+      "decisionSha256": "d40725f796a6b3cb7af0e0b88440acf9ec81d4903951bfb6e3b97c800fc8b0fc"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 13,
+      "inputSha256": "3b1a82b07c2de5c74ca252c8cc1f2e75bc9ba381d14240422ce8e060be682b4f",
+      "decisionSha256": "915915612f18a196aee0e9deded1ac922dbb66e5e3b894aad41df3e4d75668ae"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 14,
+      "inputSha256": "9eafa752772f752f3a3bd3978d3f3fdebf7773a7b5279278d27c58332b0ca552",
+      "decisionSha256": "b9a69a3a501f1890a7d6b71e816038864b22e301ac2471c698dfb69dca76018b"
+    },
+    {
+      "group": "identity",
+      "name": "unchangedDistribution",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 165,
+      "inputSha256": "b531e277b3be2a25245e16facf5b8c5a2520241ea9f6d555f546abe2c8b3411f",
+      "decisionSha256": "9903e4922dcba6035b4a2918932abe726cdca58bc45daf2461a50f86f9de23c0"
+    },
+    {
+      "group": "appended",
+      "name": "intended",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 167,
+      "inputSha256": "be1f6969a6c4a9170f366e991c3bb060846b55df769021fc08d96aacc03596c0",
+      "decisionSha256": "770cba6c5d3b76fa34e72ce8636a69a531f4f657f204cb05fe91c8d5bd6798a2"
+    },
+    {
+      "group": "appended",
+      "name": "missingRead",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 167,
+      "inputSha256": "71c812b8bc47284be537e2548f4828b6c2e677397a4ce1ffcc79d4cf742f8d93",
+      "decisionSha256": "b169afb83176a866f7bc44e2af9bb45b3aefd8f196938a61ff50daf5a3fd6459"
+    },
+    {
+      "group": "appended",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 167,
+      "inputSha256": "f2b3fedd204e1ad67789ed7fbfdece1d0807ce9861a95bd9e6fc3990eb2b066c",
+      "decisionSha256": "3bdcd73f1e83310ae8fae7b701317ae378fed0a9790653528969bb59cf7642ab"
+    },
+    {
+      "group": "appended",
+      "name": "newName",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 168,
+      "inputSha256": "5ade5132eb5e893a9ad98e45e2979d48d8cdc5e9397ca6edd0baca7358c5198d",
+      "decisionSha256": "f55e4e03327c5d58c3fb46b4086bea358746ccf1853818ef726023d2548f0194"
+    },
+    {
+      "group": "appended",
+      "name": "optionalLoss",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 167,
+      "inputSha256": "fed62340c0b13c26b25db719b99cc9747ec4c34d489cf68cc4b1b1ea579714e2",
+      "decisionSha256": "1db793be4a147f467ce7039d190c4c70c7c0ead7d5bda924838b9c7d0e836dea"
+    },
+    {
+      "group": "appended",
+      "name": "strictLoss",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 167,
+      "inputSha256": "7e1b5141e5e6b3668e3786b07d23e82a244137e3dc8d21e4277bd68a9fe38c44",
+      "decisionSha256": "f88f0c2943d23af27f0b93a9113da2bd4deb235c2f5421d0da23038d73468f42"
+    },
+    {
+      "group": "identity",
+      "name": "unchangedDistribution",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 37,
+      "inputSha256": "a5e1374b9c7dce65e8bf2741df1562295c2cbe0773ef9d1e3989e2ac3bd5e9fa",
+      "decisionSha256": "76a8e3e8b45dd690805fc8e2097fedc67bde57b2ae3c1a4d345a9bc980f4bdb0"
+    },
+    {
+      "group": "appended",
+      "name": "intended",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 39,
+      "inputSha256": "e78fccbf99efd6b85d6b62737f4e977963289120ce7a7b7b9305ee10c04ec497",
+      "decisionSha256": "4e0765b4cf5ed81e7ab6ec76db03ab9fdc557f7af2a3c8678ce352b99d9cc1b7"
+    },
+    {
+      "group": "appended",
+      "name": "missingRead",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 39,
+      "inputSha256": "896acd739f56ddc7ce00faf64f69e8c6fbd57cdb1d074f2116a466b47b2e8f03",
+      "decisionSha256": "1fb4f67d4724e6eb2db33683077c82e604428a8aaae8125a06eb11958de4e335"
+    },
+    {
+      "group": "appended",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 39,
+      "inputSha256": "d600572e307c1066f143e320df98379f5d191e7e7a7da819ebbdb14b802a6589",
+      "decisionSha256": "b50929f2412c5c5f594d34149da62c70a7e1fd6a8dc824ccebf4b593d656e66f"
+    },
+    {
+      "group": "appended",
+      "name": "newName",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 40,
+      "inputSha256": "ed9805c332abdbaef6979d298b660add7eaab3e24d151adfca89f384ff15c686",
+      "decisionSha256": "3bb78095b8eff978597f271ba83d70df3ce3792c4b9d946a56472aec784edb6b"
+    },
+    {
+      "group": "appended",
+      "name": "optionalLoss",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 39,
+      "inputSha256": "9058474321df97aa3734518ef7fee3dba2ac70d552ca2073101b76af32bb4d3f",
+      "decisionSha256": "20b90537982d2ad085bccd83f91402757c99d42bcbacfde5af94e703a4398019"
+    },
+    {
+      "group": "appended",
+      "name": "strictLoss",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 39,
+      "inputSha256": "afc673a059da23e0b05da2a9371fa87852a9c32dd33195a3b4b9eb0e1753dbec",
+      "decisionSha256": "66e973cae62079788bd48e1d7da6b80895c2c10ad33275e3fdbab9ad80897818"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 18,
+      "inputSha256": "53addea84379f81689fa7afaaaf694e3b4451b364bcb6302dc5911e5d2602be0",
+      "decisionSha256": "d2225cb5926b92e81d07dcdd5adc58786c671fed26da38409845de6c58364a02"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 18,
+      "inputSha256": "745cf606d040693c3e2a685efd3149c873bb0a1959ff9add9d48e5ab0a190f92",
+      "decisionSha256": "715a01b6da0db523761a775f940ec3850eeaff6781d20837c044f0929d2358f3"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 19,
+      "inputSha256": "e96ceb2a5bf1c9b751b467b2ecd7f53cd2abb4b46c51c5fcd78258016c883d74",
+      "decisionSha256": "28c62c8025c07f3ee423207d3453f00a62a72b346354e76aa949cd5075ce6d4e"
+    },
+    {
+      "group": "identity",
+      "name": "unchangedDistribution",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 8926,
+      "inputSha256": "6aa58b136a2c5039bce680e1d64a6a0882f066440ad98c73ae868e526f9ff714",
+      "decisionSha256": "4176bd5e57edc391011dcd8c8dfb955ad8d390fad339783cb5d3545d9eec3bc2"
+    },
+    {
+      "group": "appended",
+      "name": "intended",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 8928,
+      "inputSha256": "d9e7b7b34605d6fc61d532368ebcb8b4f17d9f0b07a6d63abab07c9074526965",
+      "decisionSha256": "2cddbc1b2cb2a0146e10b52e31b5516864c8106531fc098e60634002a9ef825c"
+    },
+    {
+      "group": "appended",
+      "name": "missingRead",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 8928,
+      "inputSha256": "a0f1330328c10f2c0f03eb911564fb989eed20acfd497f77bf6f35177d28b5f3",
+      "decisionSha256": "164086026745408fdad3bd0355c7641abcb2d2ceb84e0d406f080df3ff870d40"
+    },
+    {
+      "group": "appended",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 8928,
+      "inputSha256": "0d64cc61d53bd910f5647f657bb411ffa2bb0c926cdb0a2c08368215c4554a09",
+      "decisionSha256": "9f71a589f1b583fb3ab9cbcdda492c88b134cb3f34771d4227a5dca4799372a2"
+    },
+    {
+      "group": "appended",
+      "name": "newName",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 8929,
+      "inputSha256": "d06835522ffaecf4b3a2ebfe849895d25a9f41432687657e7eeb8ca88e07816b",
+      "decisionSha256": "4285377373b8c2dbbeef7e6bd704731fe395b40fe53ca4a19ae72bca3c187a4d"
+    },
+    {
+      "group": "appended",
+      "name": "optionalLoss",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 8928,
+      "inputSha256": "3be00e3ec472cf328c9dc8d7abefc9a3673e04bfd48e6e7d4830c821094940d0",
+      "decisionSha256": "00dbf8d2e8a8dcdf54123dfe1878ea714cf67b0446b39e8a1c52f3698125ab71"
+    },
+    {
+      "group": "appended",
+      "name": "strictLoss",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 8928,
+      "inputSha256": "f618e9a75f33c176a701ed9fc91b2d95bfd800aad3675760587cf217a51a96b1",
+      "decisionSha256": "7c1837478034b64170ab76e2924b01d97ca23dbb69f92f92afddee4292c58c6b"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 134,
+      "inputSha256": "eaff4f189eb7c4ce9b3530dd17da03d5cd963f764a7e97cfddb782a0a13d6b42",
+      "decisionSha256": "03f44cfb8d1cac142eb34844a815b660072c82f99d57f9ece26ab636c4679fc6"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 134,
+      "inputSha256": "bfe7b83b6c93f6ce0046a52b221b1f1acb0c49aa20c97f5b86ded141c2f77839",
+      "decisionSha256": "3bc6477584b10801dfd7948380535008ab01ac0943a4072a4bacc1072d667d0c"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 135,
+      "inputSha256": "33fe060eb21bcd08b2c2c27e2379031be35fa22884ef6c18ae54aebfa37d045d",
+      "decisionSha256": "79387485e1382c8db61356aa2b8c9ef5d31c8a2d7823b6a0a8fe62496610b3b7"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 29,
+      "inputSha256": "54760cae5c2dc4843e2ae52b2bf60ad8e05a6227f5757ee562f624b38307629f",
+      "decisionSha256": "7c83a6ee9300796f548c33d283445a20ec7f045801977637ee6778816a0d8acd"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 29,
+      "inputSha256": "057bfec3bc3740ff3bda3a4e38efad31dd7e351c20d65261271973f75d05f61f",
+      "decisionSha256": "3f3436401527180e05f4db58e65c0f760cb9097123f5750acca000a41bc71589"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 30,
+      "inputSha256": "d75cde9b45409c0578a385405cc8bdf33739b6dedf0465950025a62176bf62af",
+      "decisionSha256": "efdaada83eac4a7e3a0acf24a4911bbf55d6f89c639bf6eff8a369c0f9185b00"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 14,
+      "inputSha256": "0c23dc64cac88e37478bdc592c591c757bad478b70586c5355e2994b52abce6b",
+      "decisionSha256": "810e0e8593afa11bf90c9b6b4cc06c7141504840d199d73fde0c92244a9874f5"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 14,
+      "inputSha256": "77e1e2cca7ba72d14f0563544609dd3f57bc5f494fc48d9e3e47718d505a836a",
+      "decisionSha256": "34f3d32ccccda17b1b08644dbdf4744a3453c4bd66dc0a7734fb7bee720cff19"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 15,
+      "inputSha256": "88f9857e0cb13052259236a80b6ab716b5b3c2722050650f1b9ef47f7239d9a3",
+      "decisionSha256": "087ad40eb1f1171ef3aed634dce41c056cca01134f8db2040da5a2e16aefc4bf"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 37,
+      "inputSha256": "bfa115f9843943ecfbe52313f642a0aca4bd100e355c95045c38992a9e83a71e",
+      "decisionSha256": "1504c9a3bb8e8a07524b38a791b8ba48274346f3dbdcd14f19eaf2bcc61b4487"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 37,
+      "inputSha256": "3440fc1b3f39f326c68a5af16779a0c8bff68bf9e163404544d484ab07f27634",
+      "decisionSha256": "43e6e6c4761da1f9490a3c5d2418ebc51fcca18616ac6bd4cd207b1627957662"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 38,
+      "inputSha256": "7106b32f2999bb0c71d714525455dba8581a0b24f8d8d74f33b56e9067e299c7",
+      "decisionSha256": "78a9f4af6c11463d8780feca7b7f5bfb1ef334e217133329c0a2271c9fa8aa56"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 14,
+      "inputSha256": "440d0a17ce6cc96ae8ebbda548478c32ac39a8f4905cf25041ed61db7f38fb80",
+      "decisionSha256": "57d75bca693965a23ca3f4fc4e1dafaa4a4143e91f7eadc8a72cbd78e73ff2cc"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 14,
+      "inputSha256": "55471ccd460a1bd9d330a803f6dd8c3385a9c8cd21d03ef1994c9c8b0f8146cc",
+      "decisionSha256": "e25b92550a7b86fa28db4323e34e75a32bffc19f290ba6c836e6489846256acb"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 15,
+      "inputSha256": "6bab965c5b12b23b9b559da031f962e340ff5ff98865933a86a8f59d11d0e932",
+      "decisionSha256": "82c9ac84ef8c6e17bb38ba8f3e8ca8e431a909be8488a6fbf4016be2ad3b12fb"
+    },
+    {
+      "group": "identity",
+      "name": "unchangedDistribution",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 86,
+      "inputSha256": "0014a2d41363d9a2d0dfe01d4f1dcee801fb1cfc69c16aff8830573b44f84634",
+      "decisionSha256": "d9af81e63fd09306d75e5bfd1fcd9dc6baf18da91ee5a68cd6b63f5f0272233e"
+    },
+    {
+      "group": "appended",
+      "name": "intended",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 88,
+      "inputSha256": "711292333b72215869ba269511b262d640a8c34783009b8152b3095f3f663b8d",
+      "decisionSha256": "d674e6a374078c59129279f1ff42b3bd9dd7f4f10e544bec43b0af17e80d18c2"
+    },
+    {
+      "group": "appended",
+      "name": "missingRead",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 88,
+      "inputSha256": "54436c20d961bec5b9db0a79b01c49d7d42d9f8fcf7ddf7bd1843bb5b05c3e81",
+      "decisionSha256": "2e8a9ddc2515fe084103bfada45213bdeeae12471ee03da4c9c200b707f59940"
+    },
+    {
+      "group": "appended",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 88,
+      "inputSha256": "408c3104cae68a2c81346db89cd18f2e112e88faff06b587369fb7e9deff0cd6",
+      "decisionSha256": "7ea975a7d1a0e792b35a725a83c5f88a75f4c9be19553f00285ab8c7acb9f04b"
+    },
+    {
+      "group": "appended",
+      "name": "newName",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 89,
+      "inputSha256": "a01d229d50a1013639fe01e29fbd275af2a697cfa99db444f020b301ac012bf6",
+      "decisionSha256": "c758f0a1919d79b67d0b5baa09dc8405fbe233a37ed05e03411f881ab6fbc25c"
+    },
+    {
+      "group": "appended",
+      "name": "optionalLoss",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 88,
+      "inputSha256": "2fe92fa8a65ace0a631fdc464cc6ddecfa4b1c8e28d1782bb422f9bcda9173a4",
+      "decisionSha256": "7740ec8bae60902b23bf79ef4e9d0c1ed18d94975556a3b6f6da28bb717d5a2a"
+    },
+    {
+      "group": "appended",
+      "name": "strictLoss",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 88,
+      "inputSha256": "8568c125fc741e26849661ba7903d0d45b19fd4843d67adb2afdd3291c7b9229",
+      "decisionSha256": "b1637309b5d78b7b82fc12f1fb1d8d2b5724ff102d1129ea2515c17e9a75babc"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 8,
+      "inputSha256": "3a97fed6c02c9a702765dce9285282ccee472406829175e7aa829fca65658b0c",
+      "decisionSha256": "9880583f467efda24cb0ff7c5d269815c1378b4d3760d19b56b42e1811deb640"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 8,
+      "inputSha256": "92d6c9f05fd7ea0dd8757f1a1e3ab890eba63bbed434d5fb6e488343dca46c42",
+      "decisionSha256": "20a89eb76f965b50d53f00b7804550e6b28796c68a054508c13102c3641e846d"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 9,
+      "inputSha256": "b42c74e8e34d8afecde3721cc5a0909e3449bd9f25d9a4a8710447cb74ba9707",
+      "decisionSha256": "93d513a309907a9ca6e5b512205e24e325c4d2f94f9770ed884e0cd495baa99b"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 65,
+      "inputSha256": "d2d5acb0ffbda198fd97648e2190cfabfe7885eee940b5840fc3bdb8d99ebd8f",
+      "decisionSha256": "ff3f469f8cc7093e114dba79337ae062099e559c4989083094a027cb565a5577"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 65,
+      "inputSha256": "b91bde0e9e3be22f823703fa622b68d9299933314759f724eb4714db93d3b755",
+      "decisionSha256": "e80159d7a9a42c283df0e0dd5daf379bef60003e7269465836640f33d782c7c7"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 66,
+      "inputSha256": "836860ce8f128eddbc624e2ba060c1255645a426216ac1662e88dc4995c9b680",
+      "decisionSha256": "c886e67a70e8918e38c3ca7e1c4d1c4d3722144ca8a28294f75a5012308e7d8b"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 17,
+      "inputSha256": "8cc2515208562a2b6362e0e1e9dde341fd876b22d2cba646ffbea8783b57cb30",
+      "decisionSha256": "57f40dd82fe372e9a4adbbc46a49e57d9c1a074f500a7bfe8786588e990e26b7"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 17,
+      "inputSha256": "43288e4cbda6a034c6996383d1ead7ba2acb0544b74458da5a355eaa5f97b648",
+      "decisionSha256": "636aa364679c8dfbdbc0d20054073de07281cb72093ac178af9170e4058097ee"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 18,
+      "inputSha256": "925cf10b37e61417c9505a9f920df3949b7c57e6cd78f5e062037257709d32b3",
+      "decisionSha256": "31d3c882d601b1fec801daaf4c635880edd27ba0a93ded1c2c879db82efa31c0"
+    },
+    {
+      "group": "identity",
+      "name": "unchangedDistribution",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 473,
+      "inputSha256": "0d75e1cf5b6d81dd329552e789b8075496db7e44ba3ebaa1bed2ba661d3ddcac",
+      "decisionSha256": "b6c4e03974e31851d091fe9fa5da9364f9d57911a47d9234c986a6c5c72382be"
+    },
+    {
+      "group": "appended",
+      "name": "intended",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 475,
+      "inputSha256": "f1422c187086d26da8b03966ee47c17bfefc5102f10fe82d9b5d59b6bf00b5da",
+      "decisionSha256": "7c2fd9b793de498fadeb0331e32868a1088248b4381de2e2f8db57f3d891e1bd"
+    },
+    {
+      "group": "appended",
+      "name": "missingRead",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 475,
+      "inputSha256": "7f132eaa4b1eaffadabc2c30c6c11cc689f90397627960737570c8eb34a76ffb",
+      "decisionSha256": "651c7c627eba48ab7887a40107883afff97ddb22fd7a682415ce16b835035b5b"
+    },
+    {
+      "group": "appended",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 475,
+      "inputSha256": "cbcc6efb85b52e75906758c222d4089cc9b08835c8267fe0a2969bb0a23bb8ff",
+      "decisionSha256": "e12d8fa27f91ef348ff1a99d62eb88e94aa74e4ce70aac613c0eb85d5444eb2e"
+    },
+    {
+      "group": "appended",
+      "name": "newName",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 476,
+      "inputSha256": "df2ce25d141605fe2128486a20432421ebae2a710153672bc558a0fd0f9a1d44",
+      "decisionSha256": "29ad2b2c37081c34b192ea0d56f4ecaf2ccffc5a3541f0fae4cc0bc1102049f8"
+    },
+    {
+      "group": "appended",
+      "name": "optionalLoss",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 475,
+      "inputSha256": "a7970d2e5b317c0b7101b4caafe3aca36183462639efc24d146064c1c7188a47",
+      "decisionSha256": "7452554c8c3ece85495ed0c4f9e021eeaca3588693184be21373975e323f753d"
+    },
+    {
+      "group": "appended",
+      "name": "strictLoss",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 475,
+      "inputSha256": "b277146cf2736d180a6822f9ef0e3ae950abaa6e51cd275dddf49d526b5813a2",
+      "decisionSha256": "aae5995c056ee333868fdd03e65349215aaaddc7551121e394a3ec292a8af460"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 28,
+      "inputSha256": "ebc8ab6dd17668feee808f39b0aa4adac4cccbb098e5015cbfd67d9c1158d9a5",
+      "decisionSha256": "1fe988f5ccbba70d3b0881ca78d04c7374a9fc0942c1b447c0f28e283e3238f7"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 28,
+      "inputSha256": "ec370cd19789a4a9376e9880b0488e71ad001b6537ead665db61ab9afff8dfaf",
+      "decisionSha256": "b36ec4a4e60f7af7e3a06a829745646b55feb5afefa17dca57b55003bcd161d7"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 29,
+      "inputSha256": "b222c953c2807eb50b25269336552313b31e4743ae79a87d50b5135a0a737bc2",
+      "decisionSha256": "3dcba1a439ab81f8129f0bf1592041825e1342363019ed64afb7121778ed1d49"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 69,
+      "inputSha256": "b4ee5d83e0f4570f8e702b0fc64ed78106ac7a86a813405608dc3b635f93d332",
+      "decisionSha256": "192848b3481131e3bae6c17930c96313508ac0d7cf400a5b833cb2805a1ead0c"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 69,
+      "inputSha256": "aa18e97bb6cf6a61d6b39e6c2a90496ead970bb35ce915058173d5a39c6c0be9",
+      "decisionSha256": "39a0d020379f32faed8036e6463c496393830b224d3acc67cf6f3a2a86387c85"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 70,
+      "inputSha256": "3d8b6f2f7690c097032b4ac600f7ba2246893b6acaca6fdf398496a23f677716",
+      "decisionSha256": "c6545742b948fe20a4ea1af02b77ddcb99fa830f2487d220adc5e7dafb042e5c"
+    },
+    {
+      "group": "identity",
+      "name": "unchangedDistribution",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 1,
+      "inputSha256": "69b1038c794d496de599875d52f4089a8981319a2e861201ae70d8948da834d3",
+      "decisionSha256": "354ba07232b7fb112098ef86163ffa77f885cd16b4bc286c697587db50e2aa22"
+    },
+    {
+      "group": "appended",
+      "name": "intended",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 3,
+      "inputSha256": "7463b1330c5280a20d4b4b96320a5d80147ef08db17421c837b4c5eb0000e590",
+      "decisionSha256": "626af7c78ec3964453b96e7cae74a4370299fffc7c3d3023ceb2b673cc4b8870"
+    },
+    {
+      "group": "appended",
+      "name": "missingRead",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 3,
+      "inputSha256": "5b5e8e2277a751eed5804dd701af056afb5c859d2488e515b95eb37f4f5c8b00",
+      "decisionSha256": "769bcce873e8f9ce34ea32a82c0d4ada99cc4fd59350b37a1bfbcff06ee18911"
+    },
+    {
+      "group": "appended",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 3,
+      "inputSha256": "a98034cbbf071af88fb5fb23847a3c183aca447f3be61a789d8fff876b77e7df",
+      "decisionSha256": "02aa0747d5b588998ba605b8050050d7c5fca9cdef0a16654fcc9b7eff1a4eb1"
+    },
+    {
+      "group": "appended",
+      "name": "newName",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 4,
+      "inputSha256": "89b2ed9bae2b2a0c62c95ed262239b74e711fe9b3db0eb49260e1e41ec2d77a8",
+      "decisionSha256": "2e2100a6c3730f2f6e62c3994a34ea5030d4dba8b13b369f573a628d3b169706"
+    },
+    {
+      "group": "appended",
+      "name": "optionalLoss",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 3,
+      "inputSha256": "14e204a7485fb634a7ff4576bdd474c0473916e14c9994df12728980a33240db",
+      "decisionSha256": "ca1bd43be1bcf4d492b38c091355eebe71123c45ee438829222f024a0df4ce77"
+    },
+    {
+      "group": "appended",
+      "name": "strictLoss",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 3,
+      "inputSha256": "e50b6ce3476e9b664d3022d33eff93e7add4e66b88252af29481baaccac7c522",
+      "decisionSha256": "5898b33afd4c042a7773c82a935f0edbf99ef56c6917a4074e489dccaf1e1d83"
+    },
+    {
+      "group": "identity",
+      "name": "unchangedDistribution",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 2882,
+      "inputSha256": "2c7220d7323b179e2a3bcbc90cb515cb8be12f771f44fa7d46009ca734479bea",
+      "decisionSha256": "fc0b470383b3f85791a523b9bd5b1dc03cea51cce30f445608a84c77b507e2b3"
+    },
+    {
+      "group": "appended",
+      "name": "intended",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 2884,
+      "inputSha256": "945d97dd29c714db32aef35ff864015dbeae0fd3e220c0bb3d3bf4f5b1731b39",
+      "decisionSha256": "0ce87bf7fdcd614d1b9827a9194a1d6737b2a441cc6ab5402a3763ec40c78303"
+    },
+    {
+      "group": "appended",
+      "name": "missingRead",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 2884,
+      "inputSha256": "803ab25e502b1f2b63709eeabd72e3631caff9c493c6822fe419b9aad0097edc",
+      "decisionSha256": "1ea028c02d75e88cca5ee19c1233fd5e2f13b7f6dc367e6cc5618fcd559924c7"
+    },
+    {
+      "group": "appended",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 2884,
+      "inputSha256": "bd0b115fb6d9ad59fb05eeeebb40e33295117c560fd050de928ae5b0db69e8d8",
+      "decisionSha256": "67ab2a270b3c0925a728349ebabefe857db63e3c197032fcb01bc7b13f59d404"
+    },
+    {
+      "group": "appended",
+      "name": "newName",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 2885,
+      "inputSha256": "b2bb5fcbc485138c8c7680573344895d779906553fd975b6e51f0405e225949a",
+      "decisionSha256": "799b29425314bb8e608f88dbb0d45fd8f15205601ac1a2c96903be528eb4154c"
+    },
+    {
+      "group": "appended",
+      "name": "optionalLoss",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 2884,
+      "inputSha256": "09da577d1f8bb0d5c4a38f5e00319608787956ecb36365feb82cd92c9e10248b",
+      "decisionSha256": "e1504580188539a059e2766b65424fcc8c9cac6dabbd23c59baa3d5780b16b29"
+    },
+    {
+      "group": "appended",
+      "name": "strictLoss",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 2884,
+      "inputSha256": "3d604c43888c40a7646344f04ba5668a83aebb1b0596f8257a54d29438775d4c",
+      "decisionSha256": "f3a30594748e5803b754ebc5ba01c7bcfec1f530c8bea32b7f184110c27b1bb5"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 10,
+      "inputSha256": "7e27cbf6d595b08e6e0b1fc3a4c87c9e52d8f41f455f76dc6842f694501a6704",
+      "decisionSha256": "32ec65a7467d5b790a0b73736ed926e32efc4353621de30496255939266035e0"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 10,
+      "inputSha256": "95f64c633bbe4c2fa09ac65903bfb40172db68a7208cc935a2aa7e546cccbcd9",
+      "decisionSha256": "d50ef45ee82a7a2c8b462c4045f6775785a836b669f2fb5419fd38c2237923b7"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 11,
+      "inputSha256": "e27c714eed3bb39c358e2028f0e5c54b7efb06b22c1c521835b215d6ba972146",
+      "decisionSha256": "bded9acd74463de6eb87f8e28af2f45f29568e1f7a11c8e6b529f2b3d100e484"
+    },
+    {
+      "group": "identity",
+      "name": "unchangedDistribution",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 671,
+      "inputSha256": "cba45f189d5d86ade8d301d97224fd46b09b47c548b9cfe3574d96de9e588b3b",
+      "decisionSha256": "954b5f12d49b77ec51d35a0cd0ff11ef076b56450a3d64de46531634d847738c"
+    },
+    {
+      "group": "appended",
+      "name": "intended",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 673,
+      "inputSha256": "db096ca2e9b5b4dd38caeffc8b2834ccc1f1198fe9b57fae9e6d5f4cf1afda39",
+      "decisionSha256": "e4934266587b379270986dede991d262b464ca2e1a8d4669fe0cb86528c0a9e6"
+    },
+    {
+      "group": "appended",
+      "name": "missingRead",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 673,
+      "inputSha256": "70e4a5a8de79f521673aff2e15456537ff1ae07cec0c2f5b0b931a4f3d8e1c52",
+      "decisionSha256": "a31411926274922aa30adfe1b2ac097b6dbaf8427050539248f9c4b2c50c6899"
+    },
+    {
+      "group": "appended",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 673,
+      "inputSha256": "eeb446b6f2db16daaea6a66b51c8e5f50ce8de44cd978b6e3fa3ff6c1cf5c433",
+      "decisionSha256": "c24cc9cc2d9eb08e4f9444d2cea686a0f3c2208208865299b726c9b54ac835a3"
+    },
+    {
+      "group": "appended",
+      "name": "newName",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 674,
+      "inputSha256": "8b70abde616933431546600771585a65d91e7857a2c62e151b62ce28606f93f5",
+      "decisionSha256": "22f370ab588f6aea67c6f9bd2648af318de88690ab900ee8bb98b5b283054fbd"
+    },
+    {
+      "group": "appended",
+      "name": "optionalLoss",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 673,
+      "inputSha256": "21fbb59a95176f5f3c4bc5b6099091f7beadb3471a614fe367f2538081f98097",
+      "decisionSha256": "9d6898878f5fdbf5e247983aeeaf5aca077cbeb56b6ad4de5eac62ce39fc869e"
+    },
+    {
+      "group": "appended",
+      "name": "strictLoss",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 673,
+      "inputSha256": "dfe15748131c0d1afacfb991546afde26ff3738b27fc628ad813eed533910afd",
+      "decisionSha256": "fc2b506e20bfa1c6ff4f8be74d90e599ac6064aa07f40ecbc239501dd0b65c8b"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 10,
+      "inputSha256": "926f1b7895e3ff119c6ad09bfa6ec1ffdc1cb221b6e4f164191a53057dde5c0f",
+      "decisionSha256": "c58661f592f6820639755b0218d3ee1569c4762ed80845c5c9651c27cf112540"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 10,
+      "inputSha256": "58c7589829b5671a4b15eac79cf6d7345afd4682b6819e7faa5966516e8b555a",
+      "decisionSha256": "ae1ed2fd7e43012e1d055a7501bc562e800a2ef2c73654afdd5c50872815bd8c"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 11,
+      "inputSha256": "faf8ea4b381b022cc43b9bc35e575c290e7e043e228dcc28c6274a38ba929a07",
+      "decisionSha256": "4317f6cb85e2d312964cecde857dd442c351a17c051d00e28eeab0969f649c02"
+    },
+    {
+      "group": "identity",
+      "name": "unchangedDistribution",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 251,
+      "inputSha256": "bed2bfd08602df2954a31ecb1eff251283a6781d4a04d07dff17b87f5e35d557",
+      "decisionSha256": "23653c394e592fb41d3aca0c91bc917f51846c5e6d2116866ed06d9c5fb6803e"
+    },
+    {
+      "group": "appended",
+      "name": "intended",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 253,
+      "inputSha256": "bce8b8ba60f5cf8d0109d3b9a0566844875868a7c7b6b2f4c69e55ffdd8fc1a5",
+      "decisionSha256": "6d7ffd1347b175c8f0b008df6c5531bf8def0af67f2644b1efd205b82fb94b72"
+    },
+    {
+      "group": "appended",
+      "name": "missingRead",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 253,
+      "inputSha256": "007ea4ec298384ed68a193411914dd4f9994db2d803d9d88f0c1b85b954e9441",
+      "decisionSha256": "d509c50b5ad741ccebb1c3ff7aadbe5dec58030732ab59aec70a20f577f4c6e8"
+    },
+    {
+      "group": "appended",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 253,
+      "inputSha256": "d59c0c17cf77d9499c954be5f363944754b8e834c3d8d1f16d0a39d2ad0c62a7",
+      "decisionSha256": "38ebf2b1b3bb197a66acd79451175071738fa230420d8a499739da9b3c715003"
+    },
+    {
+      "group": "appended",
+      "name": "newName",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 254,
+      "inputSha256": "42115b8b12ec490f8271cb43354075499234ac53784aaa977688d80aa039e452",
+      "decisionSha256": "d8e29cbc7c8caa1413d46cb789e9623f5922dac0e683a97705a0ad9fd7d240e8"
+    },
+    {
+      "group": "appended",
+      "name": "optionalLoss",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 253,
+      "inputSha256": "c0c3dfb85ea3ff9d1636fc288d654dbb37b656e041b30b6943b433b094511a1a",
+      "decisionSha256": "0e7cc7a318b7a220cd719df8717b0127716b2e9838a04619254549e11f076f18"
+    },
+    {
+      "group": "appended",
+      "name": "strictLoss",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 253,
+      "inputSha256": "dd1e357d5bed7628ffbf52dc0fc4a243ed1774d97dbb160de7d0e7c8166e1313",
+      "decisionSha256": "96d6d7973aa10acaaba69751c16bf5a3aee0b3852e487e176c12d5c85fffcddf"
+    },
+    {
+      "group": "identity",
+      "name": "unchangedDistribution",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 68,
+      "inputSha256": "b14628f1fa63a96238ff3e0238b0f7fffaedefb8f7f9d97806ed252c1392db95",
+      "decisionSha256": "d62a95306c9e5be1087b8752c236350976178b44e9c728abf55bcc08084cf917"
+    },
+    {
+      "group": "appended",
+      "name": "intended",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 70,
+      "inputSha256": "3253d1cc52f961558d46d55dcaef663258314f7829c702bff6bf7cb22a7d1a8d",
+      "decisionSha256": "f550ce39e2b51a28b12f114e8c8da23997c0cc228448f02723173fe685c61517"
+    },
+    {
+      "group": "appended",
+      "name": "missingRead",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 70,
+      "inputSha256": "9690c560b99c315f478183e47945cc35030c511b42c25adc6f6b798dd8f3721c",
+      "decisionSha256": "0d899df123583af1ecad8be0f4822270c4771fc6244d32c29cadd40dbf6a8442"
+    },
+    {
+      "group": "appended",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 70,
+      "inputSha256": "38fd020017a14fda0e9eb49cab033b9da42dc502e36b2614f45344837fa7da05",
+      "decisionSha256": "65754ea898976eb5d0a14be9490def06d7f0b3486447de99e9f2740f17ea25e4"
+    },
+    {
+      "group": "appended",
+      "name": "newName",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 71,
+      "inputSha256": "31c99ad89a8aa235845ee06c92026fd252a0c7908535c0a5c09446d0b5ca3416",
+      "decisionSha256": "7e5901959054e129a919380f52b7ca39568def499b430427bdbcdb9802ec23ff"
+    },
+    {
+      "group": "appended",
+      "name": "optionalLoss",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 70,
+      "inputSha256": "4f9962d7b91a366b833b89ea54e1d062147bbfd3405c9162619bbb3e9fd74480",
+      "decisionSha256": "c72b05c639fe41c7fc2b3cfc593a90ed8bba094329712008f6c72908da669319"
+    },
+    {
+      "group": "appended",
+      "name": "strictLoss",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 70,
+      "inputSha256": "192c01674b9c85d8380801b283e00ee403c806e365e93ba288c417a792c3be52",
+      "decisionSha256": "b0ce5c3d1ad34ef22e5d8904c1f7f5b4d1d2e614567a87b8bab88d43d2fb6a3b"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 21,
+      "inputSha256": "58a8c421223c7f42e623510fec86ab79f16e83acfa8a52a725e65b4360d062de",
+      "decisionSha256": "0ac18d53c8654958548cc980e489d8aa8040a217e217015b33a8d1f79ea35b51"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 21,
+      "inputSha256": "e52ca5cd0f83b9052cea16c2f01b928f9b51e271aefea918974dbea21d5a5c61",
+      "decisionSha256": "48586c57698b2cbd5c9d12c14bf20a4afdb674916a14ed95dd8ec91a0d7ff47f"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 22,
+      "inputSha256": "014420bdb08e82116d3768eba6ac99a8727b250c0595c2c4916865524180676c",
+      "decisionSha256": "d34caa6384022c8388addcd24c7770e5657cc2406bfc40ac1d874049c993a3fe"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 3,
+      "inputSha256": "84cc29e1c463ac1658aa97abfab881f6500191bb25c1d5ad3ab634c1b47d111f",
+      "decisionSha256": "51b0e622aa0c4cb863ea1fc8d88d6e55534250798579e54680350069d4149006"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 3,
+      "inputSha256": "a1a34d79ed238419d27a08b21e725adb9ac1b5a2e9e5bf606aa2cc2c34222c7d",
+      "decisionSha256": "7fc6713169919c9c8465c351ca825d4d5ae07ee72a2ada4e31c453654a171919"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 4,
+      "inputSha256": "94294ba02f259c89d1845ab36d5f595f2534619dc550b12a297d91512bb409f2",
+      "decisionSha256": "2704136300464fcb837cc000347f76f0d918e84b1b32ee1cda6b45bb211bb020"
+    },
+    {
+      "group": "identity",
+      "name": "unchangedDistribution",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 1,
+      "inputSha256": "dc22e9a46806861201eb7abad8593d430cb777171ba8c863c60e70df9463863b",
+      "decisionSha256": "e0395aa9ee13c96746a6583bc9d92da1befc46830d27cb10155506e7c93c8bf1"
+    },
+    {
+      "group": "appended",
+      "name": "intended",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 3,
+      "inputSha256": "5b660331dd29404fa4b070e9db4b9875eba1a3436b1c5ee6f674497a8d775cc8",
+      "decisionSha256": "4ec0b5dd003d1c6d80e5181a3b2a9a20bcbb055ca47cdddc52688f0480bc72ac"
+    },
+    {
+      "group": "appended",
+      "name": "missingRead",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 3,
+      "inputSha256": "bf91d600b97034ac2ef17394b8d9fd004d3318b8726e31ca2921baa46d25984e",
+      "decisionSha256": "c4e2510c5783bb4868a153fb70d1c4825b01256eb73c08074f58b6c61c26489d"
+    },
+    {
+      "group": "appended",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 3,
+      "inputSha256": "ea3dd26b74ad7a2c0980c5826c99e32df24ee42b7cd122f002df4349798ac3aa",
+      "decisionSha256": "aec5e2cb6cd92f362a8c31665879f1d06001e65318969ee1005bdad5e9c47946"
+    },
+    {
+      "group": "appended",
+      "name": "newName",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 4,
+      "inputSha256": "90bf67cc3af958718604f70ce9ffd9f43de7bec9b8b91c38a799a0e5728da4f2",
+      "decisionSha256": "f327273904214fa65258226888f3381acb413f74366ddc6e9954892425c2d177"
+    },
+    {
+      "group": "appended",
+      "name": "optionalLoss",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 3,
+      "inputSha256": "a8d2a0b31a205d14ca3e812f6085322ca9b932d29c35e184a05113a40b34bd5b",
+      "decisionSha256": "4cc46f1c4634199f840cab54125c1546bd4aa7a20cc85833a71c10384a419724"
+    },
+    {
+      "group": "appended",
+      "name": "strictLoss",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 3,
+      "inputSha256": "4e23dec8e5e3b7d503900e92d36e8b886038b2daf5d704b81b7e16ace1e39c9e",
+      "decisionSha256": "e5299913546418e5330d90e69e04ca269775d755078839c1f36d576f0452331e"
+    },
+    {
+      "group": "identity",
+      "name": "unchangedDistribution",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 19,
+      "inputSha256": "09eeb3c9e1568c09074986d8688f5f6924624c13754979ead87d02b8a6e31056",
+      "decisionSha256": "2cf176f844d23cc11f10155dc13d28fb70cbe766c394a253b25ad219e1919fea"
+    },
+    {
+      "group": "appended",
+      "name": "intended",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 21,
+      "inputSha256": "a6da742ad4a1070c0ed8d3cdd3bdbdbf9558e8e1cffda6a7bc8ee2498f0aeb72",
+      "decisionSha256": "d1686f942d62d9b6fe3079816ac208053a65e2f3a45601d6c066a88be18b1bd7"
+    },
+    {
+      "group": "appended",
+      "name": "missingRead",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 21,
+      "inputSha256": "7eec8236bedb59f15f3ec784fa2bcd75270356c7a734e34f6ebc98a358310d9e",
+      "decisionSha256": "e077c48953b0e4721f11394570b5b11d75954ce8e715a9331a89be13d4ea67a0"
+    },
+    {
+      "group": "appended",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 21,
+      "inputSha256": "3d179c6a6d7b32b9c46b26356ebedad5a513328e82a3d74c4d6d70bad2d542b8",
+      "decisionSha256": "50557b973035976070190523fcc3d988a7df9810f8eddd035064b1b372c03581"
+    },
+    {
+      "group": "appended",
+      "name": "newName",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 22,
+      "inputSha256": "e58d2e7c405127dd008dde892a5d6d5abdb9525c3d2d63fec1f9e1a4c594cd01",
+      "decisionSha256": "1bd7552e316f0a60c5be33f5a73b4018b26084e85d333fb700c60158c01b8745"
+    },
+    {
+      "group": "appended",
+      "name": "optionalLoss",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 21,
+      "inputSha256": "47e3b78ebf22af9905353af55e166243f1a40c621f79bffba1fd0eacab361f5c",
+      "decisionSha256": "8990cdff514be40ec4b454acf3350926a98922562cda49e181bcb2c4392b6c15"
+    },
+    {
+      "group": "appended",
+      "name": "strictLoss",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 21,
+      "inputSha256": "2fe6a06a7fa90ba23c8b5b017e50be7f320277e41554ce52bf5bcc786bfeae22",
+      "decisionSha256": "db4734ce66a19250de9a68c98eab6181638a3f9c8e717ccc4461cc2d2e48b26a"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 4,
+      "inputSha256": "c8aa50e9335e2b753c0704df629bd38945d1e95e75067e4f05ec6c4947992ec7",
+      "decisionSha256": "d550e0ea55dd8fe853562228d6beeac7f0257e5fee2a8838cdaf385541c77436"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 4,
+      "inputSha256": "fa07eb7111ccf5365b3c9d90c87ba658f21ed3985feb2fea1bf314a30b2e5712",
+      "decisionSha256": "e1041d6f7df4d0ca05e422be9d20a07235f04a2dbee3c9e1d38d8af1ed067d0c"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 5,
+      "inputSha256": "2c7fc5c286f2f2129cad4f36c986a4756416efea73085430d3e7b93e86e582cb",
+      "decisionSha256": "9809599662dc7a8583156794ab9800d305e35c8eee82587e298b1f8922975f85"
+    },
+    {
+      "group": "identity",
+      "name": "unchangedDistribution",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 285,
+      "inputSha256": "f670f0c245923ecbbe02607b72629d3810021e661a260b5c8bbd2037759181c1",
+      "decisionSha256": "5bc8dab93ad0413d535e8babc52b440617b4dc973fa3fd7c08aa74abe289d041"
+    },
+    {
+      "group": "appended",
+      "name": "intended",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 287,
+      "inputSha256": "77ddac2a4d4287e486334e6f11dbcb8a5d65ca45d0ef6ab598939d47c49db740",
+      "decisionSha256": "925e8757e796b44b24ffd32e512254297eed5d0eccb75b7238db52edf5fbd7e5"
+    },
+    {
+      "group": "appended",
+      "name": "missingRead",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 287,
+      "inputSha256": "8ffee8bec7770e5edd97e1cc0db37a4a72505eb3b5a93f80d552315a4d97deda",
+      "decisionSha256": "16fa424abe5d7f6c8abfa7af956073a69b1fa7ca7096f3168b176a9492b8f661"
+    },
+    {
+      "group": "appended",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 287,
+      "inputSha256": "04666f1775fc42c2e5253459a1ad84a5204eba95110f2e752afce7dc8df1b0da",
+      "decisionSha256": "6482f2de64a5d937127c1d3b78b538546ce2e5f5a39a1b385ea1e25efa112a52"
+    },
+    {
+      "group": "appended",
+      "name": "newName",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 288,
+      "inputSha256": "957503e269b7db34718a43af60c43d4e8486004be8534affa1d4ce2b1aa5afe5",
+      "decisionSha256": "fd81ec89ba2d365e3d5512dc3e791001c6c0f7b2c03dfaa448379d46af5233a9"
+    },
+    {
+      "group": "appended",
+      "name": "optionalLoss",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 287,
+      "inputSha256": "b4b82ed50f1af8714713268aa050daf982cf456edacd711da1e6a455b45e3951",
+      "decisionSha256": "69b240f0d51b3261108a9c78189c96079a35353453ac19b42236f667fe313abf"
+    },
+    {
+      "group": "appended",
+      "name": "strictLoss",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 287,
+      "inputSha256": "a9ef963b7b083e2da0aec2b26d4c97a8bfb11ee9ebde781e1fae9b553bd97897",
+      "decisionSha256": "6ab5932f41a86003936b50ef11a2ccc0d28993e76d16903e9cd3386a43564848"
+    },
+    {
+      "group": "identity",
+      "name": "unchangedDistribution",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 889,
+      "inputSha256": "43c941b8b619cd282f644415a5b19f7c53dfc2da66e2fd6677115e2003a15ff0",
+      "decisionSha256": "adeb67982239aea051ce246a17a950db645bd92cb6db99b3d732d13066dcffc9"
+    },
+    {
+      "group": "appended",
+      "name": "intended",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 891,
+      "inputSha256": "8260b509438e2f00e595bf90d9047a9c9af0fae5c24b823d95e7e5d40843cd7c",
+      "decisionSha256": "a03ca7e57deb9dbb8cadd77da6eab82a04a3bcbd8b2781a43cec3d4f9a70144a"
+    },
+    {
+      "group": "appended",
+      "name": "missingRead",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 891,
+      "inputSha256": "8b87efed3909c8b0c25ffe73c280831367b456228994a999a31bcef75131264c",
+      "decisionSha256": "2833825e63aba86406baae1360735f729176ff4710edfd2559b5ebf01c775852"
+    },
+    {
+      "group": "appended",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 891,
+      "inputSha256": "43de2fd6d0ceb60ea1fce2a549cc860ce2c592ed4f3a38f70743bebedf2052f4",
+      "decisionSha256": "21549315b653ce30d4336fd9284f4bfccd11bad0b568d252f09ebc9236ff7c07"
+    },
+    {
+      "group": "appended",
+      "name": "newName",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 892,
+      "inputSha256": "5df48388856301f34030cbb5ac6254f507e1965f6ea563b27f18335bcaf87d4c",
+      "decisionSha256": "10f28d745ce6ebb5abe6f3a60a154bf31f5beae4298a7af3ad56edc400cd1cea"
+    },
+    {
+      "group": "appended",
+      "name": "optionalLoss",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 891,
+      "inputSha256": "94e50f606f3f3c578da69b8da70ddbfd7ca1bdc4d7acbd1717ebccbe2dc7ea8b",
+      "decisionSha256": "1e16359992217ff59428f139a3adbc14419a423cc38ebfb90d90116baa982a07"
+    },
+    {
+      "group": "appended",
+      "name": "strictLoss",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 891,
+      "inputSha256": "31db7a83806e6832127c5a0f3bfa0407c66986e1611d6534440062fe843301a2",
+      "decisionSha256": "eaa87230c2caf4b03c2a721a92c7fe505c5231dad4e1fd7b8fc6488ae8f5c683"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 8,
+      "inputSha256": "bb97b05d4923aa1a8e448abefd26f76eeac7aa14c3133b91e53e945223f039c2",
+      "decisionSha256": "e36285f885589ae93eaca612e24c718ca4f48905d7113b627ac5d08bc310ae37"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 8,
+      "inputSha256": "f351bfe8e3b052d574ca9c8d2ccf47555f4e3a2439a5864a49d6bb1cfb119a0f",
+      "decisionSha256": "78e0f42a3734f6e67a5680c26da5a7111d265535c62727eac055986f733fa195"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 9,
+      "inputSha256": "eb624b15b5224b03be40737be4cf5912b6b88eb3a66e4b0c59977ec5cee48f82",
+      "decisionSha256": "c16385689d6029077431c15afd460706bf1db517ed5d3060ca7d7f159f9059ba"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 11,
+      "inputSha256": "7fd1396a0fee4564a6b2243084d0f13d81fefa6db0d06048260b87087d7ac122",
+      "decisionSha256": "e7c9dc1cfba8e51fecd2a8ccdd96042f97b2002cc0788dc58001bbc9b6c22b0f"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 11,
+      "inputSha256": "fe22dd4f0e21afa80213b272f860ca428af8dc1dbadd7f1b4d6d7ce311512c91",
+      "decisionSha256": "36a33607a6f1e956fa368e1bb9cef64138276a9ce50e3e4a165ce665cf913d8f"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 12,
+      "inputSha256": "4883c64f95ec133c3f7a3e4501d0eb2dfb9ccc05f9aca6f65b4fa383ddf79b94",
+      "decisionSha256": "412f263a215a24e76365f5e0eb196eea3fe647b20b2d31f02983591ac85ef6da"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 8,
+      "inputSha256": "5450d06fdea2127f7dfa3f6a906a8099b60279ead3fc72cec62096bce09c091d",
+      "decisionSha256": "544547c37ab2d6ca283539e777e0d241ec575ba85f88aba6c183bdd6d3c2f7fc"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 8,
+      "inputSha256": "edde451a82ede444306de9f5f6ca71bed66c0ec66208b440e3d52b7241b2b0b6",
+      "decisionSha256": "e4190c9c16eeca83641dd19b0e8063b1818042f66397942e5d99cdddb431d73a"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 9,
+      "inputSha256": "37deb243cb113c7097de0e5009514ba326390ea450ba2e498883e51e75ae7df3",
+      "decisionSha256": "a633aff035c7c1c5301430d3f95d5f6d75b955b6029c437526dd7370fa0b9f69"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 8,
+      "inputSha256": "e9420419fadf91d1511598f234e62230ff19e85354d385f9931bd8ecadceba9d",
+      "decisionSha256": "a39a024c5bb4df60ba441c4cabb55b77b2e853334f636cf2509645610c7f8cda"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 8,
+      "inputSha256": "d3a419759208431d48803f4a9486cc3f6822b0884e7999360865bc54df0ee272",
+      "decisionSha256": "57ba833f3371c375c25231e73fcfa8c3fb92b699082244aff1bec91af1a433e1"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 9,
+      "inputSha256": "ecdb0486633fc0f16f36b7b7c55f7c9a5df85d8ffb04bc47f08eded300223c24",
+      "decisionSha256": "5c598eaf8ee9d969012a2b835d69ff8251c46fd1a4883ed2fed4ce43d34c2fc4"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 3,
+      "inputSha256": "0637d3129cd8dc061dbd60faa06140883f1f0feab2e4e6a7f5cdb01739357b70",
+      "decisionSha256": "4a6be3fd1e9769513a5f75f0f7c7faf2052601d4cfc8d0dabd9b5aa91849fe00"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 3,
+      "inputSha256": "fbb96119ab84367ca5fa192210c08a4221df30714b99afa0af845aeb670a0cee",
+      "decisionSha256": "097860c5c25d86af683a24d2327528dbcd812fe7496864f83f8568d116f1abc8"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 4,
+      "inputSha256": "c3374aab2bd698c209d65d1bf773aedd7e477fb0946547ad13ddd6cf1367414a",
+      "decisionSha256": "f3689ddb47e0ae3ca76e39867e9aa054654d95f6daa54c6d7ed3a5a16615c6e4"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 8,
+      "inputSha256": "09f8592e92c6972432909e3839050fdea50fd238935e0536d340ed9ff0591d32",
+      "decisionSha256": "3845103853d5c297c8d33ef83bba5394cb04a489aa20ffe003bd74b70998c388"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 8,
+      "inputSha256": "71ee79f70685334f846c6007e52c1a3d90ee3a9f0bb26a40b0270579a0a05486",
+      "decisionSha256": "8edf00b0463e55001a889bd77b3508edcd717a70cb1498476cbd09b4b358bd0b"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 9,
+      "inputSha256": "21ae4043ffce1966b1be0d91dc278bc5e6d4636c92452b0440d8c07d0e707edd",
+      "decisionSha256": "b80dcb60d8ddac46028f2dbb869785bedac734d2b79e4c7a91d712c2ed6c3da8"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 8,
+      "inputSha256": "baf8a23eddb0e76657b5f4190228f4f39f9258b8d6716e1a3a07f67f77fa783d",
+      "decisionSha256": "f90e5601e5c776dcece8e5e816101800a036529fe50a782c064d04e81cb1fdf8"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 8,
+      "inputSha256": "efbcd9874360ccfe4e7696eb9d273bba4554513345f37c76f6e46eb4aee6d395",
+      "decisionSha256": "77d6762978c4ddaa48820f08a611c2d2805f2374b276470a99e9d69e2cc08337"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 9,
+      "inputSha256": "a6937de9cc8d3d8d4c23f88846306d2c9a09cb6ade7ef1151a29d36a6a3ba045",
+      "decisionSha256": "81d2b2bcdcc66d5dd4dc8f8a9d56b5b539cd1cd1bbb9e91331497175c1a2e3c3"
+    },
+    {
+      "group": "pairs",
+      "name": "unchanged",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 16,
+      "inputSha256": "e746858c4a4c9aa2938882aea9be7c3b86742c0bfdb2e0d5bf76709578486cca",
+      "decisionSha256": "c77a2da926bb4a34d7e88ddb8b4e29c27b1d0a3785de61c60bd1b222fe4143ce"
+    },
+    {
+      "group": "pairs",
+      "name": "retireBinding",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 16,
+      "inputSha256": "69969d6e51e3aba600f960e69778df76be186b644623d2056af53e182942be69",
+      "decisionSha256": "6436439f11d454774f3807c74861e77a3c7d0d371bbe46ffc7ae7b970b372246"
+    },
+    {
+      "group": "pairs",
+      "name": "retainOperation",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 17,
+      "inputSha256": "6d514dcbd3620751bb5fb0dddc8181f5f516dea98b6e9eb41ed00367315f1542",
+      "decisionSha256": "444fa9495d56ee0dee26360d9857b9e9a60896ccbd38994841692790b0c049fe"
+    },
+    {
+      "group": "releases",
+      "name": "Dashboard",
+      "expected": "pass",
+      "observed": "pass",
+      "representatives": 37,
+      "inputSha256": "de704baf3656e4f7706e2c9e5601fd8bd336be41381c727952c9d20c1284cc82",
+      "decisionSha256": "ebf9371d97a61202542eb4e63023b101780be7321a129a52eb66ab2d27de958a"
+    },
+    {
+      "group": "releases",
+      "name": "Ingress NGINX",
+      "expected": "fail",
+      "observed": "fail",
+      "representatives": 36,
+      "inputSha256": "b82880d8d71d496eda6a483e7e51b0d003664c83a585c994b23bc8c99c662203",
+      "decisionSha256": "0d86dbd2b65a6dace9e6a89d4cf9dbb8cbd102a6d959163cd7b9d26e6076e807"
+    }
+  ]
+}
