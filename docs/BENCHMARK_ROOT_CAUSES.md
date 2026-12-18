@@ -96,7 +96,7 @@ Four harness variants change only the evidence supplied:
 | Decided recall on expected allow | 112/192 |
 | Incorrect definitive decisions | 0 |
 
-`UNVERIFIED` is not counted as correct anywhere. The strict gate in `externalConformance.test.ts` still demands 243/243 and fails. It is left failing rather than weakened.
+`UNVERIFIED` is not counted as correct anywhere. The gate in `externalConformance.test.ts` originally demanded 243/243 decided cells and failed. After the audit it was replaced by the audited contract: zero wrong decisions, no undecided deny cell, every `UNVERIFIED` cell attributed to missing Hubble coverage, and the 163/80 split pinned so any change in either direction fails the test.
 
 ## 2. F6a: 16 uncertain call-graph outcomes
 

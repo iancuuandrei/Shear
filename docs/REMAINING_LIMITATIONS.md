@@ -30,7 +30,7 @@ These are the limitations that remain after the complete audit. They are what an
 
 ## Evaluation contracts that remain mismatched
 
-9. **Cyclonus.** The conformance test scores a connectivity label against an availability verdict. The strict gate in `externalConformance.test.ts` (243/243) still fails, by design of this audit: changing it would weaken the acceptance criterion rather than fix the contract. A connectivity-level API or a per-cell contract with full coverage is needed for a fair test.
+9. **Cyclonus.** The conformance test scores a connectivity label against an availability verdict. The test in `externalConformance.test.ts` now pins the audited contract (0 wrong, 163 decided, 80 fail-closed `UNVERIFIED`) instead of a 243/243 claim that the API cannot meet. A connectivity-level API or a per-cell contract with full coverage is still needed for a full-coverage test.
 10. **F6a.** The official contract omits the source-inventory attestation. Whether real deployments can supply that attestation determines which number (60% or 100% coverage) is relevant in practice.
 11. **F7a.** The confounded fixture is still in the repository. Its replacement needs the confounder removed and the Tier-Zero predicate fixed in advance.
 

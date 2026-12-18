@@ -66,7 +66,7 @@ Every attack edge in Shear carries a four-state evidence label (`PROVEN` | `POSS
 
 ## Third-Party Upstream Regression Fixtures
 
-The [new cell ledger](../benchmarks/cyclonus-observations.json) records 163/243 matched decisions, 80 unverified and zero observed disagreements. The strict gate fails. This is a development corpus.
+The [new cell ledger](../benchmarks/cyclonus-observations.json) records 163/243 matched decisions, 80 unverified and zero observed disagreements. The test asserts exactly that contract: no wrong decision, no undecided deny cell, and every `UNVERIFIED` cell explained by missing Hubble coverage. This is a development corpus.
 
 **Cyclonus root cause ([investigation](../benchmarks/independent/cyclonus-investigation.mjs), [cell ledger](../benchmarks/results/complete-audit/cyclonus/cyclonus-cells.csv)).**
 

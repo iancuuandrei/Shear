@@ -10,7 +10,7 @@ For the complete benchmark audit, `npm run test:benchmark` also runs the compara
 
 `npm run benchmark:audit` regenerates all audit artifacts. See [the complete benchmark audit](docs/COMPLETE_BENCHMARK_AUDIT.md).
 
-The Cyclonus strict gate in `externalConformance.test.ts` (243/243) is expected to fail: it scores a connectivity label against an availability verdict ([root cause](docs/BENCHMARK_ROOT_CAUSES.md#1-cyclonus-80-unverified-outcomes)).
+The Cyclonus test in `externalConformance.test.ts` checks the audited contract: zero wrong decisions, every deny cell decided, and exactly 163 decided and 80 fail-closed `UNVERIFIED` allow cells. It no longer demands 243/243 decided cells, because the test scores a connectivity label against an availability verdict ([root cause](docs/BENCHMARK_ROOT_CAUSES.md#1-cyclonus-80-unverified-outcomes)).
 
 Install the locked dependencies with `npm ci`. Use `npm run verify:repairs` for the local repair workflow. It builds from source, runs the relevant core and CLI tests, checks CLI and MCP contracts, runs the independent benchmarks, exercises both browser builds and installs packed tarballs into a temporary consumer. It requires a Git checkout, Chrome or Chromium, a local Kustomize renderer and an npm cache populated by the install. Set `CHROME_PATH` when needed.
 

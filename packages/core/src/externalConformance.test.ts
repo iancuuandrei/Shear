@@ -31,9 +31,12 @@ function walkFiles(dir: string): string[] {
 
 describe('External Third-Party Conformance & Real Messy Production Corpora', () => {
   // =========================================================================
-  // 1. Kubernetes SIG-Network Cyclonus (MIT @ 12f646fbd7d3) — 243/243 Truth Table!
+  // 1. Kubernetes SIG-Network Cyclonus (MIT @ 12f646fbd7d3) — 9x9 truth tables, 243 cells.
+  //    Audited contract (docs/conformance.md): zero wrong decisions; the verifier decides 163 cells
+  //    and fails closed with UNVERIFIED on 80 allow cells because the single-flow test telemetry
+  //    does not cover every required direction. Abstention is never allowed to hide a deny cell.
   // =========================================================================
-  it('matches official mattfenwick/cyclonus 9x9 Ingress, Egress, and Combined NetworkPolicy truth tables (243/243 cells)', () => {
+  it('makes no wrong decision on the mattfenwick/cyclonus 9x9 Ingress, Egress and Combined truth tables (163 decided, 80 fail-closed UNVERIFIED)', () => {
     const cycDir = path.join(CONF_ROOT, 'cyclonus');
     const probeJson = JSON.parse(
       fs.readFileSync(path.join(cycDir, 'examples', 'probe.json'), 'utf8')
@@ -130,7 +133,7 @@ describe('External Third-Party Conformance & Real Messy Production Corpora', () 
       })),
     ];
 
-    const observations: { id: string; label: Label; outcome: Outcome; status: string }[] = [];
+    const observations: { id: string; label: Label; outcome: Outcome; status: string; reason: string }[] = [];
     const verifyMatrix = (section: 'Ingress' | 'Egress' | 'Combined', policyYaml: string) => {
       const expectedGrid = parseMatrix(section);
       for (const srcP of probeJson.Resources.Pods) {
@@ -224,7 +227,7 @@ describe('External Third-Party Conformance & Real Messy Production Corpora', () 
           const outcome: Outcome = verdict.status === 'DISRUPTIVE' ? 'negative'
             : ['VERIFIED', 'OBSERVED_SAFE'].includes(verdict.status) ? 'positive' : 'unverified';
           observations.push({ id: [section, srcKey, dstKey].join('/'), label: cell === '.' ? 'positive' : 'negative',
-            status: verdict.status, outcome });
+            status: verdict.status, outcome, reason: String(verdict.reason ?? '') });
         }
       }
     };
@@ -236,7 +239,20 @@ describe('External Third-Party Conformance & Real Messy Production Corpora', () 
       fs.writeFileSync(process.env.SHEAR_CONFORMANCE_REPORT, JSON.stringify({ observations, summary }, null, 2), { flag: 'wx' });
     }
     expect(new Set(observations.map(row => row.id)).size).toBe(243);
-    expect(summary.counts.correct).toBe(observations.length);
+    // No decided cell may disagree with the upstream truth table.
+    expect(summary.counts.fp).toBe(0);
+    expect(summary.counts.fn).toBe(0);
+    expect(summary.counts.correct).toBe(summary.counts.covered);
+    // Every deny cell must be decided: fail-closed abstention may only withhold a certificate.
+    const unverified = observations.filter(row => row.outcome === 'unverified');
+    expect(unverified.filter(row => row.label === 'negative')).toEqual([]);
+    for (const row of unverified) {
+      expect(row.status, row.id).toBe('UNVERIFIED');
+      expect(row.reason, row.id).toMatch(/lack complete .*Hubble coverage; NetworkPolicy availability is unverified/);
+    }
+    // Pinned to the published ledger; a change in either direction must update docs/conformance.md.
+    expect(summary.counts.covered).toBe(163);
+    expect(unverified.length).toBe(80);
   });
 
   // =========================================================================

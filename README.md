@@ -4,7 +4,7 @@
 
 **Verified attack-path analysis and minimum-cost repair for Kubernetes and cloud identity, computed locally on an embedded Relate graph.**
 
-[Try it in your browser](https://iancuuandrei.github.io/Shear/) · [Guided demo](https://iancuuandrei.github.io/Shear/?demo=1) · [Run it in 2 minutes](#run-it-in-2-minutes) · [Benchmarks](docs/benchmarks.md) · [How it uses Relate](#architecture-one-relate-graph-everywhere)
+[Try it in your browser](https://iancuuandrei.github.io/Shear/) · [Guided demo](https://iancuuandrei.github.io/Shear/?demo=1) · [Run it in 2 minutes](#run-it-in-2-minutes) · [Benchmarks](docs/benchmarks.md) · [How it uses Relate](#how-it-uses-relate)
 
 </div>
 
@@ -49,7 +49,9 @@ npx -y shear-cli cypher stores/acme-prod-eks.rl "MATCH (tz:TierZero) MATCH p = A
 npx -y shear-cli diff examples/pr-diff/base.yaml examples/pr-diff/head-risky-pr.yaml --fail-on-new
 ```
 
-## Why paths, not findings
+## Use case
+
+Cloud breaches are chains of small permissions. A public pod can exec into a CI pod, the CI service account is bound to a role that can edit RBAC, and that role grants cluster-admin. Each link looks harmless in its own file. Shear reports the chains, not the individual findings.
 
 Here is one of the 17 chains in the committed sample cluster:
 
@@ -142,9 +144,15 @@ On the Cyclonus NetworkPolicy truth table, Shear decided 163/243 cells, all corr
 
 ---
 
-## Architecture: one Relate graph, everywhere
+## How it uses Relate
 
 Attack paths are a graph problem, and Relate makes the graph an artifact: cheap to build on every commit, small enough to commit to git, and private enough to run in a browser tab.
+
+- **Mode:** **single file** (`.rl`, via `@relate/relate@1.5.0`) for the CLI, CI, the watch daemon and the MCP server, **plus in memory** (`@relate/relate-wasm@1.5.0` in a Web Worker) for the browser.
+- **Why this mode:**
+  - **A cluster's attack graph becomes an artifact.** One `.rl` file can be committed next to the manifests, passed between CI jobs, attached to a pull request or handed to a coding agent over MCP. The [five stores in this repository](#where-the-data-lives) are exactly that.
+  - **Private configuration never leaves the machine.** In the browser the same engine and the same Cypher queries run in memory inside the tab.
+- **What the graph models:** assets and attack techniques, the remediations that cut them, a separate software supply-chain plane and commit history, as detailed below.
 
 <img src="docs/assets/deck/07-relate.png" alt="All of it runs on one Relate file: one Cypher query finds all 17 paths, each fix is tested in a transaction and rolled back, and the same file runs in a terminal, in CI, in a coding agent over MCP and in a browser tab." width="100%">
 
@@ -203,7 +211,9 @@ The CLI, CI jobs, the watch daemon and the MCP server use native Relate on a fil
 
 ---
 
-## Use it
+## Setup and run
+
+Requires **Node.js 20+**. No Docker, no database server, no API keys.
 
 ### From your coding agent
 
@@ -243,6 +253,20 @@ npm ci && npm run build   # @shear/core, @shear/cli and the web app
 npm test                  # Vitest suites across core and CLI
 npm run dev:web           # the browser app on localhost
 ```
+
+## Where the data lives
+
+Five persistent Relate stores are committed in [`stores/`](stores/). Open any of them with `npx -y shear-cli summary`, `explain`, `fix` or `cypher`, or point the MCP server at one.
+
+| Store | Size | What is inside |
+|---|---:|---|
+| [`stores/acme-prod-eks.rl`](stores/acme-prod-eks.rl) | 156 KB | A production-shaped EKS cluster with AWS IRSA, a hidden fallback detour and a hardened control ([source YAML](examples/acme-prod-eks.yaml)) |
+| [`stores/k8s-goat-badpods.rl`](stores/k8s-goat-badpods.rl) | 128 KB | Kubernetes Goat and BadPods: container escapes, CSR forgery, aggregated roles ([source YAML](examples/k8s-goat-badpods.yaml)) |
+| [`stores/helm-gitops-stack.rl`](stores/helm-gitops-stack.rl) | 108 KB | Argo CD, Prometheus `nodes/proxy`, Ingress-NGINX and wildcard OIDC ([source YAML](examples/helm-gitops-stack.yaml)) |
+| [`stores/federation-1000-clusters.rl`](stores/federation-1000-clusters.rl) | 368 KB | A modelled 1,000-cluster federation across 25 regions, folded into one super-graph |
+| [`stores/temporal-ingress-history.rl`](stores/temporal-ingress-history.rl) | 468 KB | 20 commits of history for `shear bisect` to find the one that opened a path |
+
+Rebuild them with `npm run generate:stores`. Benchmark results live in [`benchmarks/results/`](benchmarks/results/) as JSON, and the browser app reads its numbers from them.
 
 ---
 
