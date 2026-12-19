@@ -1,0 +1,2 @@
+id,origin,inference,cases,caseManifestSha256,source,revision,labelSource,selection,snapshotSha256
+"S06-kubescape-rego","external","descriptive",79,"aa9193837fd95fde4906516f66bb7eef01db49859705739349fa6a1bc0e3b5df","kubescape/regolibrary (benchmarks/corpora/kubescape-regolibrary)","pinned-in-SOURCES.json","Upstream expected.json non-empty=positive / empty=negative (raw YAML, zero context wrapping)","All 79 complete test cases across 14 rules","7633cfdbdbf734374e11ff2cbe81a26c950204bf2d72c0c3b93c45bccad6acfb"

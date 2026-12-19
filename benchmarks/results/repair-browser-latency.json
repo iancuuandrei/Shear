@@ -1,0 +1,1809 @@
+{
+  "format": "shear-repair-browser-latency-v1",
+  "generatedAt": "2026-12-12T00:04:15.174Z",
+  "smoke": false,
+  "environment": {
+    "chrome": "158.0.8127.108",
+    "playwright": "1.66.0",
+    "node": "v25.9.0",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 9 9955HX 16-Core Processor           ",
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    }
+  },
+  "method": {
+    "samples": 20,
+    "order": "Alternating before/after in one headless browser, fresh offline context per file.",
+    "start": "Cold starts at navigation time, excluding browser launch. Other timings start at DOM button click.",
+    "end": "DOM is a new visible verdict. Paint is a two-frame proxy after that verdict, not display hardware timing.",
+    "fixtures": "Default split example, then a vendored ingress-nginx manifest with a preservation contract. File selection and typing excluded.",
+    "metrics": "Milliseconds, nearest-rank percentiles. Positive paired savings mean the current build was faster."
+  },
+  "builds": {
+    "before": {
+      "path": "dist/latency-before/web/Shear-repair.html",
+      "bytes": 911102,
+      "sha256": "ab4dfc93f1fcf7bb26ddd3a20a169bd6258bc5338b7ebc319c425038ccf045b5"
+    },
+    "after": {
+      "path": "packages/web/dist/Shear-repair.html",
+      "bytes": 4895688,
+      "sha256": "79ecdd05a93f237a483084ced0611bb05cefc42a1ca2fccd24dcbb4df2f654cc"
+    }
+  },
+  "ingress": {
+    "path": "benchmarks/corpora/cncf-production/ingress-nginx.yaml",
+    "bytes": 17054,
+    "sha256": "1ad7d6b179e286c9b72cd05e7a33375d91f368aa250f367dc4e4f8ca625c9417"
+  },
+  "contract": {
+    "version": 1,
+    "scope": "supplied-kubernetes-rbac",
+    "preserveOtherSupportedAccess": true,
+    "forbidden": [
+      {
+        "serviceAccount": {
+          "namespace": "ingress-nginx",
+          "name": "ingress-nginx"
+        },
+        "namespace": "ingress-nginx",
+        "apiGroup": "coordination.k8s.io",
+        "resource": "leases",
+        "name": "ingress-nginx-leader",
+        "verb": "update"
+      }
+    ],
+    "required": [
+      {
+        "serviceAccount": {
+          "namespace": "ingress-nginx",
+          "name": "ingress-nginx"
+        },
+        "namespace": "ingress-nginx",
+        "apiGroup": "coordination.k8s.io",
+        "resource": "leases",
+        "name": "ingress-nginx-leader",
+        "verb": "get"
+      }
+    ]
+  },
+  "sourceContractCandidateDigests": {
+    "split": [
+      "sha256:9308a3d9d44e056360bf26a92cd24004dc5e648350b7aefcf564aa5785ac5a2b",
+      "sha256:b7bf7450fd00635a4c3ca1a3682fe625238710f57d4fd87c2935453c422f7bb7",
+      "sha256:de94b595c0bf7dc38336372c2718916c504505d3075ac16eb30e334ae318cbd2"
+    ],
+    "ingress": [
+      "sha256:1ad7d6b179e286c9b72cd05e7a33375d91f368aa250f367dc4e4f8ca625c9417",
+      "sha256:e56472ff772ddcda3292242c52b0dd8cdd4b17ab49a0af9278485154ff98e739",
+      "sha256:42825b17e8c4742f2af2539c79d90ba93f3e14b1da8df7a4b5e32f2f62eff753"
+    ]
+  },
+  "summary": {
+    "cold": {
+      "domMs": {
+        "before": {
+          "p50": 377.2,
+          "p95": 448.7
+        },
+        "after": {
+          "p50": 373.3,
+          "p95": 530.6
+        },
+        "pairedSavedMs": {
+          "p50": -23.3,
+          "p95": 42.1
+        }
+      },
+      "paintMs": {
+        "before": {
+          "p50": 381.1,
+          "p95": 453.3
+        },
+        "after": {
+          "p50": 376.2,
+          "p95": 534.4
+        },
+        "pairedSavedMs": {
+          "p50": -20.3,
+          "p95": 63.5
+        }
+      }
+    },
+    "splitReview": {
+      "domMs": {
+        "before": {
+          "p50": 95.3,
+          "p95": 113.4
+        },
+        "after": {
+          "p50": 16.9,
+          "p95": 22.5
+        },
+        "pairedSavedMs": {
+          "p50": 79.4,
+          "p95": 93.9
+        }
+      },
+      "paintMs": {
+        "before": {
+          "p50": 99,
+          "p95": 118.1
+        },
+        "after": {
+          "p50": 19.8,
+          "p95": 26.4
+        },
+        "pairedSavedMs": {
+          "p50": 79.8,
+          "p95": 95.7
+        }
+      }
+    },
+    "splitReplay": {
+      "domMs": {
+        "before": {
+          "p50": 76.3,
+          "p95": 95.7
+        },
+        "after": {
+          "p50": 11.2,
+          "p95": 14.6
+        },
+        "pairedSavedMs": {
+          "p50": 66.4,
+          "p95": 81.6
+        }
+      },
+      "paintMs": {
+        "before": {
+          "p50": 82.4,
+          "p95": 99.2
+        },
+        "after": {
+          "p50": 19,
+          "p95": 20.8
+        },
+        "pairedSavedMs": {
+          "p50": 65.3,
+          "p95": 78.7
+        }
+      }
+    },
+    "splitCompare": {
+      "domMs": {
+        "before": {
+          "p50": 70.5,
+          "p95": 89.9
+        },
+        "after": {
+          "p50": 16.1,
+          "p95": 21.7
+        },
+        "pairedSavedMs": {
+          "p50": 54.5,
+          "p95": 72.5
+        }
+      },
+      "paintMs": {
+        "before": {
+          "p50": 73.2,
+          "p95": 96
+        },
+        "after": {
+          "p50": 20.1,
+          "p95": 24.3
+        },
+        "pairedSavedMs": {
+          "p50": 52.5,
+          "p95": 73.3
+        }
+      }
+    },
+    "ingressFirstReview": {
+      "domMs": {
+        "before": {
+          "p50": 173,
+          "p95": 194.4
+        },
+        "after": {
+          "p50": 67.7,
+          "p95": 98.3
+        },
+        "pairedSavedMs": {
+          "p50": 106.4,
+          "p95": 127.8
+        }
+      },
+      "paintMs": {
+        "before": {
+          "p50": 181.8,
+          "p95": 205.1
+        },
+        "after": {
+          "p50": 73.8,
+          "p95": 107.3
+        },
+        "pairedSavedMs": {
+          "p50": 108.3,
+          "p95": 131
+        }
+      }
+    },
+    "ingressReview": {
+      "domMs": {
+        "before": {
+          "p50": 163.2,
+          "p95": 188.6
+        },
+        "after": {
+          "p50": 26.2,
+          "p95": 34.1
+        },
+        "pairedSavedMs": {
+          "p50": 137.7,
+          "p95": 166.5
+        }
+      },
+      "paintMs": {
+        "before": {
+          "p50": 170.5,
+          "p95": 197.7
+        },
+        "after": {
+          "p50": 32.2,
+          "p95": 43.4
+        },
+        "pairedSavedMs": {
+          "p50": 137.4,
+          "p95": 169.9
+        }
+      }
+    },
+    "ingressReplay": {
+      "domMs": {
+        "before": {
+          "p50": 130.6,
+          "p95": 153.1
+        },
+        "after": {
+          "p50": 31.3,
+          "p95": 42.2
+        },
+        "pairedSavedMs": {
+          "p50": 94.8,
+          "p95": 117.6
+        }
+      },
+      "paintMs": {
+        "before": {
+          "p50": 135.8,
+          "p95": 159.7
+        },
+        "after": {
+          "p50": 38.3,
+          "p95": 48.1
+        },
+        "pairedSavedMs": {
+          "p50": 96,
+          "p95": 117.6
+        }
+      }
+    },
+    "ingressCompare": {
+      "domMs": {
+        "before": {
+          "p50": 135.2,
+          "p95": 180.3
+        },
+        "after": {
+          "p50": 30.5,
+          "p95": 41
+        },
+        "pairedSavedMs": {
+          "p50": 106.7,
+          "p95": 149.9
+        }
+      },
+      "paintMs": {
+        "before": {
+          "p50": 141.2,
+          "p95": 189.6
+        },
+        "after": {
+          "p50": 36.2,
+          "p95": 48.5
+        },
+        "pairedSavedMs": {
+          "p50": 107.5,
+          "p95": 152.1
+        }
+      }
+    }
+  },
+  "pairs": [
+    {
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": {
+        "cold": {
+          "domMs": 462,
+          "paintMs": 711.5999999996275
+        },
+        "splitReview": {
+          "domMs": 127.69999999925494,
+          "paintMs": 218.40000000037253
+        },
+        "splitReplay": {
+          "domMs": 99.69999999925494,
+          "paintMs": 103.5
+        },
+        "splitCompare": {
+          "domMs": 96.70000000111759,
+          "paintMs": 99.5
+        },
+        "ingressFirstReview": {
+          "domMs": 221.30000000074506,
+          "paintMs": 231
+        },
+        "ingressReview": {
+          "domMs": 206.2999999988824,
+          "paintMs": 215.39999999850988
+        },
+        "ingressReplay": {
+          "domMs": 168.19999999925494,
+          "paintMs": 172.69999999925494
+        },
+        "ingressCompare": {
+          "domMs": 187.5,
+          "paintMs": 198.40000000037253
+        }
+      },
+      "after": {
+        "cold": {
+          "domMs": 580.0999999996275,
+          "paintMs": 584.5999999996275
+        },
+        "splitReview": {
+          "domMs": 22.5,
+          "paintMs": 26.200000001117587
+        },
+        "splitReplay": {
+          "domMs": 15.299999998882413,
+          "paintMs": 19.59999999962747
+        },
+        "splitCompare": {
+          "domMs": 23.5,
+          "paintMs": 26
+        },
+        "ingressFirstReview": {
+          "domMs": 98.30000000074506,
+          "paintMs": 107.30000000074506
+        },
+        "ingressReview": {
+          "domMs": 36.59999999962747,
+          "paintMs": 45.19999999925494
+        },
+        "ingressReplay": {
+          "domMs": 35.5,
+          "paintMs": 42.899999998509884
+        },
+        "ingressCompare": {
+          "domMs": 34.30000000074506,
+          "paintMs": 42.100000001490116
+        }
+      }
+    },
+    {
+      "order": [
+        "after",
+        "before"
+      ],
+      "after": {
+        "cold": {
+          "domMs": 530.6000000014901,
+          "paintMs": 534.4000000003725
+        },
+        "splitReview": {
+          "domMs": 22.299999998882413,
+          "paintMs": 26.40000000037253
+        },
+        "splitReplay": {
+          "domMs": 14.600000001490116,
+          "paintMs": 21.90000000037253
+        },
+        "splitCompare": {
+          "domMs": 20.300000000745058,
+          "paintMs": 22.90000000037253
+        },
+        "ingressFirstReview": {
+          "domMs": 101.29999999888241,
+          "paintMs": 110.29999999888241
+        },
+        "ingressReview": {
+          "domMs": 34.09999999962747,
+          "paintMs": 43.40000000037253
+        },
+        "ingressReplay": {
+          "domMs": 46,
+          "paintMs": 52.899999998509884
+        },
+        "ingressCompare": {
+          "domMs": 39.09999999962747,
+          "paintMs": 52
+        }
+      },
+      "before": {
+        "cold": {
+          "domMs": 448.7000000011176,
+          "paintMs": 453.30000000074506
+        },
+        "splitReview": {
+          "domMs": 113.40000000037253,
+          "paintMs": 118.09999999962747
+        },
+        "splitReplay": {
+          "domMs": 95.69999999925494,
+          "paintMs": 99.19999999925494
+        },
+        "splitCompare": {
+          "domMs": 89.89999999850988,
+          "paintMs": 96
+        },
+        "ingressFirstReview": {
+          "domMs": 194.40000000037253,
+          "paintMs": 205.10000000149012
+        },
+        "ingressReview": {
+          "domMs": 173.09999999962747,
+          "paintMs": 179.80000000074506
+        },
+        "ingressReplay": {
+          "domMs": 153.09999999962747,
+          "paintMs": 159.69999999925494
+        },
+        "ingressCompare": {
+          "domMs": 132.59999999962747,
+          "paintMs": 138.5
+        }
+      }
+    },
+    {
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": {
+        "cold": {
+          "domMs": 392.7000000011176,
+          "paintMs": 396.80000000074506
+        },
+        "splitReview": {
+          "domMs": 96.30000000074506,
+          "paintMs": 99.80000000074506
+        },
+        "splitReplay": {
+          "domMs": 71.69999999925494,
+          "paintMs": 74.40000000037253
+        },
+        "splitCompare": {
+          "domMs": 82.09999999962747,
+          "paintMs": 84.89999999850988
+        },
+        "ingressFirstReview": {
+          "domMs": 160.30000000074506,
+          "paintMs": 167.40000000037253
+        },
+        "ingressReview": {
+          "domMs": 157.19999999925494,
+          "paintMs": 166
+        },
+        "ingressReplay": {
+          "domMs": 114.30000000074506,
+          "paintMs": 118.30000000074506
+        },
+        "ingressCompare": {
+          "domMs": 132.80000000074506,
+          "paintMs": 139.30000000074506
+        }
+      },
+      "after": {
+        "cold": {
+          "domMs": 369.7000000011176,
+          "paintMs": 372.30000000074506
+        },
+        "splitReview": {
+          "domMs": 16.90000000037253,
+          "paintMs": 19.799999998882413
+        },
+        "splitReplay": {
+          "domMs": 13.5,
+          "paintMs": 19.40000000037253
+        },
+        "splitCompare": {
+          "domMs": 15.199999999254942,
+          "paintMs": 17.399999998509884
+        },
+        "ingressFirstReview": {
+          "domMs": 68.20000000111759,
+          "paintMs": 74.09999999962747
+        },
+        "ingressReview": {
+          "domMs": 27.90000000037253,
+          "paintMs": 35.69999999925494
+        },
+        "ingressReplay": {
+          "domMs": 28.5,
+          "paintMs": 38.69999999925494
+        },
+        "ingressCompare": {
+          "domMs": 28.09999999962747,
+          "paintMs": 33.5
+        }
+      }
+    },
+    {
+      "order": [
+        "after",
+        "before"
+      ],
+      "after": {
+        "cold": {
+          "domMs": 400.30000000074506,
+          "paintMs": 404.1000000014901
+        },
+        "splitReview": {
+          "domMs": 18.100000001490116,
+          "paintMs": 20.90000000037253
+        },
+        "splitReplay": {
+          "domMs": 10.800000000745058,
+          "paintMs": 19.40000000037253
+        },
+        "splitCompare": {
+          "domMs": 14.699999999254942,
+          "paintMs": 20.09999999962747
+        },
+        "ingressFirstReview": {
+          "domMs": 61.90000000037253,
+          "paintMs": 68.09999999962747
+        },
+        "ingressReview": {
+          "domMs": 27.09999999962747,
+          "paintMs": 33.09999999962747
+        },
+        "ingressReplay": {
+          "domMs": 34.80000000074506,
+          "paintMs": 38.40000000037253
+        },
+        "ingressCompare": {
+          "domMs": 29.399999998509884,
+          "paintMs": 34.79999999888241
+        }
+      },
+      "before": {
+        "cold": {
+          "domMs": 379.09999999962747,
+          "paintMs": 383.7999999988824
+        },
+        "splitReview": {
+          "domMs": 107.09999999962747,
+          "paintMs": 111.70000000111759
+        },
+        "splitReplay": {
+          "domMs": 87.20000000111759,
+          "paintMs": 90
+        },
+        "splitCompare": {
+          "domMs": 73,
+          "paintMs": 76.09999999962747
+        },
+        "ingressFirstReview": {
+          "domMs": 166.5,
+          "paintMs": 174.40000000037253
+        },
+        "ingressReview": {
+          "domMs": 171.09999999962747,
+          "paintMs": 178
+        },
+        "ingressReplay": {
+          "domMs": 118.59999999962747,
+          "paintMs": 123
+        },
+        "ingressCompare": {
+          "domMs": 136.2999999988824,
+          "paintMs": 142.59999999962747
+        }
+      }
+    },
+    {
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": {
+        "cold": {
+          "domMs": 354.09999999962747,
+          "paintMs": 358
+        },
+        "splitReview": {
+          "domMs": 90.09999999962747,
+          "paintMs": 93.59999999962747
+        },
+        "splitReplay": {
+          "domMs": 74.90000000037253,
+          "paintMs": 78.59999999962747
+        },
+        "splitCompare": {
+          "domMs": 66.29999999888241,
+          "paintMs": 69
+        },
+        "ingressFirstReview": {
+          "domMs": 153.69999999925494,
+          "paintMs": 160.80000000074506
+        },
+        "ingressReview": {
+          "domMs": 149.60000000149012,
+          "paintMs": 156.5
+        },
+        "ingressReplay": {
+          "domMs": 131.59999999962747,
+          "paintMs": 138.09999999962747
+        },
+        "ingressCompare": {
+          "domMs": 180.2999999988824,
+          "paintMs": 189.59999999962747
+        }
+      },
+      "after": {
+        "cold": {
+          "domMs": 400.80000000074506,
+          "paintMs": 403.80000000074506
+        },
+        "splitReview": {
+          "domMs": 16.5,
+          "paintMs": 19.09999999962747
+        },
+        "splitReplay": {
+          "domMs": 10.099999999627471,
+          "paintMs": 12.199999999254942
+        },
+        "splitCompare": {
+          "domMs": 19.699999999254942,
+          "paintMs": 22.59999999962747
+        },
+        "ingressFirstReview": {
+          "domMs": 65,
+          "paintMs": 70.70000000111759
+        },
+        "ingressReview": {
+          "domMs": 25.899999998509884,
+          "paintMs": 31.59999999962747
+        },
+        "ingressReplay": {
+          "domMs": 36.79999999888241,
+          "paintMs": 40.29999999888241
+        },
+        "ingressCompare": {
+          "domMs": 30.40000000037253,
+          "paintMs": 37.5
+        }
+      }
+    },
+    {
+      "order": [
+        "after",
+        "before"
+      ],
+      "after": {
+        "cold": {
+          "domMs": 384.19999999925494,
+          "paintMs": 387.19999999925494
+        },
+        "splitReview": {
+          "domMs": 14.400000000372529,
+          "paintMs": 17.200000001117587
+        },
+        "splitReplay": {
+          "domMs": 9.199999999254942,
+          "paintMs": 19.59999999962747
+        },
+        "splitCompare": {
+          "domMs": 19,
+          "paintMs": 21.09999999962747
+        },
+        "ingressFirstReview": {
+          "domMs": 66,
+          "paintMs": 73.09999999962747
+        },
+        "ingressReview": {
+          "domMs": 28.59999999962747,
+          "paintMs": 34.69999999925494
+        },
+        "ingressReplay": {
+          "domMs": 34.30000000074506,
+          "paintMs": 38.30000000074506
+        },
+        "ingressCompare": {
+          "domMs": 27.800000000745058,
+          "paintMs": 33.20000000111759
+        }
+      },
+      "before": {
+        "cold": {
+          "domMs": 385.80000000074506,
+          "paintMs": 389.69999999925494
+        },
+        "splitReview": {
+          "domMs": 102.79999999888241,
+          "paintMs": 106.69999999925494
+        },
+        "splitReplay": {
+          "domMs": 76.40000000037253,
+          "paintMs": 82.59999999962747
+        },
+        "splitCompare": {
+          "domMs": 77,
+          "paintMs": 79.60000000149012
+        },
+        "ingressFirstReview": {
+          "domMs": 184.5,
+          "paintMs": 191.7999999988824
+        },
+        "ingressReview": {
+          "domMs": 147.69999999925494,
+          "paintMs": 154.80000000074506
+        },
+        "ingressReplay": {
+          "domMs": 122.80000000074506,
+          "paintMs": 128.5
+        },
+        "ingressCompare": {
+          "domMs": 135.2000000011176,
+          "paintMs": 141.2000000011176
+        }
+      }
+    },
+    {
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": {
+        "cold": {
+          "domMs": 317.3999999985099,
+          "paintMs": 321.09999999962747
+        },
+        "splitReview": {
+          "domMs": 95.30000000074506,
+          "paintMs": 99
+        },
+        "splitReplay": {
+          "domMs": 75.59999999962747,
+          "paintMs": 78.79999999888241
+        },
+        "splitCompare": {
+          "domMs": 66.09999999962747,
+          "paintMs": 68.80000000074506
+        },
+        "ingressFirstReview": {
+          "domMs": 166.2000000011176,
+          "paintMs": 178.2000000011176
+        },
+        "ingressReview": {
+          "domMs": 150.2000000011176,
+          "paintMs": 157.2000000011176
+        },
+        "ingressReplay": {
+          "domMs": 121.80000000074506,
+          "paintMs": 126.30000000074506
+        },
+        "ingressCompare": {
+          "domMs": 133.40000000037253,
+          "paintMs": 139.2999999988824
+        }
+      },
+      "after": {
+        "cold": {
+          "domMs": 323.8999999985099,
+          "paintMs": 326.59999999962747
+        },
+        "splitReview": {
+          "domMs": 14.700000001117587,
+          "paintMs": 18.09999999962747
+        },
+        "splitReplay": {
+          "domMs": 9.199999999254942,
+          "paintMs": 19.199999999254942
+        },
+        "splitCompare": {
+          "domMs": 14.200000001117587,
+          "paintMs": 20
+        },
+        "ingressFirstReview": {
+          "domMs": 59.09999999962747,
+          "paintMs": 64.5
+        },
+        "ingressReview": {
+          "domMs": 22.600000001490116,
+          "paintMs": 28.200000001117587
+        },
+        "ingressReplay": {
+          "domMs": 28.799999998882413,
+          "paintMs": 39.40000000037253
+        },
+        "ingressCompare": {
+          "domMs": 26.699999999254942,
+          "paintMs": 31.799999998882413
+        }
+      }
+    },
+    {
+      "order": [
+        "after",
+        "before"
+      ],
+      "after": {
+        "cold": {
+          "domMs": 346.69999999925494,
+          "paintMs": 349.40000000037253
+        },
+        "splitReview": {
+          "domMs": 15,
+          "paintMs": 17.40000000037253
+        },
+        "splitReplay": {
+          "domMs": 10.599999999627471,
+          "paintMs": 19.09999999962747
+        },
+        "splitCompare": {
+          "domMs": 18,
+          "paintMs": 20.199999999254942
+        },
+        "ingressFirstReview": {
+          "domMs": 67.80000000074506,
+          "paintMs": 73.80000000074506
+        },
+        "ingressReview": {
+          "domMs": 26.200000001117587,
+          "paintMs": 32.20000000111759
+        },
+        "ingressReplay": {
+          "domMs": 29.300000000745058,
+          "paintMs": 34.80000000074506
+        },
+        "ingressCompare": {
+          "domMs": 31.90000000037253,
+          "paintMs": 37.100000001490116
+        }
+      },
+      "before": {
+        "cold": {
+          "domMs": 359.1000000014901,
+          "paintMs": 362.90000000037253
+        },
+        "splitReview": {
+          "domMs": 106.40000000037253,
+          "paintMs": 109.90000000037253
+        },
+        "splitReplay": {
+          "domMs": 70.19999999925494,
+          "paintMs": 72.69999999925494
+        },
+        "splitCompare": {
+          "domMs": 69,
+          "paintMs": 71.29999999888241
+        },
+        "ingressFirstReview": {
+          "domMs": 149.80000000074506,
+          "paintMs": 156.40000000037253
+        },
+        "ingressReview": {
+          "domMs": 145,
+          "paintMs": 151.30000000074506
+        },
+        "ingressReplay": {
+          "domMs": 115.69999999925494,
+          "paintMs": 120
+        },
+        "ingressCompare": {
+          "domMs": 125.69999999925494,
+          "paintMs": 131.5
+        }
+      }
+    },
+    {
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": {
+        "cold": {
+          "domMs": 327.2000000011176,
+          "paintMs": 331
+        },
+        "splitReview": {
+          "domMs": 85.09999999962747,
+          "paintMs": 89.40000000037253
+        },
+        "splitReplay": {
+          "domMs": 94.09999999962747,
+          "paintMs": 97
+        },
+        "splitCompare": {
+          "domMs": 88.20000000111759,
+          "paintMs": 91.40000000037253
+        },
+        "ingressFirstReview": {
+          "domMs": 192.5,
+          "paintMs": 201.5
+        },
+        "ingressReview": {
+          "domMs": 156.59999999962747,
+          "paintMs": 163.59999999962747
+        },
+        "ingressReplay": {
+          "domMs": 138.09999999962747,
+          "paintMs": 144.5
+        },
+        "ingressCompare": {
+          "domMs": 147.19999999925494,
+          "paintMs": 153.5
+        }
+      },
+      "after": {
+        "cold": {
+          "domMs": 368.80000000074506,
+          "paintMs": 372.7000000011176
+        },
+        "splitReview": {
+          "domMs": 24.5,
+          "paintMs": 29.199999999254942
+        },
+        "splitReplay": {
+          "domMs": 12.5,
+          "paintMs": 18.299999998882413
+        },
+        "splitCompare": {
+          "domMs": 15.699999999254942,
+          "paintMs": 18.09999999962747
+        },
+        "ingressFirstReview": {
+          "domMs": 66,
+          "paintMs": 71.69999999925494
+        },
+        "ingressReview": {
+          "domMs": 30.299999998882413,
+          "paintMs": 37.79999999888241
+        },
+        "ingressReplay": {
+          "domMs": 27.700000001117587,
+          "paintMs": 37.100000001490116
+        },
+        "ingressCompare": {
+          "domMs": 28.699999999254942,
+          "paintMs": 35.29999999888241
+        }
+      }
+    },
+    {
+      "order": [
+        "after",
+        "before"
+      ],
+      "after": {
+        "cold": {
+          "domMs": 409.80000000074506,
+          "paintMs": 412.59999999962747
+        },
+        "splitReview": {
+          "domMs": 16.200000001117587,
+          "paintMs": 19.800000000745058
+        },
+        "splitReplay": {
+          "domMs": 13.400000000372529,
+          "paintMs": 15.400000000372529
+        },
+        "splitCompare": {
+          "domMs": 17.300000000745058,
+          "paintMs": 19.200000001117587
+        },
+        "ingressFirstReview": {
+          "domMs": 67.70000000111759,
+          "paintMs": 73.80000000074506
+        },
+        "ingressReview": {
+          "domMs": 25.300000000745058,
+          "paintMs": 31.09999999962747
+        },
+        "ingressReplay": {
+          "domMs": 28.5,
+          "paintMs": 33
+        },
+        "ingressCompare": {
+          "domMs": 28.899999998509884,
+          "paintMs": 33.899999998509884
+        }
+      },
+      "before": {
+        "cold": {
+          "domMs": 381.69999999925494,
+          "paintMs": 387.19999999925494
+        },
+        "splitReview": {
+          "domMs": 98,
+          "paintMs": 101.40000000037253
+        },
+        "splitReplay": {
+          "domMs": 76.30000000074506,
+          "paintMs": 82.70000000111759
+        },
+        "splitCompare": {
+          "domMs": 83.5,
+          "paintMs": 86.40000000037253
+        },
+        "ingressFirstReview": {
+          "domMs": 176.59999999962747,
+          "paintMs": 185.40000000037253
+        },
+        "ingressReview": {
+          "domMs": 172.2999999988824,
+          "paintMs": 180.39999999850988
+        },
+        "ingressReplay": {
+          "domMs": 130.60000000149012,
+          "paintMs": 135.80000000074506
+        },
+        "ingressCompare": {
+          "domMs": 167.80000000074506,
+          "paintMs": 177.30000000074506
+        }
+      }
+    },
+    {
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": {
+        "cold": {
+          "domMs": 438.30000000074506,
+          "paintMs": 444.40000000037253
+        },
+        "splitReview": {
+          "domMs": 98.19999999925494,
+          "paintMs": 102.5
+        },
+        "splitReplay": {
+          "domMs": 87.80000000074506,
+          "paintMs": 91.30000000074506
+        },
+        "splitCompare": {
+          "domMs": 81,
+          "paintMs": 84.20000000111759
+        },
+        "ingressFirstReview": {
+          "domMs": 173,
+          "paintMs": 181.7999999988824
+        },
+        "ingressReview": {
+          "domMs": 188.60000000149012,
+          "paintMs": 197.7000000011176
+        },
+        "ingressReplay": {
+          "domMs": 146.39999999850988,
+          "paintMs": 151.89999999850988
+        },
+        "ingressCompare": {
+          "domMs": 143.2000000011176,
+          "paintMs": 151.2000000011176
+        }
+      },
+      "after": {
+        "cold": {
+          "domMs": 402.59999999962747,
+          "paintMs": 407.7000000011176
+        },
+        "splitReview": {
+          "domMs": 17.600000001490116,
+          "paintMs": 20.90000000037253
+        },
+        "splitReplay": {
+          "domMs": 11.799999998882413,
+          "paintMs": 19
+        },
+        "splitCompare": {
+          "domMs": 17.59999999962747,
+          "paintMs": 20.09999999962747
+        },
+        "ingressFirstReview": {
+          "domMs": 64.69999999925494,
+          "paintMs": 70.29999999888241
+        },
+        "ingressReview": {
+          "domMs": 22.100000001490116,
+          "paintMs": 27.800000000745058
+        },
+        "ingressReplay": {
+          "domMs": 28.799999998882413,
+          "paintMs": 34.29999999888241
+        },
+        "ingressCompare": {
+          "domMs": 30.90000000037253,
+          "paintMs": 37
+        }
+      }
+    },
+    {
+      "order": [
+        "after",
+        "before"
+      ],
+      "after": {
+        "cold": {
+          "domMs": 373.2999999988824,
+          "paintMs": 376.19999999925494
+        },
+        "splitReview": {
+          "domMs": 15.200000001117587,
+          "paintMs": 18.90000000037253
+        },
+        "splitReplay": {
+          "domMs": 13.199999999254942,
+          "paintMs": 19
+        },
+        "splitCompare": {
+          "domMs": 14.799999998882413,
+          "paintMs": 20.299999998882413
+        },
+        "ingressFirstReview": {
+          "domMs": 71.69999999925494,
+          "paintMs": 77.29999999888241
+        },
+        "ingressReview": {
+          "domMs": 26.59999999962747,
+          "paintMs": 32.59999999962747
+        },
+        "ingressReplay": {
+          "domMs": 31.09999999962747,
+          "paintMs": 37.80000000074506
+        },
+        "ingressCompare": {
+          "domMs": 30.5,
+          "paintMs": 35.29999999888241
+        }
+      },
+      "before": {
+        "cold": {
+          "domMs": 347.69999999925494,
+          "paintMs": 352
+        },
+        "splitReview": {
+          "domMs": 83.80000000074506,
+          "paintMs": 87.59999999962747
+        },
+        "splitReplay": {
+          "domMs": 71.10000000149012,
+          "paintMs": 75.5
+        },
+        "splitCompare": {
+          "domMs": 63.59999999962747,
+          "paintMs": 66.19999999925494
+        },
+        "ingressFirstReview": {
+          "domMs": 155.90000000037253,
+          "paintMs": 163.80000000074506
+        },
+        "ingressReview": {
+          "domMs": 164.2999999988824,
+          "paintMs": 171.09999999962747
+        },
+        "ingressReplay": {
+          "domMs": 132.90000000037253,
+          "paintMs": 138.7000000011176
+        },
+        "ingressCompare": {
+          "domMs": 144.5,
+          "paintMs": 150.69999999925494
+        }
+      }
+    },
+    {
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": {
+        "cold": {
+          "domMs": 390.1000000014901,
+          "paintMs": 393.90000000037253
+        },
+        "splitReview": {
+          "domMs": 112.19999999925494,
+          "paintMs": 116.69999999925494
+        },
+        "splitReplay": {
+          "domMs": 90.19999999925494,
+          "paintMs": 92.89999999850988
+        },
+        "splitCompare": {
+          "domMs": 69.69999999925494,
+          "paintMs": 73.29999999888241
+        },
+        "ingressFirstReview": {
+          "domMs": 189.7000000011176,
+          "paintMs": 200
+        },
+        "ingressReview": {
+          "domMs": 163.2000000011176,
+          "paintMs": 170.5
+        },
+        "ingressReplay": {
+          "domMs": 142.90000000037253,
+          "paintMs": 148.80000000074506
+        },
+        "ingressCompare": {
+          "domMs": 138.59999999962747,
+          "paintMs": 145.5
+        }
+      },
+      "after": {
+        "cold": {
+          "domMs": 351.69999999925494,
+          "paintMs": 355.09999999962747
+        },
+        "splitReview": {
+          "domMs": 18.299999998882413,
+          "paintMs": 21
+        },
+        "splitReplay": {
+          "domMs": 11.800000000745058,
+          "paintMs": 17.09999999962747
+        },
+        "splitCompare": {
+          "domMs": 16.09999999962747,
+          "paintMs": 17.800000000745058
+        },
+        "ingressFirstReview": {
+          "domMs": 61.90000000037253,
+          "paintMs": 67.59999999962747
+        },
+        "ingressReview": {
+          "domMs": 24.799999998882413,
+          "paintMs": 31.09999999962747
+        },
+        "ingressReplay": {
+          "domMs": 31.299999998882413,
+          "paintMs": 36.29999999888241
+        },
+        "ingressCompare": {
+          "domMs": 33.09999999962747,
+          "paintMs": 38.79999999888241
+        }
+      }
+    },
+    {
+      "order": [
+        "after",
+        "before"
+      ],
+      "after": {
+        "cold": {
+          "domMs": 418.80000000074506,
+          "paintMs": 422.80000000074506
+        },
+        "splitReview": {
+          "domMs": 21.40000000037253,
+          "paintMs": 24.40000000037253
+        },
+        "splitReplay": {
+          "domMs": 12.800000000745058,
+          "paintMs": 20.59999999962747
+        },
+        "splitCompare": {
+          "domMs": 21.699999999254942,
+          "paintMs": 24.300000000745058
+        },
+        "ingressFirstReview": {
+          "domMs": 71.59999999962747,
+          "paintMs": 80.30000000074506
+        },
+        "ingressReview": {
+          "domMs": 31,
+          "paintMs": 39.399999998509884
+        },
+        "ingressReplay": {
+          "domMs": 42.19999999925494,
+          "paintMs": 47.19999999925494
+        },
+        "ingressCompare": {
+          "domMs": 38,
+          "paintMs": 43.20000000111759
+        }
+      },
+      "before": {
+        "cold": {
+          "domMs": 386.59999999962747,
+          "paintMs": 390.5
+        },
+        "splitReview": {
+          "domMs": 91.19999999925494,
+          "paintMs": 95.69999999925494
+        },
+        "splitReplay": {
+          "domMs": 75.19999999925494,
+          "paintMs": 78
+        },
+        "splitCompare": {
+          "domMs": 67.19999999925494,
+          "paintMs": 69.90000000037253
+        },
+        "ingressFirstReview": {
+          "domMs": 185.90000000037253,
+          "paintMs": 196.2999999988824
+        },
+        "ingressReview": {
+          "domMs": 186.7999999988824,
+          "paintMs": 196.59999999962747
+        },
+        "ingressReplay": {
+          "domMs": 144,
+          "paintMs": 148.40000000037253
+        },
+        "ingressCompare": {
+          "domMs": 146.30000000074506,
+          "paintMs": 153.5
+        }
+      }
+    },
+    {
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": {
+        "cold": {
+          "domMs": 421.6000000014901,
+          "paintMs": 425.5
+        },
+        "splitReview": {
+          "domMs": 88.30000000074506,
+          "paintMs": 92.20000000111759
+        },
+        "splitReplay": {
+          "domMs": 77.5,
+          "paintMs": 83.09999999962747
+        },
+        "splitCompare": {
+          "domMs": 70.5,
+          "paintMs": 73.19999999925494
+        },
+        "ingressFirstReview": {
+          "domMs": 179.69999999925494,
+          "paintMs": 186.69999999925494
+        },
+        "ingressReview": {
+          "domMs": 181.69999999925494,
+          "paintMs": 188.40000000037253
+        },
+        "ingressReplay": {
+          "domMs": 117.89999999850988,
+          "paintMs": 122.59999999962747
+        },
+        "ingressCompare": {
+          "domMs": 133.7999999988824,
+          "paintMs": 140.19999999925494
+        }
+      },
+      "after": {
+        "cold": {
+          "domMs": 359.3999999985099,
+          "paintMs": 362
+        },
+        "splitReview": {
+          "domMs": 20.300000000745058,
+          "paintMs": 23.300000000745058
+        },
+        "splitReplay": {
+          "domMs": 10.800000000745058,
+          "paintMs": 12.900000000372529
+        },
+        "splitCompare": {
+          "domMs": 16,
+          "paintMs": 18.59999999962747
+        },
+        "ingressFirstReview": {
+          "domMs": 70.5,
+          "paintMs": 76.30000000074506
+        },
+        "ingressReview": {
+          "domMs": 22.59999999962747,
+          "paintMs": 28.59999999962747
+        },
+        "ingressReplay": {
+          "domMs": 40.600000001490116,
+          "paintMs": 47.90000000037253
+        },
+        "ingressCompare": {
+          "domMs": 41.69999999925494,
+          "paintMs": 47.90000000037253
+        }
+      }
+    },
+    {
+      "order": [
+        "after",
+        "before"
+      ],
+      "after": {
+        "cold": {
+          "domMs": 457.59999999962747,
+          "paintMs": 461.5
+        },
+        "splitReview": {
+          "domMs": 18,
+          "paintMs": 20.90000000037253
+        },
+        "splitReplay": {
+          "domMs": 12.800000000745058,
+          "paintMs": 18.700000001117587
+        },
+        "splitCompare": {
+          "domMs": 15.199999999254942,
+          "paintMs": 19.299999998882413
+        },
+        "ingressFirstReview": {
+          "domMs": 68.89999999850988,
+          "paintMs": 75.09999999962747
+        },
+        "ingressReview": {
+          "domMs": 26.600000001490116,
+          "paintMs": 34.5
+        },
+        "ingressReplay": {
+          "domMs": 41.5,
+          "paintMs": 48.09999999962747
+        },
+        "ingressCompare": {
+          "domMs": 41,
+          "paintMs": 48.5
+        }
+      },
+      "before": {
+        "cold": {
+          "domMs": 377.19999999925494,
+          "paintMs": 381.09999999962747
+        },
+        "splitReview": {
+          "domMs": 91.5,
+          "paintMs": 95.20000000111759
+        },
+        "splitReplay": {
+          "domMs": 68.89999999850988,
+          "paintMs": 71.29999999888241
+        },
+        "splitCompare": {
+          "domMs": 66.5,
+          "paintMs": 69.5
+        },
+        "ingressFirstReview": {
+          "domMs": 163.39999999850988,
+          "paintMs": 170.19999999925494
+        },
+        "ingressReview": {
+          "domMs": 172.2000000011176,
+          "paintMs": 179.40000000037253
+        },
+        "ingressReplay": {
+          "domMs": 118.59999999962747,
+          "paintMs": 123.80000000074506
+        },
+        "ingressCompare": {
+          "domMs": 126.30000000074506,
+          "paintMs": 132.19999999925494
+        }
+      }
+    },
+    {
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": {
+        "cold": {
+          "domMs": 322.30000000074506,
+          "paintMs": 326
+        },
+        "splitReview": {
+          "domMs": 89.30000000074506,
+          "paintMs": 92.80000000074506
+        },
+        "splitReplay": {
+          "domMs": 72,
+          "paintMs": 74.40000000037253
+        },
+        "splitCompare": {
+          "domMs": 64.90000000037253,
+          "paintMs": 67.09999999962747
+        },
+        "ingressFirstReview": {
+          "domMs": 151.59999999962747,
+          "paintMs": 158.30000000074506
+        },
+        "ingressReview": {
+          "domMs": 155.5,
+          "paintMs": 162.30000000074506
+        },
+        "ingressReplay": {
+          "domMs": 119.90000000037253,
+          "paintMs": 124.59999999962747
+        },
+        "ingressCompare": {
+          "domMs": 125.40000000037253,
+          "paintMs": 131.69999999925494
+        }
+      },
+      "after": {
+        "cold": {
+          "domMs": 345.59999999962747,
+          "paintMs": 348.2999999988824
+        },
+        "splitReview": {
+          "domMs": 17.300000000745058,
+          "paintMs": 20.199999999254942
+        },
+        "splitReplay": {
+          "domMs": 11.200000001117587,
+          "paintMs": 16.5
+        },
+        "splitCompare": {
+          "domMs": 16.59999999962747,
+          "paintMs": 18.90000000037253
+        },
+        "ingressFirstReview": {
+          "domMs": 59.09999999962747,
+          "paintMs": 64.90000000037253
+        },
+        "ingressReview": {
+          "domMs": 32.70000000111759,
+          "paintMs": 41.5
+        },
+        "ingressReplay": {
+          "domMs": 32.09999999962747,
+          "paintMs": 35.80000000074506
+        },
+        "ingressCompare": {
+          "domMs": 32,
+          "paintMs": 37.69999999925494
+        }
+      }
+    },
+    {
+      "order": [
+        "after",
+        "before"
+      ],
+      "after": {
+        "cold": {
+          "domMs": 328.19999999925494,
+          "paintMs": 330.80000000074506
+        },
+        "splitReview": {
+          "domMs": 16.199999999254942,
+          "paintMs": 19.5
+        },
+        "splitReplay": {
+          "domMs": 9.299999998882413,
+          "paintMs": 11.799999998882413
+        },
+        "splitCompare": {
+          "domMs": 13.900000000372529,
+          "paintMs": 19.40000000037253
+        },
+        "ingressFirstReview": {
+          "domMs": 58.40000000037253,
+          "paintMs": 64.30000000074506
+        },
+        "ingressReview": {
+          "domMs": 24.59999999962747,
+          "paintMs": 30.40000000037253
+        },
+        "ingressReplay": {
+          "domMs": 27.800000000745058,
+          "paintMs": 34.69999999925494
+        },
+        "ingressCompare": {
+          "domMs": 27.300000000745058,
+          "paintMs": 32.5
+        }
+      },
+      "before": {
+        "cold": {
+          "domMs": 370.30000000074506,
+          "paintMs": 374.1000000014901
+        },
+        "splitReview": {
+          "domMs": 95.80000000074506,
+          "paintMs": 99.30000000074506
+        },
+        "splitReplay": {
+          "domMs": 75.69999999925494,
+          "paintMs": 79.5
+        },
+        "splitCompare": {
+          "domMs": 68.40000000037253,
+          "paintMs": 71
+        },
+        "ingressFirstReview": {
+          "domMs": 187.7000000011176,
+          "paintMs": 195.30000000074506
+        },
+        "ingressReview": {
+          "domMs": 159.80000000074506,
+          "paintMs": 167.80000000074506
+        },
+        "ingressReplay": {
+          "domMs": 134.80000000074506,
+          "paintMs": 140.09999999962747
+        },
+        "ingressCompare": {
+          "domMs": 139.10000000149012,
+          "paintMs": 145.5
+        }
+      }
+    },
+    {
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": {
+        "cold": {
+          "domMs": 336.30000000074506,
+          "paintMs": 340.90000000037253
+        },
+        "splitReview": {
+          "domMs": 92.40000000037253,
+          "paintMs": 96.19999999925494
+        },
+        "splitReplay": {
+          "domMs": 79.5,
+          "paintMs": 82.40000000037253
+        },
+        "splitCompare": {
+          "domMs": 72.80000000074506,
+          "paintMs": 75.30000000074506
+        },
+        "ingressFirstReview": {
+          "domMs": 156,
+          "paintMs": 163
+        },
+        "ingressReview": {
+          "domMs": 157.19999999925494,
+          "paintMs": 164.69999999925494
+        },
+        "ingressReplay": {
+          "domMs": 123.19999999925494,
+          "paintMs": 130.09999999962747
+        },
+        "ingressCompare": {
+          "domMs": 134.69999999925494,
+          "paintMs": 140.90000000037253
+        }
+      },
+      "after": {
+        "cold": {
+          "domMs": 389.7999999988824,
+          "paintMs": 392.69999999925494
+        },
+        "splitReview": {
+          "domMs": 16.40000000037253,
+          "paintMs": 19.199999999254942
+        },
+        "splitReplay": {
+          "domMs": 10.400000000372529,
+          "paintMs": 17.100000001490116
+        },
+        "splitCompare": {
+          "domMs": 18.299999998882413,
+          "paintMs": 23.299999998882413
+        },
+        "ingressFirstReview": {
+          "domMs": 70.09999999962747,
+          "paintMs": 76.40000000037253
+        },
+        "ingressReview": {
+          "domMs": 23.699999999254942,
+          "paintMs": 29.699999999254942
+        },
+        "ingressReplay": {
+          "domMs": 29,
+          "paintMs": 34.09999999962747
+        },
+        "ingressCompare": {
+          "domMs": 30.40000000037253,
+          "paintMs": 35.70000000111759
+        }
+      }
+    },
+    {
+      "order": [
+        "after",
+        "before"
+      ],
+      "after": {
+        "cold": {
+          "domMs": 372,
+          "paintMs": 376.2000000011176
+        },
+        "splitReview": {
+          "domMs": 15.699999999254942,
+          "paintMs": 19.300000000745058
+        },
+        "splitReplay": {
+          "domMs": 10.599999999627471,
+          "paintMs": 20.799999998882413
+        },
+        "splitCompare": {
+          "domMs": 14.5,
+          "paintMs": 20.59999999962747
+        },
+        "ingressFirstReview": {
+          "domMs": 68.09999999962747,
+          "paintMs": 73.90000000037253
+        },
+        "ingressReview": {
+          "domMs": 25.800000000745058,
+          "paintMs": 32.19999999925494
+        },
+        "ingressReplay": {
+          "domMs": 36,
+          "paintMs": 41.09999999962747
+        },
+        "ingressCompare": {
+          "domMs": 30.699999999254942,
+          "paintMs": 36.19999999925494
+        }
+      },
+      "before": {
+        "cold": {
+          "domMs": 354.5,
+          "paintMs": 358.30000000074506
+        },
+        "splitReview": {
+          "domMs": 88.09999999962747,
+          "paintMs": 92.19999999925494
+        },
+        "splitReplay": {
+          "domMs": 78.69999999925494,
+          "paintMs": 82.40000000037253
+        },
+        "splitCompare": {
+          "domMs": 70.70000000111759,
+          "paintMs": 73.10000000149012
+        },
+        "ingressFirstReview": {
+          "domMs": 174.5,
+          "paintMs": 182.2000000011176
+        },
+        "ingressReview": {
+          "domMs": 177.09999999962747,
+          "paintMs": 184.19999999925494
+        },
+        "ingressReplay": {
+          "domMs": 131.59999999962747,
+          "paintMs": 136.69999999925494
+        },
+        "ingressCompare": {
+          "domMs": 132.5,
+          "paintMs": 139.7000000011176
+        }
+      }
+    }
+  ]
+}

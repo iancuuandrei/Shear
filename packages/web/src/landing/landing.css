@@ -349,6 +349,40 @@
   margin-bottom: 32px;
 }
 
+.repair-invite {
+  display: flex;
+  gap: 16px 32px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+  margin-bottom: 24px;
+  border-block: 1px solid var(--hairline);
+}
+
+.repair-invite h2 {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.repair-invite p {
+  margin: 6px 0 0;
+  max-width: 82ch;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.repair-invite .cta {
+  flex-shrink: 0;
+}
+
+@media (max-width: 760px) {
+  .repair-invite {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 .hero-pitch {
   display: grid;
   gap: 18px;
@@ -1073,7 +1107,16 @@
   .hero {
     padding-top: 40px;
   }
-  .site-nav .end .cta {
+  .site-nav .wrap {
+    gap: 6px;
+  }
+  .site-nav .end {
+    gap: 4px;
+  }
+  .site-nav .end .repair-link {
+    padding-inline: 8px;
+  }
+  .site-nav .end .cta:not(.repair-link) {
     display: none;
   }
   .stops button {
@@ -1961,4 +2004,26 @@ a.inline {
     grid-template-columns: 1fr;
     gap: 32px;
   }
+}
+
+/* Verified benchmark highlights (Proof section) */
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  margin: 24px 0;
+}
+.proof-point {
+  border-top: 1px solid var(--line, rgba(127, 127, 127, 0.25));
+  padding-top: 16px;
+}
+.proof-value {
+  font-size: 2.25rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.proof-label {
+  font-weight: 600;
+  margin: 4px 0 8px;
 }

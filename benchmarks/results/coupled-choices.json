@@ -1,0 +1,655 @@
+{
+  "format": "shear-coupled-choices-v1",
+  "node": "v25.9.0",
+  "cpu": "AMD Ryzen 9 9955HX 16-Core Processor",
+  "timing": {
+    "warmups": 2,
+    "samples": 12,
+    "order": "alternating-previous-first",
+    "statistic": "median-ms"
+  },
+  "sourceSha256": "9fab70c34937641a46bd184c177b0f69361648765753ed3691b348fbd371354c",
+  "baselineSha256": "34335acca6ec4de9debe49fc657a6e4f5f5026a9db225755faeb24ccf43d2e1a",
+  "cases": [
+    {
+      "name": "grid-2x100",
+      "variables": 200,
+      "clauses": 298,
+      "required": 0,
+      "maxStates": 8000,
+      "oracle": {
+        "cost": 396,
+        "count": "610",
+        "minimaSha256": "c950a14c12198f65d5fdbf07fa7437efffd95c48381ad7e023626eb184273ce5"
+      },
+      "previous": {
+        "status": "optimal",
+        "states": 596,
+        "cacheHits": 297,
+        "components": 1,
+        "resultSha256": "c967469b1d8e8c76c811028608467db18b8c5e8598ffa99570647979db63e4d1",
+        "elapsedMs": 5.1017,
+        "samplesMs": [
+          6.5843,
+          5.276,
+          4.6758,
+          5.6108,
+          6.1821,
+          3.7964,
+          4.1183,
+          5.0358,
+          5.4239,
+          4.3266,
+          5.1676,
+          4.2809
+        ]
+      },
+      "current": {
+        "status": "optimal",
+        "states": 596,
+        "cacheHits": 297,
+        "components": 1,
+        "resultSha256": "c967469b1d8e8c76c811028608467db18b8c5e8598ffa99570647979db63e4d1",
+        "elapsedMs": 2.4335,
+        "samplesMs": [
+          5.7071,
+          3.3498,
+          2.1921,
+          3.6728,
+          2.3619,
+          2.2382,
+          2.5051,
+          1.9304,
+          2.1848,
+          2.9329,
+          2.7049,
+          2.2348
+        ]
+      }
+    },
+    {
+      "name": "grid-3x24",
+      "variables": 72,
+      "clauses": 117,
+      "required": 0,
+      "maxStates": 8000,
+      "oracle": {
+        "cost": 177,
+        "count": "1",
+        "minimaSha256": "ad38112bd47c3233aeedc437ada3928a1814d5343c9823f69b3f0b57f70c8214"
+      },
+      "previous": {
+        "status": "optimal",
+        "states": 347,
+        "cacheHits": 162,
+        "components": 1,
+        "resultSha256": "7e685d91afa98c9bd87cba582534eb17eb1343217a3f0572c6c6e12a2bacf95a",
+        "elapsedMs": 2.3926,
+        "samplesMs": [
+          2.6537,
+          2.5642,
+          2.7283,
+          1.855,
+          1.5864,
+          2.3831,
+          2.4021,
+          3.3341,
+          2.0444,
+          1.9671,
+          2.5664,
+          1.9399
+        ]
+      },
+      "current": {
+        "status": "optimal",
+        "states": 347,
+        "cacheHits": 162,
+        "components": 1,
+        "resultSha256": "7e685d91afa98c9bd87cba582534eb17eb1343217a3f0572c6c6e12a2bacf95a",
+        "elapsedMs": 1.0271,
+        "samplesMs": [
+          1.0516,
+          1.0179,
+          0.8609,
+          0.8173,
+          1.7505,
+          1.1009,
+          1.0562,
+          0.9937,
+          1.026,
+          0.8766,
+          1.0971,
+          1.0282
+        ]
+      }
+    },
+    {
+      "name": "grid-4x32",
+      "variables": 128,
+      "clauses": 220,
+      "required": 0,
+      "maxStates": 8000,
+      "oracle": {
+        "cost": 299,
+        "count": "1",
+        "minimaSha256": "6c491b3630feab2e7639e702453e3fac09398ab4f320f18317c42b1b4577a51d"
+      },
+      "previous": {
+        "status": "optimal",
+        "states": 991,
+        "cacheHits": 466,
+        "components": 1,
+        "resultSha256": "7034160011367dcb2b13bdeb6a129be5ba5570e813b0f5800ead771dbb4b5f09",
+        "elapsedMs": 6.22425,
+        "samplesMs": [
+          5.4437,
+          5.5819,
+          6.8806,
+          5.4192,
+          6.3433,
+          6.4366,
+          6.938,
+          5.4772,
+          6.7287,
+          7.186,
+          6.1052,
+          5.2339
+        ]
+      },
+      "current": {
+        "status": "optimal",
+        "states": 991,
+        "cacheHits": 466,
+        "components": 1,
+        "resultSha256": "7034160011367dcb2b13bdeb6a129be5ba5570e813b0f5800ead771dbb4b5f09",
+        "elapsedMs": 2.5893,
+        "samplesMs": [
+          2.6564,
+          2.277,
+          2.2972,
+          3.1102,
+          2.502,
+          2.3922,
+          3.0142,
+          2.0858,
+          3.1106,
+          3.015,
+          2.6406,
+          2.538
+        ]
+      }
+    },
+    {
+      "name": "grid-5x40",
+      "variables": 200,
+      "clauses": 355,
+      "required": 0,
+      "maxStates": 8000,
+      "oracle": {
+        "cost": 460,
+        "count": "1",
+        "minimaSha256": "b9c77af326feb7fd8278a6f3933e0054d87964e381dee4943ec5305add3ec20f"
+      },
+      "previous": {
+        "status": "optimal",
+        "states": 2524,
+        "cacheHits": 1169,
+        "components": 1,
+        "resultSha256": "5195a4cfd3ef8081dd5696dd798eb6eaff9ff1ad8dc40a9a23b40a0478f97a24",
+        "elapsedMs": 13.51205,
+        "samplesMs": [
+          14.1079,
+          12.3844,
+          13.3061,
+          14.224,
+          13.9237,
+          14.0711,
+          12.1505,
+          13.718,
+          11.9169,
+          12.8181,
+          14.8102,
+          12.3374
+        ]
+      },
+      "current": {
+        "status": "optimal",
+        "states": 2524,
+        "cacheHits": 1169,
+        "components": 1,
+        "resultSha256": "5195a4cfd3ef8081dd5696dd798eb6eaff9ff1ad8dc40a9a23b40a0478f97a24",
+        "elapsedMs": 4.4261,
+        "samplesMs": [
+          4.4447,
+          4.3746,
+          4.1671,
+          4.1461,
+          4.5188,
+          4.4075,
+          4.4933,
+          4.169,
+          4.5117,
+          4.6846,
+          4.2313,
+          5.9961
+        ]
+      }
+    },
+    {
+      "name": "protected-4x48",
+      "variables": 192,
+      "clauses": 332,
+      "required": 16,
+      "maxStates": 8000,
+      "oracle": {
+        "cost": 453,
+        "count": "1",
+        "minimaSha256": "f82071bd31f53f5a52aed05a75b7f33508f99902dc922ea00f1bb97c4608df00"
+      },
+      "previous": {
+        "status": "optimal",
+        "states": 1330,
+        "cacheHits": 535,
+        "components": 1,
+        "resultSha256": "793b604be36ff6033537bad4a73af3059120aaa8afd5b32c2211e87edfa568e9",
+        "elapsedMs": 8.2043,
+        "samplesMs": [
+          11.6244,
+          11.8355,
+          11.474,
+          7.7866,
+          6.5663,
+          8.622,
+          7.4995,
+          9.3566,
+          7.6627,
+          8.7856,
+          7.494,
+          6.6079
+        ]
+      },
+      "current": {
+        "status": "optimal",
+        "states": 1330,
+        "cacheHits": 535,
+        "components": 1,
+        "resultSha256": "793b604be36ff6033537bad4a73af3059120aaa8afd5b32c2211e87edfa568e9",
+        "elapsedMs": 3.94535,
+        "samplesMs": [
+          6.187,
+          6.5027,
+          4.3246,
+          4.0953,
+          3.5861,
+          3.971,
+          3.9209,
+          3.9698,
+          3.3011,
+          3.0901,
+          3.102,
+          3.6632
+        ]
+      }
+    },
+    {
+      "name": "comb-2x512",
+      "variables": 1024,
+      "clauses": 1023,
+      "required": 0,
+      "maxStates": 8000,
+      "oracle": {
+        "cost": 1533,
+        "count": "117533612915925602811493067237404068321712639277420310444454241006724792845612101774823961637064304585513127",
+        "minimaSha256": "5d2424c997503c5dfa92a3fd87815b8784278c1707696235aab756b2cead6719"
+      },
+      "current": {
+        "status": "optimal",
+        "states": 2047,
+        "cacheHits": 1022,
+        "components": 1,
+        "resultSha256": "6bd62cf96f0c91943714bdf4530a01937789dcc7d11f891ec1d733b9d3f0ebbd",
+        "elapsedMs": 7.79465,
+        "samplesMs": [
+          9.4372,
+          8.0762,
+          8.9585,
+          8.3238,
+          10.442,
+          5.8255,
+          7.5131,
+          7.3861,
+          6.9855,
+          5.9406,
+          8.438,
+          6.2838
+        ]
+      }
+    },
+    {
+      "name": "grid-8x96",
+      "variables": 768,
+      "clauses": 1432,
+      "required": 0,
+      "maxStates": 50000,
+      "oracle": {
+        "cost": 1616,
+        "count": "64",
+        "minimaSha256": "8d991ca72957725aee7995e30c3acaa56024ddc1dd9a5cac181d5d18418586f1"
+      },
+      "current": {
+        "status": "optimal",
+        "states": 41608,
+        "cacheHits": 19033,
+        "components": 1,
+        "resultSha256": "3edb90085acdf47c56eac2a1e35ee484e4caea592b90c09f54a2f68dce838d44",
+        "elapsedMs": 58.3321,
+        "samplesMs": [
+          68.6577,
+          73.4761,
+          65.6912,
+          90.774,
+          58.7108,
+          50.832,
+          57.9534,
+          38.6568,
+          50.7086,
+          49.3597,
+          60.7965,
+          40.9111
+        ]
+      }
+    },
+    {
+      "name": "grid-9x96",
+      "variables": 864,
+      "clauses": 1623,
+      "required": 0,
+      "maxStates": 50000,
+      "oracle": {
+        "cost": 1816,
+        "count": "1",
+        "minimaSha256": "4cc2878e9b55c82695ed21558b770a9783b534297f8586271a15e8eb41e5ce07"
+      },
+      "current": {
+        "status": "budget",
+        "states": 50000,
+        "cacheHits": 22688,
+        "components": 1,
+        "resultSha256": "9bddfb1dadddc732bcd0182c67fb8a18986f7b76ac9373aba332dbdfecc4c0ce",
+        "elapsedMs": 26.3387,
+        "samplesMs": [
+          34.6161,
+          27.1685,
+          20.677,
+          30.37,
+          22.7484,
+          29.4386,
+          25.0897,
+          30.7467,
+          22.0896,
+          26.5146,
+          21.0346,
+          26.1628
+        ]
+      }
+    },
+    {
+      "name": "grid-9x96",
+      "variables": 864,
+      "clauses": 1623,
+      "required": 0,
+      "maxStates": 100000,
+      "oracle": {
+        "cost": 1816,
+        "count": "1",
+        "minimaSha256": "4cc2878e9b55c82695ed21558b770a9783b534297f8586271a15e8eb41e5ce07"
+      },
+      "current": {
+        "status": "optimal",
+        "states": 75699,
+        "cacheHits": 34538,
+        "components": 1,
+        "resultSha256": "8e45f45c55a0a4d9f528b5d52d23f0fd9d9e2760d0824a5e9135dd8fb8abaa84",
+        "elapsedMs": 70.6363,
+        "samplesMs": [
+          101.6295,
+          107.1858,
+          92.6343,
+          68.4811,
+          76.2299,
+          74.8603,
+          62.0261,
+          62.9465,
+          65.5291,
+          72.2776,
+          64.1918,
+          68.995
+        ]
+      }
+    },
+    {
+      "name": "dense-14",
+      "variables": 14,
+      "clauses": 56,
+      "required": 14,
+      "maxStates": 8000,
+      "oracle": {
+        "cost": 32,
+        "count": "1",
+        "minimaSha256": "d30eadcbb9f20864522ad9f60f3f05c87a4099752f0d00f084a5771d1b15b19d"
+      },
+      "previous": {
+        "status": "optimal",
+        "states": 56,
+        "cacheHits": 7,
+        "components": 1,
+        "resultSha256": "ebe11c643e5396eecea29e4c6f3fcf2d9253d08145dfa52cbfe8559213d8bc8e",
+        "elapsedMs": 2.8983,
+        "samplesMs": [
+          5.8973,
+          2.8091,
+          3.1982,
+          3.6631,
+          3.4502,
+          2.8747,
+          2.66,
+          2.9219,
+          2.1722,
+          2.434,
+          2.3331,
+          3.5843
+        ]
+      },
+      "current": {
+        "status": "optimal",
+        "states": 56,
+        "cacheHits": 7,
+        "components": 1,
+        "resultSha256": "ebe11c643e5396eecea29e4c6f3fcf2d9253d08145dfa52cbfe8559213d8bc8e",
+        "elapsedMs": 1.06475,
+        "samplesMs": [
+          5.1347,
+          1.0965,
+          1.4694,
+          1.3631,
+          1.3543,
+          1.3465,
+          0.9133,
+          0.7845,
+          0.8798,
+          0.8347,
+          0.8949,
+          1.033
+        ]
+      }
+    },
+    {
+      "name": "dense-16",
+      "variables": 16,
+      "clauses": 64,
+      "required": 16,
+      "maxStates": 8000,
+      "oracle": {
+        "cost": 30,
+        "count": "1",
+        "minimaSha256": "6395428e2707d1c2f30cdcc07eee1efbf66c2b8c83ad4a9bdbb41d45ab661f90"
+      },
+      "previous": {
+        "status": "optimal",
+        "states": 29,
+        "cacheHits": 0,
+        "components": 1,
+        "resultSha256": "a8ab47d0ef72a222d2262b777f3b9dc2d08b7f045cbf8deb5312bfd4f8d4ed9b",
+        "elapsedMs": 2.00075,
+        "samplesMs": [
+          1.771,
+          2.3256,
+          1.8756,
+          1.594,
+          1.6253,
+          2.5494,
+          2.693,
+          3.2845,
+          2.1713,
+          1.4589,
+          1.7213,
+          2.1259
+        ]
+      },
+      "current": {
+        "status": "optimal",
+        "states": 29,
+        "cacheHits": 0,
+        "components": 1,
+        "resultSha256": "a8ab47d0ef72a222d2262b777f3b9dc2d08b7f045cbf8deb5312bfd4f8d4ed9b",
+        "elapsedMs": 0.80165,
+        "samplesMs": [
+          0.9311,
+          0.748,
+          0.7719,
+          0.5881,
+          0.6328,
+          0.8039,
+          1.0052,
+          1.1046,
+          0.7994,
+          0.6727,
+          1.01,
+          0.8979
+        ]
+      }
+    },
+    {
+      "name": "dense-18",
+      "variables": 18,
+      "clauses": 72,
+      "required": 18,
+      "maxStates": 8000,
+      "oracle": {
+        "cost": 42,
+        "count": "1",
+        "minimaSha256": "2a423f1f353abf87e2533546d3be534b754be679492080a1f4cb5bb06192cfd4"
+      },
+      "previous": {
+        "status": "optimal",
+        "states": 76,
+        "cacheHits": 4,
+        "components": 1,
+        "resultSha256": "3ceef1f25d41c6528c2874d175530933ff069837911551a4f5178a44b7c61f52",
+        "elapsedMs": 4.4767,
+        "samplesMs": [
+          4.4724,
+          4.481,
+          4.5114,
+          4.5173,
+          5.4882,
+          4.5113,
+          4.4917,
+          4.4362,
+          4.3676,
+          4.3985,
+          4.3855,
+          4.4235
+        ]
+      },
+      "current": {
+        "status": "optimal",
+        "states": 76,
+        "cacheHits": 4,
+        "components": 1,
+        "resultSha256": "3ceef1f25d41c6528c2874d175530933ff069837911551a4f5178a44b7c61f52",
+        "elapsedMs": 1.99085,
+        "samplesMs": [
+          2.0556,
+          1.9557,
+          2.0057,
+          1.9381,
+          1.9897,
+          1.9414,
+          2.0388,
+          1.992,
+          2.0647,
+          1.9073,
+          1.9737,
+          2.0512
+        ]
+      }
+    },
+    {
+      "name": "dense-20",
+      "variables": 20,
+      "clauses": 80,
+      "required": 20,
+      "maxStates": 8000,
+      "oracle": {
+        "cost": 45,
+        "count": "1",
+        "minimaSha256": "6f3e322b1c2246b10cb77cc1e93c484fa6eb06bb17c270c1fab71a45aa400fdc"
+      },
+      "previous": {
+        "status": "optimal",
+        "states": 122,
+        "cacheHits": 16,
+        "components": 1,
+        "resultSha256": "3658da4ea8354fe3e51ef15101e0239291b2abb6ecfd7386b6b9a951b7fb1d90",
+        "elapsedMs": 7.3654,
+        "samplesMs": [
+          7.3623,
+          7.1913,
+          7.3825,
+          6.1629,
+          7.316,
+          8.017,
+          7.5541,
+          7.5091,
+          8.1675,
+          6.8017,
+          7.1319,
+          7.3685
+        ]
+      },
+      "current": {
+        "status": "optimal",
+        "states": 122,
+        "cacheHits": 16,
+        "components": 1,
+        "resultSha256": "3658da4ea8354fe3e51ef15101e0239291b2abb6ecfd7386b6b9a951b7fb1d90",
+        "elapsedMs": 3.02775,
+        "samplesMs": [
+          3.5152,
+          3.1012,
+          3.7436,
+          3.3759,
+          3.2296,
+          2.4619,
+          3.893,
+          2.9543,
+          2.6858,
+          2.5934,
+          2.664,
+          2.5714
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="298" viewBox="0 0 760 298" role="img" aria-label="Coverage versus conditional accuracy for abstaining verifiers">
+<title>Coverage versus conditional accuracy for abstaining verifiers</title>
+<style>
+  .bg{fill:none} .t{font:600 15px system-ui,-apple-system,'Segoe UI',sans-serif;fill:#1f2328}
+  .s{font:12px system-ui,-apple-system,'Segoe UI',sans-serif;fill:#59636e} .l{font:12px system-ui,-apple-system,'Segoe UI',sans-serif;fill:#1f2328}
+  .lb{font:600 12px system-ui,-apple-system,'Segoe UI',sans-serif;fill:#0d9488} .ax{stroke:#d1d9e0;stroke-width:1} .g{stroke:#eaeef2;stroke-width:1}
+  .c{fill:#8c959f} .cs{stroke:#8c959f;stroke-width:2} .a{fill:#0d9488} .as{stroke:#0d9488;stroke-width:2.5} .band{fill:#0d9488;fill-opacity:.12}
+  .fp{fill:#cf222e;fill-opacity:.8} .fn{fill:#9a6700;fill-opacity:.8} .ok{fill:#0d9488} .ab{fill:#8c959f;fill-opacity:.45} .n{font:600 10px system-ui,sans-serif;fill:#1f2328}
+</style>
+<rect class="bg" width="760" height="298"/>
+<text class="t" x="20" y="28">Explicit uncertainty: coverage vs accuracy of decided cases</text>
+<text class="s" x="20" y="48"><tspan class="ab">■</tspan> abstained (UNVERIFIED / UNCERTAIN, never counted correct)  <tspan class="ok">■</tspan> decided. Label: accuracy of decided cases.</text><text class="l" x="318" y="91" text-anchor="end">Cyclonus NetworkPolicy (243 cells)</text><rect class="ok" x="330" y="79" width="241.5" height="18"/><rect class="ab" x="571.5" y="79" width="118.5" height="18"/><text class="s" x="330" y="114">coverage 67.1% · decided correct 100.0% · wrong decisions 0</text><text class="l" x="318" y="139" text-anchor="end">Cyclonus, policy-consistent evidence (diagnostic)</text><rect class="ok" x="330" y="127" width="325.9" height="18"/><rect class="ab" x="655.9" y="127" width="34.1" height="18"/><text class="s" x="330" y="162">coverage 90.5% · decided correct 100.0% · wrong decisions 0</text><text class="l" x="318" y="187" text-anchor="end">Call-graph reachability F6a (40)</text><rect class="ok" x="330" y="175" width="216.0" height="18"/><rect class="ab" x="546.0" y="175" width="144.0" height="18"/><text class="s" x="330" y="210">coverage 60.0% · decided correct 100.0% · wrong decisions 0</text><text class="l" x="318" y="235" text-anchor="end">F6a with inventory attestation (diagnostic)</text><rect class="ok" x="330" y="223" width="360.0" height="18"/><rect class="ab" x="690.0" y="223" width="0.0" height="18"/><text class="s" x="330" y="258">coverage 100.0% · decided correct 100.0% · wrong decisions 0</text>
+</svg>

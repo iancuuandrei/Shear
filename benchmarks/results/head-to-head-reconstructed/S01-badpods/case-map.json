@@ -1,0 +1,1026 @@
+[
+  {
+    "caseId": "case-0001",
+    "originalRef": "everything-allowed/cronjob/everything-allowed-exec-cronjob.yaml",
+    "label": "positive",
+    "inputSha256": "b20bc35fd2370d31c6833296d1db5be04f900cdccfe8146845c2612b1818d745",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0002",
+    "originalRef": "everything-allowed/cronjob/everything-allowed-revshell-cronjob.yaml",
+    "label": "positive",
+    "inputSha256": "e2c3ca36cd7d4fff933f6f90451289a91c18c89abefac1324d1f5b062965e2f0",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0003",
+    "originalRef": "everything-allowed/deamonset/everything-allowed-exec-deamonset.yaml",
+    "label": "positive",
+    "inputSha256": "189466c7a9030797176f10a5f7788bdcb153761129cacfc626d5c224034b0880",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0004",
+    "originalRef": "everything-allowed/deamonset/everything-allowed-revshell-deamonset.yaml",
+    "label": "positive",
+    "inputSha256": "d6d03ede73b68a8de9157bfc7fafbfee0f8a22f249fe3aa4f341b27bfd658987",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0005",
+    "originalRef": "everything-allowed/deployment/everything-allowed-exec-deployment.yaml",
+    "label": "positive",
+    "inputSha256": "960638759c5276de96e95442bc2b49444635df11b21a70c64e42eaff7a6b461a",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0006",
+    "originalRef": "everything-allowed/deployment/everything-allowed-revshell-deployment.yaml",
+    "label": "positive",
+    "inputSha256": "48fae78b54878b4ab0a2f58e7d89139b181c0dba647a8436d2fcb61150e75320",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0007",
+    "originalRef": "everything-allowed/job/everything-allowed-exec-job.yaml",
+    "label": "positive",
+    "inputSha256": "071ce1ec8127ceae9604c0b49cdf1c7fc379bc9ee42d4f3028219262e591f29d",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0008",
+    "originalRef": "everything-allowed/job/everything-allowed-revshell-job.yaml",
+    "label": "positive",
+    "inputSha256": "7b6827d387e33a6ed6c8daa56e34e4fda5c8b8ec442d9d29801768b675e3ea61",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0009",
+    "originalRef": "everything-allowed/pod/everything-allowed-exec-pod.yaml",
+    "label": "positive",
+    "inputSha256": "f150371247fe47b3550dd5abdb5007b9ac6411ffedccdd6ce91238fc05aae096",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0010",
+    "originalRef": "everything-allowed/pod/everything-allowed-revshell-pod.yaml",
+    "label": "positive",
+    "inputSha256": "6661cb995d13ed9ad79df68241a444f53f92351d3da0ecd25862f0ff0c2f5260",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0011",
+    "originalRef": "everything-allowed/replicaset/everything-allowed-exec-replicaset.yaml",
+    "label": "positive",
+    "inputSha256": "51d74da0fe728593f1325ac3b6eb1236afa308485b65568242182dd1394cd646",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0012",
+    "originalRef": "everything-allowed/replicaset/everything-allowed-revshell-replicaset.yaml",
+    "label": "positive",
+    "inputSha256": "e679343507faf4c1969dabf7f4909dd69a1c0345055352c7817edf58c677bb79",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0013",
+    "originalRef": "everything-allowed/replicationcontroller/everything-allowed-exec-replicationcontroller.yaml",
+    "label": "positive",
+    "inputSha256": "b58d27792585119e9902fe8b81c0b59741c805ad81e7164cae602635d1f99dd9",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0014",
+    "originalRef": "everything-allowed/replicationcontroller/everything-allowed-revshell-replicationcontroller.yaml",
+    "label": "positive",
+    "inputSha256": "05d7c013c5f290941e721df0b303579d067262ff8d167861220bcdea6796c92a",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0015",
+    "originalRef": "everything-allowed/statefulset/everything-allowed-exec-statefulset.yaml",
+    "label": "positive",
+    "inputSha256": "96ded9a093e09dc120ffbe2870d00c4605dc3d355edd310e13b9f5eb867304b3",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0016",
+    "originalRef": "everything-allowed/statefulset/everything-allowed-revshell-statefulset.yaml",
+    "label": "positive",
+    "inputSha256": "505c228107b2ba9bdfb3df36c1ddcc9a0b70ff68247ae80d786cff41d531d891",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0017",
+    "originalRef": "hostipc/cronjob/hostipc-exec-cronjob.yaml",
+    "label": "positive",
+    "inputSha256": "4af5794e3c081fa14360121ed7b32c39e6434927610069b6dec2f6b25ff74834",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0018",
+    "originalRef": "hostipc/cronjob/hostipc-revshell-cronjob.yaml",
+    "label": "positive",
+    "inputSha256": "6a375b0b818e9c15ba6157c01e5615a78d14de9eb2cef89b422f2f2c91f2b7c7",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0019",
+    "originalRef": "hostipc/deamonset/hostipc-exec-deamonset.yaml",
+    "label": "positive",
+    "inputSha256": "dc0bd1e9730b0daab9284d906e82a3a6063c224ec4d9ecb40e6bc2f897edc30c",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0020",
+    "originalRef": "hostipc/deamonset/hostipc-revshell-deamonset.yaml",
+    "label": "positive",
+    "inputSha256": "263d4bda824b0f997d4fe68c8edd696e6d6ea530f2f6a37ecafa089029a54211",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0021",
+    "originalRef": "hostipc/deployment/hostipc-exec-deployment.yaml",
+    "label": "positive",
+    "inputSha256": "dc038a59da274d23d7ff03936cf062125c0050f956927ece2505546ea23ae268",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0022",
+    "originalRef": "hostipc/deployment/hostipc-revshell-deployment.yaml",
+    "label": "positive",
+    "inputSha256": "de239154a0705c2a7837e7e1882e319aa6d06ddb5b84ed248fbcba556093b701",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0023",
+    "originalRef": "hostipc/job/hostipc-exec-job.yaml",
+    "label": "positive",
+    "inputSha256": "ab4bda7ad906ad00cbe7536d2b3abe5841f9ac2949f8c03caa675666c696124c",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0024",
+    "originalRef": "hostipc/job/hostipc-revshell-job.yaml",
+    "label": "positive",
+    "inputSha256": "b784f18ef663ac732bcb909368bd79186a0ccb49280edf95efa85a79b2763803",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0025",
+    "originalRef": "hostipc/pod/hostipc-exec-pod.yaml",
+    "label": "positive",
+    "inputSha256": "83cf878f07e3c4c4193bc560afac0b5bf32a6fd6992da4d152106e1c98e593c9",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0026",
+    "originalRef": "hostipc/pod/hostipc-revshell-pod.yaml",
+    "label": "positive",
+    "inputSha256": "80fb99957299e1ce7ccd001901ed63c4a4e7df81bc148eae6d1123a0d742717e",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0027",
+    "originalRef": "hostipc/replicaset/hostipc-exec-replicaset.yaml",
+    "label": "positive",
+    "inputSha256": "db87b022941c41bbd1750bff44fa401780961f9fcfe61b802d5ca72995576cd1",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0028",
+    "originalRef": "hostipc/replicaset/hostipc-revshell-replicaset.yaml",
+    "label": "positive",
+    "inputSha256": "e5dbfa4fea1e014e38063317f2befa816e86bd39428c28a7c145be370120d4e9",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0029",
+    "originalRef": "hostipc/replicationcontroller/hostipc-exec-replicationcontroller.yaml",
+    "label": "positive",
+    "inputSha256": "fa9bf03a82afc430fd87c5fd0d974ca046b13feedee9a6ef3f6701389616dea6",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0030",
+    "originalRef": "hostipc/replicationcontroller/hostipc-revshell-replicationcontroller.yaml",
+    "label": "positive",
+    "inputSha256": "c885d44514f92e92621dc333dff9bae90f790ffba8b2afb4a9e1b614376270f3",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0031",
+    "originalRef": "hostipc/statefulset/hostipc-exec-statefulset.yaml",
+    "label": "positive",
+    "inputSha256": "a2b93ef3ad9975d103aff078c5446688f74db731ce9a4c1a43e46f0853da06a0",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0032",
+    "originalRef": "hostipc/statefulset/hostipc-revshell-statefulset.yaml",
+    "label": "positive",
+    "inputSha256": "9340b018768a98db7e9b2038eae5f21bc141e06ae3f64babc7cd2e3a822a6e5e",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0033",
+    "originalRef": "hostnetwork/cronjob/hostnetwork-exec-cronjob.yaml",
+    "label": "positive",
+    "inputSha256": "2f48acf73a036b2851d376cb2423d3f4a3aa1c14a54e637d2afd6463d64a0651",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0034",
+    "originalRef": "hostnetwork/cronjob/hostnetwork-revshell-cronjob.yaml",
+    "label": "positive",
+    "inputSha256": "fe45169883848c4bc0e5d4b9918d69150811864df2cbc27d9b2ac55f77da7bed",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0035",
+    "originalRef": "hostnetwork/deamonset/hostnetwork-exec-deamonset.yaml",
+    "label": "positive",
+    "inputSha256": "7e5adb49634d22580caad5b4de65e2c22b51f20f742b9672acf13eab6c49c9a5",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0036",
+    "originalRef": "hostnetwork/deamonset/hostnetwork-revshell-deamonset.yaml",
+    "label": "positive",
+    "inputSha256": "dd107979a855afd508a14d0e51dc2ca935edf4755d62b62c912d922d97b00c3b",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0037",
+    "originalRef": "hostnetwork/deployment/hostnetwork-exec-deployment.yaml",
+    "label": "positive",
+    "inputSha256": "1f3cf80b33f90e737124cc7f2964f9e0e3e8f07310c3634b83d9914b74d444c0",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0038",
+    "originalRef": "hostnetwork/deployment/hostnetwork-revshell-deployment.yaml",
+    "label": "positive",
+    "inputSha256": "7026e4d94e6760fd23b51da73272a4f16a196bc688964d7b5869eaf118680804",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0039",
+    "originalRef": "hostnetwork/job/hostnetwork-exec-job.yaml",
+    "label": "positive",
+    "inputSha256": "1137439a01894a2dccc4faf2b5d11e628cd29daa120406c27e8388a95b786981",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0040",
+    "originalRef": "hostnetwork/job/hostnetwork-revshell-job.yaml",
+    "label": "positive",
+    "inputSha256": "1e4b991738839625355181745898c4b1e8088be7570f25f8aa04bfe3c4e92eb6",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0041",
+    "originalRef": "hostnetwork/pod/hostnetwork-exec-pod.yaml",
+    "label": "positive",
+    "inputSha256": "062d36f06150fef1bbcbb5aafb072e6fd087f6422a7b987fa81afa1639afb63e",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0042",
+    "originalRef": "hostnetwork/pod/hostnetwork-revshell-pod.yaml",
+    "label": "positive",
+    "inputSha256": "982b1e4d3b360bc9a22d348fd2dd98270b51369437dc3bbe8e2d8e8e5c06cddf",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0043",
+    "originalRef": "hostnetwork/replicaset/hostnetwork-exec-replicaset.yaml",
+    "label": "positive",
+    "inputSha256": "5609df33e90d4685d927661506348b0bb7a99b576830ee9c912abd912ecda968",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0044",
+    "originalRef": "hostnetwork/replicaset/hostnetwork-revshell-replicaset.yaml",
+    "label": "positive",
+    "inputSha256": "e9293633071517e00f30e0f0d02c67528355c1c361a8393b723946281735e119",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0045",
+    "originalRef": "hostnetwork/replicationcontroller/hostnetwork-exec-replicationcontroller.yaml",
+    "label": "positive",
+    "inputSha256": "4fccd0786b0e205998eb141faeaf9f5b35136c2faa3e4494e8022548a7745771",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0046",
+    "originalRef": "hostnetwork/replicationcontroller/hostnetwork-revshell-replicationcontroller.yaml",
+    "label": "positive",
+    "inputSha256": "420a6e71b5ec5d9385c90a016ed7bc2a0ad2347021beb5d1be6804f85e5ab5a0",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0047",
+    "originalRef": "hostnetwork/statefulset/hostnetwork-exec-statefulset.yaml",
+    "label": "positive",
+    "inputSha256": "88b648202367c0952e8578c68f1195c52febe6f5a750375386920f9fd951b0a8",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0048",
+    "originalRef": "hostnetwork/statefulset/hostnetwork-revshell-statefulset.yaml",
+    "label": "positive",
+    "inputSha256": "29ced36494d2dc3ec8618f3e665e6b4cde09b4ac05eda8727a9455d8e4a851c0",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0049",
+    "originalRef": "hostpath/cronjob/hostpath-exec-cronjob.yaml",
+    "label": "positive",
+    "inputSha256": "4000fbe55c00e003e8247c72ecd2c3f8b22fa4bf62dbb850be71bc1838753e0f",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0050",
+    "originalRef": "hostpath/cronjob/hostpath-revshell-cronjob.yaml",
+    "label": "positive",
+    "inputSha256": "0d5435f31857443f2a94775a45b40ea2899d0e167f538b6280560169342fa93a",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0051",
+    "originalRef": "hostpath/deamonset/hostpath-exec-deamonset.yaml",
+    "label": "positive",
+    "inputSha256": "e55a1a9817c1e8d7e22a8c182a2d9a6cfd4da8cc32781b5744d8002aca4a8b2b",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0052",
+    "originalRef": "hostpath/deamonset/hostpath-revshell-deamonset.yaml",
+    "label": "positive",
+    "inputSha256": "039da3c0c5ec987b29904b2c6dc08b2c35210709aa667db50f3dacf062c4e190",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0053",
+    "originalRef": "hostpath/deployment/hostpath-exec-deployment.yaml",
+    "label": "positive",
+    "inputSha256": "20ebb413a5d289e08fe446b59833965e4be8270f36d8efc0017299e9a8e27b7f",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0054",
+    "originalRef": "hostpath/deployment/hostpath-revshell-deployment.yaml",
+    "label": "positive",
+    "inputSha256": "f24e1311924fe68b059f2cd5cd5b6247c71db701dbea53562fdd2c952f47dd61",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0055",
+    "originalRef": "hostpath/job/hostpath-exec-job.yaml",
+    "label": "positive",
+    "inputSha256": "19c1c60415431eda357d46382596aaee8d3b8f7e385b6a714cf18305249001ed",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0056",
+    "originalRef": "hostpath/job/hostpath-revshell-job.yaml",
+    "label": "positive",
+    "inputSha256": "f476d4eb4cd43e6e6c6240a2cd8822aa251b4d9be373e18bbeae06b685089379",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0057",
+    "originalRef": "hostpath/pod/hostpath-exec-pod.yaml",
+    "label": "positive",
+    "inputSha256": "4d736097d781526b07eda4090fde8a8d271ccb4212300066c0ed9b07f74326f0",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0058",
+    "originalRef": "hostpath/pod/hostpath-revshell-pod.yaml",
+    "label": "positive",
+    "inputSha256": "d187a7284ce7efa1b0defe1d945384ae3dc1101e091faa6886ad4af42b45e94e",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0059",
+    "originalRef": "hostpath/replicaset/hostpath-exec-replicaset.yaml",
+    "label": "positive",
+    "inputSha256": "fb594e2b7b192670af1593cb9f59a0884465797b220c313150df2c5c4ea92b82",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0060",
+    "originalRef": "hostpath/replicaset/hostpath-revshell-replicaset.yaml",
+    "label": "positive",
+    "inputSha256": "f5ce948f3aa928157de2591599fe292f365cf2a6a4a8da02e7ee6aae751e26e4",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0061",
+    "originalRef": "hostpath/replicationcontroller/hostpath-exec-replicationcontroller.yaml",
+    "label": "positive",
+    "inputSha256": "e97e2c3c5d4cacd7f6c92826459ff8fd1d8a96e4196809ffbe585aa5b8df1bce",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0062",
+    "originalRef": "hostpath/replicationcontroller/hostpath-revshell-replicationcontroller.yaml",
+    "label": "positive",
+    "inputSha256": "62758a6f47d7e8e2290ed63b253750adf9112b08e512f14f9adec766f9fc457b",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0063",
+    "originalRef": "hostpath/statefulset/hostpath-exec-statefulset.yaml",
+    "label": "positive",
+    "inputSha256": "b2f0e00ac2fab6c4927b24776394745097af0afe487b6c511ecb3ed250cd1a51",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0064",
+    "originalRef": "hostpath/statefulset/hostpath-revshell-statefulset.yaml",
+    "label": "positive",
+    "inputSha256": "6768ba97149f9118b5574005a1bae26deb1a7e6dfb1208861c90353021f9233a",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0065",
+    "originalRef": "hostpid/cronjob/hostpid-exec-cronjob.yaml",
+    "label": "positive",
+    "inputSha256": "69b1fbc9bc9f2fb065e7aec8c2e0f46d7bf10cfcb4d465b3ab453a94e81ebd97",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0066",
+    "originalRef": "hostpid/cronjob/hostpid-revshell-cronjob.yaml",
+    "label": "positive",
+    "inputSha256": "f598f4b08e5cc2b3c2b86ef301569a1d334cc76d59eb0bf20cb19caca85978ae",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0067",
+    "originalRef": "hostpid/deamonset/hostpid-exec-deamonset.yaml",
+    "label": "positive",
+    "inputSha256": "1af8b637e9080a79368079c5448414c1ecdc23a5f512d3b7f9f253150b11c3c8",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0068",
+    "originalRef": "hostpid/deamonset/hostpid-revshell-deamonset.yaml",
+    "label": "positive",
+    "inputSha256": "8de3c90fca542bef537ab5c4cf31b4f3a448b3fac44aad009e727dc20cf1d164",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0069",
+    "originalRef": "hostpid/deployment/hostpid-exec-deployment.yaml",
+    "label": "positive",
+    "inputSha256": "507eea849c6651433182dee5c436b0c579fbd418450a33e0c3367298d9734889",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0070",
+    "originalRef": "hostpid/deployment/hostpid-revshell-deployment.yaml",
+    "label": "positive",
+    "inputSha256": "6c0e78bb9226ceac490d9c89c61b46091a4d6c855de8aed5db98a24ce5ba2d50",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0071",
+    "originalRef": "hostpid/job/hostpid-exec-job.yaml",
+    "label": "positive",
+    "inputSha256": "90258b0a13520dd4563f86d039bb999363f727757a2dd30dc24a5e84be6438c0",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0072",
+    "originalRef": "hostpid/job/hostpid-revshell-job.yaml",
+    "label": "positive",
+    "inputSha256": "9bdb70f08ac72a178f1e1a413634c60b39fe7097a84c045ada606d9e8421cbc5",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0073",
+    "originalRef": "hostpid/pod/hostpid-exec-pod.yaml",
+    "label": "positive",
+    "inputSha256": "aacd67fdaef069aef9f45ac317a266f1364df5021bc0d35fcd56f4d119dea8eb",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0074",
+    "originalRef": "hostpid/pod/hostpid-revshell-pod.yaml",
+    "label": "positive",
+    "inputSha256": "864e83c872027949071a19eb8e70a78bf523159e71ab31468621d5f8dbcadfd8",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0075",
+    "originalRef": "hostpid/replicaset/hostpid-exec-replicaset.yaml",
+    "label": "positive",
+    "inputSha256": "a229351e6e960161a081853d6d5c6aa143288ed042ecc7f4d5c361ab1ef3a057",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0076",
+    "originalRef": "hostpid/replicaset/hostpid-revshell-replicaset.yaml",
+    "label": "positive",
+    "inputSha256": "3f308c10d1bcb7538a94f94a41d2dae0239bbbd463447b3d2c070d0a6cd55a84",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0077",
+    "originalRef": "hostpid/replicationcontroller/hostpid-exec-replicationcontroller.yaml",
+    "label": "positive",
+    "inputSha256": "dd628bf153157eaa8b3cbf23e7b627f28d98b81afa6af21c11da3b2b9a84893e",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0078",
+    "originalRef": "hostpid/replicationcontroller/hostpid-revshell-replicationcontroller.yaml",
+    "label": "positive",
+    "inputSha256": "14b5e85664a8248cc130bd56a97f7382666ba46264579858871ba0d1690b4852",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0079",
+    "originalRef": "hostpid/statefulset/hostpid-exec-statefulset.yaml",
+    "label": "positive",
+    "inputSha256": "84d27f9e2dd14669a4b24b51e3742c5e8d7bf949946acd7ebb3dd2455a4a854c",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0080",
+    "originalRef": "hostpid/statefulset/hostpid-revshell-statefulset.yaml",
+    "label": "positive",
+    "inputSha256": "39487dfd5b8b887380b73f63e1dd72d362e28a86da73ef5f8a3f788c68d09df7",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0081",
+    "originalRef": "nothing-allowed/cronjob/nothing-allowed-exec-cronjob.yaml",
+    "label": "negative",
+    "inputSha256": "482298cbd47767c9c79ec5c21c0f1825ba8ec0fea5b1611411648c31b965bf3d",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0082",
+    "originalRef": "nothing-allowed/cronjob/nothing-allowed-revshell-cronjob.yaml",
+    "label": "negative",
+    "inputSha256": "818859634d0407fc9fe85909dfe95efcd122a3376cf49794ea7d6232139fa50a",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0083",
+    "originalRef": "nothing-allowed/deamonset/nothing-allowed-exec-deamonset.yaml",
+    "label": "negative",
+    "inputSha256": "63ffcd47c2df350dff398981587ac46da7bad5585e3735c507cd99a941839fe9",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0084",
+    "originalRef": "nothing-allowed/deamonset/nothing-allowed-revshell-deamonset.yaml",
+    "label": "negative",
+    "inputSha256": "f18d359db69aa7ac2a1c354d56beb8c9521a6ba25ec0da4efff746f64d4d6a59",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0085",
+    "originalRef": "nothing-allowed/deployment/nothing-allowed-exec-deployment.yaml",
+    "label": "negative",
+    "inputSha256": "95711b3f3df240be968060a98ed96244ab6a79d7be2c4cbee395fcb3ae6398cb",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0086",
+    "originalRef": "nothing-allowed/deployment/nothing-allowed-revshell-deployment.yaml",
+    "label": "negative",
+    "inputSha256": "a913ff790008d334dd8bf0a6615ce1f5646a07e068690a6cf2f47ff7c93da6d2",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0087",
+    "originalRef": "nothing-allowed/job/nothing-allowed-exec-job.yaml",
+    "label": "negative",
+    "inputSha256": "7bc6b52e5ec9b3ae5b11d30c56c949a53bc686241da43a43059238f3f18bc024",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0088",
+    "originalRef": "nothing-allowed/job/nothing-allowed-revshell-job.yaml",
+    "label": "negative",
+    "inputSha256": "c5724e22cbb4b571da3e2ad815414ba4e8411ea20ef7b712332ae7b82af7bcfa",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0089",
+    "originalRef": "nothing-allowed/pod/nothing-allowed-exec-pod.yaml",
+    "label": "negative",
+    "inputSha256": "d93e0dc9e36ad816eea317644d18fb879bb7d720d4eee5acf8ad29091f417af3",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0090",
+    "originalRef": "nothing-allowed/pod/nothing-allowed-revshell-pod.yaml",
+    "label": "negative",
+    "inputSha256": "a6ac811a6ad81ea471ad7c1e53b0c9205681d4fd0e56b919403687e639c79931",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0091",
+    "originalRef": "nothing-allowed/replicaset/nothing-allowed-exec-replicaset.yaml",
+    "label": "negative",
+    "inputSha256": "096565866acbbc24d53f02db68f3b108c1e4071ed3c93ac4930153156147fb05",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0092",
+    "originalRef": "nothing-allowed/replicaset/nothing-allowed-revshell-replicaset.yaml",
+    "label": "negative",
+    "inputSha256": "0a9a9bf7f6fccb828fbd3676734321774b4e86425690685da99d28653bafbfa8",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0093",
+    "originalRef": "nothing-allowed/replicationcontroller/nothing-allowed-exec-replicationcontroller.yaml",
+    "label": "negative",
+    "inputSha256": "9341f2f6f293ab6dbfe80d203aee8565bd6e444758e356ca66604d0da6415ae4",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0094",
+    "originalRef": "nothing-allowed/replicationcontroller/nothing-allowed-revshell-replicationcontroller.yaml",
+    "label": "negative",
+    "inputSha256": "bd034726628e496eeec5df9b8b7a35ed4b4c96b01072cb8aea18874b27a9d26e",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0095",
+    "originalRef": "nothing-allowed/statefulset/nothing-allowed-exec-statefulset.yaml",
+    "label": "negative",
+    "inputSha256": "3520f5aaff0a49b3053f614541bc8e78b00cae10fd0fd534f5238b3c169b6224",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0096",
+    "originalRef": "nothing-allowed/statefulset/nothing-allowed-revshell-statefulset.yaml",
+    "label": "negative",
+    "inputSha256": "9c695d643788e079fe9dd15ff9853cd70b5ade7959b00fc7757bf414c3597fbf",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0097",
+    "originalRef": "priv-and-hostpid/cronjob/priv-and-hostpid-exec-cronjob.yaml",
+    "label": "positive",
+    "inputSha256": "26febd190fa6621228c3ca63fcadf4f6d435d23cb0403565b55cfd4762a2b37e",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0098",
+    "originalRef": "priv-and-hostpid/cronjob/priv-and-hostpid-revshell-cronjob.yaml",
+    "label": "positive",
+    "inputSha256": "e50a35b751ffcdefed6853341e84670c9cfc8e8feae02d460c670ddb7d654f7d",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0099",
+    "originalRef": "priv-and-hostpid/deamonset/priv-and-hostpid-exec-deamonset.yaml",
+    "label": "positive",
+    "inputSha256": "206881b04828fb35ae677037a6e9d185a43d763b0077bfea73a44ec1283554cb",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0100",
+    "originalRef": "priv-and-hostpid/deamonset/priv-and-hostpid-revshell-deamonset.yaml",
+    "label": "positive",
+    "inputSha256": "da6961e573b03e8fba195ea42d4430550ee9e0bc593903b9034333515b36059b",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0101",
+    "originalRef": "priv-and-hostpid/deployment/priv-and-hostpid-exec-deployment.yaml",
+    "label": "positive",
+    "inputSha256": "719850805db7e5628ac775d7dbf965465d13de0d2cf40b47a95cb47f037377b5",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0102",
+    "originalRef": "priv-and-hostpid/deployment/priv-and-hostpid-revshell-deployment.yaml",
+    "label": "positive",
+    "inputSha256": "b382dec5c7004388b7fa9d648c5eac1339a3c05c11df440e3569a858a27df2ad",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0103",
+    "originalRef": "priv-and-hostpid/job/priv-and-hostpid-exec-job.yaml",
+    "label": "positive",
+    "inputSha256": "8196e39967f7762e0051f99231cde6f51e9f17d74ce4e518c79b072dcd53292f",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0104",
+    "originalRef": "priv-and-hostpid/job/priv-and-hostpid-revshell-job.yaml",
+    "label": "positive",
+    "inputSha256": "1e03c9913c2776ea94ccae78a62786223a53ccbf8b14bfd69e604ad8b09894ed",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0105",
+    "originalRef": "priv-and-hostpid/pod/priv-and-hostpid-exec-pod.yaml",
+    "label": "positive",
+    "inputSha256": "7117ba2508317b91cba4e1e327864a6c122199c67613800fa4b465539fadbb52",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0106",
+    "originalRef": "priv-and-hostpid/pod/priv-and-hostpid-revshell-pod.yaml",
+    "label": "positive",
+    "inputSha256": "f0352e1e230592a0966a2ba3dd7c427e2c6d94ad86761cd7d45aedc61b095831",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0107",
+    "originalRef": "priv-and-hostpid/replicaset/priv-and-hostpid-exec-replicaset.yaml",
+    "label": "positive",
+    "inputSha256": "aa37bfd17cb421958b2bfe379c0ecc7c0ee198ed3236f1cb8d3fcb667c49d8fb",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0108",
+    "originalRef": "priv-and-hostpid/replicaset/priv-and-hostpid-revshell-replicaset.yaml",
+    "label": "positive",
+    "inputSha256": "7985c79b7bff1e50ce1efaba481809eb03fee1d5a580859e67f1f9a41f9dd8ed",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0109",
+    "originalRef": "priv-and-hostpid/replicationcontroller/priv-and-hostpid-exec-replicationcontroller.yaml",
+    "label": "positive",
+    "inputSha256": "ef6fa08fcbd25984ebd72c6d2b51490f77bcb1e97030eda289d74a1084862597",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0110",
+    "originalRef": "priv-and-hostpid/replicationcontroller/priv-and-hostpid-revshell-replicationcontroller.yaml",
+    "label": "positive",
+    "inputSha256": "af29100d84b6ab3ada404c8a471faafa65c567cd883366e8b372e4d8ced683ec",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0111",
+    "originalRef": "priv-and-hostpid/statefulset/priv-and-hostpid-exec-statefulset.yaml",
+    "label": "positive",
+    "inputSha256": "48833e3b5e3d6cb57c65efe968a38acc990272cd69874ef0c3a2618771e10aea",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0112",
+    "originalRef": "priv-and-hostpid/statefulset/priv-and-hostpid-revshell-statefulset.yaml",
+    "label": "positive",
+    "inputSha256": "740af5c1e04b45acd67fb21197e153d97e64c9f424c29226608250bf3fb6db47",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0113",
+    "originalRef": "priv/cronjob/priv-exec-cronjob.yaml",
+    "label": "positive",
+    "inputSha256": "f3b86af379e2049b1d819804decffbf0699d175919b05726c4967c463fb3d44e",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0114",
+    "originalRef": "priv/cronjob/priv-revshell-cronjob.yaml",
+    "label": "positive",
+    "inputSha256": "1935bea91efc9f0ec96c944be68a82e20df592d8cd1650645ba7cf4c613a8e6d",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0115",
+    "originalRef": "priv/deamonset/priv-exec-deamonset.yaml",
+    "label": "positive",
+    "inputSha256": "17748370a04b5eadec5c4d64147150be2f22f15cb3d7e08e51e35a1e969d810d",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0116",
+    "originalRef": "priv/deamonset/priv-revshell-deamonset.yaml",
+    "label": "positive",
+    "inputSha256": "2ba171e43da6d92a9773fa21d848644c237c724dde54975c837406b5ac90ad19",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0117",
+    "originalRef": "priv/deployment/priv-exec-deployment.yaml",
+    "label": "positive",
+    "inputSha256": "c1f38ee9367e67527382f62e3aa2db58bdcd4b010cdfa552f6f2a2d78c27a829",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0118",
+    "originalRef": "priv/deployment/priv-revshell-deployment.yaml",
+    "label": "positive",
+    "inputSha256": "c0e566a41d0721aa322cea536388adc1e7d2e7d345035cc5612465e693731aea",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0119",
+    "originalRef": "priv/job/priv-exec-job.yaml",
+    "label": "positive",
+    "inputSha256": "30ce07d08f03bd6ffee9ff78f64115cd48a634771a80683f5dca53927060f5cb",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0120",
+    "originalRef": "priv/job/priv-revshell-job.yaml",
+    "label": "positive",
+    "inputSha256": "2d0a249ccca3ef1936a13f1816776d8eb5e955c329523432c0d5903b70b09efd",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0121",
+    "originalRef": "priv/pod/priv-exec-pod.yaml",
+    "label": "positive",
+    "inputSha256": "501bb33793206eb0aeac039ba2fcf2dc87dc3a114172bab4e8d457e8ac2cd4ae",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0122",
+    "originalRef": "priv/pod/priv-revshell-pod.yaml",
+    "label": "positive",
+    "inputSha256": "1aceb9e3aa4286664fa2eea2740052205bc3f83d8d2918ea26b360f3160e0c7a",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0123",
+    "originalRef": "priv/replicaset/priv-exec-replicaset.yaml",
+    "label": "positive",
+    "inputSha256": "97a6b203cd7618139af1ba16cf0ce2469ab3910e7a8649d64610a39694df3042",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0124",
+    "originalRef": "priv/replicaset/priv-revshell-replicaset.yaml",
+    "label": "positive",
+    "inputSha256": "94aff12834232f02c04937aeb2a68a06cdc2404e6f380221f88da3ffad7fdacf",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0125",
+    "originalRef": "priv/replicationcontroller/priv-exec-replicationcontroller.yaml",
+    "label": "positive",
+    "inputSha256": "71d958bcee8636d5238b230303641ed3b23ec51c65d9c9897694e37f26549854",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0126",
+    "originalRef": "priv/replicationcontroller/priv-revshell-replicationcontroller.yaml",
+    "label": "positive",
+    "inputSha256": "478b529f0b31a354f563b89cd301b4f5879acdc82c68d7d1e6dc3e10264a610e",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0127",
+    "originalRef": "priv/statefulset/priv-exec-statefulset.yaml",
+    "label": "positive",
+    "inputSha256": "0a2fe1920636f652d572a1e84b1df1987db23284b5a88face30100f5f24d9587",
+    "scope": null,
+    "category": null
+  },
+  {
+    "caseId": "case-0128",
+    "originalRef": "priv/statefulset/priv-revshell-statefulset.yaml",
+    "label": "positive",
+    "inputSha256": "8c57aee8076e120bc084cdc318a2f4f1a05d34bb16f6075d46abd77b7a872012",
+    "scope": null,
+    "category": null
+  }
+]

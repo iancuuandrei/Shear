@@ -6,17 +6,16 @@
 
 ```bash
 npm run build                   # Build @shear/core, @shear/cli, and @shear/web (Vite + WASM)
-npm test                        # Run all 28 Vitest suites (232 tests: core incl. protected-repair proofs & third-party conformance + CLI incl. RBAC & Kustomize source repair + 29-tool MCP)
+npm test                        # Run all core and CLI Vitest suites, including protected access, Kustomize and MCP checks
 npm run conformance:live        # Opt-in live-oracle differential check against local aws/kubectl/istioctl/cilium CLIs (see docs/conformance.md)
 npm run benchmark               # Fast 30-scenario accuracy + 587-node scale check
-npm run benchmark:full          # Wave 1 Suites 1-12 -> benchmarks/results/latest.json
-npm run benchmark:enterprise    # Wave 1 head-to-head vs Trivy, Kubescape, KubeLinter, Polaris
-npm run benchmark:v2            # Wave 2 Suites 13-17 -> benchmarks/results/v2-latest.json
-npm run benchmark:enterprise:v2 # Wave 2 Protocols F1-F3, F5 vs Trivy, Grype, Kubescape, zizmor, actionlint
-npm run benchmark:v3            # Full-Stack Suites 18-23 (Multi-Cloud, 7L CallGraph, Mesh/eBPF, Bisect, 250k, 1k-Fed, 9-tier WASM, IdP/SCP/Collectors)
-npm run benchmark:enterprise:v3 # Full-Stack Protocols F4, F6-F9 vs Trivy, Grype, OSV-Scanner, Kubescape & Flat IAM
+npm run benchmark:review        # Review historical evidence and fresh fixture receipts
+npm run test:benchmark          # Independent scoring and reporting tests
+npm run benchmark:full          # Wave 1 review, --measure --out DIR for synthetic scale
+npm run benchmark:v2            # Wave 2 review, --measure --out DIR for snapshot recount
+npm run benchmark:v3            # Wave 3 review, --measure --out DIR for graph mathematics
 npm run generate:stores         # Rebuild all showcase stores/*.rl and examples/
-npm run generate:visuals        # Rebuild all 26 dark/light 2x Retina PNG visuals in docs/assets/
+npm run generate:visuals        # Rebuild supported illustrations in docs/assets/
 ```
 
 ## Production CLI Patterns (Pipe-Friendly & CI-Safe)
@@ -53,7 +52,7 @@ npm run generate:visuals        # Rebuild all 26 dark/light 2x Retina PNG visual
   node packages/cli/dist/index.js zero-day stores/acme-prod-eks.rl --purl pkg:oci/ingress-nginx --cve CVE-2025-1974 --virtual-patch-only
   node packages/cli/dist/index.js fix stores/acme-prod-eks.rl --hubble ./hubble.ndjson --zero-downtime --anytime-sequence --out remediation.sh
   ```
-- **Sub-5 ms Speculative MVCC Admission Borrow-Checker & PR Diff Gate:**
+- **Speculative MVCC Admission Borrow-Checker (≈1–2 ms in-process check) & PR Diff Gate:**
   ```bash
   node packages/cli/dist/index.js admit-check stores/acme-prod-eks.rl examples/pr-diff/head-risky-pr.yaml
   node packages/cli/dist/index.js diff examples/pr-diff/base.yaml examples/pr-diff/head-risky-pr.yaml --fail-on-new
@@ -66,7 +65,7 @@ npm run generate:visuals        # Rebuild all 26 dark/light 2x Retina PNG visual
   ```
 - **Exit codes:** `0` = pass / `ALLOW`, `1` = runtime/usage error or `--fail-on-new` regression, `2` = policy gate breached (`--fail-on-toxic`, `--fail-on-critical`, `--fail-on-exposure <pct>`, `admit-check` `REJECT`, or `watch --fail-on-drift`).
 
-## MCP Server (`shear-relate v1.0.0` — 29 Structured Tools)
+## MCP Server (`shear-relate v1.0.0` — 32 Structured Tools)
 
 ```bash
 node packages/cli/dist/index.js init-mcp stores/acme-prod-eks.rl --client claude --write
@@ -80,7 +79,7 @@ node packages/cli/dist/index.js mcp
 | `collect_live_snapshot` | No | Run read-only 6-provider collectors (`k8s, aws, gcp, azure, github, okta`) live or via `replayFixturesDir` + LKG cache |
 | `audit_inline_yaml` | No | Audit raw K8s YAML/JSON, Terraform `.tf`, or multi-file K8s + Cloud IAM arrays directly before committing |
 | `check_manifest_diff` | No | Gate proposed PR manifest edits against baseline (`verdict: PASS \| FAIL`) |
-| `speculative_admit_check` | Optional | Sub-5 ms rollback-only MVCC Admission Borrow-Checker (`ALLOW \| REJECT`, zero disk writes) |
+| `speculative_admit_check` | Optional | Rollback-only MVCC Admission Borrow-Checker, ≈1–2 ms in-process (`ALLOW \| REJECT`, zero disk writes) |
 | `generate_remediation_plan` | Optional | Produce ordered minimal-cut patches, dry-run `.sh` / YAML plan, and verification commands |
 | `cost_aware_remediation_plan` | Optional | Solve `triage` (virtual patches first) or `min-cost` (Dinic) minimal-cut plans |
 | `zero_downtime_remediation_plan` | Optional | Fuse Hubble RPS, Tetragon syscalls & Falco alerts to solve `maxDisruptedRps`-safe zero-downtime + Anytime plans |
@@ -105,6 +104,9 @@ node packages/cli/dist/index.js mcp
 | `run_cypher` | Yes | Execute ad-hoc read-only Cypher 25 directly against the `.rl` store |
 | `rbac_repair` | No | Compute certified minimum-cost protected Kubernetes RBAC repair on inline YAML (`supplied-namespaced-rbac` & full mixed-manifest `supplied-kubernetes-rbac`) |
 | `verify_rbac_repair` | No | Independently replay `shear-rbac-repair-v1` proof receipts and verify candidate patched YAML bytes in memory |
+| `rbac_review` | No | Compare minimum-cost RBAC edit sets, alternatives and conflicts using exact YAML and contract strings |
+| `verify_rbac_review` | No | Replay an RBAC review and optionally compare candidate bytes |
+| `compare_rbac_change` | No | Evaluate independently proposed YAML against supplied access requirements |
 
 ## Relate Graph Schema & Key Cypher 25 Patterns
 

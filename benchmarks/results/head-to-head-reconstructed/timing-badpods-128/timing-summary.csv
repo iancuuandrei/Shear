@@ -1,0 +1,6 @@
+tool,workload,measuredRepeats,succeeded,medianMs,minMs,maxMs,manifestsPerSec
+"shear-cli","S01-badpods (128 YAML files)",3,3,930,928.5,940,137.6
+"trivy-config","S01-badpods (128 YAML files)",3,3,4636.6,4619.7,4644.3,27.6
+"kubescape-scan","S01-badpods (128 YAML files)",3,3,9318.2,9263.9,9460.7,13.7
+"kube-linter","S01-badpods (128 YAML files)",3,3,132.2,130.8,134.3,968.2
+"polaris-audit","S01-badpods (128 YAML files)",3,3,238.5,233.1,239.5,536.7

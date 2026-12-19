@@ -65,6 +65,30 @@ jobs:
       - name: Run full unit, Relate 1.5.0 PROFILE & Native-vs-WASM test suite (Vitest)
         run: npm test
 
+      - name: Check published benchmark evidence and run independent repair oracles
+        run: |
+          npm run test:benchmark
+          npm run test:evidence
+          npm run test:readiness
+          npm run release:readiness
+          npm run evidence:check
+          npm run benchmark:splits -- --check
+          npm run benchmark:repairs -- --check
+          npm run benchmark:proposals -- --check
+          npm run benchmark:coupled -- --check
+          npm run test:policy-parity -- --quick
+          npm run benchmark:endurance -- --quick
+          npm run benchmark:latency -- --quick
+          npm run benchmark:history -- --quick
+          npm run test:history-corpus
+          npm run test:performance
+          npm run performance:check
+          npm run test:packaging
+          npm run test:repair-browser
+          npm run offline --workspace=@shear/web
+          npm run test:repair-browser -- --offline
+          npm run test:review-history
+
       - name: Run 30-scenario Relate accuracy & 587-node scale check
         run: npm run benchmark
 
@@ -190,7 +214,7 @@ jobs:
             console.log(`Live collectors & watch verified: 6/6 providers (${col.collection.totalDocuments} docs), 3 watch epochs, bisect guilty=#${bis.guiltyCommit.seq}.`);
           '
 
-      - name: Verify live MCP stdio server (shear-relate v1.0.0 exposing 29 tools)
+      - name: Verify MCP stdio server (shear-relate v1.0.0 exposing 32 tools)
         run: |
           node -e '
             const { spawnSync } = require("child_process");
@@ -231,7 +255,10 @@ jobs:
             if (
               serverInfo?.name !== "shear-relate" ||
               serverInfo?.version !== "1.0.0" ||
-              tools.length !== 29 ||
+              tools.length !== 32 ||
+              !toolNames.has("compare_rbac_change") ||
+              !toolNames.has("rbac_review") ||
+              !toolNames.has("verify_rbac_review") ||
               !toolNames.has("rbac_repair") ||
               !toolNames.has("verify_rbac_repair")
             ) {
@@ -245,7 +272,7 @@ jobs:
         run: |
           rm -rf /tmp/ci-kustomize-receipt.json /tmp/ci-kustomize-patched
           node packages/cli/dist/index.js source-repair examples/kustomize-repair/overlays/prod examples/kustomize-repair/contract.json --out /tmp/ci-kustomize-receipt.json --patched-overlay-out /tmp/ci-kustomize-patched
-          node packages/cli/dist/index.js verify-source-repair examples/kustomize-repair/overlays/prod examples/kustomize-repair/contract.json /tmp/ci-kustomize-receipt.json /tmp/ci-kustomize-patched
+          node packages/cli/dist/index.js verify-source-repair examples/kustomize-repair/overlays/prod examples/kustomize-repair/contract.json /tmp/ci-kustomize-receipt.json /tmp/ci-kustomize-patched --require-optimal
           rm -rf /tmp/ci-kustomize-receipt.json /tmp/ci-kustomize-patched
 
       - name: Audit corpora license quarantine (SOURCES.json), secret hygiene & git hygiene
@@ -313,6 +340,10 @@ jobs:
               "README.md", "AGENTS.md", "CONTRIBUTING.md", "SECURITY.md", "TESTING.md",
               "docs/getting-started.md", "docs/conformance.md", "docs/architecture.md", "docs/benchmarks.md",
               "docs/mcp-and-agents.md", "docs/attack-primitives.md", "docs/demo-script.md",
+              "docs/benchmark-evidence.md", "docs/protected-repair.md", "docs/repair-review.md",
+              "docs/repair-choices-benchmark.md", "docs/rule-splitting-benchmark.md",
+              "docs/rbac-proposals-benchmark.md", "docs/rbac-kubernetes-oracle.md",
+              "docs/release-readiness.md", "docs/coupled-choices.md",
               "examples/readonly-collectors/README.md"
             ];
             let broken = 0;

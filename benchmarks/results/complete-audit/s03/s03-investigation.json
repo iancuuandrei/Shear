@@ -1,0 +1,89 @@
+{
+  "generatedAt": "2026-12-17T23:36:52.353Z",
+  "files": 16,
+  "nodes": 28,
+  "edges": 70,
+  "remediableEdges": 55,
+  "initialPairs": 6,
+  "shearPlanSteps": 20,
+  "remainingAfterShearPlan": 2,
+  "minimumAchievableResidual": 0,
+  "shearAchievesMinimumResidual": false,
+  "everyRemainingPairIsUnavoidable": false,
+  "allEnginePairsIndependentlyReachable": true,
+  "engineObjectives": {
+    "default": {
+      "planSteps": 20,
+      "planFeasibility": {
+        "feasible": false,
+        "zeroResidualAchieved": false,
+        "residualReachablePairs": 2,
+        "unremediablePairIds": [],
+        "stopReason": "budget-limited"
+      },
+      "lastStepExposurePct": 14.3,
+      "initialExposurePct": 42.9,
+      "exposureDenominator": "totalEntries=14"
+    },
+    "min-cost": {
+      "planSteps": 24,
+      "planFeasibility": {
+        "feasible": false,
+        "zeroResidualAchieved": false,
+        "residualReachablePairs": 1,
+        "unremediablePairIds": [],
+        "stopReason": "budget-limited"
+      }
+    },
+    "triage": {
+      "planSteps": 25,
+      "planFeasibility": {
+        "feasible": false,
+        "zeroResidualAchieved": false,
+        "residualReachablePairs": 1,
+        "unremediablePairIds": [],
+        "stopReason": "budget-limited"
+      }
+    }
+  },
+  "rootCause": "Fixed greedy step budget (cypher/engine.ts MAX_STEPS = 20 for the default Safe-CELF plan; parallelSafeCelf maxSteps default 25 for cost-aware objectives) with per-mount cut granularity. The engine itself reports stopReason=budget-limited and residualReachablePairs; zero residual is feasible by independent BFS. The archived 14.3% and the reconstructed 33.3% describe the same 2 residual pairs over different denominators (14 entries vs 6 initially exposed pairs).",
+  "cutCountOptimality": "not established (multicut with shared cutIds; exhaustive search infeasible at this size)",
+  "rows": [
+    {
+      "pair": "wl:default/daemonset/docker-bench-security=>tz:node-root",
+      "independentReachableBeforeCuts": true,
+      "unavoidableViaNonRemediableEdges": false,
+      "remainsAfterShearPlan": true
+    },
+    {
+      "pair": "wl:default/deployment/health-check-deployment-simple=>tz:node-root",
+      "independentReachableBeforeCuts": true,
+      "unavoidableViaNonRemediableEdges": false,
+      "remainsAfterShearPlan": false
+    },
+    {
+      "pair": "wl:default/deployment/health-check-deployment=>tz:node-root",
+      "independentReachableBeforeCuts": true,
+      "unavoidableViaNonRemediableEdges": false,
+      "remainsAfterShearPlan": false
+    },
+    {
+      "pair": "wl:default/deployment/system-monitor-deployment=>tz:node-root",
+      "independentReachableBeforeCuts": true,
+      "unavoidableViaNonRemediableEdges": false,
+      "remainsAfterShearPlan": false
+    },
+    {
+      "pair": "wl:default/job/kube-bench-master=>tz:node-root",
+      "independentReachableBeforeCuts": true,
+      "unavoidableViaNonRemediableEdges": false,
+      "remainsAfterShearPlan": true
+    },
+    {
+      "pair": "wl:default/job/kube-bench-node=>tz:node-root",
+      "independentReachableBeforeCuts": true,
+      "unavoidableViaNonRemediableEdges": false,
+      "remainsAfterShearPlan": false
+    }
+  ]
+}

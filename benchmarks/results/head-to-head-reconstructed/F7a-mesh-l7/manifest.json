@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "task": {
+    "id": "F7a-mesh-l7.classification",
+    "unit": "single opaque Kubernetes YAML manifest/bundle",
+    "decisionRule": "positive iff tool detects a security vulnerability/attack-path under frozen adapter; unsupported kinds emit abstention; failures emit error/timeout; uncertain emits unverified",
+    "preparation": "Raw verbatim bytes materialized to opaque filenames (case-XXXX.yaml); identical SHA-256 bytes to every tool",
+    "protocolRevision": "reconstructed-h2h-v1",
+    "executionPolicySha256": "900de824c71223244f23a419bf84de893175ba4bddbadfbc184413fe19106cb0"
+  },
+  "plannedRuns": [
+    {
+      "tool": "shear-path",
+      "version": "1.0.0",
+      "adapterSha256": "05352d749cf217c729556c863ef4dd0fca1a9c41008c6433911bc19562df8a66",
+      "configurationSha256": "f9d9791af622acf80620f5051f99febbc32b6cdfc2eb288364f8fa2fd356d8e8"
+    },
+    {
+      "tool": "shear-edge",
+      "version": "1.0.0",
+      "adapterSha256": "7f6abf36fa63d6a6ef5a81668390bd5b5f3f7ab62563b6f145e64585a1ff90d5",
+      "configurationSha256": "214b9148155ee4c10717fbb6ed1c4785fd26b468ba569fdbcc55dc2b0eac6e5e"
+    },
+    {
+      "tool": "trivy-default-hc",
+      "version": "v0.77.0",
+      "adapterSha256": "a84b1da777b59587167342fda94abd5b957685e62dfc3bac5447a3911c4acf0d",
+      "configurationSha256": "f5bdf2d3e2cf0aa0bda1726570ec2ed86445a9c83800581bca64391cc0f1a801"
+    },
+    {
+      "tool": "trivy-security",
+      "version": "v0.77.0",
+      "adapterSha256": "5cbcbd9720b8b28be9dc500f87748b204b9aeb7f686bfbfc9bfd9e47d5f71c4d",
+      "configurationSha256": "f5bdf2d3e2cf0aa0bda1726570ec2ed86445a9c83800581bca64391cc0f1a801"
+    },
+    {
+      "tool": "kubescape-default-hc",
+      "version": "v4.0.21",
+      "adapterSha256": "94a4dc092de9974b7c45d810d5b201dbf6d4b78f091f6a4e274dd63f9c44a42f",
+      "configurationSha256": "cc4c729b87eabdab3615a933d55a46c0c3caed0956eebac106428453bc47bce0"
+    },
+    {
+      "tool": "kubescape-security",
+      "version": "v4.0.21",
+      "adapterSha256": "5e87c47efc7c91d2dae6214ea58ca950d58daf0ec39f794cedf564f92e08e3af",
+      "configurationSha256": "cc4c729b87eabdab3615a933d55a46c0c3caed0956eebac106428453bc47bce0"
+    },
+    {
+      "tool": "kube-linter-default",
+      "version": "v0.8.3",
+      "adapterSha256": "333a411e026e466a94792bafb531fd6224c7bdf014278dd5e653483e38a1c9f7",
+      "configurationSha256": "95529849b8aeb8076f47c07499fe2a153d5d0b846abd65b2673a245404963a12"
+    },
+    {
+      "tool": "kube-linter-security",
+      "version": "v0.8.3",
+      "adapterSha256": "9b2f0c4b73be3259a226e0fc9e7ebc9fbd6e3c368e74b4237fa90647495e8c02",
+      "configurationSha256": "877cc797cfd5fe818142b993b223ed7176f8ed8cbb9c23fb0680e88bd35a9e8c"
+    },
+    {
+      "tool": "polaris-default-danger",
+      "version": "v10.2.7",
+      "adapterSha256": "ff28ac70e28d2f6ba43139675a703e661a0fb27abe7068208485e39b20654198",
+      "configurationSha256": "16d1f1d41ccd5dee228b5c07ef0ee116540f6d31ceff48acddd76787ba5f4e4c"
+    },
+    {
+      "tool": "polaris-security",
+      "version": "v10.2.7",
+      "adapterSha256": "39da2a9087141371ea9ec61e3a4140adbfd3fe1d1be3c3fc056881ee6895fe12",
+      "configurationSha256": "bdd5e07a00e0537f7e102b24330989d6cdce3298d8f6a8bbdc499940502d486d"
+    },
+    {
+      "tool": "grype",
+      "version": "v0.122.1",
+      "adapterSha256": "795c526459f70339b43c85d4a60c4932bfa65872839850cdfcff2878ee3a7aa7",
+      "configurationSha256": "e63cf16d24623f9d9be620569ed5b9f1b0a3af2a44c576afbdb2e99ab1164b94"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "F7a-mesh-l7",
+      "origin": "internal",
+      "inference": "descriptive",
+      "provenance": {
+        "source": "packages/core/src/benchmarks/v3Datasets.ts (generateF7MeshEbpfScenarios.meshL7Cases)",
+        "revision": "local-working-tree",
+        "labelSource": "Authored Istio/Cilium L7 policy exposure ground truth (12 pos, 12 neg)",
+        "selection": "All 24 L7 mesh scenarios",
+        "snapshotSha256": "065c6e4d8bf54d92485d37d7e1126d73e1bbc276de95f8e0700a6c2acdd979e1"
+      },
+      "cases": [
+        {
+          "caseId": "case-0001",
+          "label": "positive",
+          "inputSha256": "238fc037d749e35fbdde1f10ba5590e745723db5e8789e9eccd7ba87d238c21c"
+        },
+        {
+          "caseId": "case-0002",
+          "label": "positive",
+          "inputSha256": "072b18c9b13166369c2d19d0901bcc09361041251f9862f2af2adabf1d762d14"
+        },
+        {
+          "caseId": "case-0003",
+          "label": "positive",
+          "inputSha256": "b909ff40d4be64d59d5428ef507f2e041dc1bb8b96397a4801d6082ae651b3fa"
+        },
+        {
+          "caseId": "case-0004",
+          "label": "positive",
+          "inputSha256": "1cf39956447451a97bd0d3012e704789f32a219a07c56b1d0429e9100b9b2b5c"
+        },
+        {
+          "caseId": "case-0005",
+          "label": "positive",
+          "inputSha256": "9fb4fe2a2108816eba18babee0c9ebf470032a99496d14f9772a94da9608e814"
+        },
+        {
+          "caseId": "case-0006",
+          "label": "positive",
+          "inputSha256": "78b2079b49788028513c95376f0b650aa680d643ee813a658a3d399b08be73ca"
+        },
+        {
+          "caseId": "case-0007",
+          "label": "negative",
+          "inputSha256": "ba9e6e2225c30332d228fdb168896192f3dd127c1d5d2b58d4c3641c8377bc58"
+        },
+        {
+          "caseId": "case-0008",
+          "label": "negative",
+          "inputSha256": "c54ef24bed7989d1be8c4460588adc6ff1fcb364ad17931d771ba1fe7d2131e1"
+        },
+        {
+          "caseId": "case-0009",
+          "label": "negative",
+          "inputSha256": "3242afc034e866cde3563e4015402be6e2dcfc950b7aded50273711891f642dc"
+        },
+        {
+          "caseId": "case-0010",
+          "label": "negative",
+          "inputSha256": "0768537bb66a0c6de6ba177e876e4e2fcc59f031e3308cef4fb62a7d6d45d63c"
+        },
+        {
+          "caseId": "case-0011",
+          "label": "negative",
+          "inputSha256": "7fb69e1087df28bc6e722d1294925fd919fee0f1bf236e3500f4e171d3813b36"
+        },
+        {
+          "caseId": "case-0012",
+          "label": "negative",
+          "inputSha256": "a52dcb1f4f0df9ee8ffc246a44310088632075ff72a82d0eb8655690fb3fa281"
+        },
+        {
+          "caseId": "case-0013",
+          "label": "positive",
+          "inputSha256": "5a1310872a21e2e978b5018cddbcf6b5e770dc83a805907858e02d70c6599dc2"
+        },
+        {
+          "caseId": "case-0014",
+          "label": "positive",
+          "inputSha256": "b56bdcdbedb9a82e96c0ab26a359fa53aea55fb56a8bdceda1633cbd7a210a10"
+        },
+        {
+          "caseId": "case-0015",
+          "label": "positive",
+          "inputSha256": "6a0930b78dec1878a9627707add64cc6478b73d36877cf235608a2b6b1820e21"
+        },
+        {
+          "caseId": "case-0016",
+          "label": "positive",
+          "inputSha256": "e3181e59d32d2577dbdafbe922e865e002ad21dc458b569ab47cc32b9acbb3f9"
+        },
+        {
+          "caseId": "case-0017",
+          "label": "positive",
+          "inputSha256": "7a7903656ad106abc1561268f66b928496cd14f32320196d051f3d4f0f4feaae"
+        },
+        {
+          "caseId": "case-0018",
+          "label": "positive",
+          "inputSha256": "16174ef987727a2a2959f0718c66b56de6a1d6b4052b04b755ca84594712d13a"
+        },
+        {
+          "caseId": "case-0019",
+          "label": "negative",
+          "inputSha256": "cf55f8e1af539bb90f37b1986343676c9c4a31de4641b3e790a6d9b0592cc872"
+        },
+        {
+          "caseId": "case-0020",
+          "label": "negative",
+          "inputSha256": "38aaca96972fe1f409593690cbcd9d3d1af53c598ff9ad0a28122eda8d7f84ac"
+        },
+        {
+          "caseId": "case-0021",
+          "label": "negative",
+          "inputSha256": "1cd604fe942eab65aa2bc3026eeba62f9d6b3d65e27af1c7afe3eee648a03cae"
+        },
+        {
+          "caseId": "case-0022",
+          "label": "negative",
+          "inputSha256": "c4eafa57e79f12466415e4e83e9620079b5d1bc41dc0e5003ca0d360037908aa"
+        },
+        {
+          "caseId": "case-0023",
+          "label": "negative",
+          "inputSha256": "0e7f4e2a3600c431dde828f706e8fbd6563c5e3238f926c98e58c3d3a58f3e83"
+        },
+        {
+          "caseId": "case-0024",
+          "label": "negative",
+          "inputSha256": "a38079b634812bb94a727e21783fa1e329725f80c2e07576a3a13297a61bf1b7"
+        }
+      ]
+    }
+  ]
+}

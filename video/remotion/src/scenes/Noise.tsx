@@ -60,7 +60,7 @@ export const Noise: React.FC = () => {
           <Headline size={64}>Scanners bury you in warnings.</Headline>
         </In>
         <In at={T_KEEP}>
-          <Headline size={64}>Shear keeps the one an attacker can use.</Headline>
+          <Headline size={64}>Shear shows the one that is reachable.</Headline>
         </In>
       </Abs>
 
@@ -69,7 +69,7 @@ export const Noise: React.FC = () => {
         <div style={{ height: 1, background: C.hairline }} />
         {row('grype', 'Grype', grypeShown, 110, C.ink, 'warnings')}
         <div style={{ height: 1, background: C.hairline, opacity: p(f, T_KEEP, 20) }} />
-        {row('shear', 'Shear', callGraph, T_KEEP + 6, C.danger, 'can actually be reached by an attacker')}
+        {row('shear', 'Shear', callGraph, T_KEEP + 6, C.danger, 'reachable via called code (reference workload)')}
       </Abs>
 
       <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0 }}>
@@ -108,7 +108,7 @@ export const Noise: React.FC = () => {
             {'−'}
             {reductionVsTrivyPct}%
           </div>
-          <Label size={22}>fewer warnings than Trivy, every real case still caught</Label>
+          <Label size={22}>fewer warnings than Trivy (volume, not accuracy)</Label>
         </In>
       </Abs>
       <Source>benchmarks/results/v3-head-to-head.json · protocol F6b</Source>

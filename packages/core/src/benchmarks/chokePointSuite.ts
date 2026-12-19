@@ -386,7 +386,11 @@ export async function runChokePointBenchmark(
 
     const totalPaths = audit.summary.totalAttackPaths;
     const batchTelem = audit.telemetry.find((t) => t.name.includes('Counterfactual'));
-    const relateBatchMs = batchTelem?.elapsedMs ?? 0;
+    const relateBatchMs = batchTelem?.elapsedMs;
+    if (relateBatchMs === undefined || !Number.isFinite(relateBatchMs)) {
+      await driver.close();
+      throw new Error('Missing batch timing');
+    }
     batchTimes.push(relateBatchMs);
 
     // 1. Naive frequency ranker: count raw path appearances per remediable cutId
@@ -483,8 +487,10 @@ export async function runChokePointBenchmark(
     relateCounterfactual: {
       optimalCount: relateOptimalCount,
       optimalPct: Number(((relateOptimalCount / results.length) * 100).toFixed(1)),
-      meanOverestimationPp: 0,
-      falseSingleCutCount: 0,
+      meanOverestimationPp: results.reduce((sum, row) =>
+        sum + Math.abs(row.relatePredictedReductionPct - row.relateActualReductionPct), 0) / results.length,
+      falseSingleCutCount: results.filter(row =>
+        row.relatePredictedReductionPct === 100 && row.relateActualReductionPct < 100).length,
       medianBatchMs,
     },
     results,

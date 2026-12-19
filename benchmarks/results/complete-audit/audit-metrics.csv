@@ -1,0 +1,11 @@
+benchmark,variant,official,n,decided,tp,tn,fp,fn,nondecided,coverage,abstentionRate,allCaseAccuracy,conditionalAccuracy,precision,recall,recallAllCase,specificity,specificityAllCase,f1,balancedAccuracy,mcc,allCaseAccuracyWilson,conditionalAccuracyWilson
+C-Cyclonus,original contract,true,243,163,112,51,0,0,80,0.670782,0.329218,0.670782,1,1,1,0.583333,1,1,1,1,1,0.6094–0.7268,0.9770–1.0000
+C-Cyclonus,policy-consistent coverage (diagnostic),false,243,220,169,51,0,0,23,0.90535,0.09465,0.90535,1,1,1,0.880208,1,1,1,1,1,0.8620–0.9361,0.9828–1.0000
+S19/F6a,original contract,true,40,24,20,4,0,0,16,0.6,0.4,0.6,1,1,1,1,1,0.2,1,1,1,0.4460–0.7365,0.8620–1.0000
+S19/F6a,attested source inventory (diagnostic contract),false,40,40,20,20,0,0,0,1,0,1,1,1,1,1,1,1,1,1,1,0.9124–1.0000,0.9124–1.0000
+S20/F7a,"original (confounded) fixtures, shear-path",false,24,24,12,12,0,0,0,1,0,1,1,1,1,1,1,1,1,1,1,0.8620–1.0000,0.8620–1.0000
+S20/F7a,"deconfounded, any Tier-Zero path rule",true,24,24,12,0,12,0,0,1,0,0.5,0.5,0.5,1,1,0,0,0.666667,0.5,,0.3143–0.6857,0.3143–0.6857
+S20/F7a,"deconfounded, internet-entry rule",false,24,24,10,9,3,2,0,1,0,0.791667,0.791667,0.769231,0.833333,0.833333,0.75,0.75,0.8,0.791667,0.585369,0.5953–0.9076,0.5953–0.9076
+S20/F7a,"deconfounded, internet-entry rule, undisputed labels only",false,22,22,10,9,2,1,0,1,0,0.863636,0.863636,0.833333,0.909091,0.909091,0.818182,0.818182,0.869565,0.863636,0.730297,0.6667–0.9525,0.6667–0.9525
+S23/F9,authored labels,true,24,24,12,11,1,0,0,1,0,0.958333,0.958333,0.923077,1,1,0.916667,0.916667,0.96,0.958333,0.919866,0.7976–0.9926,0.7976–0.9926
+S23/F9,disputed GCP label re-read as positive (sensitivity bound),false,24,24,13,11,0,0,0,1,0,1,1,1,1,1,1,1,1,1,1,0.8620–1.0000,0.8620–1.0000

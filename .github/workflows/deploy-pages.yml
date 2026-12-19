@@ -10,6 +10,12 @@ on:
     paths:
       - 'packages/core/**'
       - 'packages/web/**'
+      - 'examples/rbac-split/**'
+      - 'examples/rbac-repair/**'
+      - 'docs/benchmark-evidence.md'
+      - 'scripts/check-benchmark-evidence.mjs'
+      - 'scripts/test-repair-browser.mjs'
+      - 'scripts/test-review-history-browser.mjs'
       - 'benchmarks/results/*.json'
       - 'benchmarks/corpora/SOURCES.json'
       - 'package-lock.json'
@@ -47,7 +53,13 @@ jobs:
         run: npm run build
 
       - name: Run verification tests before publishing
-        run: npm test
+        run: |
+          npm test
+          npm run evidence:check
+          npm run test:repair-browser
+          npm run offline --workspace=@shear/web
+          npm run test:repair-browser -- --offline
+          npm run test:review-history
 
       - name: Add Pages extras
         run: |

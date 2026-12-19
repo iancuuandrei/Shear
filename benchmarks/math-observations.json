@@ -1,0 +1,299 @@
+{
+  "scope": "Authored graph references",
+  "metrics": [
+    {
+      "name": "bridgeMatch",
+      "correct": 12,
+      "total": 16,
+      "value": 0.75,
+      "interval": [
+        0.5050169850705258,
+        0.8981792700546858
+      ]
+    },
+    {
+      "name": "marginMatch",
+      "correct": 16,
+      "total": 16,
+      "value": 1,
+      "interval": [
+        0.8063925102504231,
+        1
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "f7c-chain-1",
+      "inputSha256": "7c0b4a610c49cfd2487fb7182ac918a82c57123647cc694cd213fedbc14956c9",
+      "bridges": [
+        "cut:f7c-chain-1:bind",
+        "cut:f7c-chain-1:role",
+        "cut:f7c-chain-1:sa"
+      ],
+      "margin": 0,
+      "status": "completed",
+      "expectedBridges": [
+        "cut:f7c-chain-1:bind",
+        "cut:f7c-chain-1:role",
+        "cut:f7c-chain-1:sa"
+      ],
+      "expectedMargin": 0,
+      "bridgeMatch": true,
+      "marginMatch": true
+    },
+    {
+      "id": "f7c-chain-2",
+      "inputSha256": "7c24ae71efea90802ecc67dae624595e38e79ddeaf638595f734b74468828131",
+      "bridges": [
+        "cut:f7c-chain-2:bind",
+        "cut:f7c-chain-2:role",
+        "cut:f7c-chain-2:sa"
+      ],
+      "margin": 0,
+      "status": "completed",
+      "expectedBridges": [
+        "cut:f7c-chain-2:bind",
+        "cut:f7c-chain-2:role",
+        "cut:f7c-chain-2:sa"
+      ],
+      "expectedMargin": 0,
+      "bridgeMatch": true,
+      "marginMatch": true
+    },
+    {
+      "id": "f7c-chain-3",
+      "inputSha256": "d71485097c83c006145135aee716661f7e3350659a5731fb4a4b27f4dbe55267",
+      "bridges": [
+        "cut:f7c-chain-3:bind",
+        "cut:f7c-chain-3:role",
+        "cut:f7c-chain-3:sa"
+      ],
+      "margin": 0,
+      "status": "completed",
+      "expectedBridges": [
+        "cut:f7c-chain-3:bind",
+        "cut:f7c-chain-3:role",
+        "cut:f7c-chain-3:sa"
+      ],
+      "expectedMargin": 0,
+      "bridgeMatch": true,
+      "marginMatch": true
+    },
+    {
+      "id": "f7c-chain-4",
+      "inputSha256": "1f571e32f901e3b4937b8acbd7b95f7c3826c448656514f98d433e1f54f3ec9a",
+      "bridges": [
+        "cut:f7c-chain-4:bind",
+        "cut:f7c-chain-4:role",
+        "cut:f7c-chain-4:sa"
+      ],
+      "margin": 0,
+      "status": "completed",
+      "expectedBridges": [
+        "cut:f7c-chain-4:bind",
+        "cut:f7c-chain-4:role",
+        "cut:f7c-chain-4:sa"
+      ],
+      "expectedMargin": 0,
+      "bridgeMatch": true,
+      "marginMatch": true
+    },
+    {
+      "id": "f7c-diamond-1",
+      "inputSha256": "d74ede4de057ef6366b7ee66a88f620d2816deba7b0b459695c5460d35e6a529",
+      "bridges": [
+        "cut:f7c-diamond-1:stem"
+      ],
+      "margin": 0,
+      "status": "completed",
+      "expectedBridges": [
+        "cut:f7c-diamond-1:stem"
+      ],
+      "expectedMargin": 0,
+      "bridgeMatch": true,
+      "marginMatch": true
+    },
+    {
+      "id": "f7c-diamond-2",
+      "inputSha256": "6c6d75eade7bda71dfe5af395801ed2505c23bbf50132fc163b2fc32b2a7f292",
+      "bridges": [
+        "cut:f7c-diamond-2:stem"
+      ],
+      "margin": 0,
+      "status": "completed",
+      "expectedBridges": [
+        "cut:f7c-diamond-2:stem"
+      ],
+      "expectedMargin": 0,
+      "bridgeMatch": true,
+      "marginMatch": true
+    },
+    {
+      "id": "f7c-diamond-3",
+      "inputSha256": "587cc6d9915f49d04f6b42cec3c02c99aadec57f43ffc087be1e03df3e9742dc",
+      "bridges": [
+        "cut:f7c-diamond-3:stem"
+      ],
+      "margin": 0,
+      "status": "completed",
+      "expectedBridges": [
+        "cut:f7c-diamond-3:stem"
+      ],
+      "expectedMargin": 0,
+      "bridgeMatch": true,
+      "marginMatch": true
+    },
+    {
+      "id": "f7c-diamond-4",
+      "inputSha256": "ee0b9e4a293def5e7c89b8ea9fa801a4b2d7ba1a538465d26872005bacba7b48",
+      "bridges": [
+        "cut:f7c-diamond-4:stem"
+      ],
+      "margin": 0,
+      "status": "completed",
+      "expectedBridges": [
+        "cut:f7c-diamond-4:stem"
+      ],
+      "expectedMargin": 0,
+      "bridgeMatch": true,
+      "marginMatch": true
+    },
+    {
+      "id": "f7c-anytime-1",
+      "inputSha256": "f1a3a6fdfb023b1cfa8487674fdc6d1a06d0189c951fecebc62a4bf86ece6030",
+      "bridges": [
+        "cut:f7c-anytime-1:quick-hub",
+        "cut:f7c-anytime-1:slow-rewrite",
+        "cut:f7c-anytime-1:w0",
+        "cut:f7c-anytime-1:w1",
+        "cut:f7c-anytime-1:w2",
+        "cut:f7c-anytime-1:w3",
+        "cut:f7c-anytime-1:w4",
+        "cut:f7c-anytime-1:w5"
+      ],
+      "margin": 0,
+      "status": "completed",
+      "expectedBridges": [
+        "cut:f7c-anytime-1:quick-hub",
+        "cut:f7c-anytime-1:slow-rewrite"
+      ],
+      "expectedMargin": 0,
+      "bridgeMatch": false,
+      "marginMatch": true
+    },
+    {
+      "id": "f7c-anytime-2",
+      "inputSha256": "1e31d86c053b26ed7262275e8c1b4db57af90c641529d6b28132a0dab080b1d3",
+      "bridges": [
+        "cut:f7c-anytime-2:quick-hub",
+        "cut:f7c-anytime-2:slow-rewrite",
+        "cut:f7c-anytime-2:w0",
+        "cut:f7c-anytime-2:w1",
+        "cut:f7c-anytime-2:w2",
+        "cut:f7c-anytime-2:w3",
+        "cut:f7c-anytime-2:w4",
+        "cut:f7c-anytime-2:w5"
+      ],
+      "margin": 0,
+      "status": "completed",
+      "expectedBridges": [
+        "cut:f7c-anytime-2:quick-hub",
+        "cut:f7c-anytime-2:slow-rewrite"
+      ],
+      "expectedMargin": 0,
+      "bridgeMatch": false,
+      "marginMatch": true
+    },
+    {
+      "id": "f7c-anytime-3",
+      "inputSha256": "0bc6653e6d6086b7fe3a5cef87b08632aa302ef45a048997d09e665917026781",
+      "bridges": [
+        "cut:f7c-anytime-3:quick-hub",
+        "cut:f7c-anytime-3:slow-rewrite",
+        "cut:f7c-anytime-3:w0",
+        "cut:f7c-anytime-3:w1",
+        "cut:f7c-anytime-3:w2",
+        "cut:f7c-anytime-3:w3",
+        "cut:f7c-anytime-3:w4",
+        "cut:f7c-anytime-3:w5"
+      ],
+      "margin": 0,
+      "status": "completed",
+      "expectedBridges": [
+        "cut:f7c-anytime-3:quick-hub",
+        "cut:f7c-anytime-3:slow-rewrite"
+      ],
+      "expectedMargin": 0,
+      "bridgeMatch": false,
+      "marginMatch": true
+    },
+    {
+      "id": "f7c-anytime-4",
+      "inputSha256": "249ff3f747c03e06a301417c4635d2c5fbe80c0e0d7e5d84280cd7724eb13d84",
+      "bridges": [
+        "cut:f7c-anytime-4:quick-hub",
+        "cut:f7c-anytime-4:slow-rewrite",
+        "cut:f7c-anytime-4:w0",
+        "cut:f7c-anytime-4:w1",
+        "cut:f7c-anytime-4:w2",
+        "cut:f7c-anytime-4:w3",
+        "cut:f7c-anytime-4:w4",
+        "cut:f7c-anytime-4:w5"
+      ],
+      "margin": 0,
+      "status": "completed",
+      "expectedBridges": [
+        "cut:f7c-anytime-4:quick-hub",
+        "cut:f7c-anytime-4:slow-rewrite"
+      ],
+      "expectedMargin": 0,
+      "bridgeMatch": false,
+      "marginMatch": true
+    },
+    {
+      "id": "f7c-margin-m1-1",
+      "inputSha256": "aef735a0689479ec78e56a8f745dd497a544c5f3a0b4c68e0cdad874927815fe",
+      "bridges": [],
+      "margin": 1,
+      "status": "completed",
+      "expectedBridges": [],
+      "expectedMargin": 1,
+      "bridgeMatch": true,
+      "marginMatch": true
+    },
+    {
+      "id": "f7c-margin-m1-2",
+      "inputSha256": "a7aded48b711399d686b30b92a1a5b26d667d53ce8fbb67ce5d08e1bfd9ef875",
+      "bridges": [],
+      "margin": 1,
+      "status": "completed",
+      "expectedBridges": [],
+      "expectedMargin": 1,
+      "bridgeMatch": true,
+      "marginMatch": true
+    },
+    {
+      "id": "f7c-margin-m2-3",
+      "inputSha256": "b0709d98149a0dca59743c1534d1c1e395531a6e6d46431a076e2f764009b5bb",
+      "bridges": [],
+      "margin": 2,
+      "status": "completed",
+      "expectedBridges": [],
+      "expectedMargin": 2,
+      "bridgeMatch": true,
+      "marginMatch": true
+    },
+    {
+      "id": "f7c-margin-m2-4",
+      "inputSha256": "5f1385286f83a3477889550c3cd61bf3258fae631f5bd7cf4010e04fb66404ec",
+      "bridges": [],
+      "margin": 2,
+      "status": "completed",
+      "expectedBridges": [],
+      "expectedMargin": 2,
+      "bridgeMatch": true,
+      "marginMatch": true
+    }
+  ]
+}

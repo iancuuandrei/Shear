@@ -1,0 +1,140 @@
+{
+  "graph": {
+    "nodes": [
+      {
+        "id": "e",
+        "name": "e",
+        "kind": "Opaque",
+        "label": "Workload",
+        "namespace": "ns",
+        "tierZero": false,
+        "isEntryPoint": true,
+        "internetExposed": true,
+        "riskScore": 1,
+        "summary": "e",
+        "sourceFile": "synthetic",
+        "sourceLine": 1,
+        "metadata": {}
+      },
+      {
+        "id": "a",
+        "name": "a",
+        "kind": "Opaque",
+        "label": "Opaque",
+        "namespace": "ns",
+        "tierZero": false,
+        "isEntryPoint": false,
+        "internetExposed": false,
+        "riskScore": 1,
+        "summary": "a",
+        "sourceFile": "synthetic",
+        "sourceLine": 1,
+        "metadata": {}
+      },
+      {
+        "id": "t",
+        "name": "t",
+        "kind": "TierZero",
+        "label": "TierZero",
+        "namespace": "ns",
+        "tierZero": true,
+        "isEntryPoint": false,
+        "internetExposed": false,
+        "riskScore": 1,
+        "summary": "t",
+        "sourceFile": "synthetic",
+        "sourceLine": 1,
+        "metadata": {}
+      }
+    ],
+    "edges": [
+      {
+        "id": "p1",
+        "from": "e",
+        "to": "a",
+        "kind": "SYNTHETIC",
+        "layer": "synthetic",
+        "technique": "synthetic",
+        "mitreId": "T0000",
+        "severity": "HIGH",
+        "weight": 1,
+        "remediable": false,
+        "cutId": "X",
+        "remediationKind": "none",
+        "remediationTitle": "X",
+        "remediationSummary": "X",
+        "remediationPatch": "",
+        "reason": "synthetic",
+        "sourceFile": "synthetic",
+        "sourceLine": 1,
+        "resourceRef": "e",
+        "evidenceState": "PROVEN"
+      },
+      {
+        "id": "r1",
+        "from": "a",
+        "to": "t",
+        "kind": "SYNTHETIC",
+        "layer": "synthetic",
+        "technique": "synthetic",
+        "mitreId": "T0000",
+        "severity": "HIGH",
+        "weight": 1,
+        "remediable": true,
+        "cutId": "X",
+        "remediationKind": "none",
+        "remediationTitle": "X",
+        "remediationSummary": "X",
+        "remediationPatch": "",
+        "reason": "synthetic",
+        "sourceFile": "synthetic",
+        "sourceLine": 1,
+        "resourceRef": "a",
+        "evidenceState": "PROVEN"
+      },
+      {
+        "id": "p2",
+        "from": "a",
+        "to": "t",
+        "kind": "SYNTHETIC",
+        "layer": "synthetic",
+        "technique": "synthetic",
+        "mitreId": "T0000",
+        "severity": "HIGH",
+        "weight": 1,
+        "remediable": false,
+        "cutId": "Y",
+        "remediationKind": "none",
+        "remediationTitle": "Y",
+        "remediationSummary": "Y",
+        "remediationPatch": "",
+        "reason": "synthetic",
+        "sourceFile": "synthetic",
+        "sourceLine": 1,
+        "resourceRef": "a",
+        "evidenceState": "PROVEN"
+      }
+    ]
+  },
+  "certifiedBridges": [
+    {
+      "cutId": "X",
+      "edgeIds": [
+        "p1"
+      ],
+      "targetIds": [
+        "t"
+      ],
+      "dominatedEntryIds": [
+        "e"
+      ],
+      "dominatedPairCount": 1,
+      "guaranteedZeroDetour": true
+    }
+  ],
+  "exactSingleCutPairCounts": {
+    "X": 1
+  },
+  "engineOwnResidualAfterApplyingX": 1,
+  "defectReproduces": true
+}

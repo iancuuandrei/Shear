@@ -911,7 +911,7 @@ describe('Wave 3 Track 6 — 1,000-Cluster Hierarchical Federation, Global Minim
     await hierDrv.close();
   });
 
-  it('compresses 1,000 clusters (10M assets) >50,000x and solves global minimal cut (628 -> 0 clusters in 3 cuts, <5 ms)', async () => {
+  it('compresses 1,000 modelled clusters (10M modelled assets) >50,000x and solves global minimal cut (628 -> 0 clusters in 3 cuts, <5 ms)', async () => {
     const { superGraph, clusterRegistry, expectedCompromisedClusters } =
       buildThousandClusterTenMillionAssetEstate();
     expect(expectedCompromisedClusters).toBe(628);

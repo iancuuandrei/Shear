@@ -1,0 +1,24 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: release-editor
+  namespace: payments
+rules:
+  - apiGroups: [""]
+    resources: [configmaps, services]
+    resourceNames: [release-info]
+    verbs: [get, update]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: release-operators
+  namespace: payments
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: release-editor
+subjects:
+  - kind: ServiceAccount
+    name: release-bot
+    namespace: operations

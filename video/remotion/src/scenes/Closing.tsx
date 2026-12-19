@@ -187,7 +187,7 @@ export const Scale: React.FC = () => {
       <Corner />
       <Title
         title={`${fmt(s.clusters)} clusters fit in one ${fmt(s.fedKb)} KB file.`}
-        note={`${fmt(s.assets / 1e6)} million cloud assets in a file you can keep in git. Each square below is one cluster.`}
+        note={`A modelled federation of ${fmt(s.assets / 1e6)} million assets, folded into a file you can keep in git. Each square below is one cluster.`}
       />
       <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0 }}>
         {Array.from({ length: s.clusters }).map((_, i) => {

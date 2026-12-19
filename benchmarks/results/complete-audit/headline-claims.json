@@ -1,0 +1,434 @@
+{
+  "generatedAt": "2026-12-17T23:37:55.488Z",
+  "primaryPopulation": "external-k8s-pool / canonicalDedup",
+  "claims": [
+    {
+      "id": "pool-n",
+      "statement": "Distinct external Kubernetes inputs in the primary comparison",
+      "value": 253,
+      "display": "253 distinct",
+      "usedIn": [
+        "README.md",
+        "docs/benchmarks.md"
+      ],
+      "source": {
+        "file": "benchmarks/results/complete-audit/comparative/comparative.json",
+        "select": {
+          "array": "/metrics",
+          "where": {
+            "scopeId": "external-k8s-pool",
+            "variant": "canonicalDedup",
+            "tool": "shear-path"
+          }
+        },
+        "field": "n"
+      },
+      "verified": true
+    },
+    {
+      "id": "pool-precision",
+      "statement": "Shear precision on the primary external corpus (highest of all configurations)",
+      "value": 0.9828571428571429,
+      "display": "98.3%",
+      "usedIn": [
+        "README.md",
+        "docs/benchmarks.md"
+      ],
+      "source": {
+        "file": "benchmarks/results/complete-audit/comparative/comparative.json",
+        "select": {
+          "array": "/metrics",
+          "where": {
+            "scopeId": "external-k8s-pool",
+            "variant": "canonicalDedup",
+            "tool": "shear-path"
+          }
+        },
+        "field": "precision"
+      },
+      "verified": true
+    },
+    {
+      "id": "pool-fp",
+      "statement": "Shear false positives on the primary external corpus",
+      "value": 3,
+      "display": "3 false positives",
+      "usedIn": [
+        "README.md",
+        "docs/benchmarks.md"
+      ],
+      "source": {
+        "file": "benchmarks/results/complete-audit/comparative/comparative.json",
+        "select": {
+          "array": "/metrics",
+          "where": {
+            "scopeId": "external-k8s-pool",
+            "variant": "canonicalDedup",
+            "tool": "shear-path"
+          }
+        },
+        "field": "fp"
+      },
+      "verified": true
+    },
+    {
+      "id": "pool-accuracy",
+      "statement": "Shear accuracy on the primary external corpus",
+      "value": 0.8814229249011858,
+      "display": "88.1%",
+      "usedIn": [
+        "README.md",
+        "docs/benchmarks.md"
+      ],
+      "source": {
+        "file": "benchmarks/results/complete-audit/comparative/comparative.json",
+        "select": {
+          "array": "/metrics",
+          "where": {
+            "scopeId": "external-k8s-pool",
+            "variant": "canonicalDedup",
+            "tool": "shear-path"
+          }
+        },
+        "field": "allCaseAccuracy"
+      },
+      "verified": true
+    },
+    {
+      "id": "pool-mcc",
+      "statement": "Shear MCC on the primary external corpus (highest of all configurations)",
+      "value": 0.7175959948875728,
+      "display": "0.718",
+      "usedIn": [
+        "docs/benchmarks.md"
+      ],
+      "source": {
+        "file": "benchmarks/results/complete-audit/comparative/comparative.json",
+        "select": {
+          "array": "/metrics",
+          "where": {
+            "scopeId": "external-k8s-pool",
+            "variant": "canonicalDedup",
+            "tool": "shear-path"
+          }
+        },
+        "field": "mcc"
+      },
+      "verified": true
+    },
+    {
+      "id": "pool-specificity",
+      "statement": "Shear specificity on the primary external corpus (highest of all configurations)",
+      "value": 0.9444444444444444,
+      "display": "94.4%",
+      "usedIn": [
+        "docs/benchmarks.md"
+      ],
+      "source": {
+        "file": "benchmarks/results/complete-audit/comparative/comparative.json",
+        "select": {
+          "array": "/metrics",
+          "where": {
+            "scopeId": "external-k8s-pool",
+            "variant": "canonicalDedup",
+            "tool": "shear-path"
+          }
+        },
+        "field": "specificity"
+      },
+      "verified": true
+    },
+    {
+      "id": "trivy-accuracy",
+      "statement": "Trivy (security configuration) accuracy on the same corpus",
+      "value": 0.8814229249011858,
+      "display": "88.1%",
+      "usedIn": [
+        "docs/benchmarks.md"
+      ],
+      "source": {
+        "file": "benchmarks/results/complete-audit/comparative/comparative.json",
+        "select": {
+          "array": "/metrics",
+          "where": {
+            "scopeId": "external-k8s-pool",
+            "variant": "canonicalDedup",
+            "tool": "trivy-security"
+          }
+        },
+        "field": "allCaseAccuracy"
+      },
+      "verified": true
+    },
+    {
+      "id": "trivy-precision",
+      "statement": "Trivy (security configuration) precision",
+      "value": 0.916256157635468,
+      "display": "91.6%",
+      "usedIn": [
+        "README.md",
+        "docs/benchmarks.md"
+      ],
+      "source": {
+        "file": "benchmarks/results/complete-audit/comparative/comparative.json",
+        "select": {
+          "array": "/metrics",
+          "where": {
+            "scopeId": "external-k8s-pool",
+            "variant": "canonicalDedup",
+            "tool": "trivy-security"
+          }
+        },
+        "field": "precision"
+      },
+      "verified": true
+    },
+    {
+      "id": "trivy-equivalence",
+      "statement": "Shear vs Trivy-security accuracy is practically equivalent (TOST, ±5 pp); 90% CI of the difference",
+      "value": [
+        -0.03801630424805872,
+        0.03801630424805872
+      ],
+      "display": "−3.8 pp to +3.8 pp",
+      "usedIn": [
+        "docs/benchmarks.md"
+      ],
+      "source": {
+        "file": "benchmarks/results/complete-audit/comparative/comparative.json",
+        "select": {
+          "array": "/pairwise",
+          "where": {
+            "scopeId": "external-k8s-pool",
+            "variant": "canonicalDedup",
+            "left": "shear-path",
+            "right": "trivy-security"
+          }
+        },
+        "field": "tostEquivalent5pp"
+      },
+      "verified": true
+    },
+    {
+      "id": "kubescape-advantage",
+      "statement": "Shear accuracy advantage over Kubescape (security configuration), Holm-adjusted significant",
+      "value": 0.15019762845849804,
+      "display": "+15.0 pp",
+      "usedIn": [
+        "README.md",
+        "docs/benchmarks.md"
+      ],
+      "source": {
+        "file": "benchmarks/results/complete-audit/comparative/comparative.json",
+        "select": {
+          "array": "/pairwise",
+          "where": {
+            "scopeId": "external-k8s-pool",
+            "variant": "canonicalDedup",
+            "left": "shear-path",
+            "right": "kubescape-security"
+          }
+        },
+        "field": "accDiff"
+      },
+      "verified": true
+    },
+    {
+      "id": "math-instances",
+      "statement": "Instances on which engine graph algorithms agree with independent oracles (after the DEF-DOM-01 fix)",
+      "value": 11471,
+      "display": "11,471",
+      "usedIn": [
+        "README.md",
+        "docs/benchmarks.md"
+      ],
+      "source": {
+        "file": "benchmarks/results/complete-audit/math-post-fix/math-verification.json",
+        "pointer": "/properties"
+      },
+      "verified": true
+    },
+    {
+      "id": "dominator-exhaustive",
+      "statement": "Dominator trees validated on every labelled 4-vertex digraph",
+      "value": 4096,
+      "display": "4,096",
+      "usedIn": [
+        "README.md",
+        "docs/benchmarks.md"
+      ],
+      "source": {
+        "file": "benchmarks/results/complete-audit/math-post-fix/math-verification.json",
+        "pointer": "/properties"
+      },
+      "verified": true
+    },
+    {
+      "id": "defdom-exhaustive",
+      "statement": "Mixed-remediability multigraphs enumerated exhaustively for bridge certification",
+      "value": 6250,
+      "display": "6,250",
+      "usedIn": [
+        "docs/benchmarks.md"
+      ],
+      "source": {
+        "file": "benchmarks/results/complete-audit/def-dom-01/def-dom-01-validation.json",
+        "pointer": "/exhaustiveGraphs"
+      },
+      "verified": true
+    },
+    {
+      "id": "repair-contracts",
+      "statement": "Protected-repair contracts matched against exhaustive enumeration",
+      "value": 264,
+      "display": "264",
+      "usedIn": [
+        "README.md",
+        "docs/benchmarks.md"
+      ],
+      "source": {
+        "file": "benchmarks/results/repair-choices.json",
+        "pointer": "/syntheticAndExample/cases"
+      },
+      "verified": true
+    },
+    {
+      "id": "repair-subsets",
+      "statement": "Edit subsets enumerated by the repair oracle",
+      "value": 228220,
+      "display": "228,220",
+      "usedIn": [
+        "README.md",
+        "docs/benchmarks.md"
+      ],
+      "source": {
+        "file": "benchmarks/results/repair-choices.json",
+        "pointer": "/syntheticAndExample/enumeratedSubsets"
+      },
+      "verified": true
+    },
+    {
+      "id": "repair-infeasible",
+      "statement": "Infeasible repair contracts correctly reported infeasible",
+      "value": 101,
+      "display": "101",
+      "usedIn": [
+        "docs/benchmarks.md"
+      ],
+      "source": {
+        "file": "benchmarks/results/repair-choices.json",
+        "pointer": "/syntheticAndExample/infeasible"
+      },
+      "verified": true
+    },
+    {
+      "id": "k8s-apiserver",
+      "statement": "RBAC authorization decisions matched against a real Kubernetes v1.32.0 API server (original stage)",
+      "value": 1608,
+      "display": "1,608",
+      "usedIn": [
+        "README.md",
+        "docs/benchmarks.md"
+      ],
+      "source": {
+        "file": "benchmarks/results/rbac-kubernetes-oracle.json",
+        "pointer": "/result"
+      },
+      "verified": true
+    },
+    {
+      "id": "cyclonus-decided",
+      "statement": "Cyclonus cells decided, all correct",
+      "value": 163,
+      "display": "163/243",
+      "usedIn": [
+        "README.md",
+        "docs/benchmarks.md"
+      ],
+      "source": {
+        "file": "benchmarks/results/complete-audit/cyclonus/cyclonus-investigation.json",
+        "pointer": "/contracts/original/decided"
+      },
+      "verified": true
+    },
+    {
+      "id": "cyclonus-coverage",
+      "statement": "Cyclonus coverage (abstentions are not counted as correct)",
+      "value": 0.6707818930041153,
+      "display": "67.1%",
+      "usedIn": [
+        "README.md",
+        "docs/benchmarks.md"
+      ],
+      "source": {
+        "file": "benchmarks/results/complete-audit/cyclonus/cyclonus-investigation.json",
+        "pointer": "/contracts/original/coverage"
+      },
+      "verified": true
+    },
+    {
+      "id": "native-wasm-random",
+      "statement": "Native vs WASM Cypher result sets identical on random graphs",
+      "value": [
+        160,
+        160
+      ],
+      "display": "160/160",
+      "usedIn": [
+        "README.md",
+        "docs/benchmarks.md"
+      ],
+      "source": {
+        "file": "benchmarks/results/complete-audit/math-post-fix/math-verification.json",
+        "pointer": "/nativeWasm/dimensions"
+      },
+      "verified": true
+    },
+    {
+      "id": "native-wasm-tiers",
+      "statement": "Applicable native vs WASM parity checks across 9 product-sized tiers",
+      "value": [
+        22,
+        22
+      ],
+      "display": "22/22",
+      "usedIn": [
+        "README.md",
+        "docs/benchmarks.md"
+      ],
+      "source": {
+        "file": "benchmarks/results/math-and-protocols-reconstructed/s22d-parity-fresh.json",
+        "pointer": ""
+      },
+      "verified": true
+    },
+    {
+      "id": "f7b-optimal",
+      "statement": "F7b: plans reach the best achievable residual with minimum cuts under strict zero disruption",
+      "value": 12,
+      "display": "12/12",
+      "usedIn": [
+        "docs/benchmarks.md"
+      ],
+      "source": {
+        "file": "benchmarks/results/complete-audit/math/f7-f9-independent.json",
+        "pointer": "/f7b/summary/shearMatchesStrictOptimumResidual"
+      },
+      "verified": true
+    },
+    {
+      "id": "admission-ms",
+      "statement": "In-process speculative admission check, median latency (fresh)",
+      "value": 1.1745,
+      "display": "1.17 ms",
+      "usedIn": [
+        "docs/benchmarks.md"
+      ],
+      "source": {
+        "file": "benchmarks/results/complete-audit/performance/performance-audit.json",
+        "pointer": "/fresh/admission/selfReportedInProcessMs/median"
+      },
+      "verified": true
+    }
+  ]
+}

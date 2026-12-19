@@ -1,0 +1,1235 @@
+{
+  "node": "v25.9.0",
+  "platform": "win32",
+  "arch": "x64",
+  "samples": 5,
+  "summary": {
+    "pairs": 18,
+    "baselineOptimal": 6,
+    "expandedOptimal": 12,
+    "percentagePointGain": 33.33,
+    "candidateCellsCheckedPerPass": 504
+  },
+  "cases": [
+    {
+      "n": 2,
+      "scenario": "single",
+      "sourceBytes": 526,
+      "forbidden": [
+        "get:configmaps"
+      ],
+      "requiredCount": 3,
+      "baseline": {
+        "result": {
+          "status": "infeasible",
+          "cost": null,
+          "rules": null,
+          "candidateBytes": null
+        },
+        "receiptBytes": [
+          1895,
+          1895,
+          1895,
+          1895,
+          1895
+        ],
+        "solveMs": [
+          10.248,
+          8.253,
+          4.234,
+          6.509,
+          6.991
+        ],
+        "replayMs": [
+          4.039,
+          3.58,
+          2.703,
+          3.395,
+          3.882
+        ]
+      },
+      "expanded": {
+        "result": {
+          "status": "optimal",
+          "cost": 1,
+          "rules": 2,
+          "candidateBytes": 628
+        },
+        "receiptBytes": [
+          4132,
+          4133,
+          4133,
+          4133,
+          4133
+        ],
+        "solveMs": [
+          12.296,
+          10.599,
+          12.516,
+          7.285,
+          9.808
+        ],
+        "replayMs": [
+          11.116,
+          6.243,
+          7.65,
+          10.568,
+          7.692
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "scenario": "diagonal",
+      "sourceBytes": 526,
+      "forbidden": [
+        "get:configmaps",
+        "update:services"
+      ],
+      "requiredCount": 2,
+      "expanded": {
+        "result": {
+          "status": "optimal",
+          "cost": 2,
+          "rules": 2,
+          "candidateBytes": 613
+        },
+        "receiptBytes": [
+          5682,
+          5682,
+          5681,
+          5682,
+          5682
+        ],
+        "solveMs": [
+          15.224,
+          10.792,
+          11.569,
+          11.359,
+          11.433
+        ],
+        "replayMs": [
+          9.834,
+          8.144,
+          6.299,
+          6.455,
+          6.986
+        ]
+      },
+      "baseline": {
+        "result": {
+          "status": "infeasible",
+          "cost": null,
+          "rules": null,
+          "candidateBytes": null
+        },
+        "receiptBytes": [
+          1897,
+          1897,
+          1897,
+          1897,
+          1897
+        ],
+        "solveMs": [
+          7.752,
+          8.003,
+          8.924,
+          9.693,
+          8.06
+        ],
+        "replayMs": [
+          3.457,
+          4.561,
+          4.255,
+          5.424,
+          3.783
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "scenario": "row",
+      "sourceBytes": 526,
+      "forbidden": [
+        "get:configmaps",
+        "get:services"
+      ],
+      "requiredCount": 2,
+      "baseline": {
+        "result": {
+          "status": "optimal",
+          "cost": 1,
+          "rules": 1,
+          "candidateBytes": 514
+        },
+        "receiptBytes": [
+          3845,
+          3845,
+          3845,
+          3845,
+          3845
+        ],
+        "solveMs": [
+          9.756,
+          7.931,
+          8.89,
+          6.265,
+          7.171
+        ],
+        "replayMs": [
+          7.496,
+          7.982,
+          8.156,
+          7.536,
+          5.515
+        ]
+      },
+      "expanded": {
+        "result": {
+          "status": "optimal",
+          "cost": 1,
+          "rules": 1,
+          "candidateBytes": 514
+        },
+        "receiptBytes": [
+          4046,
+          4045,
+          4046,
+          4046,
+          4045
+        ],
+        "solveMs": [
+          9.991,
+          7.975,
+          8.193,
+          10.405,
+          8.02
+        ],
+        "replayMs": [
+          8.784,
+          6.133,
+          8.133,
+          7.094,
+          6.131
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "scenario": "unchanged",
+      "sourceBytes": 526,
+      "forbidden": [
+        "get:replicationcontrollers"
+      ],
+      "requiredCount": 4,
+      "expanded": {
+        "result": {
+          "status": "optimal",
+          "cost": 0,
+          "rules": 1,
+          "candidateBytes": 526
+        },
+        "receiptBytes": [
+          2610,
+          2610,
+          2610,
+          2610,
+          2609
+        ],
+        "solveMs": [
+          6.606,
+          5.359,
+          6.019,
+          6.685,
+          6.311
+        ],
+        "replayMs": [
+          5.421,
+          5.046,
+          5.112,
+          4.7,
+          5.419
+        ]
+      },
+      "baseline": {
+        "result": {
+          "status": "optimal",
+          "cost": 0,
+          "rules": 1,
+          "candidateBytes": 526
+        },
+        "receiptBytes": [
+          2610,
+          2609,
+          2609,
+          2610,
+          2610
+        ],
+        "solveMs": [
+          6.742,
+          4.43,
+          7.218,
+          5.704,
+          4.652
+        ],
+        "replayMs": [
+          4.035,
+          4.57,
+          6.532,
+          4.289,
+          5.762
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "scenario": "immutable",
+      "sourceBytes": 526,
+      "forbidden": [
+        "get:configmaps"
+      ],
+      "requiredCount": 3,
+      "baseline": {
+        "result": {
+          "status": "infeasible",
+          "cost": null,
+          "rules": null,
+          "candidateBytes": null
+        },
+        "receiptBytes": [
+          668,
+          668,
+          668,
+          668,
+          668
+        ],
+        "solveMs": [
+          2.645,
+          4.102,
+          2.757,
+          2.65,
+          2.008
+        ],
+        "replayMs": [
+          3.479,
+          2.302,
+          4.88,
+          2.175,
+          2.07
+        ]
+      },
+      "expanded": {
+        "result": {
+          "status": "infeasible",
+          "cost": null,
+          "rules": null,
+          "candidateBytes": null
+        },
+        "receiptBytes": [
+          668,
+          668,
+          668,
+          668,
+          668
+        ],
+        "solveMs": [
+          9.523,
+          3.954,
+          2.707,
+          2.17,
+          2.169
+        ],
+        "replayMs": [
+          4.149,
+          3.064,
+          2.248,
+          2.474,
+          2.159
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "scenario": "contradiction",
+      "sourceBytes": 526,
+      "forbidden": [
+        "get:configmaps"
+      ],
+      "requiredCount": 4,
+      "expanded": {
+        "result": {
+          "status": "infeasible",
+          "cost": null,
+          "rules": null,
+          "candidateBytes": null
+        },
+        "receiptBytes": [
+          2402,
+          2402,
+          2402,
+          2402,
+          2402
+        ],
+        "solveMs": [
+          7.274,
+          8.302,
+          6.984,
+          6.385,
+          6.233
+        ],
+        "replayMs": [
+          3.341,
+          3.191,
+          7.634,
+          5.222,
+          2.627
+        ]
+      },
+      "baseline": {
+        "result": {
+          "status": "infeasible",
+          "cost": null,
+          "rules": null,
+          "candidateBytes": null
+        },
+        "receiptBytes": [
+          1895,
+          1895,
+          1895,
+          1895,
+          1895
+        ],
+        "solveMs": [
+          6.275,
+          6.215,
+          7.351,
+          8.32,
+          4.605
+        ],
+        "replayMs": [
+          3.607,
+          3.115,
+          4.218,
+          5.686,
+          2.153
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "scenario": "single",
+      "sourceBytes": 586,
+      "forbidden": [
+        "get:configmaps"
+      ],
+      "requiredCount": 15,
+      "baseline": {
+        "result": {
+          "status": "infeasible",
+          "cost": null,
+          "rules": null,
+          "candidateBytes": null
+        },
+        "receiptBytes": [
+          1895,
+          1895,
+          1895,
+          1895,
+          1895
+        ],
+        "solveMs": [
+          5.444,
+          6.712,
+          9.292,
+          7.298,
+          6.58
+        ],
+        "replayMs": [
+          2.573,
+          5.477,
+          11.027,
+          3.257,
+          4.41
+        ]
+      },
+      "expanded": {
+        "result": {
+          "status": "optimal",
+          "cost": 1,
+          "rules": 2,
+          "candidateBytes": 717
+        },
+        "receiptBytes": [
+          4227,
+          4228,
+          4228,
+          4228,
+          4228
+        ],
+        "solveMs": [
+          8.67,
+          5.819,
+          29.475,
+          13.838,
+          10.204
+        ],
+        "replayMs": [
+          5.902,
+          5.062,
+          12.314,
+          9.033,
+          5.827
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "scenario": "diagonal",
+      "sourceBytes": 586,
+      "forbidden": [
+        "get:configmaps",
+        "update:services"
+      ],
+      "requiredCount": 14,
+      "expanded": {
+        "result": {
+          "status": "optimal",
+          "cost": 2,
+          "rules": 3,
+          "candidateBytes": 845
+        },
+        "receiptBytes": [
+          5932,
+          5931,
+          5932,
+          5932,
+          5932
+        ],
+        "solveMs": [
+          14.883,
+          12.626,
+          10.245,
+          11.197,
+          10.91
+        ],
+        "replayMs": [
+          11.098,
+          7.659,
+          9.226,
+          8.065,
+          12.264
+        ]
+      },
+      "baseline": {
+        "result": {
+          "status": "infeasible",
+          "cost": null,
+          "rules": null,
+          "candidateBytes": null
+        },
+        "receiptBytes": [
+          1897,
+          1897,
+          1897,
+          1897,
+          1897
+        ],
+        "solveMs": [
+          6.982,
+          7.218,
+          7.929,
+          6.939,
+          10.641
+        ],
+        "replayMs": [
+          3.553,
+          3.993,
+          3.895,
+          3.506,
+          4.28
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "scenario": "row",
+      "sourceBytes": 586,
+      "forbidden": [
+        "get:configmaps",
+        "get:services",
+        "get:pods",
+        "get:endpoints"
+      ],
+      "requiredCount": 12,
+      "baseline": {
+        "result": {
+          "status": "optimal",
+          "cost": 1,
+          "rules": 1,
+          "candidateBytes": 574
+        },
+        "receiptBytes": [
+          4109,
+          4110,
+          4110,
+          4110,
+          4110
+        ],
+        "solveMs": [
+          9.889,
+          15.095,
+          10.993,
+          10.366,
+          14.466
+        ],
+        "replayMs": [
+          12.278,
+          12.032,
+          9.732,
+          7.531,
+          8.075
+        ]
+      },
+      "expanded": {
+        "result": {
+          "status": "optimal",
+          "cost": 1,
+          "rules": 1,
+          "candidateBytes": 574
+        },
+        "receiptBytes": [
+          4310,
+          4310,
+          4310,
+          4309,
+          4310
+        ],
+        "solveMs": [
+          13.854,
+          51.115,
+          12.056,
+          10.265,
+          15.084
+        ],
+        "replayMs": [
+          21.872,
+          11.572,
+          14.694,
+          8.385,
+          7.411
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "scenario": "unchanged",
+      "sourceBytes": 586,
+      "forbidden": [
+        "get:replicationcontrollers"
+      ],
+      "requiredCount": 16,
+      "expanded": {
+        "result": {
+          "status": "optimal",
+          "cost": 0,
+          "rules": 1,
+          "candidateBytes": 586
+        },
+        "receiptBytes": [
+          2674,
+          2674,
+          2674,
+          2674,
+          2674
+        ],
+        "solveMs": [
+          9.535,
+          9.723,
+          12.408,
+          8.511,
+          10.095
+        ],
+        "replayMs": [
+          5.499,
+          22.291,
+          13.202,
+          5.958,
+          6.602
+        ]
+      },
+      "baseline": {
+        "result": {
+          "status": "optimal",
+          "cost": 0,
+          "rules": 1,
+          "candidateBytes": 586
+        },
+        "receiptBytes": [
+          2672,
+          2674,
+          2674,
+          2674,
+          2674
+        ],
+        "solveMs": [
+          7.553,
+          12.374,
+          24.74,
+          17.374,
+          7.371
+        ],
+        "replayMs": [
+          6.267,
+          4.908,
+          16.355,
+          13.446,
+          7.934
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "scenario": "immutable",
+      "sourceBytes": 586,
+      "forbidden": [
+        "get:configmaps"
+      ],
+      "requiredCount": 15,
+      "baseline": {
+        "result": {
+          "status": "infeasible",
+          "cost": null,
+          "rules": null,
+          "candidateBytes": null
+        },
+        "receiptBytes": [
+          668,
+          668,
+          668,
+          668,
+          668
+        ],
+        "solveMs": [
+          4.41,
+          5.274,
+          3.28,
+          3.176,
+          3.145
+        ],
+        "replayMs": [
+          3.173,
+          5.766,
+          3.225,
+          2.445,
+          2.662
+        ]
+      },
+      "expanded": {
+        "result": {
+          "status": "infeasible",
+          "cost": null,
+          "rules": null,
+          "candidateBytes": null
+        },
+        "receiptBytes": [
+          668,
+          668,
+          668,
+          668,
+          668
+        ],
+        "solveMs": [
+          3.637,
+          4.903,
+          3.153,
+          3.714,
+          2.993
+        ],
+        "replayMs": [
+          4.287,
+          3.054,
+          2.715,
+          2.913,
+          2.462
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "scenario": "contradiction",
+      "sourceBytes": 586,
+      "forbidden": [
+        "get:configmaps"
+      ],
+      "requiredCount": 16,
+      "expanded": {
+        "result": {
+          "status": "infeasible",
+          "cost": null,
+          "rules": null,
+          "candidateBytes": null
+        },
+        "receiptBytes": [
+          2402,
+          2402,
+          2402,
+          2402,
+          2402
+        ],
+        "solveMs": [
+          6.808,
+          9.792,
+          7.966,
+          7.227,
+          9.578
+        ],
+        "replayMs": [
+          4.1,
+          5.395,
+          5.522,
+          7.636,
+          4.471
+        ]
+      },
+      "baseline": {
+        "result": {
+          "status": "infeasible",
+          "cost": null,
+          "rules": null,
+          "candidateBytes": null
+        },
+        "receiptBytes": [
+          1895,
+          1895,
+          1895,
+          1895,
+          1895
+        ],
+        "solveMs": [
+          7.411,
+          16.733,
+          7.452,
+          7.399,
+          11.625
+        ],
+        "replayMs": [
+          3.611,
+          4.032,
+          3.97,
+          3.414,
+          6.506
+        ]
+      }
+    },
+    {
+      "n": 8,
+      "scenario": "single",
+      "sourceBytes": 707,
+      "forbidden": [
+        "get:configmaps"
+      ],
+      "requiredCount": 63,
+      "baseline": {
+        "result": {
+          "status": "infeasible",
+          "cost": null,
+          "rules": null,
+          "candidateBytes": null
+        },
+        "receiptBytes": [
+          1895,
+          1895,
+          1895,
+          1895,
+          1895
+        ],
+        "solveMs": [
+          17.591,
+          14.716,
+          19.117,
+          53.868,
+          12.991
+        ],
+        "replayMs": [
+          7.991,
+          10.832,
+          14.343,
+          82.527,
+          6.681
+        ]
+      },
+      "expanded": {
+        "result": {
+          "status": "optimal",
+          "cost": 1,
+          "rules": 2,
+          "candidateBytes": 870
+        },
+        "receiptBytes": [
+          4389,
+          4389,
+          4389,
+          4389,
+          4389
+        ],
+        "solveMs": [
+          22.937,
+          16.965,
+          16.437,
+          28.588,
+          17.998
+        ],
+        "replayMs": [
+          12.362,
+          19.499,
+          15.016,
+          29.845,
+          12.754
+        ]
+      }
+    },
+    {
+      "n": 8,
+      "scenario": "diagonal",
+      "sourceBytes": 707,
+      "forbidden": [
+        "get:configmaps",
+        "update:services"
+      ],
+      "requiredCount": 62,
+      "expanded": {
+        "result": {
+          "status": "optimal",
+          "cost": 2,
+          "rules": 3,
+          "candidateBytes": 1030
+        },
+        "receiptBytes": [
+          6127,
+          6125,
+          6127,
+          6127,
+          6127
+        ],
+        "solveMs": [
+          17.427,
+          22.426,
+          33.509,
+          19.809,
+          23.434
+        ],
+        "replayMs": [
+          15.222,
+          19.261,
+          18.631,
+          18.715,
+          15.512
+        ]
+      },
+      "baseline": {
+        "result": {
+          "status": "infeasible",
+          "cost": null,
+          "rules": null,
+          "candidateBytes": null
+        },
+        "receiptBytes": [
+          1897,
+          1897,
+          1897,
+          1897,
+          1897
+        ],
+        "solveMs": [
+          15.619,
+          16.739,
+          19.756,
+          15.767,
+          15.222
+        ],
+        "replayMs": [
+          14.012,
+          8.001,
+          8.188,
+          11.088,
+          16.406
+        ]
+      }
+    },
+    {
+      "n": 8,
+      "scenario": "row",
+      "sourceBytes": 707,
+      "forbidden": [
+        "get:configmaps",
+        "get:services",
+        "get:pods",
+        "get:endpoints",
+        "get:events",
+        "get:persistentvolumeclaims",
+        "get:resourcequotas",
+        "get:limitranges"
+      ],
+      "requiredCount": 56,
+      "baseline": {
+        "result": {
+          "status": "optimal",
+          "cost": 1,
+          "rules": 1,
+          "candidateBytes": 695
+        },
+        "receiptBytes": [
+          4637,
+          4637,
+          4637,
+          4637,
+          4637
+        ],
+        "solveMs": [
+          22.774,
+          22.697,
+          16.038,
+          22.506,
+          41.657
+        ],
+        "replayMs": [
+          20.052,
+          11.673,
+          11.636,
+          27.832,
+          12.514
+        ]
+      },
+      "expanded": {
+        "result": {
+          "status": "optimal",
+          "cost": 1,
+          "rules": 1,
+          "candidateBytes": 695
+        },
+        "receiptBytes": [
+          4838,
+          4837,
+          4837,
+          4837,
+          4837
+        ],
+        "solveMs": [
+          38.81,
+          29.035,
+          21.089,
+          24.585,
+          28.531
+        ],
+        "replayMs": [
+          12.882,
+          14.843,
+          15.733,
+          11.513,
+          15.507
+        ]
+      }
+    },
+    {
+      "n": 8,
+      "scenario": "unchanged",
+      "sourceBytes": 707,
+      "forbidden": [
+        "get:replicationcontrollers"
+      ],
+      "requiredCount": 64,
+      "expanded": {
+        "result": {
+          "status": "optimal",
+          "cost": 0,
+          "rules": 1,
+          "candidateBytes": 707
+        },
+        "receiptBytes": [
+          2801,
+          2800,
+          2801,
+          2801,
+          2801
+        ],
+        "solveMs": [
+          8.66,
+          10.357,
+          12.467,
+          13.262,
+          9.196
+        ],
+        "replayMs": [
+          28.977,
+          23.327,
+          17.811,
+          9.683,
+          6.831
+        ]
+      },
+      "baseline": {
+        "result": {
+          "status": "optimal",
+          "cost": 0,
+          "rules": 1,
+          "candidateBytes": 707
+        },
+        "receiptBytes": [
+          2801,
+          2801,
+          2801,
+          2801,
+          2801
+        ],
+        "solveMs": [
+          10.845,
+          11.993,
+          24.408,
+          9.758,
+          11.735
+        ],
+        "replayMs": [
+          7.599,
+          8.458,
+          19.068,
+          17.184,
+          9.34
+        ]
+      }
+    },
+    {
+      "n": 8,
+      "scenario": "immutable",
+      "sourceBytes": 707,
+      "forbidden": [
+        "get:configmaps"
+      ],
+      "requiredCount": 63,
+      "baseline": {
+        "result": {
+          "status": "infeasible",
+          "cost": null,
+          "rules": null,
+          "candidateBytes": null
+        },
+        "receiptBytes": [
+          668,
+          668,
+          668,
+          668,
+          668
+        ],
+        "solveMs": [
+          12.018,
+          7.023,
+          6.388,
+          64.414,
+          11.481
+        ],
+        "replayMs": [
+          8.712,
+          5.063,
+          6.074,
+          8.917,
+          5.592
+        ]
+      },
+      "expanded": {
+        "result": {
+          "status": "infeasible",
+          "cost": null,
+          "rules": null,
+          "candidateBytes": null
+        },
+        "receiptBytes": [
+          668,
+          668,
+          668,
+          668,
+          668
+        ],
+        "solveMs": [
+          15.134,
+          9.468,
+          6.224,
+          6.9,
+          7.695
+        ],
+        "replayMs": [
+          8.759,
+          7.53,
+          5.466,
+          5.332,
+          5.705
+        ]
+      }
+    },
+    {
+      "n": 8,
+      "scenario": "contradiction",
+      "sourceBytes": 707,
+      "forbidden": [
+        "get:configmaps"
+      ],
+      "requiredCount": 64,
+      "expanded": {
+        "result": {
+          "status": "infeasible",
+          "cost": null,
+          "rules": null,
+          "candidateBytes": null
+        },
+        "receiptBytes": [
+          2402,
+          2402,
+          2402,
+          2402,
+          2402
+        ],
+        "solveMs": [
+          26.066,
+          16.589,
+          13.814,
+          22.962,
+          20.479
+        ],
+        "replayMs": [
+          6.838,
+          6.022,
+          10.741,
+          8.014,
+          8.979
+        ]
+      },
+      "baseline": {
+        "result": {
+          "status": "infeasible",
+          "cost": null,
+          "rules": null,
+          "candidateBytes": null
+        },
+        "receiptBytes": [
+          1895,
+          1895,
+          1895,
+          1895,
+          1895
+        ],
+        "solveMs": [
+          19.27,
+          20.788,
+          34.588,
+          13.234,
+          23.353
+        ],
+        "replayMs": [
+          10.377,
+          8.505,
+          7.006,
+          10.42,
+          10.851
+        ]
+      }
+    }
+  ]
+}

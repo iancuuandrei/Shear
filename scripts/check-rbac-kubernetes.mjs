@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Offline once the prebuilt project and Kubernetes envtest binaries are present.
-// Usage: node scripts/check-rbac-kubernetes.mjs /path/to/controller-tools/envtest
+// Usage: node scripts/check-rbac-kubernetes.mjs /path/to/controller-tools/envtest [--splits|--proposals]
 // The v1.32.0 Linux/amd64 upstream archive used for this check is documented
 // in docs/rbac-kubernetes-oracle.md. No kubeconfig or existing cluster is used.
 import assert from 'node:assert/strict';
@@ -22,7 +22,10 @@ import {
 } from '../packages/cli/dist/rbacRepair.js';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-if (process.argv.length !== 3) throw new Error('Provide the directory of the local envtest kube-apiserver and etcd binaries');
+const suites = new Map([[undefined, checkOriginal], ['--splits', checkSplits], ['--proposals', checkProposals]]);
+const suite = suites.get(process.argv[3]);
+if (!suite || process.argv.length < 3 || process.argv.length > 4)
+  throw new Error('Usage: check-rbac-kubernetes.mjs ENVTEST_DIR [--splits|--proposals]');
 const bin = path.resolve(process.argv[2]);
 const version = (exe, args) => execFileSync(path.join(bin, exe), args, { encoding: 'utf8' }).trim().split('\n')[0];
 const versions = { apiserver: version('kube-apiserver', ['--version']), etcd: version('etcd', ['--version']) };
@@ -238,6 +241,229 @@ try {
     }
   }
 
+  const result = await suite(syncRbacManifest, allowed);
+  console.log(
+    JSON.stringify(
+      {
+        versions,
+        ...Object.fromEntries(
+          ['etcd', 'kube-apiserver'].map((name) => [
+            name + 'Sha256',
+            createHash('sha256').update(fs.readFileSync(path.join(bin, name))).digest('hex'),
+          ])
+        ),
+        result,
+      },
+      null,
+      2
+    )
+  );
+} catch (error) {
+  // Keep only the last log lines, and never emit auth tokens or key material.
+  console.error(fs.readFileSync(path.join(tmp, 'process.log'), 'utf8').split('\n').slice(-8).join('\n'));
+  throw error;
+} finally {
+  agent?.destroy();
+  const stops = children.map(
+    (child) =>
+      new Promise((resolve) => {
+        if (child.exitCode !== null || child.signalCode !== null) return resolve();
+        child.once('exit', resolve);
+        child.kill('SIGTERM');
+        const timer = setTimeout(() => child.kill('SIGKILL'), 4000);
+        timer.unref();
+      })
+  );
+  await Promise.all(stops);
+  fs.closeSync(log);
+  fs.rmSync(tmp, { recursive: true, force: true });
+}
+
+async function checkProposals(syncRbacManifest, allowed) {
+  const { compareRbacChangeFromStrings } = await import('@shear/core');
+  const scope = 'supplied-kubernetes-rbac';
+  // Hand-authored manifests. Neither the repair solver nor the proposal checker produces these policies.
+  const read = '  - {apiGroups: [""], verbs: [get], resources: [configmaps], resourceNames: [release]}';
+  const write = '  - {apiGroups: [""], verbs: [update], resources: [configmaps], resourceNames: [release]}';
+  const lookup = '  - {apiGroups: [""], verbs: [get], resources: [services], resourceNames: [release]}';
+  const wider = '  - {apiGroups: [""], verbs: [get], resources: [configmaps], resourceNames: [release, preview]}';
+  const policy = (rules, second = false) => `apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {namespace: payments, name: proposal}
+rules:
+${rules.join('\n')}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {namespace: payments, name: proposal}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: proposal}
+subjects:
+  - {kind: ServiceAccount, namespace: operations, name: release-bot}
+${second ? '  - {kind: ServiceAccount, namespace: operations, name: preview-bot}\n' : ''}`;
+  const source = policy([read, write, lookup]);
+  const request = (account, verb, resource, name = 'release', namespace = 'payments') => ({
+    subject: { kind: 'ServiceAccount', namespace: 'operations', name: account },
+    namespace, apiGroup: '', resource, verb, name,
+  });
+  const required = request('release-bot', 'get', 'configmaps');
+  const forbidden = request('release-bot', 'update', 'configmaps');
+  const service = request('release-bot', 'get', 'services');
+  const preview = request('release-bot', 'get', 'configmaps', 'preview');
+  const secondRead = request('preview-bot', 'get', 'configmaps');
+  const secondService = request('preview-bot', 'get', 'services');
+  const cases = [
+    ['baseline', source, [required, forbidden, service]],
+    ['safe', policy([lookup, read]), [required, service], 'pass'],
+    ['missing-required', policy([lookup]), [service], 'fail'],
+    ['still-forbidden', policy([write, lookup, read]), [required, forbidden, service], 'fail'],
+    ['extra-name', policy([wider, lookup]), [required, service, preview], 'fail'],
+    ['second-identity', policy([read, lookup], true), [required, service, secondRead, secondService], 'fail'],
+    ['collateral-strict', policy([read]), [required], 'fail'],
+    ['collateral-relaxed', policy([read]), [required], 'pass', false],
+    ['addition-relaxed', policy([wider]), [required, preview], 'fail', false],
+  ];
+  const queries = [];
+  for (const account of ['release-bot', 'preview-bot', 'other'])
+    for (const namespace of ['payments', 'operations'])
+      for (const verb of ['get', 'update', 'patch'])
+        for (const resource of ['configmaps', 'services'])
+          for (const name of ['release', 'preview', 'other'])
+            queries.push(request(account, verb, resource, name, namespace));
+
+  const key = (q) => {
+    assert.equal(q.kind ?? 'resource', 'resource');
+    return JSON.stringify([q.subject.kind, q.subject.namespace, q.subject.name, q.namespace, q.apiGroup, q.resource, q.verb, q.name]);
+  };
+  const result = [];
+  let baseline;
+  for (const [stage, yaml, grants, expectedStatus, preserveOtherSupportedAccess = true] of cases) {
+    await syncRbacManifest(yaml);
+    const expected = new Set(grants.map(key));
+    // Both the Role and RoleBinding may change. Wait for all mutable decisions before sampling.
+    await eventually(async () => {
+      for (const q of [required, forbidden, service, preview, secondRead, secondService])
+        assert.equal(await allowed(q), expected.has(key(q)), stage + ' convergence ' + key(q));
+    }, 5000);
+    const live = new Set();
+    for (const q of queries) {
+      const actual = await allowed(q);
+      if (actual) live.add(key(q));
+      const probe = JSON.stringify({ version: 1, scope, forbidden: [q], required: [], edits: [] });
+      const decision = runRbacRepairFromStrings(yaml, probe).plan.status;
+      assert.equal(decision, actual ? 'infeasible' : 'optimal', stage + ' ' + key(q));
+    }
+    assert.deepEqual(live, expected, stage);
+    const row = { stage, scope, queries: queries.length, allowed: live.size, denied: queries.length - live.size, mismatches: 0 };
+    result.push(row);
+    if (stage === 'baseline') {
+      baseline = live;
+      continue;
+    }
+    const contract = JSON.stringify({ version: 1, scope, required: [required], forbidden: [forbidden], preserveOtherSupportedAccess });
+    const review = compareRbacChangeFromStrings(source, contract, yaml);
+    assert.equal(review.scope, scope);
+    assert.equal(review.preserveOtherSupportedAccess, preserveOtherSupportedAccess);
+    assert.deepEqual(
+      review.decisions.map(({ request, intent, before, after }) => [key(request), intent, before, after]).sort(),
+      [required, forbidden].map((q) => [key(q), q === required ? 'required' : 'forbidden', baseline.has(key(q)), live.has(key(q))]).sort(),
+      stage + ' declared decisions'
+    );
+    const observed = {
+      missingRequired: live.has(key(required)) ? [] : [key(required)],
+      stillForbidden: live.has(key(forbidden)) ? [key(forbidden)] : [],
+      removedForbidden: baseline.has(key(forbidden)) && !live.has(key(forbidden)) ? [key(forbidden)] : [],
+      added: [...live].filter((k) => !baseline.has(k)),
+      lost: [...baseline].filter((k) => k !== key(forbidden) && !live.has(k)),
+    };
+    for (const [field, values] of Object.entries(observed)) {
+      assert.deepEqual(review[field].map(key).sort(), values.sort(), stage + ' ' + field);
+      row[field] = values.length;
+    }
+    assert.equal(review.status, expectedStatus, stage);
+    row.status = review.status;
+    row.preserveOtherSupportedAccess = preserveOtherSupportedAccess;
+  }
+  return result;
+}
+
+async function checkSplits(syncRbacManifest, allowed) {
+  const scope = 'supplied-kubernetes-rbac';
+  const apiGroup = 'rbac.authorization.k8s.io';
+  const apiVersion = apiGroup + '/v1';
+  const namespace = 'payments';
+  const metadata = { namespace, name: 'split-review' };
+  const serviceAccount = { namespace: 'operations', name: 'release-bot' };
+  const verbs = ['get', 'update', 'patch'];
+  const resources = ['configmaps', 'services', 'pods'];
+  const name = 'release-info';
+  const rule = { apiGroups: [''], verbs, resources, resourceNames: [name] };
+  const source = [
+    { apiVersion, kind: 'Role', metadata, rules: [rule] },
+    {
+      apiVersion, kind: 'RoleBinding', metadata,
+      roleRef: { apiGroup, kind: 'Role', name: metadata.name },
+      subjects: [{ kind: 'ServiceAccount', ...serviceAccount }],
+    },
+  ].map((obj) => JSON.stringify(obj)).join('\n---\n');
+  const matrix = verbs.flatMap((verb) => resources.map((resource) => ({
+    serviceAccount, namespace, apiGroup: '', resource, verb, name,
+  })));
+  // Independently specify the expected ACL. Each negative control changes one dimension.
+  const controls = matrix.flatMap((q) => [
+    { ...q, name: 'other' },
+    { ...q, namespace: 'operations' },
+    { ...q, serviceAccount: { ...serviceAccount, name: 'other' } },
+    { ...q, verb: 'delete' },
+    { ...q, resource: 'events' },
+    { ...q, apiGroup: 'example.com' },
+  ]);
+  const queries = [...new Map([...matrix, ...controls].map((q) => [JSON.stringify(q), q])).values()];
+  const result = [];
+  for (const [scenario, forbidden] of [['single', [matrix[3]]], ['diagonal', [matrix[3], matrix[7]]]]) {
+    const required = matrix.filter((q) => !forbidden.includes(q));
+    const contract = { version: 1, scope, forbidden, required, preserveOtherSupportedAccess: true };
+    function solve(options) {
+      const input = JSON.stringify({ ...contract, ...options });
+      const receipt = runRbacRepairFromStrings(source, input);
+      const verdict = verifyRbacRepairFromStrings(source, input, JSON.parse(JSON.stringify(receipt)));
+      assert.equal(verdict.valid, true, verdict.errors.join(', '));
+      return receipt;
+    }
+    const legacy = solve({});
+    assert.equal(legacy.plan.status, 'infeasible');
+    assert.equal(legacy.patchedSource, null);
+    const split = solve({ editCosts: { 'remove-rule-cell': 1 } });
+    assert.equal(split.plan.status, 'optimal');
+    assert.equal(split.plan.cost, forbidden.length);
+    assert.equal(typeof split.patchedSource, 'string');
+    for (const [phase, yaml] of [['before', source], ['after', split.patchedSource]]) {
+      const stage = scenario + '-' + phase;
+      await syncRbacManifest(yaml);
+      await eventually(async () => assert.equal(await allowed(forbidden[0]), phase === 'before'), 5000);
+      let permitted = 0;
+      for (const q of queries) {
+        const expected = (phase === 'before' ? matrix : required).includes(q);
+        const probe = JSON.stringify({ version: 1, scope, forbidden: [q], required: [], edits: [] });
+        const decision = runRbacRepairFromStrings(yaml, probe).plan.status;
+        const reference = await allowed(q);
+        const context = JSON.stringify({ stage, q, expected, reference, decision });
+        assert.equal(reference, expected, context);
+        assert.equal(decision, expected ? 'infeasible' : 'optimal', context);
+        if (reference) permitted++;
+      }
+      result.push({
+        stage, scope, queries: queries.length, allowed: permitted, denied: queries.length - permitted, mismatches: 0,
+        ...(phase === 'after' ? {
+          legacyStatus: legacy.plan.status, splitStatus: split.plan.status, splitCost: split.plan.cost,
+          receiptsVerified: 2, required: required.length, forbidden: forbidden.length,
+        } : {}),
+      });
+    }
+  }
+  return result;
+}
+
+async function checkOriginal(syncRbacManifest, allowed) {
   // -------------------------------------------------------------------------
   // Part 1: Original 7 stages (scope: supplied-namespaced-rbac, 1,008 queries)
   // -------------------------------------------------------------------------
@@ -705,39 +931,5 @@ subjects:
     });
   }
 
-  console.log(
-    JSON.stringify(
-      {
-        versions,
-        ...Object.fromEntries(
-          ['etcd', 'kube-apiserver'].map((name) => [
-            name + 'Sha256',
-            createHash('sha256').update(fs.readFileSync(path.join(bin, name))).digest('hex'),
-          ])
-        ),
-        result,
-      },
-      null,
-      2
-    )
-  );
-} catch (error) {
-  // Keep only the last log lines, and never emit auth tokens or key material.
-  console.error(fs.readFileSync(path.join(tmp, 'process.log'), 'utf8').split('\n').slice(-8).join('\n'));
-  throw error;
-} finally {
-  agent?.destroy();
-  const stops = children.map(
-    (child) =>
-      new Promise((resolve) => {
-        if (child.exitCode !== null || child.signalCode !== null) return resolve();
-        child.once('exit', resolve);
-        child.kill('SIGTERM');
-        const timer = setTimeout(() => child.kill('SIGKILL'), 4000);
-        timer.unref();
-      })
-  );
-  await Promise.all(stops);
-  fs.closeSync(log);
-  fs.rmSync(tmp, { recursive: true, force: true });
+  return result;
 }

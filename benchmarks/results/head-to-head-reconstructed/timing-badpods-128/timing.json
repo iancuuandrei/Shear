@@ -1,0 +1,236 @@
+{
+  "summary": [
+    {
+      "tool": "shear-cli",
+      "workload": "S01-badpods (128 YAML files)",
+      "measuredRepeats": 3,
+      "succeeded": 3,
+      "medianMs": 930,
+      "minMs": 928.5,
+      "maxMs": 940,
+      "manifestsPerSec": 137.6
+    },
+    {
+      "tool": "trivy-config",
+      "workload": "S01-badpods (128 YAML files)",
+      "measuredRepeats": 3,
+      "succeeded": 3,
+      "medianMs": 4636.6,
+      "minMs": 4619.7,
+      "maxMs": 4644.3,
+      "manifestsPerSec": 27.6
+    },
+    {
+      "tool": "kubescape-scan",
+      "workload": "S01-badpods (128 YAML files)",
+      "measuredRepeats": 3,
+      "succeeded": 3,
+      "medianMs": 9318.2,
+      "minMs": 9263.9,
+      "maxMs": 9460.7,
+      "manifestsPerSec": 13.7
+    },
+    {
+      "tool": "kube-linter",
+      "workload": "S01-badpods (128 YAML files)",
+      "measuredRepeats": 3,
+      "succeeded": 3,
+      "medianMs": 132.2,
+      "minMs": 130.8,
+      "maxMs": 134.3,
+      "manifestsPerSec": 968.2
+    },
+    {
+      "tool": "polaris-audit",
+      "workload": "S01-badpods (128 YAML files)",
+      "measuredRepeats": 3,
+      "succeeded": 3,
+      "medianMs": 238.5,
+      "minMs": 233.1,
+      "maxMs": 239.5,
+      "manifestsPerSec": 536.7
+    }
+  ],
+  "samples": [
+    {
+      "tool": "shear-cli",
+      "repetition": -1,
+      "warmup": true,
+      "wallMs": 1015.5,
+      "exitCode": 0,
+      "ok": true,
+      "stdoutBytes": 481272
+    },
+    {
+      "tool": "trivy-config",
+      "repetition": -1,
+      "warmup": true,
+      "wallMs": 4867.9,
+      "exitCode": 0,
+      "ok": true,
+      "stdoutBytes": 9723522
+    },
+    {
+      "tool": "kubescape-scan",
+      "repetition": -1,
+      "warmup": true,
+      "wallMs": 10976.6,
+      "exitCode": 0,
+      "ok": true,
+      "stdoutBytes": 2852465
+    },
+    {
+      "tool": "kube-linter",
+      "repetition": -1,
+      "warmup": true,
+      "wallMs": 133.6,
+      "exitCode": 1,
+      "ok": true,
+      "stdoutBytes": 541383
+    },
+    {
+      "tool": "polaris-audit",
+      "repetition": -1,
+      "warmup": true,
+      "wallMs": 243,
+      "exitCode": 0,
+      "ok": true,
+      "stdoutBytes": 293052
+    },
+    {
+      "tool": "shear-cli",
+      "repetition": 0,
+      "warmup": false,
+      "wallMs": 940,
+      "exitCode": 0,
+      "ok": true,
+      "stdoutBytes": 481272
+    },
+    {
+      "tool": "trivy-config",
+      "repetition": 0,
+      "warmup": false,
+      "wallMs": 4636.6,
+      "exitCode": 0,
+      "ok": true,
+      "stdoutBytes": 9723522
+    },
+    {
+      "tool": "kubescape-scan",
+      "repetition": 0,
+      "warmup": false,
+      "wallMs": 9263.9,
+      "exitCode": 0,
+      "ok": true,
+      "stdoutBytes": 2852396
+    },
+    {
+      "tool": "kube-linter",
+      "repetition": 0,
+      "warmup": false,
+      "wallMs": 134.3,
+      "exitCode": 1,
+      "ok": true,
+      "stdoutBytes": 541383
+    },
+    {
+      "tool": "polaris-audit",
+      "repetition": 0,
+      "warmup": false,
+      "wallMs": 233.1,
+      "exitCode": 0,
+      "ok": true,
+      "stdoutBytes": 293052
+    },
+    {
+      "tool": "trivy-config",
+      "repetition": 1,
+      "warmup": false,
+      "wallMs": 4619.7,
+      "exitCode": 0,
+      "ok": true,
+      "stdoutBytes": 9723522
+    },
+    {
+      "tool": "kubescape-scan",
+      "repetition": 1,
+      "warmup": false,
+      "wallMs": 9318.2,
+      "exitCode": 0,
+      "ok": true,
+      "stdoutBytes": 2852444
+    },
+    {
+      "tool": "kube-linter",
+      "repetition": 1,
+      "warmup": false,
+      "wallMs": 130.8,
+      "exitCode": 1,
+      "ok": true,
+      "stdoutBytes": 541383
+    },
+    {
+      "tool": "polaris-audit",
+      "repetition": 1,
+      "warmup": false,
+      "wallMs": 239.5,
+      "exitCode": 0,
+      "ok": true,
+      "stdoutBytes": 293052
+    },
+    {
+      "tool": "shear-cli",
+      "repetition": 1,
+      "warmup": false,
+      "wallMs": 930,
+      "exitCode": 0,
+      "ok": true,
+      "stdoutBytes": 481272
+    },
+    {
+      "tool": "kubescape-scan",
+      "repetition": 2,
+      "warmup": false,
+      "wallMs": 9460.7,
+      "exitCode": 0,
+      "ok": true,
+      "stdoutBytes": 2852453
+    },
+    {
+      "tool": "kube-linter",
+      "repetition": 2,
+      "warmup": false,
+      "wallMs": 132.2,
+      "exitCode": 1,
+      "ok": true,
+      "stdoutBytes": 541383
+    },
+    {
+      "tool": "polaris-audit",
+      "repetition": 2,
+      "warmup": false,
+      "wallMs": 238.5,
+      "exitCode": 0,
+      "ok": true,
+      "stdoutBytes": 293052
+    },
+    {
+      "tool": "shear-cli",
+      "repetition": 2,
+      "warmup": false,
+      "wallMs": 928.5,
+      "exitCode": 0,
+      "ok": true,
+      "stdoutBytes": 481272
+    },
+    {
+      "tool": "trivy-config",
+      "repetition": 2,
+      "warmup": false,
+      "wallMs": 4644.3,
+      "exitCode": 0,
+      "ok": true,
+      "stdoutBytes": 9723522
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { proofNumbers } from './proof-data.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../../..');
@@ -227,6 +228,7 @@ numbers.conformance = {
   aws: vec(/"vectorsVerified":\s*"(\d+\/\d+) AWS/),
   gcp: vec(/"vectorsVerified":\s*"(\d+\/\d+) GCP/),
 };
+numbers.proof = proofNumbers();
 fs.writeFileSync(path.join(out, 'numbers.json'), JSON.stringify(numbers, null, 2));
 
 // ---------- brand icons, adapted for the dark canvas ----------

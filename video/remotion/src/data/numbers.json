@@ -227,5 +227,35 @@
     "cyclonus": "243/243",
     "aws": "49/49",
     "gcp": "6/6"
+  },
+  "proof": {
+    "mathInstances": 11471,
+    "dominatorGraphs": 4096,
+    "repairContracts": 264,
+    "repairSubsets": 228220,
+    "repairInfeasible": 101,
+    "apiServer": 1608,
+    "poolN": 253,
+    "precision": "98.3%",
+    "falseAlarms": [
+      {
+        "key": "shear",
+        "name": "Shear",
+        "fp": 3
+      },
+      {
+        "key": "trivy",
+        "name": "Trivy",
+        "fp": 17
+      },
+      {
+        "key": "kubescape",
+        "name": "Kubescape",
+        "fp": 4
+      }
+    ],
+    "cyclonusDecided": "163/243",
+    "parityRandom": "160/160",
+    "parityTiers": "22/22"
   }
 }

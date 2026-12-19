@@ -1,0 +1,2 @@
+id,origin,inference,cases,caseManifestSha256,source,revision,labelSource,selection,snapshotSha256
+"S11-k8s-30","internal","descriptive",30,"f37085711017b0d2e024b859e696fb81a933fce09c65bd5da2fb892fa1ddc3ff","packages/core/src/benchmarks/accuracySuite.ts (ACCURACY_SCENARIOS)","local-working-tree","Authored multi-resource cluster attack-path ground truth (20 pos, 10 neg; 4 scoped)","All 30 scenarios (unscoped 26-case subset also reported separately)","fa10854b5a449d2fe5dd9705522e39cc3a7d3fd2980dbb6bc0ea76b0ac573080"

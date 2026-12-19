@@ -45,7 +45,7 @@ const Glyph: React.FC<{ kind: 0 | 1 | 2; t: number; f: number }> = ({ kind, t, f
 
 const PILLARS: { title: string; sub: string }[] = [
   { title: 'Finds every path to takeover', sub: 'Kubernetes and cloud IAM, joined into one attack graph' },
-  { title: 'Gives you the fewest changes that close them', sub: 'Each one tested before you touch anything, with zero downtime' },
+  { title: 'Gives you the fewest changes that close them', sub: 'Each one tested in a rolled-back transaction before you touch anything' },
   { title: 'Stops new paths before they merge', sub: 'In every pull request, and inside your coding agent' },
 ];
 
@@ -275,7 +275,7 @@ export const Relate: React.FC = () => {
           <div style={{ display: 'flex', gap: 14 }}>
             {[
               ['Terminal and CI', 'shear-cli'],
-              ['Coding agents', 'MCP, 29 tools'],
+              ['Coding agents', 'MCP, 32 tools'],
               ['Browser tab', 'WebAssembly'],
             ].map(([a, b], i) => (
               <div key={a} style={{ flex: 1, background: C.surface, borderRadius: 10, padding: '14px 18px', opacity: p(f, A + 8 + i * 6, 18) }}>
@@ -498,60 +498,55 @@ const MiniBar: React.FC<{ name: string; tool: string; v: number; max: number; t:
 
 export const Proof: React.FC = () => {
   const f = useF();
-  const k = n.k8s206.tools;
-  const z = n.zeroDay;
-  const c = n.conformance;
-  const sum = (s: string | null) => (s ? s.split('/').map(Number) : [0, 0]);
-  const [ca, cb] = [sum(c.cyclonus), sum(c.aws), sum(c.gcp)].reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]);
+  const q = n.proof;
+  const maxFp = Math.max(...q.falseAlarms.map((t) => t.fp));
   const bars = (at: number) => p(f, at, 40);
   return (
     <Scene>
       <Corner />
       <Abs x={120} y={110} w={1600}>
         <In at={0}>
-          <Headline size={64}>Measured, not claimed.</Headline>
+          <Headline size={64}>Verified, not asserted.</Headline>
         </In>
         <In at={12}>
           <Label size={26} color={C.ink2} style={{ marginTop: 14 }}>
-            Every number below is reproducible offline from the repo, against pinned versions of the tools teams use today.
+            Every number below is checked by an independent oracle or test and reproducible offline from the repo.
           </Label>
         </In>
       </Abs>
       <Abs x={120} y={330} w={1680} style={{ display: 'flex', gap: 56 }}>
-        <Tile at={24} big={`${ca}/${cb}`} label="Third-party conformance" sub="Upstream test suites Shear did not write">
+        <Tile at={24} big={fmt(q.mathInstances)} label="Graph results matching independent oracles" sub="Dominators, min-cut, margins and ordering; 0 disagreements">
           {[
-            ['Cyclonus NetworkPolicy', c.cyclonus],
-            ['pathfinding.cloud, AWS', c.aws],
-            ['pathfinding.cloud, GCP', c.gcp],
+            ['Every 4-vertex digraph', fmt(q.dominatorGraphs)],
+            ['Repair contracts, exhaustive', fmt(q.repairContracts)],
+            ['Edit subsets enumerated', fmt(q.repairSubsets)],
           ].map(([a, b], i) => (
-            <Check key={a} t={p(f, 40 + i * 8, 16)} name={a as string} value={b as string} />
+            <Check key={a} t={p(f, 40 + i * 8, 16)} name={a} value={b} />
           ))}
         </Tile>
-        <Tile at={40} big={`${k[0].acc}%`} label={`Accuracy on ${n.k8s206.total} Kubernetes files`} sub="Mistakes on the same files, missed attacks plus false alarms:">
-          {k.slice(0, 3).map((t) => (
-            <MiniBar key={t.key} name={t.name} tool={t.key} v={t.fp + t.fn} max={k[2].fp + k[2].fn} t={bars(56)} shear={t.key === 'shear'} text={`${t.fp + t.fn}`} />
+        <Tile at={40} big={q.precision} label={`Precision on ${q.poolN} third-party Kubernetes files`} sub="False alarms on the same files, security configurations:">
+          {q.falseAlarms.map((t) => (
+            <MiniBar key={t.key} name={t.name} tool={t.key} v={t.fp} max={maxFp} t={bars(56)} shear={t.key === 'shear'} text={`${t.fp}`} />
           ))}
         </Tile>
-        <Tile at={56} big={`${z.shear}/${z.total}`} label="Unpatched zero-days closed" sub="Real CVEs with no fix yet, closed by changing the graph around them">
+        <Tile at={56} big={fmt(q.apiServer)} label="RBAC decisions identical to a real API server" sub="Kubernetes v1.32.0, every decision compared">
           {[
-            { name: 'Shear', tool: 'shear', v: z.shear },
-            { name: 'Trivy', tool: 'trivy', v: z.trivy },
-            { name: 'Grype', tool: 'grype', v: z.grype },
-          ].map((t) => (
-            <MiniBar key={t.tool} name={t.name} tool={t.tool} v={t.v} max={z.total} t={bars(72)} shear={t.tool === 'shear'} text={`${t.v}/${z.total}`} />
-          ))}
-        </Tile>
-        <Tile at={72} big={`${fmt(n.scale.bfsMs, 2)} ms`} label={`Every path across ${fmt(n.scale.nodes)} assets`} sub="One file, no server, measured at the 50th percentile">
-          {[
-            [`${fmt(n.scale.clusters)} clusters, ${fmt(n.scale.assets / 1e6)}M assets`, `${n.scale.fedKb} KB`],
-            ['Searched natively', `${fmt(n.scale.fedNativeMs, 2)} ms`],
-            ['Searched in a browser tab', `${fmt(n.scale.fedWasmMs, 2)} ms`],
+            ['Infeasible contracts reported', fmt(q.repairInfeasible)],
+            ['Cyclonus cells, 0 wrong', q.cyclonusDecided],
           ].map(([a, b], i) => (
-            <Check key={a} t={p(f, 88 + i * 8, 16)} name={a} value={b} plain />
+            <Check key={a} t={p(f, 72 + i * 8, 16)} name={a} value={b} />
+          ))}
+        </Tile>
+        <Tile at={72} big={q.parityRandom} label="Same answers in a terminal and a browser tab" sub="Native Relate and Relate WebAssembly on identical graphs">
+          {[
+            ['Random graphs', q.parityRandom],
+            ['Product-sized tiers', q.parityTiers],
+          ].map(([a, b], i) => (
+            <Check key={a} t={p(f, 88 + i * 8, 16)} name={a} value={b} />
           ))}
         </Tile>
       </Abs>
-      <Source>benchmarks/results/*.json · shear capabilities · Trivy v0.77.0, Grype v0.122.1, Kubescape v4.0.21</Source>
+      <Source>benchmarks/results/complete-audit/headline-claims.json · Trivy v0.77.0, Kubescape v4.0.21 · docs/benchmarks.md</Source>
     </Scene>
   );
 };
